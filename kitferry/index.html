@@ -6,7 +6,7 @@
   <title>KitFerry · Move any PC onto fresh Windows 11</title>
   <meta name="description" content="Desktop migration software for repair benches, MSPs and Windows 11 upgraders. Pull apps, QuickBooks, Outlook and browser profiles from live PCs or dead drives. Caches stay behind.">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d0f14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://afterglow.now/kitferry/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KitFerry">
@@ -100,10 +100,45 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
+  <main id="main" class="page-main">
+    <div class="rail-frame">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="rail-inner hero-inner">
+          <div class="ferry-dock-strip" id="ferry-dock-strip" aria-hidden="true">
+            <div class="ferry-dock-stage">
+              <span class="ferry-dock-rail"></span>
+              <div class="ferry-dock-tiles">
+                <span class="ferry-app-tile is-active" data-dock-app="Outlook .pst" data-dock-size="1.9 GB">
+                  <img src="./assets/icons/outlook-office.svg" alt="" width="15" height="15">
+                </span>
+                <span class="ferry-app-tile" data-dock-app="Chrome" data-dock-size="310 MB">
+                  <img src="./assets/icons/chrome.svg" alt="" width="15" height="15">
+                </span>
+                <span class="ferry-app-tile" data-dock-app="VS Code" data-dock-size="96 MB">
+                  <img src="./assets/icons/visual-studio-code.svg" alt="" width="15" height="15">
+                </span>
+                <span class="ferry-app-tile" data-dock-app="OBS Studio" data-dock-size="420 MB">
+                  <img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="15" height="15">
+                </span>
+              </div>
+              <span class="ferry-dock-hub">
+                <img src="./assets/icons/kitferry.svg" alt="" width="19" height="19">
+              </span>
+            </div>
+            <span class="ferry-dock-sep"></span>
+            <div class="ferry-dock-telemetry">
+              <span class="ferry-dock-readout">
+                <strong data-dock-name>Outlook .pst</strong>
+                <span class="ferry-sep-dot">·</span>
+                <span class="tabular" data-dock-size>1.9 GB</span> moved
+              </span>
+              <span class="ferry-dock-skip">
+                <span class="ferry-sep-dot">·</span>
+                <span class="tabular">15.2 GB</span> cache skipped
+              </span>
+            </div>
+          </div>
+
           <h1 class="hero-title" id="hero-title">Move any PC onto <span class="hero-title-quiet">fresh Windows 11.</span></h1>
           <p class="hero-lead">Pull apps, QuickBooks, Outlook and browser profiles from a live PC or a dead drive. Caches stay behind. Your customer gets a signed handoff report.</p>
           <div class="hero-actions" id="download">
@@ -113,432 +148,645 @@
           <p class="hero-meta">Windows 10 &amp; 11 · macOS · 1 free live app transfer · No card needed</p>
         </div>
 
-        <!-- The app's own transfer orbit: real app marks circle the ferry, and one docks at a time. -->
-        <div class="orbit-stage" id="orbit-stage" aria-hidden="true">
-          <div class="orbit">
-            <span class="orbit-ring orbit-ring-1"></span>
-            <span class="orbit-ring orbit-ring-2"></span>
-            <span class="orbit-ring orbit-ring-3"></span>
-            <div class="orbit-spin">
-              <span class="orbit-app" style="--a: 20deg; --r: var(--ring-2);" data-name="QuickBooks Desktop 2026" data-size="1.5 GB"><span class="orbit-tile"><img src="./assets/icons/quickbooks.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 110deg; --r: var(--ring-2);" data-name="Classic Outlook · .pst" data-size="1.9 GB"><span class="orbit-tile"><img src="./assets/icons/outlook-office.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 200deg; --r: var(--ring-2);" data-name="Google Chrome · 4 profiles" data-size="310 MB"><span class="orbit-tile"><img src="./assets/icons/chrome.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 290deg; --r: var(--ring-2);" data-name="OBS Studio · scenes" data-size="420 MB"><span class="orbit-tile"><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 65deg; --r: var(--ring-3);" data-name="VS Code · settings" data-size="96 MB"><span class="orbit-tile"><img src="./assets/icons/visual-studio-code.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 155deg; --r: var(--ring-3);" data-name="Slack · preferences" data-size="38 MB"><span class="orbit-tile"><img src="./assets/icons/slack.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 245deg; --r: var(--ring-3);" data-name="Figma · fonts" data-size="210 MB"><span class="orbit-tile"><img src="./assets/icons/figma.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 335deg; --r: var(--ring-3);" data-name="Desktop &amp; Documents" data-size="300 MB"><span class="orbit-tile"><img src="./assets/icons/user-folders.svg" alt="" width="22" height="22"></span></span>
-            </div>
-            <span class="orbit-core"><img src="./assets/icons/kitferry.svg" alt="" width="56" height="56"></span>
-          </div>
-          <div class="transfer-card">
-            <div class="transfer-row">
-              <img class="transfer-icon" src="./assets/icons/quickbooks.svg" alt="" width="18" height="18" data-transfer-icon>
-              <span class="transfer-name" data-transfer-name>QuickBooks Desktop 2026</span>
-              <span class="transfer-size" data-transfer-size>1.5 GB</span>
-            </div>
-            <span class="transfer-bar"><span class="transfer-fill" data-transfer-fill></span></span>
-            <div class="transfer-foot">
-              <span><span data-transfer-count>1</span> of 8 moved</span>
-              <span>15.2 GB left behind</span>
+        <section class="product" id="product" aria-label="KitFerry desktop app">
+          <div class="rail-inner">
+            <div class="showcase-sheet" id="hero-showcase" data-autoplay="on" data-paused="false">
+              <div class="showcase-topbar">
+                <div class="showcase-tabs" role="tablist" aria-label="Desktop views">
+                  <button class="showcase-tab" type="button" role="tab" aria-selected="true" data-screen-tab="selection" data-caption="15.2 GB of temp cache left out automatically"><span>Pick what moves</span><span class="segment-progress" aria-hidden="true"></span></button>
+                  <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-screen-tab="drive" data-caption="Attached NVMe or SATA drive. The source stays untouched."><span>Read a dead drive</span><span class="segment-progress" aria-hidden="true"></span></button>
+                  <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-screen-tab="lan" data-caption="6-digit code. No license left on the client PC."><span>Pair over LAN</span><span class="segment-progress" aria-hidden="true"></span></button>
+                  <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-screen-tab="cloud" data-caption="Client snapshots encrypted with your shop's key"><span>Keep a shop vault</span><span class="segment-progress" aria-hidden="true"></span></button>
+                  <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-screen-tab="report" data-caption="Printable report with your shop name and support QR code"><span>Hand over proof</span><span class="segment-progress" aria-hidden="true"></span></button>
+                </div>
+                <div class="showcase-meta">
+                  <p class="showcase-caption" id="showcase-caption">15.2 GB of temp cache left out automatically</p>
+                  <span class="visually-hidden" id="window-title-label">Choose what to move</span>
+                </div>
+              </div>
+
+              <div class="showcase-stage">
+                <div class="desktop-viewport">
+                  <img id="hero-screen-img" class="desktop-screen-img is-front" src="./assets/screens/app-selection-light.webp" data-screen-current="selection" width="2400" height="1550" alt="KitFerry desktop application showing app selection, cache exclusion, and QuickBooks, Classic Outlook, Google Chrome, and OBS Studio modules." decoding="sync" fetchpriority="high">
+                  <img class="desktop-screen-img is-back" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" alt="" aria-hidden="true" decoding="async">
+                </div>
+              </div>
             </div>
           </div>
+        </section>
+      </section>
+
+      <section class="section" id="how" aria-labelledby="how-title">
+        <div class="section-rule" aria-hidden="true"><span class="rail-cross rail-cross-l"></span><span class="rail-cross rail-cross-r"></span></div>
+        <span id="proof" class="anchor-compat" aria-hidden="true"></span>
+        <span id="workflow" class="anchor-compat" aria-hidden="true"></span>
+        <div class="rail-inner">
+          <header class="section-head" data-reveal>
+            <h2 class="section-title" id="how-title">Three steps on the bench. <span class="title-quiet">One USB stick.</span></h2>
+          </header>
+          <ol class="steps-grid">
+            <li class="step" data-reveal>
+              <button class="step-trigger" type="button" data-jump-screen="drive" aria-label="Plug in and scan — preview Receive from attached drive view">
+                <div class="diorama-bay diorama-scan" aria-hidden="true">
+                  <span class="scan-beam"></span>
+                  <div class="mini-stage-top">
+                    <span class="mini-lock">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                      <span>Source stays untouched</span>
+                    </span>
+                    <span class="mini-pin-badge">482 915</span>
+                  </div>
+                  <div class="mini-sheet mini-drive-card">
+                    <span class="mini-drive-icon">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 12h.01M10 12h.01"></path></svg>
+                    </span>
+                    <div class="mini-drive-meta">
+                      <span class="mini-card-title">Old drive · ArthurDent</span>
+                      <span class="mini-card-sub">D:\Users\ArthurDent</span>
+                    </div>
+                    <span class="mini-pill-status">Mounted</span>
+                  </div>
+                </div>
+                <div class="step-copy">
+                  <h3 class="step-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 12h.01M10 12h.01M15 12h3"></path></svg>
+                    <span>Plug in and scan</span>
+                  </h3>
+                  <p class="step-desc">Point KitFerry at the old PC over LAN, or at its drive in a USB dock. It lists every app, profile and folder it can move, with sizes.</p>
+                </div>
+              </button>
+            </li>
+
+            <li class="step" data-reveal style="--reveal-delay: 70ms;">
+              <button class="step-trigger" type="button" data-jump-screen="selection" aria-label="Pick and preview — preview Choose what to move view">
+                <div class="diorama-bay diorama-pick" aria-hidden="true">
+                  <div class="mini-sheet mini-inventory">
+                    <div class="mini-inv-row">
+                      <span class="mini-check"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.8 9.5 3.6"/></svg></span>
+                      <img src="./assets/icons/quickbooks.svg" alt="" width="13" height="13">
+                      <span class="mini-inv-name">QuickBooks</span>
+                      <span class="mini-inv-size">1.5 GB</span>
+                    </div>
+                    <div class="mini-inv-row">
+                      <span class="mini-check"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.8 9.5 3.6"/></svg></span>
+                      <img src="./assets/icons/outlook-office.svg" alt="" width="13" height="13">
+                      <span class="mini-inv-name">Outlook</span>
+                      <span class="mini-inv-size">1.9 GB</span>
+                    </div>
+                    <div class="mini-inv-row">
+                      <span class="mini-check"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.8 9.5 3.6"/></svg></span>
+                      <img src="./assets/icons/chrome.svg" alt="" width="13" height="13">
+                      <span class="mini-inv-name">Chrome</span>
+                      <span class="mini-inv-size">310 MB</span>
+                    </div>
+                    <div class="mini-trim-wrap">
+                      <div class="mini-trim-bar">
+                        <span class="mini-trim-move" style="width: 24%;"></span>
+                        <span class="mini-trim-skip" style="width: 76%;"></span>
+                      </div>
+                      <div class="mini-trim-meta">
+                        <span>3.7 GB moves</span>
+                        <span>15.2 GB left out</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="step-copy">
+                  <h3 class="step-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                    <span>Pick and preview</span>
+                  </h3>
+                  <p class="step-desc">Tick what moves. Caches and temp files are left out. Run an isolated preview of up to 3 apps before you touch the new PC.</p>
+                </div>
+              </button>
+            </li>
+
+            <li class="step" data-reveal style="--reveal-delay: 140ms;">
+              <button class="step-trigger" type="button" data-jump-screen="report" aria-label="Move and hand over — preview Handoff Report view">
+                <div class="diorama-bay diorama-handoff" aria-hidden="true">
+                  <span class="mini-ferry-docked">
+                    <img src="./assets/icons/kitferry.svg" alt="" width="24" height="24">
+                  </span>
+                  <div class="mini-sheet mini-report-card">
+                    <div class="mini-report-head">
+                      <div>
+                        <span class="mini-report-title">Handoff Report</span>
+                        <span class="mini-report-meta">5 items moved · 18.4 GB cleaned</span>
+                      </div>
+                      <svg class="mini-qr" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="2" y="2" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="4.3" y="4.3" width="2.4" height="2.4" fill="currentColor"/>
+                        <rect x="15" y="2" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="17.3" y="4.3" width="2.4" height="2.4" fill="currentColor"/>
+                        <rect x="2" y="15" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="4.3" y="17.3" width="2.4" height="2.4" fill="currentColor"/>
+                        <path d="M12 3v3M12 9v3M15 12h4M12 15h3v3M18 15v2M15 21h6M12 20v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                    <div class="mini-sign-line">
+                      <span>Customer sign-off</span>
+                      <span class="mini-sign-rule"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="step-copy">
+                  <h3 class="step-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M8 13h8M8 17h5"></path></svg>
+                    <span>Move and hand over</span>
+                  </h3>
+                  <p class="step-desc">Apps reinstall through WinGet, paths are rewritten for the new user, and you print a report the customer signs.</p>
+                </div>
+              </button>
+            </li>
+          </ol>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="product" id="product" aria-label="KitFerry desktop app">
-      <div class="wrap">
-        <div class="showcase" id="hero-showcase" data-autoplay="on" data-paused="false">
-          <div class="showcase-bar">
-            <div class="segmented" role="tablist" aria-label="Desktop views">
-              <button class="segment" type="button" role="tab" aria-selected="true" data-screen-tab="selection" data-caption="15.2 GB of temp cache left out automatically"><span>Pick what moves</span><span class="segment-progress" aria-hidden="true"></span></button>
-              <button class="segment" type="button" role="tab" aria-selected="false" data-screen-tab="drive" data-caption="Attached NVMe or SATA drive. The source stays untouched."><span>Read a dead drive</span><span class="segment-progress" aria-hidden="true"></span></button>
-              <button class="segment" type="button" role="tab" aria-selected="false" data-screen-tab="lan" data-caption="6-digit code. No license left on the client PC."><span>Pair over LAN</span><span class="segment-progress" aria-hidden="true"></span></button>
-              <button class="segment" type="button" role="tab" aria-selected="false" data-screen-tab="cloud" data-caption="Client snapshots encrypted with your shop's key"><span>Keep a shop vault</span><span class="segment-progress" aria-hidden="true"></span></button>
-              <button class="segment" type="button" role="tab" aria-selected="false" data-screen-tab="report" data-caption="Printable report with your shop name and support QR code"><span>Hand over proof</span><span class="segment-progress" aria-hidden="true"></span></button>
-            </div>
-            <p class="showcase-caption" id="showcase-caption">15.2 GB of temp cache left out automatically</p>
-          </div>
-
-          <div class="window">
-            <div class="window-titlebar" aria-hidden="true">
-              <img src="./assets/icons/kitferry.svg" alt="" width="14" height="14">
-              <span id="window-title-label">KitFerry · Choose what to move</span>
-              <span class="window-controls">
-                <svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5.5h10" stroke="currentColor"/></svg>
-                <svg width="10" height="10" viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor"/></svg>
-                <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8" stroke="currentColor"/></svg>
-              </span>
-            </div>
-            <div class="desktop-viewport">
-              <img id="hero-screen-img" class="desktop-screen-img is-front" src="./assets/screens/app-selection-light.webp" data-screen-current="selection" width="2400" height="1550" alt="KitFerry desktop application showing app selection, cache exclusion, and QuickBooks, Classic Outlook, Google Chrome, and OBS Studio modules." decoding="async" fetchpriority="high">
-              <img class="desktop-screen-img is-back" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" alt="" aria-hidden="true" decoding="async">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="how" aria-labelledby="how-title">
-      <span id="proof" class="anchor-compat" aria-hidden="true"></span>
-      <span id="workflow" class="anchor-compat" aria-hidden="true"></span>
-      <div class="wrap">
-        <header class="section-head" data-reveal>
-          <h2 class="section-title" id="how-title">Three steps on the bench. <span class="title-quiet">One USB stick.</span></h2>
-        </header>
-        <ol class="steps">
-          <li class="step" data-reveal>
-            <figure class="crop" style="--w: 280%; --tx: -7%; --ty: -8%;">
-              <img class="themed-screen" data-screen-key="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1550" loading="lazy" decoding="async" alt="KitFerry reading the ArthurDent profile from an attached old drive, with the source left untouched.">
-            </figure>
-            <span class="step-num">01</span>
-            <h3 class="step-title">Plug in and scan</h3>
-            <p class="step-desc">Point KitFerry at the old PC over LAN, or at its drive in a USB dock. It lists every app, profile and folder it can move, with sizes.</p>
-          </li>
-          <li class="step" data-reveal style="--reveal-delay: 70ms;">
-            <figure class="crop" style="--w: 280%; --tx: -8.1%; --ty: -34.7%;">
-              <img class="themed-screen" data-screen-key="app-selection" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" loading="lazy" decoding="async" alt="KitFerry selection list with QuickBooks Desktop 2026 and Classic Outlook ticked and their sizes shown.">
-            </figure>
-            <span class="step-num">02</span>
-            <h3 class="step-title">Pick and preview</h3>
-            <p class="step-desc">Tick what moves. Caches and temp files are left out. Run an isolated preview of up to 3 apps before you touch the new PC.</p>
-          </li>
-          <li class="step" data-reveal style="--reveal-delay: 140ms;">
-            <figure class="crop" style="--w: 251%; --tx: -5.4%; --ty: -30.6%;">
-              <img class="themed-screen" data-screen-key="report-handoff" src="./assets/screens/report-handoff-light.webp" width="2150" height="1550" loading="lazy" decoding="async" alt="Handoff report stating five items are now on this PC, with 18.4 GB of cache cleaned.">
-            </figure>
-            <span class="step-num">03</span>
-            <h3 class="step-title">Move and hand over</h3>
-            <p class="step-desc">Apps reinstall through WinGet, paths are rewritten for the new user, and you print a report the customer signs.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="features" aria-labelledby="ledger-title">
-      <div class="wrap ledger-layout">
-        <header class="ledger-copy" data-reveal>
-          <h2 class="section-title" id="ledger-title">Caches stay on the old PC.</h2>
-          <p class="section-lead">Sector cloning drags broken drivers and temp bloat onto new hardware. KitFerry skips 40+ known cache folders before a byte is packed, snapshots live databases, and checks them again after restore.</p>
-          <ul class="fact-list">
-            <li><span class="fact-key">Live SQLite snapshots</span><span class="fact-val">Checked after restore</span></li>
-            <li><span class="fact-key">Locked files</span><span class="fact-val">Skipped cleanly, listed for you</span></li>
-            <li><span class="fact-key">Old drive reads</span><span class="fact-val">No temp archive in between</span></li>
-          </ul>
-        </header>
-        <div class="ledger" data-reveal style="--reveal-delay: 80ms;">
-          <div class="ledger-col">
-            <div class="ledger-head"><span>Moves</span><span class="ledger-total">4.5 GB</span></div>
-            <ul class="ledger-list">
-              <li><img src="./assets/icons/quickbooks.svg" alt="" width="16" height="16"><span>QuickBooks company files</span><span class="ledger-size">1.5 GB</span></li>
-              <li><img src="./assets/icons/outlook-office.svg" alt="" width="16" height="16"><span>Outlook .pst &amp; signatures</span><span class="ledger-size">1.9 GB</span></li>
-              <li><img src="./assets/icons/chrome.svg" alt="" width="16" height="16"><span>Chrome, 4 named profiles</span><span class="ledger-size">310 MB</span></li>
-              <li><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="16" height="16"><span>OBS scene collections</span><span class="ledger-size">420 MB</span></li>
-              <li><img src="./assets/icons/user-folders.svg" alt="" width="16" height="16"><span>Desktop &amp; Documents</span><span class="ledger-size">300 MB</span></li>
+      <section class="section" id="features" aria-labelledby="ledger-title">
+        <div class="section-rule" aria-hidden="true"><span class="rail-cross rail-cross-l"></span><span class="rail-cross rail-cross-r"></span></div>
+        <div class="rail-inner ledger-layout">
+          <header class="ledger-copy" data-reveal>
+            <h2 class="section-title" id="ledger-title">Caches stay on the old PC.</h2>
+            <p class="section-lead">Sector cloning drags broken drivers and temp bloat onto new hardware. KitFerry skips 40+ known cache folders before a byte is packed, snapshots live databases, and checks them again after restore.</p>
+            <ul class="fact-list">
+              <li><span class="fact-key">Live app databases</span><span class="fact-val">Checked after restore</span></li>
+              <li><span class="fact-key">Locked files</span><span class="fact-val">Skipped cleanly, listed for you</span></li>
+              <li><span class="fact-key">Old drive reads</span><span class="fact-val">No temp archive in between</span></li>
             </ul>
-          </div>
-          <div class="ledger-col ledger-col-left">
-            <div class="ledger-head"><span>Stays behind</span><span class="ledger-total">15.2 GB</span></div>
-            <ul class="ledger-list">
-              <li><span class="ledger-glyph" aria-hidden="true"></span><span>Premiere media cache</span><span class="ledger-size">8.8 GB</span></li>
-              <li><span class="ledger-glyph" aria-hidden="true"></span><span>Chromium GPU cache</span><span class="ledger-size">4.1 GB</span></li>
-              <li><span class="ledger-glyph" aria-hidden="true"></span><span>VS Code CachedData</span><span class="ledger-size">1.2 GB</span></li>
-              <li><span class="ledger-glyph" aria-hidden="true"></span><span>Windows temp</span><span class="ledger-size">900 MB</span></li>
-              <li><span class="ledger-glyph" aria-hidden="true"></span><span>Steam shader cache</span><span class="ledger-size">200 MB</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+          </header>
 
-    <section class="section" id="adapters" aria-labelledby="modules-title">
-      <span id="who" class="anchor-compat" aria-hidden="true"></span>
-      <div class="wrap">
-        <header class="section-head section-head-split" data-reveal>
-          <h2 class="section-title" id="modules-title">20+ verified app modules. <span class="title-quiet">Plus AppData discovery.</span></h2>
-          <p class="section-meta">Semantic 1:1 matching across OS accounts</p>
-        </header>
-        <div class="modules" data-reveal>
-          <div class="module-group">
-            <h3 class="module-group-title">Office &amp; accounting</h3>
-            <ul class="module-list">
-              <li><img src="./assets/icons/quickbooks.svg" alt="" width="16" height="16"><span>QuickBooks Desktop</span><span class="module-meta">.QBW &amp; attachments</span></li>
-              <li><img src="./assets/icons/outlook-office.svg" alt="" width="16" height="16"><span>Office &amp; Classic Outlook</span><span class="module-meta">.pst &amp; signatures</span></li>
-              <li><img src="./assets/icons/notion.svg" alt="" width="16" height="16"><span>Notion &amp; Obsidian</span><span class="module-meta">Vaults &amp; plugins</span></li>
-              <li><img src="./assets/icons/1password.svg" alt="" width="16" height="16"><span>1Password &amp; Bitwarden</span><span class="module-meta">App settings</span></li>
-              <li><img src="./assets/icons/user-folders.svg" alt="" width="16" height="16"><span>Desktop &amp; Documents</span><span class="module-meta">Folders &amp; links</span></li>
-            </ul>
-          </div>
-          <div class="module-group">
-            <h3 class="module-group-title">Web browsers</h3>
-            <ul class="module-list">
-              <li><img src="./assets/icons/chrome.svg" alt="" width="16" height="16"><span>Google Chrome</span><span class="module-meta">Profiles &amp; extensions</span></li>
-              <li><img src="./assets/icons/microsoft-edge.svg" alt="" width="16" height="16"><span>Microsoft Edge</span><span class="module-meta">Workspaces &amp; tabs</span></li>
-              <li><img src="./assets/icons/firefox.svg" alt="" width="16" height="16"><span>Mozilla Firefox</span><span class="module-meta">Profiles &amp; add-ons</span></li>
-              <li><img src="./assets/icons/brave.svg" alt="" width="16" height="16"><span>Brave</span><span class="module-meta">Shields &amp; profiles</span></li>
-              <li><img src="./assets/icons/multi-browser.svg" alt="" width="16" height="16"><span>Studio multi-browsers</span><span class="module-meta">Isolated profiles</span></li>
-            </ul>
-          </div>
-          <div class="module-group">
-            <h3 class="module-group-title">Creative &amp; streaming</h3>
-            <ul class="module-list">
-              <li><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="16" height="16"><span>OBS Studio</span><span class="module-meta">Scenes &amp; audio</span></li>
-              <li><img class="app-ink" src="./assets/icons/elgato.svg" alt="" width="16" height="16"><span>Stream Deck &amp; Wave Link</span><span class="module-meta">Pages &amp; routing</span></li>
-              <li><img src="./assets/icons/adobe-premiere.svg" alt="" width="16" height="16"><span>Adobe Premiere Pro</span><span class="module-meta">Presets &amp; LUTs</span></li>
-              <li><img class="app-ink" src="./assets/icons/davinciresolve.svg" alt="" width="16" height="16"><span>DaVinci Resolve &amp; Blender</span><span class="module-meta">Grades &amp; add-ons</span></li>
-              <li><img class="app-ink" src="./assets/icons/custom-fonts.svg" alt="" width="16" height="16"><span>Commercial fonts &amp; Figma</span><span class="module-meta">OTF / TTF install</span></li>
-            </ul>
-          </div>
-          <div class="module-group">
-            <h3 class="module-group-title">Developer &amp; system</h3>
-            <ul class="module-list">
-              <li><img class="app-ink" src="./assets/icons/cursor.svg" alt="" width="16" height="16"><span>Cursor &amp; VS Code</span><span class="module-meta">Settings &amp; extensions</span></li>
-              <li><img class="app-dark-badge" src="./assets/icons/jetbrains.svg" alt="" width="16" height="16"><span>JetBrains IDEs &amp; Docker</span><span class="module-meta">Configs &amp; keymaps</span></li>
-              <li><img src="./assets/icons/git.svg" alt="" width="16" height="16"><span>Git, SSH &amp; Terminal</span><span class="module-meta">Keys &amp; dotfiles</span></li>
-              <li><img src="./assets/icons/slack.svg" alt="" width="16" height="16"><span>Slack, Discord &amp; Telegram</span><span class="module-meta">Prefs &amp; sign-in list</span></li>
-              <li><img src="./assets/icons/wifi-network.svg" alt="" width="16" height="16"><span>Wi-Fi &amp; network drives</span><span class="module-meta">Profiles &amp; SMB</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="compare" aria-labelledby="compare-title">
-      <div class="wrap">
-        <header class="section-head" data-reveal>
-          <h2 class="section-title" id="compare-title">Why not just clone the drive?</h2>
-          <p class="section-lead">Cloning copies whatever was broken. Copying by hand misses settings. Here is how the three approaches compare.</p>
-        </header>
-        <div class="compare-scroll" data-reveal>
-          <table class="compare">
-            <thead>
-              <tr>
-                <th scope="col"><span class="visually-hidden">What happens on the new PC</span></th>
-                <th scope="col" class="is-us">KitFerry</th>
-                <th scope="col">Disk clone</th>
-                <th scope="col">Manual copy</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Clean Windows 11 install</th><td class="is-us"><span class="yes">Yes</span></td><td>No, the old image comes along</td><td>Yes</td></tr>
-              <tr><th scope="row">Moves to different hardware</th><td class="is-us"><span class="yes">Yes</span></td><td>Old drivers come along</td><td>Yes</td></tr>
-              <tr><th scope="row">App settings and profiles</th><td class="is-us"><span class="yes">Yes</span></td><td>Yes</td><td>Partly, by hand</td></tr>
-              <tr><th scope="row">Leaves caches and temp files behind</th><td class="is-us"><span class="yes">Yes</span></td><td class="no">No</td><td>Partly</td></tr>
-              <tr><th scope="row">Fresh app installs</th><td class="is-us"><span class="yes">Yes, through WinGet</span></td><td class="no">No</td><td>By hand</td></tr>
-              <tr><th scope="row">Rewrites user paths for a new account</th><td class="is-us"><span class="yes">Yes</span></td><td class="no">No</td><td class="no">No</td></tr>
-              <tr><th scope="row">Undo a restore</th><td class="is-us"><span class="yes">Yes, newest change first</span></td><td class="no">No</td><td class="no">No</td></tr>
-              <tr><th scope="row">Customer handoff report</th><td class="is-us"><span class="yes">Yes, with your shop name</span></td><td class="no">No</td><td class="no">No</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="pricing" aria-labelledby="pricing-title">
-      <div class="wrap">
-        <header class="section-head section-head-split" data-reveal>
-          <h2 class="section-title" id="pricing-title">Pricing in USD. <span class="title-quiet">Cancel anytime.</span></h2>
-          <div class="segmented segmented-sm" role="tablist" aria-label="Billing interval">
-            <button class="segment" type="button" role="tab" aria-selected="true" data-billing-cycle="monthly"><span>Monthly</span></button>
-            <button class="segment" type="button" role="tab" aria-selected="false" data-billing-cycle="annual"><span>Annual · 2 months free</span></button>
-          </div>
-        </header>
-
-        <div class="plans" data-reveal>
-          <article class="plan">
-            <div class="plan-head">
-              <h3 class="plan-name">Solo Tech</h3>
-              <p class="plan-who">Independent technicians</p>
-              <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="39" data-price-annual="390" data-price-annual-monthly-equiv="32.50">39</span></span><span class="plan-period">/ month</span></p>
-              <p class="plan-billed-note" data-billing-note data-annual-display="$390/yr">Billed monthly · or $390/yr</p>
-            </div>
-            <ul class="plan-features">
-              <li>1 USB bench seat</li>
-              <li>Unlimited client PCs, zero residue</li>
-              <li>Old-drive recovery &amp; app install</li>
-              <li>Standard handoff report</li>
-              <li>5 GB encrypted vault</li>
-            </ul>
-            <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="solo" data-plan-label="KitFerry Solo Tech"><span class="btn-label">Start Solo Tech</span></a>
-          </article>
-
-          <article class="plan" data-featured="true">
-            <div class="plan-head">
-              <h3 class="plan-name">Shop Pro <span class="plan-flag">Recommended</span></h3>
-              <p class="plan-who">PC repair shops &amp; builders</p>
-              <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="59" data-price-annual="590" data-price-annual-monthly-equiv="49.17">59</span></span><span class="plan-period">/ month</span></p>
-              <p class="plan-billed-note" data-billing-note data-annual-display="$590/yr">Billed monthly · or $590/yr</p>
-            </div>
-            <ul class="plan-features">
-              <li>3 concurrent USB bench seats</li>
-              <li>Unlimited LAN, USB &amp; old-drive jobs</li>
-              <li>Shop logo, QR &amp; ticket on reports</li>
-              <li>Team templates &amp; LAN peer relay</li>
-              <li>50 GB encrypted vault</li>
-            </ul>
-            <a class="btn btn-primary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro" data-plan-label="KitFerry Shop Pro"><span class="btn-label">Start Shop Pro</span></a>
-          </article>
-
-          <article class="plan">
-            <div class="plan-head">
-              <h3 class="plan-name">Multi-Store</h3>
-              <p class="plan-who">Multi-branch chains &amp; MSPs</p>
-              <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="129" data-price-annual="1290" data-price-annual-monthly-equiv="107.50">129</span></span><span class="plan-period">/ month</span></p>
-              <p class="plan-billed-note" data-billing-note data-annual-display="$1,290/yr">Billed monthly · or $1,290/yr</p>
-            </div>
-            <ul class="plan-features">
-              <li>10 bench seats across stores</li>
-              <li>Unlimited fleet &amp; bay rollouts</li>
-              <li>Per-branch white-label reports</li>
-              <li>Headless CLI (<code class="mono-inline">kitferry-bench</code>)</li>
-              <li>250 GB encrypted vault</li>
-            </ul>
-            <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="multi_store" data-plan-label="KitFerry Multi-Store"><span class="btn-label">Start Multi-Store</span></a>
-          </article>
-        </div>
-
-        <div class="pass-row" data-reveal>
-          <p class="pass-copy"><strong>Personal 30-Day Pass · $39 one-time.</strong> Move up to 3 home PCs, no subscription. Try one app free first.</p>
-          <a class="btn btn-secondary" href="#download" data-checkout-plan="personal_30d" data-plan-label="KitFerry Personal 30-Day Pass ($39 USD)"><span class="btn-label">Buy 30-Day Pass</span></a>
-        </div>
-        <p class="pricing-footnote">The 30-day shop key needs no card · <a class="inline-link" href="./refunds.html">14-day refund on first orders</a></p>
-      </div>
-    </section>
-
-    <section class="section" id="bench-trial" aria-labelledby="trial-title">
-      <div class="wrap trial-layout" data-reveal>
-        <div class="trial-copy">
-          <h2 class="section-title" id="trial-title">A free 30-day key for your bench.</h2>
-          <p class="section-lead">Verified repair shops and MSPs get Shop Pro for 30 days: three USB seats, reports with your logo, and nothing billed automatically.</p>
-          <ul class="fact-list">
-            <li><span class="fact-key">3 concurrent USB seats</span><span class="fact-val">Zero residue on client PCs</span></li>
-            <li><span class="fact-key">White-label handoff report</span><span class="fact-val">Shop logo, QR &amp; ticket line</span></li>
-            <li><span class="fact-key">50 GB encrypted vault</span><span class="fact-val">No card · $0 for 30 days</span></li>
-          </ul>
-        </div>
-
-        <div class="form-card">
-          <div class="signal-notice" id="bench-trial-notice" role="status" hidden>
-            <span id="bench-trial-notice-text"></span>
-          </div>
-          <form id="bench-trial-form">
-            <div class="form-group">
-              <label class="form-row" for="shop-name"><span>Shop or MSP name</span><input id="shop-name" name="shopName" type="text" required minlength="2" maxlength="120" placeholder="Northside PC Repair LLC"></label>
-              <label class="form-row" for="shop-email"><span>Work email</span><input id="shop-email" name="contactEmail" type="email" required maxlength="160" placeholder="bench@northsidepcrepair.com"></label>
-              <label class="form-row" for="shop-url"><span>Website or Maps link</span><input id="shop-url" name="websiteOrMapsUrl" type="url" required maxlength="300" placeholder="https://maps.google.com/?cid=…"></label>
-              <label class="form-row" for="shop-volume"><span>Monthly volume</span>
-                <span class="form-select">
-                  <select id="shop-volume" name="monthlyMigrations">
-                    <option value="5-15">5 to 15 PCs a month</option>
-                    <option value="15-40" selected>15 to 40 PCs a month</option>
-                    <option value="40+">40+ PCs a month</option>
-                  </select>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+          <div class="sieve-instrument" id="sieve-instrument" data-reveal style="--reveal-delay: 80ms;">
+            <div class="sieve-stage">
+              <div class="sieve-stage-head">
+                <span class="sieve-scan-label"><span class="tabular">19.7 GB</span> source scan</span>
+                <span class="sieve-ratio-summary">
+                  <span class="sieve-key"><i class="sieve-dot-move"></i>Moves · 4.5 GB (23%)</span>
+                  <span class="sieve-key"><i class="sieve-dot-skip"></i>Stays behind · 15.2 GB (77%)</span>
                 </span>
-              </label>
-            </div>
-            <div class="form-actions">
-              <span class="form-note">Reviewed within one business day</span>
-              <button class="btn btn-primary" id="bench-trial-submit" type="submit"><span class="btn-label">Request 30-Day Bench Key</span></button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
+              </div>
 
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="wrap faq-layout">
-        <div class="faq-head" data-reveal>
-          <h2 class="section-title" id="faq-title">Questions</h2>
-          <p class="section-lead">Something else? Write to <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
-        </div>
-        <div class="faq-list" data-reveal>
-          <details class="faq-item">
-            <summary>
-              <span>Can I try it before paying?</span>
-              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            </summary>
-            <p>
-              Yes. The free trial scans any PC, runs an isolated preview, and moves one complete app live. Repair shops can request a 30-day Shop Pro bench key with no card.
-            </p>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span>What if a restore goes wrong?</span>
-              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            </summary>
-            <p>
-              Every restore keeps a receipt. Undo restore removes what was added and puts back what was replaced, newest change first.
-            </p>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span>Are programs copied or reinstalled?</span>
-              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            </summary>
-            <p>
-              Apps with a WinGet package are reinstalled fresh during restore, then their settings move over. If an install fails, KitFerry shows the command to run it by hand.
-            </p>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span>Is KitFerry self-serve desktop software or a remote-support service?</span>
-              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            </summary>
-            <p>
-              Self-serve downloadable software only, published by Afterglow Interactive &amp; Technology Limited. You run it locally on your own computers to transfer files, profiles, and encrypted backups.
-            </p>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span>Does a Technician Bench license leave keys on customer computers?</span>
-              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            </summary>
-            <p>
-              Never. Your license stays on your technician USB stick (<code class="mono-inline">kitferry-license.json</code>) and issues a single-run session grant during paired transfers without saving tokens on the client PC.
-            </p>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span>How are Windows 11 browser logins handled?</span>
-              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            </summary>
-            <p>
-              Chromium binds live cookies to the old PC's hardware security chip. KitFerry moves all named profiles, bookmarks, extensions, and tab groups intact, then lists accounts needing a fresh sign-in.
-            </p>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span>How do cancellations and the 14-day refund policy work?</span>
-              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            </summary>
-            <p>
-              Cancel subscriptions anytime in one click; access continues until the end of your paid period. First-time orders are covered by our 14-day refund guarantee on the <a class="inline-link" href="./refunds.html">Refund &amp; Cancellation Policy</a> page.
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
+              <div class="sieve-diagram" aria-hidden="true">
+                <div class="sieve-card sieve-card-src">
+                  <span class="sieve-card-title">Source PC</span>
+                  <span class="sieve-card-sub">19.7 GB scanned</span>
+                  <span class="sieve-card-sub">Apps, profiles &amp; temp</span>
+                </div>
 
-    <section class="section closing" id="start" aria-labelledby="closing-title">
-      <div class="wrap closing-inner" data-reveal>
-        <div class="closing-mark" aria-hidden="true">
-          <span class="orbit-ring"></span>
-          <span class="orbit-ring orbit-ring-outer"></span>
-          <span class="closing-app" style="--a: 30deg;"><img src="./assets/icons/chrome.svg" alt="" width="18" height="18"></span>
-          <span class="closing-app" style="--a: 150deg;"><img src="./assets/icons/quickbooks.svg" alt="" width="18" height="18"></span>
-          <span class="closing-app" style="--a: 270deg;"><img src="./assets/icons/outlook-office.svg" alt="" width="18" height="18"></span>
-          <img class="closing-core" src="./assets/icons/kitferry.svg" alt="" width="44" height="44">
+                <div class="sieve-stream-layer">
+                  <svg class="sieve-svg" viewBox="0 0 220 100" fill="none" preserveAspectRatio="none">
+                    <path d="M0 18 H 220" class="sieve-stream sieve-stream-move" stroke="var(--accent)" stroke-width="1.65" vector-effect="non-scaling-stroke"/>
+                    <path d="M0 34 H 220" class="sieve-stream sieve-stream-move" stroke="var(--sky)" stroke-width="1.65" vector-effect="non-scaling-stroke"/>
+                    <path d="M0 66 H 82 C 98 66 112 78 130 78 H 220" class="sieve-stream sieve-stream-skip" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="3.5 3.5" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                  <span class="sieve-lens-bar"></span>
+                  <i class="sieve-lens-dot sieve-dot-accent"></i>
+                  <i class="sieve-lens-dot sieve-dot-sky"></i>
+                  <i class="sieve-lens-dot sieve-dot-amber"></i>
+                </div>
+
+                <div class="sieve-card sieve-card-move">
+                  <span class="sieve-card-title">Moves</span>
+                  <span class="sieve-card-val tabular">4.5 GB · 23%</span>
+                </div>
+
+                <div class="sieve-card sieve-card-skip">
+                  <span class="sieve-card-title">Stays behind</span>
+                  <span class="sieve-card-skip-val tabular">15.2 GB · 77%</span>
+                </div>
+              </div>
+
+              <div class="sieve-trim-bar" aria-hidden="true">
+                <span class="sieve-trim-move" style="width: 23%;"></span>
+                <span class="sieve-trim-skip" style="width: 77%;"></span>
+              </div>
+            </div>
+
+            <div class="ledger-split">
+              <div class="ledger-col" data-sieve-group="move">
+                <div class="ledger-head"><span>Moves</span><span class="ledger-total">4.5 GB</span></div>
+                <ul class="ledger-list">
+                  <li><img src="./assets/icons/quickbooks.svg" alt="" width="15" height="15"><span>QuickBooks company files</span><span class="ledger-size">1.5 GB</span></li>
+                  <li><img src="./assets/icons/outlook-office.svg" alt="" width="15" height="15"><span>Outlook .pst &amp; signatures</span><span class="ledger-size">1.9 GB</span></li>
+                  <li><img src="./assets/icons/chrome.svg" alt="" width="15" height="15"><span>Chrome, 4 named profiles</span><span class="ledger-size">310 MB</span></li>
+                  <li><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="15" height="15"><span>OBS scene collections</span><span class="ledger-size">420 MB</span></li>
+                  <li><img src="./assets/icons/user-folders.svg" alt="" width="15" height="15"><span>Desktop &amp; Documents</span><span class="ledger-size">300 MB</span></li>
+                </ul>
+              </div>
+              <div class="ledger-col ledger-col-skip" data-sieve-group="skip">
+                <div class="ledger-head"><span>Stays behind</span><span class="ledger-total">15.2 GB</span></div>
+                <ul class="ledger-list">
+                  <li><span class="skip-glyph" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.3" stroke="currentColor" stroke-width="1.3"/><path d="M3.6 10.4 10.4 3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span>Premiere media cache</span><span class="ledger-size">8.8 GB</span></li>
+                  <li><span class="skip-glyph" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.3" stroke="currentColor" stroke-width="1.3"/><path d="M3.6 10.4 10.4 3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span>Chromium GPU cache</span><span class="ledger-size">4.1 GB</span></li>
+                  <li><span class="skip-glyph" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.3" stroke="currentColor" stroke-width="1.3"/><path d="M3.6 10.4 10.4 3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span>VS Code CachedData</span><span class="ledger-size">1.2 GB</span></li>
+                  <li><span class="skip-glyph" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.3" stroke="currentColor" stroke-width="1.3"/><path d="M3.6 10.4 10.4 3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span>Windows temp</span><span class="ledger-size">900 MB</span></li>
+                  <li><span class="skip-glyph" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.3" stroke="currentColor" stroke-width="1.3"/><path d="M3.6 10.4 10.4 3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span>Steam shader cache</span><span class="ledger-size">200 MB</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
-        <h2 class="closing-title" id="closing-title">Your next migration fits on a USB stick.</h2>
-        <p class="closing-desc">Download the free trial and move one app end to end. Shops can ask for a 30-day key with three bench seats.</p>
-        <div class="hero-actions closing-actions">
-          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
-          <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
+      </section>
+
+      <section class="section" id="adapters" aria-labelledby="modules-title">
+        <div class="section-rule" aria-hidden="true"><span class="rail-cross rail-cross-l"></span><span class="rail-cross rail-cross-r"></span></div>
+        <span id="who" class="anchor-compat" aria-hidden="true"></span>
+        <div class="rail-inner">
+          <header class="section-head section-head-split" data-reveal>
+            <h2 class="section-title" id="modules-title">20+ verified app modules. <span class="title-quiet">Plus AppData discovery.</span></h2>
+            <p class="section-meta">Semantic 1:1 matching across OS accounts</p>
+          </header>
+
+          <div class="directory-toolbar" data-reveal>
+            <div class="chip-tabs" role="tablist" aria-label="Module categories">
+              <button class="chip-tab" type="button" role="tab" aria-selected="true" data-module-cat="all">All (20)</button>
+              <button class="chip-tab" type="button" role="tab" aria-selected="false" data-module-cat="office">Office &amp; accounting</button>
+              <button class="chip-tab" type="button" role="tab" aria-selected="false" data-module-cat="browsers">Web browsers</button>
+              <button class="chip-tab" type="button" role="tab" aria-selected="false" data-module-cat="creative">Creative &amp; streaming</button>
+              <button class="chip-tab" type="button" role="tab" aria-selected="false" data-module-cat="dev">Developer &amp; system</button>
+            </div>
+            <label class="search-well" for="module-filter">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="module-filter" type="search" placeholder="Filter 20 modules…" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            </label>
+          </div>
+
+          <ul class="module-directory-grid" id="module-directory" data-reveal>
+            <li class="module-row" data-cat="office" data-search="quickbooks desktop qbw attachments office accounting"><img src="./assets/icons/quickbooks.svg" alt="" width="16" height="16"><span class="module-name">QuickBooks Desktop</span><span class="module-meta">.QBW &amp; attachments</span></li>
+            <li class="module-row" data-cat="office" data-search="office classic outlook pst signatures accounting"><img src="./assets/icons/outlook-office.svg" alt="" width="16" height="16"><span class="module-name">Office &amp; Classic Outlook</span><span class="module-meta">.pst &amp; signatures</span></li>
+            <li class="module-row" data-cat="office" data-search="notion obsidian vaults plugins notes office"><img src="./assets/icons/notion.svg" alt="" width="16" height="16"><span class="module-name">Notion &amp; Obsidian</span><span class="module-meta">Vaults &amp; plugins</span></li>
+            <li class="module-row" data-cat="office" data-search="1password bitwarden app settings passwords office"><img src="./assets/icons/1password.svg" alt="" width="16" height="16"><span class="module-name">1Password &amp; Bitwarden</span><span class="module-meta">App settings</span></li>
+            <li class="module-row" data-cat="office" data-search="desktop documents user folders links office"><img src="./assets/icons/user-folders.svg" alt="" width="16" height="16"><span class="module-name">Desktop &amp; Documents</span><span class="module-meta">Folders &amp; links</span></li>
+
+            <li class="module-row" data-cat="browsers" data-search="google chrome profiles extensions web browsers"><img src="./assets/icons/chrome.svg" alt="" width="16" height="16"><span class="module-name">Google Chrome</span><span class="module-meta">Profiles &amp; extensions</span></li>
+            <li class="module-row" data-cat="browsers" data-search="microsoft edge workspaces tabs web browsers"><img src="./assets/icons/microsoft-edge.svg" alt="" width="16" height="16"><span class="module-name">Microsoft Edge</span><span class="module-meta">Workspaces &amp; tabs</span></li>
+            <li class="module-row" data-cat="browsers" data-search="mozilla firefox profiles add-ons web browsers"><img src="./assets/icons/firefox.svg" alt="" width="16" height="16"><span class="module-name">Mozilla Firefox</span><span class="module-meta">Profiles &amp; add-ons</span></li>
+            <li class="module-row" data-cat="browsers" data-search="brave shields profiles web browsers"><img src="./assets/icons/brave.svg" alt="" width="16" height="16"><span class="module-name">Brave</span><span class="module-meta">Shields &amp; profiles</span></li>
+            <li class="module-row" data-cat="browsers" data-search="studio multi-browsers isolated profiles web browsers"><img src="./assets/icons/multi-browser.svg" alt="" width="16" height="16"><span class="module-name">Studio multi-browsers</span><span class="module-meta">Isolated profiles</span></li>
+
+            <li class="module-row" data-cat="creative" data-search="obs studio scenes audio creative streaming"><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="16" height="16"><span class="module-name">OBS Studio</span><span class="module-meta">Scenes &amp; audio</span></li>
+            <li class="module-row" data-cat="creative" data-search="elgato stream deck wave link pages routing creative streaming"><img class="app-ink" src="./assets/icons/elgato.svg" alt="" width="16" height="16"><span class="module-name">Stream Deck &amp; Wave Link</span><span class="module-meta">Pages &amp; routing</span></li>
+            <li class="module-row" data-cat="creative" data-search="adobe premiere pro presets luts creative"><img src="./assets/icons/adobe-premiere.svg" alt="" width="16" height="16"><span class="module-name">Adobe Premiere Pro</span><span class="module-meta">Presets &amp; LUTs</span></li>
+            <li class="module-row" data-cat="creative" data-search="davinci resolve blender grades add-ons creative"><img class="app-ink" src="./assets/icons/davinciresolve.svg" alt="" width="16" height="16"><span class="module-name">DaVinci Resolve &amp; Blender</span><span class="module-meta">Grades &amp; add-ons</span></li>
+            <li class="module-row" data-cat="creative" data-search="commercial fonts figma otf ttf install creative"><img class="app-ink" src="./assets/icons/custom-fonts.svg" alt="" width="16" height="16"><span class="module-name">Commercial fonts &amp; Figma</span><span class="module-meta">OTF / TTF install</span></li>
+
+            <li class="module-row" data-cat="dev" data-search="cursor vs code settings extensions developer system"><img class="app-ink" src="./assets/icons/cursor.svg" alt="" width="16" height="16"><span class="module-name">Cursor &amp; VS Code</span><span class="module-meta">Settings &amp; extensions</span></li>
+            <li class="module-row" data-cat="dev" data-search="jetbrains ides docker configs keymaps developer system"><img class="app-dark-badge" src="./assets/icons/jetbrains.svg" alt="" width="16" height="16"><span class="module-name">JetBrains IDEs &amp; Docker</span><span class="module-meta">Configs &amp; keymaps</span></li>
+            <li class="module-row" data-cat="dev" data-search="git ssh terminal keys dotfiles developer system"><img src="./assets/icons/git.svg" alt="" width="16" height="16"><span class="module-name">Git, SSH &amp; Terminal</span><span class="module-meta">Keys &amp; dotfiles</span></li>
+            <li class="module-row" data-cat="dev" data-search="slack discord telegram prefs sign-in developer"><img src="./assets/icons/slack.svg" alt="" width="16" height="16"><span class="module-name">Slack, Discord &amp; Telegram</span><span class="module-meta">Prefs &amp; sign-in list</span></li>
+            <li class="module-row" data-cat="dev" data-search="wifi network drives profiles smb developer system"><img src="./assets/icons/wifi-network.svg" alt="" width="16" height="16"><span class="module-name">Wi-Fi &amp; network drives</span><span class="module-meta">Profiles &amp; SMB</span></li>
+          </ul>
+
+          <div class="module-empty" id="module-empty" hidden>
+            <span>No matching modules for your filter.</span>
+            <button class="btn btn-quiet" type="button" id="module-filter-reset">Clear filter</button>
+          </div>
+
+          <div class="privacy-filter-strip" data-reveal>
+            <svg class="sieve-glyph" width="42" height="18" viewBox="0 0 42 18" fill="none" aria-hidden="true">
+              <path d="M2 4.5H40" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M2 9H40" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.62"/>
+              <path d="M2 13.5H17C19 13.5 19.9 15 21.6 16.5" stroke="var(--amber)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2.1 2.1"/>
+              <line x1="20.5" y1="1.5" x2="20.5" y2="16.5" stroke="var(--accent-rim)" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="20.5" cy="4.5" r="1.45" fill="var(--accent)"/>
+              <circle cx="20.5" cy="9" r="1.25" fill="var(--accent)" fill-opacity="0.72"/>
+              <circle cx="17" cy="13.5" r="1.15" fill="var(--amber)" fill-opacity="0.85"/>
+            </svg>
+            <p class="privacy-strip-copy">Need another app? KitFerry discovers AppData, ProgramData, and registry entries automatically with semantic 1:1 matching.</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section class="section" id="compare" aria-labelledby="compare-title">
+        <div class="section-rule" aria-hidden="true"><span class="rail-cross rail-cross-l"></span><span class="rail-cross rail-cross-r"></span></div>
+        <div class="rail-inner">
+          <header class="section-head" data-reveal>
+            <h2 class="section-title" id="compare-title">Why not just clone the drive?</h2>
+            <p class="section-lead">Cloning copies whatever was broken. Copying by hand misses settings. Here is how the three approaches compare.</p>
+          </header>
+          <div class="compare-scroll" data-reveal>
+            <table class="compare">
+              <colgroup>
+                <col style="width: 42%;">
+                <col style="width: 26%;">
+                <col style="width: 16%;">
+                <col style="width: 16%;">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">On the new PC</th>
+                  <th scope="col" class="is-us">KitFerry</th>
+                  <th scope="col">Disk clone</th>
+                  <th scope="col">Manual copy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Clean Windows 11 install</th>
+                  <td class="is-us"><span class="sig-ok"><i class="signal-mask signal-ok" aria-hidden="true"></i><span>Yes</span></span></td>
+                  <td><span class="sig-no"><span class="sig-dash" aria-hidden="true">—</span><span>Old image comes along</span></span></td>
+                  <td><span class="sig-plain">Yes</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Moves to different hardware</th>
+                  <td class="is-us"><span class="sig-ok"><i class="signal-mask signal-ok" aria-hidden="true"></i><span>Yes</span></span></td>
+                  <td><span class="sig-warn"><i class="signal-mask signal-warn" aria-hidden="true"></i><span>Old drivers come along</span></span></td>
+                  <td><span class="sig-plain">Yes</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">App settings and profiles</th>
+                  <td class="is-us"><span class="sig-ok"><i class="signal-mask signal-ok" aria-hidden="true"></i><span>Yes</span></span></td>
+                  <td><span class="sig-plain">Yes</span></td>
+                  <td><span class="sig-warn"><i class="signal-mask signal-warn" aria-hidden="true"></i><span>Partly, by hand</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Leaves caches and temp files behind</th>
+                  <td class="is-us"><span class="sig-ok"><i class="signal-mask signal-ok" aria-hidden="true"></i><span>Yes</span></span></td>
+                  <td><span class="sig-no" aria-label="No"><span class="sig-dash" aria-hidden="true">—</span></span></td>
+                  <td><span class="sig-warn"><i class="signal-mask signal-warn" aria-hidden="true"></i><span>Partly</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Fresh app installs</th>
+                  <td class="is-us"><span class="sig-ok"><i class="signal-mask signal-ok" aria-hidden="true"></i><span>Yes, through WinGet</span></span></td>
+                  <td><span class="sig-no" aria-label="No"><span class="sig-dash" aria-hidden="true">—</span></span></td>
+                  <td><span class="sig-warn"><i class="signal-mask signal-warn" aria-hidden="true"></i><span>By hand</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Rewrites user paths for a new account</th>
+                  <td class="is-us"><span class="sig-ok"><i class="signal-mask signal-ok" aria-hidden="true"></i><span>Yes</span></span></td>
+                  <td><span class="sig-no" aria-label="No"><span class="sig-dash" aria-hidden="true">—</span></span></td>
+                  <td><span class="sig-no" aria-label="No"><span class="sig-dash" aria-hidden="true">—</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Undo a restore</th>
+                  <td class="is-us"><span class="sig-ok"><i class="signal-mask signal-ok" aria-hidden="true"></i><span>Yes, newest change first</span></span></td>
+                  <td><span class="sig-no" aria-label="No"><span class="sig-dash" aria-hidden="true">—</span></span></td>
+                  <td><span class="sig-no" aria-label="No"><span class="sig-dash" aria-hidden="true">—</span></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Customer handoff report</th>
+                  <td class="is-us"><span class="sig-ok"><i class="signal-mask signal-ok" aria-hidden="true"></i><span>Yes, with your shop name</span></span></td>
+                  <td><span class="sig-no" aria-label="No"><span class="sig-dash" aria-hidden="true">—</span></span></td>
+                  <td><span class="sig-no" aria-label="No"><span class="sig-dash" aria-hidden="true">—</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pricing" aria-labelledby="pricing-title">
+        <div class="section-rule" aria-hidden="true"><span class="rail-cross rail-cross-l"></span><span class="rail-cross rail-cross-r"></span></div>
+        <div class="rail-inner">
+          <header class="section-head section-head-split" data-reveal>
+            <h2 class="section-title" id="pricing-title">Pricing in USD. <span class="title-quiet">Cancel anytime.</span></h2>
+            <div class="chip-tabs" role="tablist" aria-label="Billing interval">
+              <button class="chip-tab" type="button" role="tab" aria-selected="true" data-billing-cycle="monthly"><span>Monthly</span></button>
+              <button class="chip-tab" type="button" role="tab" aria-selected="false" data-billing-cycle="annual"><span>Annual · 2 months free</span></button>
+            </div>
+          </header>
+
+          <div class="pricing-shell" data-reveal>
+            <div class="plans">
+              <article class="plan">
+                <div class="plan-head">
+                  <h3 class="plan-name">Solo Tech</h3>
+                  <p class="plan-who">Independent technicians</p>
+                  <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="39" data-price-annual="390" data-price-annual-monthly-equiv="32.50">39</span></span><span class="plan-period">/ month</span></p>
+                  <p class="plan-billed-note" data-billing-note data-annual-display="$390/yr">Billed monthly · or $390/yr</p>
+                </div>
+                <ul class="plan-features">
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 USB bench seat</span></li>
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited client PCs, zero residue</span></li>
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Old-drive recovery &amp; app install</span></li>
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Standard handoff report</span></li>
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 GB encrypted vault</span></li>
+                </ul>
+                <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="solo" data-plan-label="KitFerry Solo Tech"><span class="btn-label">Start Solo Tech</span></a>
+              </article>
+
+              <article class="plan" data-featured="true">
+                <div class="plan-head">
+                  <h3 class="plan-name">Shop Pro <span class="plan-flag">Recommended</span></h3>
+                  <p class="plan-who">PC repair shops &amp; builders</p>
+                  <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="59" data-price-annual="590" data-price-annual-monthly-equiv="49.17">59</span></span><span class="plan-period">/ month</span></p>
+                  <p class="plan-billed-note" data-billing-note data-annual-display="$590/yr">Billed monthly · or $590/yr</p>
+                </div>
+                <ul class="plan-features">
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>3 concurrent USB bench seats</span></li>
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited LAN, USB &amp; old-drive jobs</span></li>
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shop logo, QR &amp; ticket on reports</span></li>
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Team templates &amp; LAN peer relay</span></li>
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>50 GB encrypted vault</span></li>
+                </ul>
+                <a class="btn btn-primary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro" data-plan-label="KitFerry Shop Pro"><span class="btn-label">Start Shop Pro</span></a>
+              </article>
+
+              <article class="plan">
+                <div class="plan-head">
+                  <h3 class="plan-name">Multi-Store</h3>
+                  <p class="plan-who">Multi-branch chains &amp; MSPs</p>
+                  <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="129" data-price-annual="1290" data-price-annual-monthly-equiv="107.50">129</span></span><span class="plan-period">/ month</span></p>
+                  <p class="plan-billed-note" data-billing-note data-annual-display="$1,290/yr">Billed monthly · or $1,290/yr</p>
+                </div>
+                <ul class="plan-features">
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>10 bench seats across stores</span></li>
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited fleet &amp; bay rollouts</span></li>
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Per-branch white-label reports</span></li>
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Headless CLI (<code class="mono-inline">kitferry-bench</code>)</span></li>
+                  <li><svg class="plan-tick" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.3 4.8 8.9 9.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>250 GB encrypted vault</span></li>
+                </ul>
+                <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="multi_store" data-plan-label="KitFerry Multi-Store"><span class="btn-label">Start Multi-Store</span></a>
+              </article>
+            </div>
+
+            <div class="pass-footer">
+              <p class="pass-copy"><strong>Personal 30-Day Pass · $39 one-time.</strong> Move up to 3 home PCs, no subscription. Try one app free first.</p>
+              <a class="btn btn-secondary" href="#download" data-checkout-plan="personal_30d" data-plan-label="KitFerry Personal 30-Day Pass ($39 USD)"><span class="btn-label">Buy 30-Day Pass</span></a>
+            </div>
+          </div>
+          <p class="pricing-footnote">The 30-day shop key needs no card · <a class="inline-link" href="./refunds.html">14-day refund on first orders</a></p>
+        </div>
+      </section>
+
+      <section class="section" id="bench-trial" aria-labelledby="trial-title">
+        <div class="section-rule" aria-hidden="true"><span class="rail-cross rail-cross-l"></span><span class="rail-cross rail-cross-r"></span></div>
+        <div class="rail-inner trial-layout" data-reveal>
+          <div class="trial-copy">
+            <h2 class="section-title" id="trial-title">A free 30-day key for your bench.</h2>
+            <p class="section-lead">Verified repair shops and MSPs get Shop Pro for 30 days: three USB seats, reports with your logo, and nothing billed automatically.</p>
+            <ul class="fact-list">
+              <li><span class="fact-key">3 concurrent USB seats</span><span class="fact-val">Zero residue on client PCs</span></li>
+              <li><span class="fact-key">White-label handoff report</span><span class="fact-val">Shop logo, QR &amp; ticket line</span></li>
+              <li><span class="fact-key">50 GB encrypted vault</span><span class="fact-val">No card · $0 for 30 days</span></li>
+            </ul>
+          </div>
+
+          <div class="ruled-form-wrap">
+            <div class="signal-notice" id="bench-trial-notice" data-tone="info" role="status" hidden>
+              <i class="signal-mask notice-glyph" aria-hidden="true"></i>
+              <span id="bench-trial-notice-text"></span>
+            </div>
+            <form id="bench-trial-form" class="ruled-form">
+              <div class="ruled-rows">
+                <label class="ruled-row" for="shop-name">
+                  <span class="ruled-label">Shop or MSP name</span>
+                  <span class="seam-valid" aria-hidden="true"><i class="signal-mask signal-ok"></i></span>
+                  <input id="shop-name" name="shopName" type="text" required minlength="2" maxlength="120" placeholder="Northside PC Repair LLC">
+                </label>
+                <label class="ruled-row" for="shop-email">
+                  <span class="ruled-label">Work email</span>
+                  <span class="seam-valid" aria-hidden="true"><i class="signal-mask signal-ok"></i></span>
+                  <input id="shop-email" name="contactEmail" type="email" required maxlength="160" placeholder="bench@northsidepcrepair.com">
+                </label>
+                <label class="ruled-row" for="shop-url">
+                  <span class="ruled-label">Website or Maps link</span>
+                  <span class="seam-valid" aria-hidden="true"><i class="signal-mask signal-ok"></i></span>
+                  <input id="shop-url" name="websiteOrMapsUrl" type="url" required maxlength="300" placeholder="https://maps.google.com/?cid=…">
+                </label>
+                <label class="ruled-row" for="shop-volume">
+                  <span class="ruled-label">Monthly volume</span>
+                  <span class="seam-valid" aria-hidden="true"><i class="signal-mask signal-ok"></i></span>
+                  <span class="ruled-select-wrap">
+                    <select id="shop-volume" name="monthlyMigrations">
+                      <option value="5-15">5 to 15 PCs a month</option>
+                      <option value="15-40" selected>15 to 40 PCs a month</option>
+                      <option value="40+">40+ PCs a month</option>
+                    </select>
+                    <svg class="ruled-select-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+                  </span>
+                </label>
+              </div>
+              <div class="form-actions">
+                <span class="form-note">Reviewed within one business day</span>
+                <button class="btn btn-primary" id="bench-trial-submit" type="submit"><span class="btn-label">Request 30-Day Bench Key</span></button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="section-rule" aria-hidden="true"><span class="rail-cross rail-cross-l"></span><span class="rail-cross rail-cross-r"></span></div>
+        <div class="rail-inner faq-layout">
+          <div class="faq-head" data-reveal>
+            <h2 class="section-title" id="faq-title">Questions</h2>
+            <p class="section-lead">Something else? Write to <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
+          </div>
+          <div class="faq-list" data-reveal>
+            <details class="faq-item">
+              <summary>
+                <span>Can I try it before paying?</span>
+                <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </summary>
+              <p>
+                Yes. The free trial scans any PC, runs an isolated preview, and moves one complete app live. Repair shops can request a 30-day Shop Pro bench key with no card.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>What if a restore goes wrong?</span>
+                <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </summary>
+              <p>
+                Every restore keeps a receipt. Undo restore removes what was added and puts back what was replaced, newest change first.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>Are programs copied or reinstalled?</span>
+                <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </summary>
+              <p>
+                Apps with a WinGet package are reinstalled fresh during restore, then their settings move over. If an install fails, KitFerry shows the command to run it by hand.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>Is KitFerry self-serve desktop software or a remote-support service?</span>
+                <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </summary>
+              <p>
+                Self-serve downloadable software only, published by Afterglow Interactive &amp; Technology Limited. You run it locally on your own computers to transfer files, profiles, and encrypted backups.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>Does a Technician Bench license leave keys on customer computers?</span>
+                <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </summary>
+              <p>
+                Never. Your license stays on your technician USB stick (<code class="mono-inline">kitferry-license.json</code>) and issues a single-run session grant during paired transfers without saving tokens on the client PC.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>How are Windows 11 browser logins handled?</span>
+                <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </summary>
+              <p>
+                Chromium binds live cookies to the old PC's hardware security chip. KitFerry moves all named profiles, bookmarks, extensions, and tab groups intact, then lists accounts needing a fresh sign-in.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>How do cancellations and the 14-day refund policy work?</span>
+                <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </summary>
+              <p>
+                Cancel subscriptions anytime in one click; access continues until the end of your paid period. First-time orders are covered by our 14-day refund guarantee on the <a class="inline-link" href="./refunds.html">Refund &amp; Cancellation Policy</a> page.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section closing" id="start" aria-labelledby="closing-title">
+        <div class="section-rule" aria-hidden="true"><span class="rail-cross rail-cross-l"></span><span class="rail-cross rail-cross-r"></span></div>
+        <div class="rail-inner" data-reveal>
+          <div class="closing-stage">
+            <div class="closing-bridge-bay" aria-hidden="true">
+              <div class="continuity-bridge">
+                <div class="bridge-node">
+                  <span class="bridge-tile">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+                  </span>
+                  <span class="bridge-label">Old PC</span>
+                </div>
+
+                <span class="bridge-track">
+                  <span class="bridge-pulse"></span>
+                </span>
+
+                <div class="bridge-hub">
+                  <img src="./assets/icons/kitferry.svg" alt="" width="28" height="28">
+                </div>
+
+                <span class="bridge-track">
+                  <span class="bridge-pulse bridge-pulse-delay"></span>
+                </span>
+
+                <div class="bridge-node">
+                  <span class="bridge-tile bridge-tile-target">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                  </span>
+                  <span class="bridge-label">Fresh Windows 11</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="closing-body">
+              <h2 class="closing-title" id="closing-title">Your next migration fits on a USB stick.</h2>
+              <p class="closing-desc">Download the free trial and move one app end to end. Shops can ask for a 30-day key with three bench seats.</p>
+              <div class="hero-actions closing-actions">
+                <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
+                <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
