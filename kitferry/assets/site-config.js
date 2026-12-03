@@ -1,8 +1,8 @@
 window.KITFERRY_SITE_CONFIG = {
   productVersion: "1.1.0",
   accountApiBase: "",
-  supportEmail: "founder@afterglow.now",
-  salesEmail: "founder@afterglow.now",
+  supportEmail: "support@afterglow.now",
+  salesEmail: "support@afterglow.now",
   downloads: {
     windowsInstallerUrl: "",
     windowsPortableUrl: "",

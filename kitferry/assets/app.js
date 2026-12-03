@@ -368,7 +368,7 @@ document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
     openModal({
       title: label,
       copy: "Instant online card checkout is completing merchant activation. Request an immediate invoice link by email or start with the free 1-app trial download.",
-      href: `mailto:${cfg.salesEmail || "founder@afterglow.now"}?subject=${subject}`,
+      href: `mailto:${cfg.salesEmail || "support@afterglow.now"}?subject=${subject}`,
       ctaLabel: "Request Instant Checkout Link"
     });
   });
@@ -389,7 +389,7 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
     openModal({
       title: "Download KitFerry v" + (cfg.productVersion || "1.1.0") + " for Windows 10/11",
       copy: "Scan any Windows PC, run an isolated test-folder preview, and transfer 1 complete application live at zero cost. Repair shops can also request a 30-day Shop Pro USB Bench key below.",
-      href: trialSection ? "#bench-trial" : `mailto:${cfg.supportEmail || "founder@afterglow.now"}?subject=${subject}`,
+      href: trialSection ? "#bench-trial" : `mailto:${cfg.supportEmail || "support@afterglow.now"}?subject=${subject}`,
       ctaLabel: trialSection ? "Get Repair Shop Bench Build" : "Request Direct Installer Link"
     });
     if (trialSection && modalPrimary) {
@@ -422,13 +422,13 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
       const body = encodeURIComponent(
         `Shop Name: ${payload.shopName}\nWork Email: ${payload.contactEmail}\nShop Website / Google Maps: ${payload.websiteOrMapsUrl}\nMonthly Migrations: ${payload.monthlyMigrations}`
       );
-      const mailtoHref = `mailto:${cfg.salesEmail || "founder@afterglow.now"}?subject=${subject}&body=${body}`;
+      const mailtoHref = `mailto:${cfg.salesEmail || "support@afterglow.now"}?subject=${subject}&body=${body}`;
       trialNoticeText.innerHTML = "";
       const span = document.createElement("span");
       span.textContent = "Pre-filled Bench Trial email ready: ";
       const link = document.createElement("a");
       link.href = mailtoHref;
-      link.textContent = `Send request to ${cfg.salesEmail || "founder@afterglow.now"}`;
+      link.textContent = `Send request to ${cfg.salesEmail || "support@afterglow.now"}`;
       link.className = "inline-link";
       trialNoticeText.append(span, link);
       trialNotice.hidden = false;
