@@ -232,19 +232,25 @@ if (savedTheme === "light" || savedTheme === "dark") {
 }
 syncRetinaImagesForTheme(getEffectiveTheme());
 
+function toggleSiteTheme() {
+  const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try {
+    localStorage.setItem("kitferry-site-theme", next);
+  } catch {
+    // Ignore storage errors in restricted browsing modes
+  }
+  syncRetinaImagesForTheme(next);
+}
+
 const themeBtn = document.getElementById("theme-toggle");
 if (themeBtn) {
-  themeBtn.addEventListener("click", () => {
-    const next = getEffectiveTheme() === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("kitferry-site-theme", next);
-    } catch {
-      // Ignore storage errors in restricted browsing modes
-    }
-    syncRetinaImagesForTheme(next);
-  });
+  themeBtn.addEventListener("click", toggleSiteTheme);
 }
+
+document.querySelectorAll("[data-kf-theme-toggle]").forEach((btn) => {
+  btn.addEventListener("click", toggleSiteTheme);
+});
 
 const themeObserver = new MutationObserver(() => {
   syncRetinaImagesForTheme(getEffectiveTheme());
@@ -254,144 +260,405 @@ themeObserver.observe(document.documentElement, {
   attributeFilter: ["data-theme"]
 });
 
-if ("requestIdleCallback" in window) {
-  window.requestIdleCallback(() => {
-    const theme = getEffectiveTheme();
-    Object.values(HERO_SCREENS).forEach((item) => {
-      const preload = new Image();
-      preload.src = `./assets/screens/${item.base}-${theme}.webp`;
-    });
-  });
-}
+// Section 2: #kf-demo Live Interactive KitFerry Desktop Application
+const kfApp = document.getElementById("kf-demo");
+if (kfApp) {
+  const brandSlot = document.getElementById("kf-brand-slot");
+  const backBtn = document.getElementById("kf-back-btn");
+  const trailSlot = document.getElementById("kf-trail-slot");
+  const homeShortcut = document.getElementById("kf-home-shortcut");
+  const panels = Array.from(kfApp.querySelectorAll("[data-kf-panel]"));
 
-// Section 2: #product chapter switcher with crossfade, keyboard nav & 5.2s autoplay
-async function activateHeroChapter(btn) {
-  if (!btn) return;
-  const target = btn.getAttribute("data-screen-tab") || "selection";
-  const info = resolveHeroScreen(target);
-  const theme = getEffectiveTheme();
+  const modeSelect = document.getElementById("kf-transfer-mode");
+  const benchStrip = document.getElementById("kf-bench-strip");
+  const catButtons = Array.from(kfApp.querySelectorAll("[data-kf-cat]"));
+  const appRows = Array.from(kfApp.querySelectorAll(".kf-row[data-kf-item-cat]"));
+  const appChecks = Array.from(kfApp.querySelectorAll("input[data-kf-mb]"));
+  const selTotalEl = document.getElementById("kf-sel-total");
+  const continueBtn = document.getElementById("kf-continue-btn");
+  const sendSummaryEl = document.getElementById("kf-send-summary");
+  const selectAllBtn = document.getElementById("kf-select-all");
+  const selectClearBtn = document.getElementById("kf-select-clear");
+  const copyCodeBtn = document.getElementById("kf-copy-code");
 
-  screenTabs.forEach((b) => {
-    const selected = b === btn;
-    b.setAttribute("aria-selected", String(selected));
-    b.setAttribute("tabindex", selected ? "0" : "-1");
-  });
-  if (captionEl) {
-    captionEl.textContent = btn.getAttribute("data-caption") || "";
-  }
-  if (windowTitleEl) {
-    windowTitleEl.textContent = info.title;
-  }
+  const rxTabs = Array.from(kfApp.querySelectorAll("[data-kf-rx-tab]"));
+  const rxPanes = Array.from(kfApp.querySelectorAll("[data-kf-rx-pane]"));
+  const blToggle = document.getElementById("kf-bitlocker-toggle");
+  const driveRestoreBtn = document.getElementById("kf-drive-restore-btn");
 
-  const { front, back } = getHeroLayers();
-  if (!front) return;
-  if (front.getAttribute("data-screen-current") === target) return;
+  const flightTitle = document.getElementById("kf-flight-title");
+  const progLabel = document.getElementById("kf-prog-label");
+  const progPct = document.getElementById("kf-prog-pct");
+  const progFill = document.getElementById("kf-prog-fill");
+  const progBytes = document.getElementById("kf-prog-bytes");
+  const completeHeading = document.getElementById("kf-complete-heading");
+  const completeNote = document.getElementById("kf-complete-note");
 
-  const seq = ++switchSeq;
-  const nextSrc = `./assets/screens/${info.base}-${theme}.webp`;
+  const cloudBtns = Array.from(kfApp.querySelectorAll("[data-kf-profile]"));
+  const cloudTitle = document.getElementById("kf-cloud-title");
+  const cloudMeta = document.getElementById("kf-cloud-meta");
+  const cloudItems = document.getElementById("kf-cloud-items");
 
-  if (!back || reducedMotionQuery.matches) {
-    front.setAttribute("data-screen-current", target);
-    front.alt = info.alt;
-    front.src = nextSrc;
-    return;
-  }
+  const undoToggle = document.getElementById("kf-undo-toggle");
+  const historyTitle = document.getElementById("kf-history-title");
+  const historyDesc = document.getElementById("kf-history-desc");
 
-  back.src = nextSrc;
-  try {
-    await back.decode();
-  } catch {
-    // Proceed even if decode rejects
-  }
-  if (seq !== switchSeq) return;
+  let currentView = "home";
+  let flowOrigin = "outbound";
+  let transferTimer = 0;
+  const viewStack = [];
 
-  back.classList.remove("is-back");
-  back.classList.add("is-front");
-  back.id = "hero-screen-img";
-  back.setAttribute("data-screen-current", target);
-  back.alt = info.alt;
-  back.removeAttribute("aria-hidden");
-
-  front.classList.remove("is-front");
-  front.classList.add("is-back");
-  front.removeAttribute("id");
-  front.removeAttribute("data-screen-current");
-  front.alt = "";
-  front.setAttribute("aria-hidden", "true");
-}
-
-function stopHeroAutoplay() {
-  if (!heroShowcase) return;
-  heroShowcase.setAttribute("data-autoplay", "off");
-  heroShowcase.setAttribute("data-paused", "false");
-}
-
-screenTabs.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    stopHeroAutoplay();
-    activateHeroChapter(btn);
-  });
-});
-
-if (screenTabs.length > 1) {
-  bindTablistKeyboard(screenTabs, (targetBtn) => {
-    stopHeroAutoplay();
-    activateHeroChapter(targetBtn);
-  });
-}
-
-if (heroShowcase && screenTabs.length > 1) {
-  let isHover = false;
-  let isFocus = false;
-  let isInView = true;
-
-  const syncPausedState = () => {
-    if (heroShowcase.getAttribute("data-autoplay") !== "on") return;
-    heroShowcase.setAttribute("data-paused", String(isHover || isFocus || !isInView));
+  const fmtSize = (mb) => {
+    if (mb <= 0) return "0 MB";
+    return mb >= 1000 ? `${(mb / 1000).toFixed(1)} GB` : `${Math.round(mb)} MB`;
   };
 
-  if (reducedMotionQuery.matches) {
-    heroShowcase.setAttribute("data-autoplay", "off");
-  } else {
-    heroShowcase.addEventListener("mouseenter", () => {
-      isHover = true;
-      syncPausedState();
-    });
-    heroShowcase.addEventListener("mouseleave", () => {
-      isHover = false;
-      syncPausedState();
-    });
-    heroShowcase.addEventListener("focusin", () => {
-      isFocus = true;
-      syncPausedState();
-    });
-    heroShowcase.addEventListener("focusout", (e) => {
-      if (!heroShowcase.contains(e.relatedTarget)) {
-        isFocus = false;
-        syncPausedState();
+  const getSelectionStats = () => {
+    let count = 0;
+    let totalMb = 0;
+    appChecks.forEach((cb) => {
+      if (cb.checked) {
+        count += 1;
+        totalMb += Number(cb.getAttribute("data-kf-mb")) || 0;
       }
     });
+    const mode = modeSelect ? modeSelect.value : "Personal";
+    return { count, totalMb, sizeStr: fmtSize(totalMb), mode };
+  };
 
-    if ("IntersectionObserver" in window) {
-      const heroIo = new IntersectionObserver(
-        (entries) => {
-          isInView = Boolean(entries[0]?.isIntersecting);
-          syncPausedState();
-        },
-        { threshold: 0.18 }
-      );
-      heroIo.observe(heroShowcase);
+  const syncAppSelection = () => {
+    const { count, sizeStr, mode } = getSelectionStats();
+    if (selTotalEl) {
+      selTotalEl.textContent = `${count} selected · ${sizeStr}`;
+    }
+    if (continueBtn) {
+      continueBtn.disabled = count === 0;
+    }
+    if (sendSummaryEl) {
+      const wingetCount = Math.max(0, count - 1);
+      sendSummaryEl.textContent = `${count} selected · ${sizeStr} · ${wingetCount} install automatically via WinGet · ${mode}`;
+    }
+    if (benchStrip && modeSelect) {
+      benchStrip.hidden = !modeSelect.value.includes("Bench");
+    }
+  };
+
+  const renderChromeTrail = (view) => {
+    if (!trailSlot) return;
+    trailSlot.innerHTML = "";
+
+    if (view === "home") {
+      const span = document.createElement("span");
+      span.className = "kf-live-hint";
+      span.innerHTML =
+        '<span class="kf-live-dot" aria-hidden="true"></span><span>Interactive preview · Click Send or Receive to try it</span>';
+      trailSlot.append(span);
+      return;
     }
 
-    heroShowcase.addEventListener("animationend", (e) => {
-      if (e.animationName !== "kitferry-tab-progress") return;
-      if (heroShowcase.getAttribute("data-autoplay") !== "on") return;
-      const currentIdx = screenTabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
-      const nextIdx = (currentIdx + 1) % screenTabs.length;
-      activateHeroChapter(screenTabs[nextIdx]);
+    const trail = document.createElement("div");
+    trail.className = "kf-trail";
+
+    const makeStep = ({ badge, label, current, done, target }) => {
+      const el = document.createElement(target ? "button" : "span");
+      if (target) el.type = "button";
+      el.className = "kf-trail-step";
+      if (current) el.dataset.current = "true";
+      if (done) el.dataset.done = "true";
+      const b = document.createElement("span");
+      b.className = "kf-trail-badge";
+      b.textContent = done ? "✓" : String(badge);
+      const t = document.createElement("span");
+      t.textContent = label;
+      el.append(b, t);
+      if (target) {
+        el.addEventListener("click", () => navigateKf(target, false));
+      }
+      return el;
+    };
+
+    const makeSep = () => {
+      const s = document.createElement("span");
+      s.setAttribute("aria-hidden", "true");
+      s.textContent = "›";
+      return s;
+    };
+
+    if (view === "select" || view === "send" || ( (view === "transferring" || view === "complete") && flowOrigin === "outbound")) {
+      const stepIdx = view === "select" ? 0 : view === "send" ? 1 : 2;
+      trail.append(
+        makeStep({ badge: 1, label: "Select", current: stepIdx === 0, done: stepIdx > 0, target: stepIdx > 0 ? "select" : "" }),
+        makeSep(),
+        makeStep({ badge: 2, label: "Send", current: stepIdx === 1, done: stepIdx > 1, target: stepIdx === 2 ? "send" : stepIdx === 0 && getSelectionStats().count > 0 ? "send" : "" }),
+        makeSep(),
+        makeStep({ badge: 3, label: "Complete", current: stepIdx === 2, done: false, target: "" })
+      );
+      trailSlot.append(trail);
+      return;
+    }
+
+    if (view === "receive" || ((view === "transferring" || view === "complete") && flowOrigin === "inbound")) {
+      const stepIdx = view === "receive" ? 0 : 1;
+      trail.append(
+        makeStep({ badge: 1, label: "Receive", current: stepIdx === 0, done: stepIdx > 0, target: stepIdx > 0 ? "receive" : "" }),
+        makeSep(),
+        makeStep({ badge: 2, label: "Complete", current: stepIdx === 1, done: false, target: "" })
+      );
+      trailSlot.append(trail);
+      return;
+    }
+
+    const titles = {
+      cloud: "Cloud profiles",
+      report: "Migration handoff report",
+      history: "Restore history"
+    };
+    const homeBtn = document.createElement("button");
+    homeBtn.type = "button";
+    homeBtn.className = "kf-trail-step";
+    homeBtn.textContent = "Workspace";
+    homeBtn.addEventListener("click", () => navigateKf("home", false));
+    const currentLabel = document.createElement("span");
+    currentLabel.className = "kf-trail-step";
+    currentLabel.dataset.current = "true";
+    currentLabel.textContent = titles[view] || "KitFerry";
+    trail.append(homeBtn, makeSep(), currentLabel);
+    trailSlot.append(trail);
+  };
+
+  const navigateKf = (nextView, pushHistory = true) => {
+    window.clearInterval(transferTimer);
+    if (nextView === "home") {
+      viewStack.length = 0;
+    } else if (pushHistory && currentView !== nextView && currentView !== "transferring") {
+      viewStack.push(currentView);
+    }
+
+    if (nextView === "select" || nextView === "send") flowOrigin = "outbound";
+    if (nextView === "receive") flowOrigin = "inbound";
+
+    currentView = nextView;
+    kfApp.dataset.view = nextView;
+
+    panels.forEach((p) => {
+      p.hidden = p.getAttribute("data-kf-panel") !== nextView;
+    });
+
+    const isHome = nextView === "home";
+    if (brandSlot) brandSlot.hidden = !isHome;
+    if (backBtn) backBtn.hidden = isHome;
+    if (homeShortcut) homeShortcut.hidden = isHome;
+
+    renderChromeTrail(nextView);
+  };
+
+  if (backBtn) {
+    backBtn.addEventListener("click", () => {
+      const prev = viewStack.pop() || "home";
+      navigateKf(prev, false);
     });
   }
+
+  kfApp.querySelectorAll("[data-kf-go]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const dest = btn.getAttribute("data-kf-go") || "home";
+      navigateKf(dest, true);
+    });
+  });
+
+  appChecks.forEach((cb) => cb.addEventListener("change", syncAppSelection));
+  if (modeSelect) modeSelect.addEventListener("change", syncAppSelection);
+
+  if (selectAllBtn) {
+    selectAllBtn.addEventListener("click", () => {
+      appChecks.forEach((cb) => {
+        if (!cb.closest(".kf-row")?.hidden) cb.checked = true;
+      });
+      syncAppSelection();
+    });
+  }
+
+  if (selectClearBtn) {
+    selectClearBtn.addEventListener("click", () => {
+      appChecks.forEach((cb) => {
+        if (!cb.closest(".kf-row")?.hidden) cb.checked = false;
+      });
+      syncAppSelection();
+    });
+  }
+
+  catButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.getAttribute("data-kf-cat") || "all";
+      catButtons.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+      appRows.forEach((row) => {
+        row.hidden = cat !== "all" && row.getAttribute("data-kf-item-cat") !== cat;
+      });
+    });
+  });
+
+  if (copyCodeBtn) {
+    copyCodeBtn.addEventListener("click", () => {
+      navigator.clipboard?.writeText("482915").catch(() => {});
+      copyCodeBtn.textContent = "Copied";
+      window.setTimeout(() => {
+        copyCodeBtn.textContent = "Copy";
+      }, 1500);
+    });
+  }
+
+  rxTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-kf-rx-tab") || "drive";
+      rxTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+      rxPanes.forEach((p) => {
+        p.hidden = p.getAttribute("data-kf-rx-pane") !== target;
+      });
+    });
+  });
+
+  if (blToggle) {
+    blToggle.addEventListener("click", () => {
+      const unlocked = blToggle.getAttribute("data-unlocked") === "true";
+      const next = !unlocked;
+      blToggle.setAttribute("data-unlocked", String(next));
+      blToggle.textContent = next ? "BitLocker: Unlocked" : "Unlock 48-digit BitLocker";
+      if (driveRestoreBtn) driveRestoreBtn.disabled = !next;
+    });
+  }
+
+  const CLOUD_PROFILES = {
+    shop: {
+      title: "Windows 11 Shop Standard",
+      meta: "Shareable bench template · Browsers, Office & standard tools every new build leaves with",
+      items: [
+        ["Microsoft Office & Classic Outlook", "525 MB"],
+        ["Google Chrome & Mozilla Firefox", "122 MB"],
+        ["Elgato Stream Deck & VS Code", "127 MB"]
+      ]
+    },
+    ticket: {
+      title: "Ticket #4819 · Pre-Reinstall",
+      meta: "Encrypted client snapshot · Saved before Dell XPS 8960 motherboard swap",
+      items: [
+        ["QuickBooks Desktop 2026 (.QBW & Attach\\)", "1.5 GB"],
+        ["Classic Outlook (.pst & HTML signatures)", "1.9 GB"],
+        ["Chrome (4 profiles), OBS & Desktop", "1.1 GB"]
+      ]
+    },
+    desk: {
+      title: "Front Desk Accounting PC",
+      meta: "Auto-sync enabled · Follows daily QuickBooks & Outlook profile updates",
+      items: [
+        ["QuickBooks Desktop 2026", "1.5 GB"],
+        ["Classic Outlook (.pst)", "1.8 GB"],
+        ["Saved Wi-Fi & SMB network drives", "94 MB"]
+      ]
+    }
+  };
+
+  cloudBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-kf-profile") || "shop";
+      const data = CLOUD_PROFILES[key] || CLOUD_PROFILES.shop;
+      cloudBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+      if (cloudTitle) cloudTitle.textContent = data.title;
+      if (cloudMeta) cloudMeta.textContent = data.meta;
+      if (cloudItems) {
+        cloudItems.innerHTML = data.items
+          .map(([name, sz]) => `<li><span>${name}</span><span>${sz}</span></li>`)
+          .join("");
+      }
+    });
+  });
+
+  if (undoToggle) {
+    let undone = false;
+    undoToggle.addEventListener("click", () => {
+      undone = !undone;
+      if (undone) {
+        if (historyTitle) historyTitle.textContent = "Undone cleanly · 6 items reverted, Windows 11 untouched";
+        if (historyDesc) historyDesc.textContent = "All newly placed files removed and original user paths restored newest-change-first.";
+        undoToggle.textContent = "Restore again";
+      } else {
+        if (historyTitle) historyTitle.textContent = "Latest restore · 6 items from DELL-OPTIPLEX-7090 (4.5 GB)";
+        if (historyDesc) historyDesc.textContent = "QuickBooks (.QBW), Classic Outlook (.pst), Chrome, OBS Studio, VS Code & Desktop folders · Cryptographic receipt verified";
+        undoToggle.textContent = "Undo restore";
+      }
+    });
+  }
+
+  const runKfTransfer = (kind) => {
+    const stats = getSelectionStats();
+    const itemCount = kind === "drive" ? 4 : kind === "cloud" ? 5 : Math.max(1, stats.count);
+    const totalGb = kind === "drive" ? 4.0 : kind === "cloud" ? 0.8 : Math.max(0.3, stats.totalMb / 1000);
+
+    if (kind === "drive" || kind === "preview") flowOrigin = "inbound";
+    if (flightTitle) {
+      flightTitle.textContent =
+        kind === "preview"
+          ? "Running isolated 3-app preview"
+          : kind === "capsule"
+            ? "Packing encrypted .kitferry backup"
+            : "Restoring to DELL-OPTIPLEX-7090";
+    }
+
+    if (completeHeading) {
+      completeHeading.textContent =
+        kind === "preview"
+          ? "3-app isolated preview verified"
+          : `${itemCount} items are now on this PC`;
+    }
+    if (completeNote) {
+      completeNote.innerHTML =
+        kind === "drive"
+          ? "Pulled read-only from <strong>D:\\Users\\ArthurDent</strong> to <strong>C:\\Users\\Arthur</strong> · 10.8 GB temp cache skipped."
+          : kind === "preview"
+            ? "Staged inside an isolated test folder with zero changes to your live Windows 11 profile."
+            : `Moved cleanly to <strong>C:\\Users\\Arthur</strong> (${totalGb.toFixed(1)} GB) · 15.2 GB of temp cache left behind.`;
+    }
+
+    if (reducedMotionQuery.matches) {
+      navigateKf("complete", true);
+      return;
+    }
+
+    viewStack.push(currentView);
+    navigateKf("transferring", false);
+    let pct = 0;
+    const steps = [
+      "Installing fresh binaries via WinGet…",
+      "Rewriting account paths via semantic 1:1 matching…",
+      "Verifying SQLite & .QBW database snapshots…"
+    ];
+
+    const updateFrame = () => {
+      if (progPct) progPct.textContent = `${pct}%`;
+      if (progFill) progFill.style.width = `${pct}%`;
+      if (progBytes) progBytes.textContent = `${((totalGb * pct) / 100).toFixed(1)} GB of ${totalGb.toFixed(1)} GB verified`;
+      if (progLabel) progLabel.textContent = steps[Math.min(2, Math.floor(pct / 36))];
+    };
+
+    updateFrame();
+    transferTimer = window.setInterval(() => {
+      pct = Math.min(100, pct + 25);
+      updateFrame();
+      if (pct >= 100) {
+        window.clearInterval(transferTimer);
+        window.setTimeout(() => navigateKf("complete", false), 180);
+      }
+    }, 170);
+  };
+
+  kfApp.querySelectorAll("[data-kf-run-transfer]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      runKfTransfer(btn.getAttribute("data-kf-run-transfer") || "lan");
+    });
+  });
+
+  syncAppSelection();
 }
+
 
 // Section 4: #features Live Interactive Selective Sieve Simulator
 const sieveLedger = document.getElementById("sieve-ledger");

@@ -280,81 +280,584 @@
       </div>
     </section>
 
-    <!-- Section 2: #product Native-Scale 2.5x Retina Interactive Desktop Theater -->
-    <section class="product" id="product" aria-label="KitFerry desktop application">
+    <!-- Section 2: #product Live Interactive KitFerry Desktop Application -->
+    <section class="product" id="product" aria-label="Interactive KitFerry desktop application preview">
       <div class="wrap">
-        <div class="showcase" id="hero-showcase" data-autoplay="on" data-paused="false">
-          <div class="showcase-bar">
-            <div class="segmented" role="tablist" aria-label="Desktop views">
-              <button class="segment" type="button" role="tab" aria-selected="true" tabindex="0" data-screen-tab="selection" data-caption="15.2 GB of temp cache left out automatically"><span>Pick what moves</span><span class="segment-progress" aria-hidden="true"></span></button>
-              <button class="segment" type="button" role="tab" aria-selected="false" tabindex="-1" data-screen-tab="drive" data-caption="Attached NVMe or SATA drive. The source stays untouched."><span>Read a dead drive</span><span class="segment-progress" aria-hidden="true"></span></button>
-              <button class="segment" type="button" role="tab" aria-selected="false" tabindex="-1" data-screen-tab="lan" data-caption="6-digit code. No license left on the client PC."><span>Pair over LAN</span><span class="segment-progress" aria-hidden="true"></span></button>
-              <button class="segment" type="button" role="tab" aria-selected="false" tabindex="-1" data-screen-tab="cloud" data-caption="Client snapshots encrypted with your shop's key"><span>Keep a shop vault</span><span class="segment-progress" aria-hidden="true"></span></button>
-              <button class="segment" type="button" role="tab" aria-selected="false" tabindex="-1" data-screen-tab="report-handoff" data-caption="Printable report with your shop name and support QR code"><span>Hand over proof</span><span class="segment-progress" aria-hidden="true"></span></button>
+        <div class="kf-app" id="kf-demo" data-view="home">
+          <!-- Native Frameless WorkspaceShell Chrome -->
+          <div class="kf-chrome">
+            <div class="kf-chrome-left">
+              <div class="kf-brand" id="kf-brand-slot">
+                <img src="./assets/icons/kitferry.svg" alt="" width="20" height="20">
+                <span>KitFerry</span>
+              </div>
+              <button class="kf-back-btn" id="kf-back-btn" type="button" hidden>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                <span>Back</span>
+              </button>
             </div>
-            <p class="showcase-caption" id="hero-showcase-caption">15.2 GB of temp cache left out automatically</p>
-          </div>
 
-          <div class="showcase-window">
-            <div class="window-titlebar" aria-hidden="true">
-              <img src="./assets/icons/kitferry.svg" alt="" width="15" height="15">
-              <span id="hero-window-title">KitFerry · Choose what to move</span>
-              <span class="window-controls">
+            <div class="kf-chrome-center" id="kf-trail-slot" aria-live="polite">
+              <span class="kf-live-hint"><span class="kf-live-dot" aria-hidden="true"></span><span>Interactive preview · Click Send or Receive to try it</span></span>
+            </div>
+
+            <div class="kf-chrome-right">
+              <button class="kf-util-btn" id="kf-home-shortcut" type="button" data-kf-go="home" hidden>Home</button>
+              <button class="kf-icon-btn" type="button" data-kf-theme-toggle aria-label="Toggle app theme" title="Switch Light / Dark">
+                <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              </button>
+              <span class="kf-meta-pill" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>EN</span>
+              </span>
+              <button class="kf-meta-pill kf-meta-btn" type="button" data-kf-go="cloud" title="Open Shop Cloud Vault">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
+                <span>Shop Pro</span>
+              </button>
+              <span class="kf-win-controls" aria-hidden="true">
                 <svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5.5h10" stroke="currentColor"/></svg>
                 <svg width="10" height="10" viewBox="0 0 10 10"><rect x="0.5" y="0.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor"/></svg>
                 <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8" stroke="currentColor"/></svg>
               </span>
             </div>
-            <div class="desktop-viewport">
-              <img id="hero-screen-img" class="desktop-screen-img is-front" src="./assets/screens/app-selection-light.webp" data-screen-current="selection" width="2400" height="1550" alt="KitFerry desktop application showing app selection, cache exclusion, and QuickBooks, Classic Outlook, Google Chrome, and OBS Studio modules." decoding="async" fetchpriority="high">
-              <img class="desktop-screen-img is-back" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" alt="" aria-hidden="true" decoding="async">
+          </div>
+
+          <!-- Live App Viewport -->
+          <div class="kf-viewport">
+            <!-- VIEW 1: Real KitFerry Home Screen (Move your workspace) -->
+            <div class="kf-panel kf-panel-home" data-kf-panel="home">
+              <div class="kf-home-head">
+                <h2 class="kf-home-title">Move your workspace</h2>
+                <p class="kf-home-sub">Transfer apps, settings, and files to your new PC.</p>
+              </div>
+
+              <div class="kf-home-cards">
+                <button class="kf-entry-card kf-entry-send" type="button" data-kf-go="select">
+                  <span class="kf-diorama kf-diorama-send" aria-hidden="true">
+                    <span class="kf-pack-halo"></span>
+                    <span class="kf-jewel-fan">
+                      <span class="kf-jewel kf-j-outer-l"><img src="./assets/icons/chrome.svg" alt="" width="21" height="21"></span>
+                      <span class="kf-jewel kf-j-mid-l"><img src="./assets/icons/quickbooks.svg" alt="" width="23" height="23"></span>
+                      <span class="kf-jewel kf-j-hero"><img src="./assets/icons/outlook-office.svg" alt="" width="25" height="25"></span>
+                      <span class="kf-jewel kf-j-mid-r"><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="23" height="23"></span>
+                      <span class="kf-jewel kf-j-outer-r"><img src="./assets/icons/visual-studio-code.svg" alt="" width="21" height="21"></span>
+                    </span>
+                    <span class="kf-stage-pill">
+                      <span class="kf-dot-accent"></span>
+                      <span><strong>6 items ready</strong> · 15.2 GB of temporary files left out</span>
+                    </span>
+                  </span>
+                  <span class="kf-entry-body">
+                    <span class="kf-entry-heading">
+                      <span>Send from this PC</span>
+                      <svg class="kf-entry-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </span>
+                    <span class="kf-entry-desc">Choose apps and files to send over Gigabit LAN or save as an encrypted backup.</span>
+                  </span>
+                </button>
+
+                <button class="kf-entry-card kf-entry-receive" type="button" data-kf-go="receive">
+                  <span class="kf-diorama kf-diorama-receive" aria-hidden="true">
+                    <span class="kf-rx-mini">
+                      <span class="kf-rx-mini-top">
+                        <span class="kf-dot-accent"></span>
+                        <span class="kf-rx-peer">DELL-OPTIPLEX-7090 ready</span>
+                        <span class="kf-rx-link-glyph">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+                        </span>
+                      </span>
+                      <span class="kf-rx-slots">
+                        <span class="kf-rx-slot kf-s1">4</span>
+                        <span class="kf-rx-slot kf-s2">8</span>
+                        <span class="kf-rx-slot kf-s3">2</span>
+                        <span class="kf-rx-dash">–</span>
+                        <span class="kf-rx-slot kf-s4">9</span>
+                        <span class="kf-rx-slot kf-s5">1</span>
+                        <span class="kf-rx-slot kf-s6">5</span>
+                      </span>
+                    </span>
+                  </span>
+                  <span class="kf-entry-body">
+                    <span class="kf-entry-heading">
+                      <span>Receive on this PC</span>
+                      <svg class="kf-entry-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </span>
+                    <span class="kf-entry-desc">Restore from a pulled dead SSD (BitLocker supported), nearby PC, or backup file.</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="kf-home-foot" role="navigation" aria-label="Workspace tools">
+                <button class="kf-foot-link" type="button" data-kf-go="history">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+                  <span>Restore history</span>
+                </button>
+                <span class="kf-foot-sep" aria-hidden="true"></span>
+                <button class="kf-foot-link" type="button" data-kf-go="cloud">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                  <span>Cloud profiles</span>
+                </button>
+                <span class="kf-foot-sep" aria-hidden="true"></span>
+                <button class="kf-foot-link" type="button" data-kf-go="report">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+                  <span>Sample handoff report</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- VIEW 2: Choose what to move (Step 1 of Send) -->
+            <div class="kf-panel kf-panel-collection" data-kf-panel="select" hidden>
+              <div class="kf-col-head">
+                <div>
+                  <h3 class="kf-page-title">Choose what to move</h3>
+                  <p class="kf-page-sub">Arthur · Nothing on this PC changes.</p>
+                </div>
+                <label class="kf-mode-label" for="kf-transfer-mode">
+                  <span>Transfer mode</span>
+                  <select id="kf-transfer-mode" class="kf-select">
+                    <option value="Personal">Personal</option>
+                    <option value="Bench USB (Zero-residue)">Bench USB (Zero-residue)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="kf-sieve-strip" id="kf-bench-strip" hidden>
+                <svg width="38" height="16" viewBox="0 0 38 16" fill="none" aria-hidden="true">
+                  <line x1="2" y1="4" x2="36" y2="4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                  <line x1="2" y1="8" x2="36" y2="8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                  <path d="M2 12H17L23 15" stroke="var(--amber)" stroke-width="1.35" stroke-dasharray="2.5 2" stroke-linecap="round"/>
+                  <line x1="19" y1="1.5" x2="19" y2="14.5" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span><strong>Zero-residue bench mode:</strong> License stays in RAM · Raw browser cookies &amp; passwords stay behind automatically.</span>
+              </div>
+
+              <div class="kf-toolbar">
+                <div class="kf-text-tabs" role="tablist" aria-label="Filter items">
+                  <button class="kf-chip-tab" type="button" role="tab" aria-selected="true" data-kf-cat="all">All (7)</button>
+                  <button class="kf-chip-tab" type="button" role="tab" aria-selected="false" data-kf-cat="office">Office &amp; Books</button>
+                  <button class="kf-chip-tab" type="button" role="tab" aria-selected="false" data-kf-cat="browsers">Browsers</button>
+                  <button class="kf-chip-tab" type="button" role="tab" aria-selected="false" data-kf-cat="studio">Studio &amp; Dev</button>
+                </div>
+                <div class="kf-toolbar-right">
+                  <button class="kf-text-action" type="button" id="kf-select-all">Select all</button>
+                  <button class="kf-text-action" type="button" id="kf-select-clear">Clear</button>
+                  <span class="kf-cache-note"><span class="kf-dot-accent"></span>15.2 GB cache stripped</span>
+                </div>
+              </div>
+
+              <div class="kf-rows" role="group" aria-label="Detected applications and folders">
+                <label class="kf-row" data-kf-item-cat="office">
+                  <input class="ledger-checkbox" type="checkbox" checked data-kf-app="QuickBooks Desktop 2026" data-kf-mb="1536">
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/quickbooks.svg" alt="" width="17" height="17">
+                  <span class="kf-row-name">QuickBooks Desktop 2026</span>
+                  <span class="kf-row-desc">Company files (.QBW), attached receipts &amp; INI paths</span>
+                  <span class="kf-row-size">1.5 GB</span>
+                </label>
+                <label class="kf-row" data-kf-item-cat="office">
+                  <input class="ledger-checkbox" type="checkbox" checked data-kf-app="Classic Outlook" data-kf-mb="1945">
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/outlook-office.svg" alt="" width="17" height="17">
+                  <span class="kf-row-name">Microsoft Office &amp; Classic Outlook</span>
+                  <span class="kf-row-desc">Local .pst archives, HTML signatures &amp; autocomplete</span>
+                  <span class="kf-row-size">1.9 GB</span>
+                </label>
+                <label class="kf-row" data-kf-item-cat="browsers">
+                  <input class="ledger-checkbox" type="checkbox" checked data-kf-app="Google Chrome" data-kf-mb="310">
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/chrome.svg" alt="" width="17" height="17">
+                  <span class="kf-row-name">Google Chrome</span>
+                  <span class="kf-row-desc">4 named profiles, bookmarks &amp; extensions</span>
+                  <span class="kf-row-size">310 MB</span>
+                </label>
+                <label class="kf-row" data-kf-item-cat="browsers">
+                  <input class="ledger-checkbox" type="checkbox" data-kf-app="Mozilla Firefox" data-kf-mb="142">
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/firefox.svg" alt="" width="17" height="17">
+                  <span class="kf-row-name">Mozilla Firefox</span>
+                  <span class="kf-row-desc">Profiles, containers &amp; uBlock rules</span>
+                  <span class="kf-row-size">142 MB</span>
+                </label>
+                <label class="kf-row" data-kf-item-cat="studio">
+                  <input class="ledger-checkbox" type="checkbox" checked data-kf-app="OBS Studio" data-kf-mb="420">
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="17" height="17">
+                  <span class="kf-row-name">OBS Studio</span>
+                  <span class="kf-row-desc">Scene collections, audio filters &amp; media paths</span>
+                  <span class="kf-row-size">420 MB</span>
+                </label>
+                <label class="kf-row" data-kf-item-cat="studio">
+                  <input class="ledger-checkbox" type="checkbox" checked data-kf-app="Cursor &amp; VS Code" data-kf-mb="96">
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/visual-studio-code.svg" alt="" width="17" height="17">
+                  <span class="kf-row-name">Cursor &amp; VS Code</span>
+                  <span class="kf-row-desc">Settings, keybindings &amp; extension manifest</span>
+                  <span class="kf-row-size">96 MB</span>
+                </label>
+                <label class="kf-row" data-kf-item-cat="office">
+                  <input class="ledger-checkbox" type="checkbox" checked data-kf-app="Desktop &amp; Documents" data-kf-mb="300">
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/user-folders.svg" alt="" width="17" height="17">
+                  <span class="kf-row-name">Desktop, Documents &amp; Wi-Fi</span>
+                  <span class="kf-row-desc">Shell folders, work roots &amp; saved WLAN profiles</span>
+                  <span class="kf-row-size">300 MB</span>
+                </label>
+              </div>
+
+              <div class="kf-dock">
+                <div class="kf-dock-left">
+                  <strong class="kf-dock-total" id="kf-sel-total">6 selected · 4.5 GB</strong>
+                  <span class="kf-dock-sub">15.2 GB of temporary files left out automatically</span>
+                </div>
+                <div class="kf-dock-actions">
+                  <button class="btn btn-secondary" type="button" data-kf-go="cloud"><span class="btn-label">Save to cloud</span></button>
+                  <button class="btn btn-primary" type="button" id="kf-continue-btn" data-kf-go="send"><span class="btn-label">Continue →</span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 3: Pair the receiving PC (Step 2 of Send) -->
+            <div class="kf-panel kf-panel-focus" data-kf-panel="send" hidden>
+              <div class="kf-focus-head">
+                <h3 class="kf-page-title">Pair the receiving PC</h3>
+                <p class="kf-page-sub" id="kf-send-summary">6 selected · 4.5 GB · 5 install automatically via WinGet · Personal</p>
+              </div>
+
+              <div class="kf-sheet">
+                <div class="kf-sheet-stage">
+                  <span class="kf-code-caption">6-digit SRP-6a pairing code</span>
+                  <div class="kf-code-hero">
+                    <div class="kf-digits" aria-label="Pairing code 4 8 2 9 1 5">
+                      <span class="kf-digit">4</span>
+                      <span class="kf-digit">8</span>
+                      <span class="kf-digit">2</span>
+                      <span class="kf-digit-gap" aria-hidden="true"></span>
+                      <span class="kf-digit">9</span>
+                      <span class="kf-digit">1</span>
+                      <span class="kf-digit">5</span>
+                    </div>
+                    <button class="btn btn-secondary kf-copy-btn" type="button" id="kf-copy-code">Copy</button>
+                  </div>
+                  <p class="kf-stage-note">Enter this code in <strong>KitFerry → Receive</strong> on the new Windows 11 PC, or push directly to the detected bench PC below.</p>
+                  <div class="kf-peer-bar">
+                    <span class="kf-dot-ok"></span>
+                    <span><strong>DELL-OPTIPLEX-7090</strong> detected on Gigabit LAN · 118 MB/s ready</span>
+                  </div>
+                </div>
+                <div class="kf-sheet-foot">
+                  <button class="btn btn-quiet" type="button" data-kf-run-transfer="capsule">Save .kitferry backup file instead</button>
+                  <button class="btn btn-primary" type="button" data-kf-run-transfer="lan"><span class="btn-label">Transfer to DELL-OPTIPLEX-7090 →</span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 4: Receive on this PC (Dead Drive / Nearby PC / Backup File) -->
+            <div class="kf-panel kf-panel-collection" data-kf-panel="receive" hidden>
+              <div class="kf-col-head">
+                <div>
+                  <h3 class="kf-page-title">Receive on this PC</h3>
+                  <p class="kf-page-sub">Choose where to pull apps, profiles, and files from.</p>
+                </div>
+                <div class="kf-text-tabs" role="tablist" aria-label="Receive source">
+                  <button class="kf-chip-tab" type="button" role="tab" aria-selected="true" data-kf-rx-tab="drive">Attached dead drive</button>
+                  <button class="kf-chip-tab" type="button" role="tab" aria-selected="false" data-kf-rx-tab="lan">Nearby PC (LAN)</button>
+                  <button class="kf-chip-tab" type="button" role="tab" aria-selected="false" data-kf-rx-tab="file">Backup file (.kitferry)</button>
+                </div>
+              </div>
+
+              <!-- Receive Sub-pane A: Attached Dead Drive & BitLocker -->
+              <div class="kf-rx-pane" data-kf-rx-pane="drive">
+                <div class="kf-drive-card">
+                  <div class="kf-drive-bar">
+                    <span class="kf-drive-status"><span class="kf-dot-accent"></span><strong>Old drive mounted</strong> · NVMe USB-C Dock</span>
+                    <span class="kf-drive-readonly">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      <span>Original drive stays untouched</span>
+                    </span>
+                  </div>
+                  <div class="kf-drive-body">
+                    <div class="kf-drive-id">
+                      <strong>D:\Users\ArthurDent</strong>
+                      <span>Offline NTUSER.DAT mounted read-only · Maps to <strong>C:\Users\Arthur</strong> (semantic 1:1 matching)</span>
+                    </div>
+                    <button class="btn btn-secondary kf-bl-btn" type="button" id="kf-bitlocker-toggle" data-unlocked="true">BitLocker: Unlocked</button>
+                  </div>
+                </div>
+
+                <div class="kf-rows">
+                  <div class="kf-row kf-row-static">
+                    <img src="./assets/icons/quickbooks.svg" alt="" width="17" height="17">
+                    <span class="kf-row-name">QuickBooks Desktop 2026</span>
+                    <span class="kf-row-desc">.QBW company files, .TLG &amp; Attach\ · -400 MB temp skipped</span>
+                    <span class="kf-row-size">1.5 GB</span>
+                  </div>
+                  <div class="kf-row kf-row-static">
+                    <img src="./assets/icons/outlook-office.svg" alt="" width="17" height="17">
+                    <span class="kf-row-name">Microsoft Office &amp; Classic Outlook</span>
+                    <span class="kf-row-desc">Locked .pst mail archive &amp; HTML signatures · -1.2 GB .ost skipped</span>
+                    <span class="kf-row-size">1.9 GB</span>
+                  </div>
+                  <div class="kf-row kf-row-static">
+                    <img src="./assets/icons/chrome.svg" alt="" width="17" height="17">
+                    <span class="kf-row-name">Google Chrome + Desktop &amp; Documents</span>
+                    <span class="kf-row-desc">4 named profiles, bookmarks, extensions &amp; shell folders · -9.2 GB GPU cache skipped</span>
+                    <span class="kf-row-size">610 MB</span>
+                  </div>
+                </div>
+
+                <div class="kf-dock">
+                  <div class="kf-dock-left">
+                    <strong class="kf-dock-total">4 items found · 4.0 GB</strong>
+                    <span class="kf-dock-sub">10.8 GB of temporary files skipped · Zero writes to source SSD</span>
+                  </div>
+                  <div class="kf-dock-actions">
+                    <button class="btn btn-primary" type="button" id="kf-drive-restore-btn" data-kf-run-transfer="drive"><span class="btn-label">Restore from old drive →</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Receive Sub-pane B: Nearby PC over LAN -->
+              <div class="kf-rx-pane" data-kf-rx-pane="lan" hidden>
+                <div class="kf-sheet">
+                  <div class="kf-sheet-stage">
+                    <div class="kf-radar-dial" aria-hidden="true">
+                      <span class="kf-radar-sweep"></span>
+                      <span class="kf-radar-dot"></span>
+                    </div>
+                    <strong class="kf-stage-heading">Sender found on local network</strong>
+                    <p class="kf-stage-note"><strong>ARTHUR-OLD-WIN10</strong> is ready with code <code class="mono-inline">482-915</code> (6 items · 4.5 GB · AES-256-GCM).</p>
+                  </div>
+                  <div class="kf-sheet-foot">
+                    <span class="kf-cache-note">Zero cloud upload · Direct Gigabit LAN stream</span>
+                    <button class="btn btn-primary" type="button" data-kf-run-transfer="lan"><span class="btn-label">Pair &amp; receive 4.5 GB →</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Receive Sub-pane C: Encrypted .kitferry Backup Capsule -->
+              <div class="kf-rx-pane" data-kf-rx-pane="file" hidden>
+                <div class="kf-sheet">
+                  <div class="kf-sheet-stage">
+                    <strong class="kf-stage-heading">Arthur-Office-2026.kitferry</strong>
+                    <p class="kf-stage-note">Authenticated v3 encrypted capsule · 6 apps &amp; folders (4.5 GB) · Manifest signature verified.</p>
+                  </div>
+                  <div class="kf-sheet-foot">
+                    <button class="btn btn-secondary" type="button" data-kf-run-transfer="preview"><span class="btn-label">Run isolated 3-app preview</span></button>
+                    <button class="btn btn-primary" type="button" data-kf-run-transfer="capsule"><span class="btn-label">Restore backup to this PC →</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 5: In-Flight OperationProgress -->
+            <div class="kf-panel kf-panel-focus" data-kf-panel="transferring" hidden>
+              <div class="kf-focus-head">
+                <h3 class="kf-page-title" id="kf-flight-title">Restoring to this PC</h3>
+                <p class="kf-page-sub">Clean Windows 11 kernel stays untouched while apps and profiles land.</p>
+              </div>
+              <div class="kf-sheet">
+                <div class="kf-prog-box">
+                  <div class="kf-prog-head">
+                    <span id="kf-prog-label">Installing fresh binaries via WinGet…</span>
+                    <strong class="kf-prog-pct" id="kf-prog-pct">0%</strong>
+                  </div>
+                  <div class="kf-prog-track"><span class="kf-prog-fill" id="kf-prog-fill"></span></div>
+                  <div class="kf-prog-foot">
+                    <span id="kf-prog-bytes">0.0 GB of 4.5 GB verified</span>
+                    <span>15.2 GB temp cache left behind</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 6: Restore Complete Sheet -->
+            <div class="kf-panel kf-panel-focus" data-kf-panel="complete" hidden>
+              <div class="kf-sheet">
+                <div class="kf-sheet-stage kf-complete-stage">
+                  <span class="kf-docked-core"><img src="./assets/icons/kitferry.svg" alt="" width="34" height="34"></span>
+                  <h3 class="kf-stage-heading" id="kf-complete-heading">6 items are now on this PC</h3>
+                  <p class="kf-stage-note" id="kf-complete-note">Moved cleanly to <strong>C:\Users\Arthur</strong> · 15.2 GB of temp cache skipped · Source left untouched.</p>
+                </div>
+                <div class="kf-complete-rows">
+                  <div><span>Application binaries &amp; databases</span><strong>Fresh WinGet install · SQLite &amp; .QBW verified</strong></div>
+                  <div><span>Cross-account path rewrite</span><strong>ArthurDent → Arthur (semantic 1:1 matching)</strong></div>
+                  <div><span>LIFO restore point</span><strong>Saved (undo any single app or full restore)</strong></div>
+                </div>
+                <div class="kf-sheet-foot">
+                  <button class="btn btn-quiet" type="button" data-kf-go="history">Undo restore</button>
+                  <div class="kf-dock-actions">
+                    <button class="btn btn-secondary" type="button" data-kf-go="report"><span class="btn-label">Open handoff report</span></button>
+                    <button class="btn btn-primary" type="button" data-kf-go="home"><span class="btn-label">Done</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 7: Cloud Profiles Split Console -->
+            <div class="kf-panel kf-panel-collection" data-kf-panel="cloud" hidden>
+              <div class="kf-col-head">
+                <div>
+                  <h3 class="kf-page-title">Cloud profiles</h3>
+                  <p class="kf-page-sub">Client-side AES-256-GCM encrypted setups · Northside PC Repair Vault</p>
+                </div>
+                <span class="kf-cache-note"><span class="kf-dot-ok"></span>Zero-knowledge local key</span>
+              </div>
+
+              <div class="kf-cloud-split">
+                <div class="kf-cloud-list" role="tablist" aria-label="Saved cloud profiles">
+                  <button class="kf-cloud-item" type="button" role="tab" aria-selected="true" data-kf-profile="shop">
+                    <strong>Windows 11 Shop Standard</strong>
+                    <span>Version 4 · Shareable · 5 items · 774 MB</span>
+                  </button>
+                  <button class="kf-cloud-item" type="button" role="tab" aria-selected="false" data-kf-profile="ticket">
+                    <strong>Ticket #4819 · Pre-Reinstall</strong>
+                    <span>Version 1 · Client snapshot · 6 items · 4.5 GB</span>
+                  </button>
+                  <button class="kf-cloud-item" type="button" role="tab" aria-selected="false" data-kf-profile="desk">
+                    <strong>Front Desk Accounting PC</strong>
+                    <span>Version 2 · Auto-sync · 3 items · 3.4 GB</span>
+                  </button>
+                </div>
+
+                <div class="kf-cloud-detail">
+                  <div class="kf-cloud-detail-head">
+                    <strong id="kf-cloud-title">Windows 11 Shop Standard</strong>
+                    <span id="kf-cloud-meta">Shareable bench template · Browsers, Office &amp; standard tools every new build leaves with</span>
+                  </div>
+                  <ul class="kf-cloud-manifest" id="kf-cloud-items">
+                    <li><span>Microsoft Office &amp; Classic Outlook</span><span>525 MB</span></li>
+                    <li><span>Google Chrome &amp; Mozilla Firefox</span><span>122 MB</span></li>
+                    <li><span>Elgato Stream Deck &amp; VS Code</span><span>127 MB</span></li>
+                  </ul>
+                  <div class="kf-cloud-foot">
+                    <span class="kf-dock-sub">Skips open apps · Creates LIFO undo point</span>
+                    <button class="btn btn-primary" type="button" data-kf-run-transfer="cloud"><span class="btn-label">Apply profile to this PC →</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 8: Printable White-Label PDF Handoff Report -->
+            <div class="kf-panel kf-panel-collection" data-kf-panel="report" hidden>
+              <div class="kf-report-sheet">
+                <div class="kf-report-top">
+                  <div>
+                    <strong class="kf-report-shop">Northside PC Repair</strong>
+                    <span class="kf-report-ticket">Migration handoff report · Ticket #4819 · Dell XPS 8960 · Windows 11 Pro</span>
+                  </div>
+                  <div class="kf-report-qr" aria-label="Support QR code">
+                    <svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+                      <path d="M2 2h12v12H2V2zm2 2v8h8V4H4zm2 2h4v4H6V6zm16-4h12v12H22V2zm2 2v8h8V4h-8zm2 2h4v4h-4V6zM2 22h12v12H2V22zm2 2v8h8v-8H4zm2 2h4v4H6v-4zm12-10h4v4h-4v-4zm6 6h4v4h-4v-4zm-6 6h4v6h-4v-6zm6 2h8v4h-8v-4zm4-12h4v6h-4v-6z"/>
+                    </svg>
+                    <span>Scan for shop support</span>
+                  </div>
+                </div>
+
+                <div class="kf-report-hero">
+                  <h4>6 items are now on this PC</h4>
+                  <p>Brought over from <strong>ArthurDent</strong> on the old PC to <strong>Arthur</strong> on this PC (4.5 GB moved · <strong>15.2 GB temp cache cleaned</strong> · Est. 1 hr 25 min manual setup saved).</p>
+                </div>
+
+                <div class="kf-report-cols">
+                  <div>
+                    <span class="kf-report-label">Verified on this PC</span>
+                    <ul class="kf-report-list">
+                      <li>QuickBooks Desktop 2026 (.QBW &amp; Attach\)</li>
+                      <li>Classic Outlook (.pst &amp; HTML signatures)</li>
+                      <li>Google Chrome (4 profiles) &amp; VS Code</li>
+                      <li>OBS Studio scenes, Desktop &amp; Wi-Fi</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <span class="kf-report-label">Quick sign-in steps at pickup</span>
+                    <ul class="kf-report-list kf-report-todo">
+                      <li>Sign in to Google Chrome once on first open</li>
+                      <li>Confirm QuickBooks license prompt if asked</li>
+                      <li>Customer sign-off: ______________________</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW 9: LIFO Restore History & Per-App Undo -->
+            <div class="kf-panel kf-panel-focus" data-kf-panel="history" hidden>
+              <div class="kf-focus-head">
+                <h3 class="kf-page-title">Restore history</h3>
+                <p class="kf-page-sub">Roll back individual apps or reverse the latest restore newest-change-first.</p>
+              </div>
+              <div class="kf-sheet">
+                <div class="kf-history-row" id="kf-history-entry">
+                  <span class="kf-history-node" aria-hidden="true"></span>
+                  <div class="kf-history-body">
+                    <strong id="kf-history-title">Latest restore · 6 items from DELL-OPTIPLEX-7090 (4.5 GB)</strong>
+                    <span id="kf-history-desc">QuickBooks (.QBW), Classic Outlook (.pst), Chrome, OBS Studio, VS Code &amp; Desktop folders · Cryptographic receipt verified</span>
+                  </div>
+                  <button class="btn btn-secondary" type="button" id="kf-undo-toggle">Undo restore</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: #how Three Steps on the Bench (2.5x Retina Crops on --bg-band) -->
+    <!-- Section 3: #how Three Connection Channels (Bespoke Architectural Schematics, Zero Repeated Screenshots) -->
     <section class="section section-band" id="how" aria-labelledby="how-title">
       <span id="proof" class="anchor-compat" aria-hidden="true"></span>
       <span id="workflow" class="anchor-compat" aria-hidden="true"></span>
       <div class="wrap">
         <header class="section-head section-head-split">
-          <h2 class="section-title" id="how-title">Three steps on the bench. <span class="title-quiet">One USB stick.</span></h2>
-          <p class="section-head-note">Run directly from a technician thumb drive over Gigabit LAN or read a pulled NVMe drive in a USB dock without leaving software behind.</p>
+          <h2 class="section-title" id="how-title">Three ways in. <span class="title-quiet">Zero OS baggage.</span></h2>
+          <p class="section-head-note">Run from a technician thumb drive over Gigabit LAN, dock a pulled SSD over USB, or pack an offline capsule without leaving license keys on the client PC.</p>
         </header>
-        <ol class="steps">
-          <li class="step">
-            <figure class="step-shot" style="--w: 245%; --tx: -8.9%; --ty: -9.2%;">
-              <div class="step-shot-crop">
-                <img data-screen-base="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1550" decoding="async" alt="KitFerry reading the ArthurDent profile from an attached old drive, with the source drive left untouched.">
+        <div class="channel-grid">
+          <article class="channel-card">
+            <div class="channel-stage" aria-hidden="true">
+              <div class="ch-lan-diagram">
+                <span class="ch-radar"><span class="ch-radar-beam"></span></span>
+                <span class="ch-code-chip">482 – 915</span>
               </div>
-            </figure>
-            <span class="step-num">01</span>
-            <h3 class="step-title">Plug in and scan</h3>
-            <p class="step-desc">Point KitFerry at the old PC over LAN, or at its drive in a USB dock. It lists every app, profile and folder it can move, with exact byte sizes.</p>
-          </li>
-          <li class="step">
-            <figure class="step-shot" style="--w: 245%; --tx: -9.0%; --ty: -35.2%;">
-              <div class="step-shot-crop">
-                <img data-screen-base="app-selection" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" decoding="async" alt="KitFerry selection list with QuickBooks Desktop 2026, Classic Outlook, and Google Chrome ticked.">
+            </div>
+            <div class="channel-body">
+              <h3 class="step-title">Pair two live PCs over Gigabit LAN</h3>
+              <p class="step-desc">Enter a 6-digit SRP-6a code or scan an offline QR code. Apps and profiles stream encrypted under <code class="mono-inline">AES-256-GCM</code> with chunk-level resume and zero cloud upload.</p>
+            </div>
+          </article>
+
+          <article class="channel-card">
+            <div class="channel-stage" aria-hidden="true">
+              <div class="ch-drive-diagram">
+                <span class="ch-ssd-box">
+                  <span class="ch-ssd-led"></span>
+                  <span class="ch-ssd-label">NVMe · Read-only</span>
+                </span>
+                <span class="ch-lock-tag">BitLocker bay</span>
               </div>
-            </figure>
-            <span class="step-num">02</span>
-            <h3 class="step-title">Pick and preview</h3>
-            <p class="step-desc">Tick what moves. Caches and temp files are left out automatically. Run an isolated preview of up to 3 apps before touching the new PC.</p>
-          </li>
-          <li class="step">
-            <figure class="step-shot" style="--w: 192%; --tx: -7.2%; --ty: -12.0%;">
-              <div class="step-shot-crop">
-                <img data-screen-base="report-handoff" src="./assets/screens/report-handoff-light.webp" width="2150" height="1550" decoding="async" alt="Handoff report for Northside PC Repair stating five items are now on this PC with 18.4 GB of cache cleaned.">
+            </div>
+            <div class="channel-body">
+              <h3 class="step-title">Pull straight from a dead PC's SSD</h3>
+              <p class="step-desc">Dock a non-booting NVMe or SATA drive over USB, unlock single or dual BitLocker volumes, and mount offline <code class="mono-inline">NTUSER.DAT</code> hives without modifying a single sector on the old drive.</p>
+            </div>
+          </article>
+
+          <article class="channel-card">
+            <div class="channel-stage" aria-hidden="true">
+              <div class="ch-handoff-diagram">
+                <span class="ch-receipt-mini">
+                  <span class="ch-receipt-line ch-w70"></span>
+                  <span class="ch-receipt-line ch-w50"></span>
+                  <span class="ch-receipt-ok">WinGet + 1:1 Map</span>
+                </span>
               </div>
-            </figure>
-            <span class="step-num">03</span>
-            <h3 class="step-title">Move and hand over</h3>
-            <p class="step-desc">Apps reinstall fresh through WinGet, paths are rewritten for the new user account, and you print a report the customer signs.</p>
-          </li>
-        </ol>
+            </div>
+            <div class="channel-body">
+              <h3 class="step-title">Install fresh &amp; print signed proof</h3>
+              <p class="step-desc">Clean binaries install via WinGet, paths map to the new Windows username with semantic 1:1 matching, and every job prints a white-label PDF receipt backed by LIFO undo.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -447,135 +950,78 @@
       </div>
     </section>
 
-    <!-- Section 5: #who Interactive 4-Segment Workbench on --bg-band -->
+    <!-- Section 5: #who Scannable 2x2 Audience Bento Grid (Zero Tab Fatigue, Zero Repeated Screenshots) -->
     <section class="section section-band" id="who" aria-labelledby="who-title">
       <div class="wrap">
         <header class="section-head section-head-split">
           <h2 class="section-title" id="who-title">Built for the way you move PCs.</h2>
-          <div class="segmented" role="tablist" aria-label="Workstation roles">
-            <button class="segment" type="button" role="tab" id="role-tab-shops" aria-selected="true" aria-controls="role-panel-shops" tabindex="0" data-role-tab="shops"><span>Repair shops &amp; MSPs</span></button>
-            <button class="segment" type="button" role="tab" id="role-tab-creators" aria-selected="false" aria-controls="role-panel-creators" tabindex="-1" data-role-tab="creators"><span>Creators &amp; studios</span></button>
-            <button class="segment" type="button" role="tab" id="role-tab-developers" aria-selected="false" aria-controls="role-panel-developers" tabindex="-1" data-role-tab="developers"><span>Developers</span></button>
-            <button class="segment" type="button" role="tab" id="role-tab-home" aria-selected="false" aria-controls="role-panel-home" tabindex="-1" data-role-tab="home"><span>Home upgraders</span></button>
-          </div>
+          <p class="section-head-note">From multi-bay repair benches and CPA offices to streaming rigs and personal Windows 11 upgrades.</p>
         </header>
 
-        <div class="role-card">
-          <div class="role-panel" id="role-panel-shops" role="tabpanel" aria-labelledby="role-tab-shops" data-role-panel="shops">
-            <div class="role-copy">
-              <div>
-                <h3 class="role-headline">Turn dead-motherboard tickets and Windows 11 rebuilds into repeatable bench jobs.</h3>
-                <ul class="role-points">
-                  <li>Pull QuickBooks <code class="mono-inline">.QBW</code> files, Outlook <code class="mono-inline">.pst</code> archives, and browser profiles from unbootable SATA or NVMe drives</li>
-                  <li>Run from your technician USB stick with single-run session grants and zero license residue on client PCs</li>
-                  <li>Unlock dual BitLocker volumes and mount offline Windows registry hives read-only</li>
-                  <li>Print a white-label handoff report carrying your shop logo, ticket number, and support QR code</li>
-                </ul>
-                <div class="role-chips" aria-label="Common repair bench apps">
-                  <span class="role-chip"><img src="./assets/icons/quickbooks.svg" alt="" width="15" height="15"><span>QuickBooks</span></span>
-                  <span class="role-chip"><img src="./assets/icons/outlook-office.svg" alt="" width="15" height="15"><span>Classic Outlook</span></span>
-                  <span class="role-chip"><img src="./assets/icons/chrome.svg" alt="" width="15" height="15"><span>Chrome</span></span>
-                  <span class="role-chip"><img src="./assets/icons/user-folders.svg" alt="" width="15" height="15"><span>User Folders</span></span>
-                </div>
+        <div class="bento-roles">
+          <article class="bento-role bento-role-featured">
+            <div>
+              <div class="bento-role-head">
+                <h3 class="bento-role-title">PC repair shops, builders &amp; MSPs</h3>
+                <span class="plan-flag">3-seat USB bench</span>
               </div>
-              <div class="role-actions">
-                <a class="btn btn-primary" href="#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
-                <a class="role-guide-link" href="./for-repair-shops.html">Read the repair bench workflow guide →</a>
+              <p class="bento-role-desc">Run unlimited customer PC migrations from your technician thumb drive with zero license residue left on client SSDs. Rescue dead motherboards and BitLocker drives, then hand over a printed report bearing your shop logo and QR code.</p>
+              <div class="role-chips">
+                <span class="role-chip"><img src="./assets/icons/quickbooks.svg" alt="" width="15" height="15"><span>Dead-drive bay</span></span>
+                <span class="role-chip"><img src="./assets/icons/user-folders.svg" alt="" width="15" height="15"><span>White-label PDF</span></span>
+                <span class="role-chip"><img src="./assets/icons/chrome.svg" alt="" width="15" height="15"><span>Zero residue</span></span>
               </div>
             </div>
-            <div class="role-stage">
-              <div class="role-screen-frame">
-                <img data-screen-base="report-handoff" src="./assets/screens/report-handoff-light.webp" width="2150" height="1550" decoding="async" alt="Printable Northside PC Repair Migration Handoff Report with QR support code and verified item summary.">
-              </div>
+            <div class="role-actions">
+              <a class="btn btn-primary" href="#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
+              <a class="role-guide-link" href="./for-repair-shops.html">Repair shop guide &amp; ROI calculator →</a>
             </div>
-          </div>
+          </article>
 
-          <div class="role-panel" id="role-panel-creators" role="tabpanel" aria-labelledby="role-tab-creators" data-role-panel="creators" hidden>
-            <div class="role-copy">
-              <div>
-                <h3 class="role-headline">Move OBS scenes, Premiere presets, Resolve grades, and Stream Deck pages intact.</h3>
-                <ul class="role-points">
-                  <li>Keep scene collections, audio filter chains, LUTs, and Elgato hardware button pages linked on the new PC</li>
-                  <li>Leave tens of gigabytes of Premiere media cache and peak files behind automatically</li>
-                  <li>Reinstall commercial OTF and TTF studio fonts cleanly onto fresh Windows 11</li>
-                  <li>Rewrite local asset paths when switching Windows account names or scratch drives</li>
-                </ul>
-                <div class="role-chips" aria-label="Common studio and streaming apps">
-                  <span class="role-chip"><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="15" height="15"><span>OBS Studio</span></span>
-                  <span class="role-chip"><img src="./assets/icons/adobe-premiere.svg" alt="" width="15" height="15"><span>Premiere Pro</span></span>
-                  <span class="role-chip"><img class="app-ink" src="./assets/icons/davinciresolve.svg" alt="" width="15" height="15"><span>DaVinci Resolve</span></span>
-                  <span class="role-chip"><img class="app-ink" src="./assets/icons/elgato.svg" alt="" width="15" height="15"><span>Stream Deck</span></span>
-                </div>
-              </div>
-              <div class="role-actions">
-                <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
-                <a class="role-guide-link" href="./vs-disk-cloning.html">Why studios skip sector cloning →</a>
+          <article class="bento-role">
+            <div>
+              <h3 class="bento-role-title">Bookkeepers &amp; office workstations</h3>
+              <p class="bento-role-desc">Stage locked QuickBooks <code class="mono-inline">.QBW</code> company databases, <code class="mono-inline">Attach</code> receipt folders, and Classic Outlook <code class="mono-inline">.pst</code> archives via VSS while guarding against Windows 11 New Outlook profile mismatches.</p>
+              <div class="role-chips">
+                <span class="role-chip"><img src="./assets/icons/quickbooks.svg" alt="" width="15" height="15"><span>QuickBooks .QBW</span></span>
+                <span class="role-chip"><img src="./assets/icons/outlook-office.svg" alt="" width="15" height="15"><span>Classic Outlook .pst</span></span>
+                <span class="role-chip"><img src="./assets/icons/1password.svg" alt="" width="15" height="15"><span>1Password</span></span>
               </div>
             </div>
-            <div class="role-stage">
-              <div class="role-screen-frame">
-                <img data-screen-base="app-selection" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" decoding="async" alt="KitFerry app selection view showing OBS Studio scene collections and creative application modules.">
-              </div>
+            <div class="role-actions">
+              <a class="role-guide-link" href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook guide →</a>
             </div>
-          </div>
+          </article>
 
-          <div class="role-panel" id="role-panel-developers" role="tabpanel" aria-labelledby="role-tab-developers" data-role-panel="developers" hidden>
-            <div class="role-copy">
-              <div>
-                <h3 class="role-headline">Bring IDEs, SSH keys, dotfiles, and terminal profiles over Gigabit LAN in minutes.</h3>
-                <ul class="role-points">
-                  <li>Pair two workstations with a 6-digit PAKE code and stream directly without staging an archive</li>
-                  <li>Move Cursor, VS Code, and JetBrains keymaps, extensions, and workspace settings</li>
-                  <li>Preserve <code class="mono-inline">.gitconfig</code>, SSH keys with strict file permissions, and Windows Terminal profiles</li>
-                  <li>Skip multi-gigabyte <code class="mono-inline">CachedData</code>, build artifacts, and container layer caches</li>
-                </ul>
-                <div class="role-chips" aria-label="Common developer tools">
-                  <span class="role-chip"><img class="app-ink" src="./assets/icons/cursor.svg" alt="" width="15" height="15"><span>Cursor</span></span>
-                  <span class="role-chip"><img src="./assets/icons/visual-studio-code.svg" alt="" width="15" height="15"><span>VS Code</span></span>
-                  <span class="role-chip"><img class="app-dark-badge" src="./assets/icons/jetbrains.svg" alt="" width="15" height="15"><span>JetBrains</span></span>
-                  <span class="role-chip"><img src="./assets/icons/git.svg" alt="" width="15" height="15"><span>Git &amp; SSH</span></span>
-                </div>
-              </div>
-              <div class="role-actions">
-                <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
-                <a class="role-guide-link" href="./vs-disk-cloning.html">Compare selective migration vs cloning →</a>
+          <article class="bento-role">
+            <div>
+              <h3 class="bento-role-title">Creators &amp; streaming studios</h3>
+              <p class="bento-role-desc">Bring OBS scene collections, audio routing, Premiere presets, DaVinci Resolve project libraries, Stream Deck pages, and commercial OTF/TTF fonts intact while leaving 10–80 GB of media cache behind.</p>
+              <div class="role-chips">
+                <span class="role-chip"><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="15" height="15"><span>OBS Studio</span></span>
+                <span class="role-chip"><img src="./assets/icons/adobe-premiere.svg" alt="" width="15" height="15"><span>Premiere Pro</span></span>
+                <span class="role-chip"><img class="app-ink" src="./assets/icons/elgato.svg" alt="" width="15" height="15"><span>Stream Deck</span></span>
               </div>
             </div>
-            <div class="role-stage">
-              <div class="role-screen-frame">
-                <img data-screen-base="app-lan" src="./assets/screens/app-lan-light.webp" width="2400" height="1550" decoding="async" alt="KitFerry Gigabit LAN pairing screen displaying 6-digit code 482 915.">
-              </div>
+            <div class="role-actions">
+              <a class="role-guide-link" href="./vs-disk-cloning.html">Why studios skip sector cloning →</a>
             </div>
-          </div>
+          </article>
 
-          <div class="role-panel" id="role-panel-home" role="tabpanel" aria-labelledby="role-tab-home" data-role-panel="home" hidden>
-            <div class="role-copy">
-              <div>
-                <h3 class="role-headline">Step onto a clean Windows 11 PC without dragging years of Windows 10 clutter along.</h3>
-                <ul class="role-points">
-                  <li>Keep every named Chrome, Edge, Firefox, and Brave profile with bookmarks and extensions intact</li>
-                  <li>Move Desktop, Documents, Pictures, saved Wi-Fi networks, and custom root work folders</li>
-                  <li>Test an isolated 3-app preview first and transfer your first live app completely free</li>
-                  <li>Roll back any restored app cleanly with LIFO undo if you change your mind</li>
-                </ul>
-                <div class="role-chips" aria-label="Common personal PC apps">
-                  <span class="role-chip"><img src="./assets/icons/chrome.svg" alt="" width="15" height="15"><span>Chrome</span></span>
-                  <span class="role-chip"><img src="./assets/icons/firefox.svg" alt="" width="15" height="15"><span>Firefox</span></span>
-                  <span class="role-chip"><img src="./assets/icons/steam.svg" alt="" width="15" height="15"><span>Steam</span></span>
-                  <span class="role-chip"><img src="./assets/icons/wifi-network.svg" alt="" width="15" height="15"><span>Wi-Fi &amp; Folders</span></span>
-                </div>
-              </div>
-              <div class="role-actions">
-                <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
-                <a class="role-guide-link" href="./vs-pc-transfer-tools.html">Compare vs legacy PC transfer wizards →</a>
+          <article class="bento-role">
+            <div>
+              <h3 class="bento-role-title">Developers &amp; home upgraders</h3>
+              <p class="bento-role-desc">Move Cursor, VS Code, JetBrains keymaps, <code class="mono-inline">.ssh</code> keys with strict ACLs, named browser profiles, and saved Wi-Fi networks onto clean Windows 11. Test 1 live app free before paying $39 once.</p>
+              <div class="role-chips">
+                <span class="role-chip"><img class="app-ink" src="./assets/icons/cursor.svg" alt="" width="15" height="15"><span>Cursor &amp; VS Code</span></span>
+                <span class="role-chip"><img src="./assets/icons/git.svg" alt="" width="15" height="15"><span>Git &amp; SSH</span></span>
+                <span class="role-chip"><img src="./assets/icons/firefox.svg" alt="" width="15" height="15"><span>Multi-browser</span></span>
               </div>
             </div>
-            <div class="role-stage">
-              <div class="role-screen-frame">
-                <img data-screen-base="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1550" decoding="async" alt="KitFerry reading personal user accounts and applications directly from an old PC drive.">
-              </div>
+            <div class="role-actions">
+              <a class="role-guide-link" href="./vs-pc-transfer-tools.html">Compare vs legacy transfer wizards →</a>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
