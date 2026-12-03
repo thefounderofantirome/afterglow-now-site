@@ -1,9 +1,3 @@
-import fx from "./fx/fx.js";
-import silkFolds from "./fx/silk-folds/effect.js";
-import dg from "./diagrams/diagram.js";
-
-fx.register(silkFolds);
-
 const cfg = window.KITFERRY_SITE_CONFIG || {};
 const header = document.querySelector(".site-header");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -117,154 +111,8 @@ function syncRetinaImagesForTheme(theme) {
   });
 }
 
-// WebGL 2.0 OKLab Shader Stage + Feature Card Painted Panels + Closing CTA Stage (fx.js)
-const heroWebglEl = document.getElementById("hero-webgl-stage");
-const ctaWebglEl = document.getElementById("cta-webgl-stage");
-const cardPanelEls = Array.from(document.querySelectorAll(".lit-panel-bg[data-card-fx]"));
-let heroFxCtrl = null;
-let ctaFxCtrl = null;
-const cardFxCtrls = [];
-
-function heroPaletteForTheme(theme) {
-  if (theme === "dark") {
-    return {
-      bg: "#121724",
-      surface: "#1a2236",
-      ink: "#eceff4",
-      muted: "#8c96ab",
-      accent: "#5e8df2",
-      accentInk: "#0e121b"
-    };
-  }
-  return {
-    bg: "#dfe7f6",
-    surface: "#d0dcf2",
-    ink: "#1f2329",
-    muted: "#556074",
-    accent: "#3563d9",
-    accentInk: "#ffffff"
-  };
-}
-
-function ctaPaletteForTheme(theme) {
-  if (theme === "dark") {
-    return heroPaletteForTheme("dark");
-  }
-  return {
-    bg: "#e9eff9",
-    surface: "#dce6f5",
-    ink: "#1f2329",
-    muted: "#4e5563",
-    accent: "#9ab7eb",
-    accentInk: "#ffffff"
-  };
-}
-
-function cardPaletteForScene(scene, theme) {
-  if (scene === "day") {
-    return theme === "dark"
-      ? { bg: "#172033", surface: "#202c46", ink: "#eceff4", muted: "#8c99b2", accent: "#5b89eb", accentInk: "#0f141e" }
-      : { bg: "#d9e4f7", surface: "#c8d8f2", ink: "#1f2329", muted: "#536178", accent: "#3964cc", accentInk: "#ffffff" };
-  }
-  if (scene === "dusk") {
-    return theme === "dark"
-      ? { bg: "#1a1f30", surface: "#242a40", ink: "#f2f4f8", muted: "#9aa2b5", accent: "#d99b43", accentInk: "#151821" }
-      : { bg: "#eee5d6", surface: "#e3d6c1", ink: "#1f2329", muted: "#665c4e", accent: "#b87024", accentInk: "#ffffff" };
-  }
-  // grain
-  return theme === "dark"
-    ? { bg: "#181d29", surface: "#22293a", ink: "#eceff4", muted: "#8b95a9", accent: "#4da697", accentInk: "#0e1318" }
-    : { bg: "#dcebe7", surface: "#cbe0db", ink: "#1f2329", muted: "#4f635f", accent: "#1e7a6d", accentInk: "#ffffff" };
-}
-
-let diagramSpec = null;
-const diagramEl = document.getElementById("kitferry-flow-diagram");
-
-async function mountVisualEngines() {
-  const theme = getEffectiveTheme();
-  fx.config.base = new URL("./fx/", import.meta.url).href;
-
-  if (heroWebglEl) {
-    try {
-      heroFxCtrl = await fx.mount(heroWebglEl, "fluted-glass", {
-        palette: heroPaletteForTheme(theme),
-        params: {
-          ribWidth: 32,
-          angle: -7,
-          distortion: 0.44,
-          highlight: 0.17,
-          shadow: 0.14,
-          background: 0,
-          blur: 0.16,
-          speed: reducedMotionQuery.matches ? 0 : 0.025,
-          calm: 0.2
-        },
-        seed: 19
-      });
-    } catch {
-      // Fallback handled automatically by CSS
-    }
-  }
-
-  for (const panelEl of cardPanelEls) {
-    const effectId = panelEl.getAttribute("data-card-fx") || "painterly-landscape";
-    const scene = panelEl.getAttribute("data-card-scene") || "day";
-    const seed = Number(panelEl.getAttribute("data-card-seed") || 11);
-    const params =
-      effectId === "painterly-landscape"
-        ? { drift: 0.012, calm: 0, blur: 0.56, brush: 0.62, grain: 0.035, horizon: scene === "dusk" ? 0.38 : 0.35, hillY: 0.06, slope: 16 }
-        : { speed: 0.12, grainMotion: 0, grain: 0.48, tint: 0.72, contrast: 0.62, softness: 0.5, calm: 0.15 };
-    try {
-      const ctrl = await fx.mount(panelEl, effectId, {
-        palette: cardPaletteForScene(scene, theme),
-        params,
-        seed
-      });
-      cardFxCtrls.push({ el: panelEl, scene, ctrl });
-    } catch {
-      // CSS gradient fallback remains visible
-    }
-  }
-
-  if (ctaWebglEl) {
-    try {
-      ctaFxCtrl = await fx.mount(ctaWebglEl, "silk-folds", {
-        palette: ctaPaletteForTheme(theme),
-        params: {
-          speed: reducedMotionQuery.matches ? 0 : 0.08,
-          calm: 0.25
-        },
-        seed: 7
-      });
-    } catch {
-      // CSS gradient fallback remains visible
-    }
-  }
-
-  if (diagramEl) {
-    const inlineScript = diagramEl.querySelector('script[type="application/json"]');
-    if (inlineScript) {
-      try {
-        diagramSpec = JSON.parse(inlineScript.textContent || "{}");
-        dg.mount(diagramEl, diagramSpec, { controls: false });
-      } catch {
-        // ignore
-      }
-    }
-  }
-}
-
 function refreshVisualThemes(theme) {
   syncRetinaImagesForTheme(theme);
-  if (heroFxCtrl) {
-    heroFxCtrl.setPalette(heroPaletteForTheme(theme));
-  }
-  if (ctaFxCtrl) {
-    ctaFxCtrl.setPalette(ctaPaletteForTheme(theme));
-  }
-  cardFxCtrls.forEach(({ scene, ctrl }) => {
-    ctrl.setPalette(cardPaletteForScene(scene, theme));
-  });
 }
 
 // Theme switcher (Light / Dark)
@@ -410,39 +258,6 @@ if (heroShowcase && screenTabs.length > 1) {
   }
 }
 
-// Audience segment tabs (#who) with roving tabindex + arrow key navigation
-const segmentTabs = Array.from(document.querySelectorAll("[data-segment-tab]"));
-const segmentPanels = Array.from(document.querySelectorAll("[data-segment-panel]"));
-
-function selectSegmentTab(tab) {
-  if (!tab) return;
-  const key = tab.getAttribute("data-segment-tab");
-  segmentTabs.forEach((t) => {
-    const active = t === tab;
-    t.setAttribute("aria-selected", String(active));
-    t.setAttribute("tabindex", active ? "0" : "-1");
-  });
-  segmentPanels.forEach((panel) => {
-    panel.hidden = panel.getAttribute("data-segment-panel") !== key;
-  });
-}
-
-segmentTabs.forEach((tab, idx) => {
-  tab.addEventListener("click", () => selectSegmentTab(tab));
-  tab.addEventListener("keydown", (e) => {
-    let targetIdx = -1;
-    if (e.key === "ArrowRight") targetIdx = (idx + 1) % segmentTabs.length;
-    else if (e.key === "ArrowLeft") targetIdx = (idx - 1 + segmentTabs.length) % segmentTabs.length;
-    else if (e.key === "Home") targetIdx = 0;
-    else if (e.key === "End") targetIdx = segmentTabs.length - 1;
-    if (targetIdx >= 0) {
-      e.preventDefault();
-      selectSegmentTab(segmentTabs[targetIdx]);
-      segmentTabs[targetIdx].focus();
-    }
-  });
-});
-
 // Scroll reveal observer
 const revealNodes = Array.from(document.querySelectorAll("[data-reveal]"));
 if (!reducedMotionQuery.matches && "IntersectionObserver" in window && revealNodes.length) {
@@ -463,10 +278,7 @@ if (!reducedMotionQuery.matches && "IntersectionObserver" in window && revealNod
   revealNodes.forEach((node) => node.classList.add("is-in"));
 }
 
-// Mount WebGL shaders and comet-pulse diagram
-mountVisualEngines();
-
-// Expose helper so automated theme switches in tests also sync Retina screens & WebGL palettes
+// Keep the product screens in step with any theme change, including ones made by tests
 const themeObserver = new MutationObserver(() => {
   refreshVisualThemes(getEffectiveTheme());
 });
@@ -661,4 +473,91 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
       setButtonLabel(trialSubmit, "Request 30-Day Bench Key");
     }
   });
+}
+
+// Transfer orbit: every few seconds one app leaves its ring and docks in the ferry, and the card names what moved.
+const orbitStage = document.getElementById("orbit-stage");
+if (orbitStage) {
+  const apps = Array.from(orbitStage.querySelectorAll(".orbit-app"));
+  const core = orbitStage.querySelector(".orbit-core");
+  const card = {
+    icon: orbitStage.querySelector("[data-transfer-icon]"),
+    name: orbitStage.querySelector("[data-transfer-name]"),
+    size: orbitStage.querySelector("[data-transfer-size]"),
+    fill: orbitStage.querySelector("[data-transfer-fill]"),
+    count: orbitStage.querySelector("[data-transfer-count]")
+  };
+  let step = 0;
+  let timer = 0;
+  let visible = true;
+
+  const showOnCard = (app, moved) => {
+    const img = app.querySelector("img");
+    if (card.icon && img) {
+      card.icon.src = img.getAttribute("src");
+      card.icon.classList.toggle("app-ink", img.classList.contains("app-ink"));
+    }
+    if (card.name) card.name.textContent = app.dataset.name || "";
+    if (card.size) card.size.textContent = app.dataset.size || "";
+    if (card.count) card.count.textContent = String(moved);
+    if (card.fill) card.fill.style.width = `${(moved / apps.length) * 100}%`;
+  };
+
+  const dock = () => {
+    const app = apps[step % apps.length];
+    const tile = app.querySelector(".orbit-tile");
+    const moved = (step % apps.length) + 1;
+    step += 1;
+    if (!tile || !core) return;
+    const stageBox = orbitStage.getBoundingClientRect();
+    const scale = stageBox.width / orbitStage.offsetWidth || 1;
+    const from = tile.getBoundingClientRect();
+    const to = core.getBoundingClientRect();
+    const x0 = (from.left - stageBox.left) / scale;
+    const y0 = (from.top - stageBox.top) / scale;
+    const x1 = (to.left + to.width / 2 - stageBox.left) / scale - from.width / scale / 2;
+    const y1 = (to.top + to.height / 2 - stageBox.top) / scale - from.height / scale / 2;
+    // Bend the path to one side so the app arcs in instead of sliding along a straight line.
+    const mx = (x0 + x1) / 2 + (y1 - y0) * 0.22;
+    const my = (y0 + y1) / 2 - (x1 - x0) * 0.22;
+
+    const flyer = document.createElement("span");
+    flyer.className = "orbit-flyer";
+    flyer.style.width = `${from.width / scale}px`;
+    flyer.style.height = `${from.height / scale}px`;
+    flyer.append(tile.querySelector("img").cloneNode(true));
+    orbitStage.append(flyer);
+    tile.dataset.docking = "true";
+
+    const anim = flyer.animate(
+      [
+        { transform: `translate(${x0}px, ${y0}px) scale(1)`, opacity: 1 },
+        { transform: `translate(${mx}px, ${my}px) scale(0.92)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(${x1}px, ${y1}px) scale(0.45)`, opacity: 0 }
+      ],
+      { duration: 900, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" }
+    );
+    anim.onfinish = () => {
+      flyer.remove();
+      core.dataset.pulse = "true";
+      showOnCard(app, moved);
+      window.setTimeout(() => { core.dataset.pulse = "false"; }, 260);
+      window.setTimeout(() => { delete tile.dataset.docking; }, 1400);
+    };
+  };
+
+  const schedule = () => {
+    window.clearTimeout(timer);
+    if (!visible || document.hidden || reducedMotionQuery.matches) return;
+    timer = window.setTimeout(() => { dock(); schedule(); }, 2600);
+  };
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      visible = Boolean(entries[0]?.isIntersecting);
+      schedule();
+    }, { threshold: 0.2 }).observe(orbitStage);
+  }
+  document.addEventListener("visibilitychange", schedule);
+  schedule();
 }
