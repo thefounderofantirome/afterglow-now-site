@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recover Apps, Profiles &amp; Data from a Dead PC or BitLocker SSD to Windows 11 · KitFerry</title>
+  <meta name="description" content="Pull user profiles, QuickBooks, Classic Outlook, browser workspaces, and app settings from a non-booting PC or BitLocker-encrypted NVMe/SATA SSD over USB onto fresh Windows 11—leaving the source drive untouched.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://afterglow.now/kitferry/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="KitFerry Full Technical &amp; Commercial Specification (llms-full.txt)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="Recover Apps, Profiles &amp; Data from a Dead PC or BitLocker SSD to Windows 11">
+  <meta property="og:description" content="Dock a pulled NVMe or SATA drive over USB, unlock single or dual BitLocker volumes, mount offline NTUSER.DAT &amp; SOFTWARE hives read-only, and restore directly onto clean Windows 11.">
+  <meta property="og:url" content="https://afterglow.now/kitferry/dead-drive-bitlocker-recovery.html">
+  <meta property="og:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Recover Apps, Profiles &amp; Data from a Dead PC or BitLocker SSD to Windows 11">
+  <meta name="twitter:description" content="Read-only USB dead-drive extraction with dual BitLocker unlock bay, offline registry mounting, zero temp archive overhead, and semantic 1:1 matching.">
+  <meta name="twitter:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
+  <link rel="icon" href="./assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/kitferry.svg">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "HowTo",
+          "@id": "https://afterglow.now/kitferry/dead-drive-bitlocker-recovery.html#howto",
+          "name": "How to recover applications, profiles, and files from a dead PC or BitLocker SSD to Windows 11",
+          "description": "Step-by-step bench procedure to extract user profiles, offline registry settings, QuickBooks, Outlook, and browser environments from a pulled NVMe M.2 or SATA SSD onto a clean Windows 11 computer.",
+          "totalTime": "PT25M",
+          "supply": [
+            {
+              "@type": "HowToSupply",
+              "name": "USB-C NVMe M.2 or SATA drive enclosure / bench dock"
+            },
+            {
+              "@type": "HowToSupply",
+              "name": "48-digit BitLocker recovery key or password (if volume is BitLocker-encrypted)"
+            }
+          ],
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Dock the pulled NVMe or SATA drive over USB",
+              "text": "Remove the M.2 NVMe or 2.5-inch SATA SSD from the non-booting or liquid-damaged laptop and connect it via a USB dock to the replacement Windows 11 PC."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Unlock BitLocker volumes and mount offline hives read-only",
+              "text": "Open KitFerry's Receive from Attached Drive mode. Unlock single or dual BitLocker OS/data partitions using the 48-digit recovery key. KitFerry inspects offline NTUSER.DAT and SOFTWARE registry hives without modifying sectors on the source SSD."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Restore directly to Windows 11 with semantic 1:1 matching",
+              "text": "Tick the applications and folders to recover. KitFerry skips 40+ GB-heavy cache directories, installs clean Windows 11 packages via WinGet, streams user state directly without needing a giant intermediate archive, and maps paths to the new OS username via semantic 1:1 matching."
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://afterglow.now/kitferry/dead-drive-bitlocker-recovery.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://afterglow.now/kitferry/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Dead-Drive & BitLocker Recovery",
+              "item": "https://afterglow.now/kitferry/dead-drive-bitlocker-recovery.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://afterglow.now/kitferry/dead-drive-bitlocker-recovery.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does KitFerry write anything to the customer's pulled SSD during recovery?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Source volumes and offline registry hives (NTUSER.DAT and SOFTWARE) are read strictly for extraction so the original SSD remains intact as your untouched fallback backup."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does KitFerry handle Windows 11 Device Encryption and dual BitLocker partitions?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Modern OEM laptops enable BitLocker Device Encryption by default on both C: and secondary D: data volumes. KitFerry's dual BitLocker unlock bay accepts 48-digit numerical recovery keys (from aka.ms/myrecoverykey or Entra ID) or passphrases for both OS and data partitions in a single workflow."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does File Explorer ask for Administrator permission and freeze on D:\\Users\\<Name>?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Clicking into an attached user folder in Windows Explorer permanently rewrites NTFS ACL ownership onto thousands of files on the old drive and still misses registry-stored app settings. KitFerry reads user profiles, AppData, and offline registry keys cleanly without mutating source NTFS ACLs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need double the free disk space for a temporary archive file?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Attached-drive mode streams selected profiles, QuickBooks files, Outlook .pst archives, and user documents directly from the USB-docked drive into their mapped destinations on the new Windows 11 PC with zero intermediate archive overhead."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="KitFerry Home">
+        <img src="./assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22" decoding="async">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#how">How it works</a>
+        <a href="./index.html#adapters">Modules</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>Guides</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; signed PDF reports</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Move .QBW company files, .TLG &amp; locked .pst archives</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Pull profiles &amp; apps from non-booting NVMe/SATA SSDs</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>Why clean Windows 11 beats Macrium &amp; Clonezilla</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs Legacy Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
+          </div>
+        </div>
+        <a href="./index.html#compare">Compare</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">Shop trial</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a href="./index.html#how">How it works</a>
+          <a href="./index.html#adapters">Modules</a>
+          <a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a>
+          <a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html" aria-current="page">Dead-Drive &amp; BitLocker Rescue</a>
+          <a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a>
+          <a href="./vs-pc-transfer-tools.html">vs Legacy Transfer Wizards</a>
+          <a href="./index.html#pricing">Pricing</a>
+          <a href="./index.html#bench-trial">Shop trial</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">KitFerry</a>
+          <span aria-hidden="true">/</span>
+          <span>Dead-Drive &amp; BitLocker Recovery</span>
+        </nav>
+        <p class="eyebrow">Pillar Guide · Non-Booting Laptop &amp; SSD Rescue</p>
+        <h1 class="guide-title">Pull apps, profiles &amp; data from a dead PC's SSD straight onto Windows 11.</h1>
+        <p class="guide-lead">When a laptop suffers liquid damage, a shorted power rail, or an unrecoverable boot loop, traditional LAN transfer tools cannot run because the old OS never starts. Pull the NVMe M.2 or SATA SSD into a USB dock, unlock BitLocker, and reconstruct the user's workstation cleanly on new hardware.</p>
+        <div class="hero-actions" id="download">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
+          <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
+        </div>
+        <aside class="geo-summary" aria-label="Technical summary">
+          <div class="geo-summary-title">At-a-Glance Technical Verdict</div>
+          <p class="geo-summary-verdict">KitFerry recovers applications, multi-profile browsers, QuickBooks, Classic Outlook, and offline registry state directly from a USB-docked NVMe or SATA SSD—including single or dual 48-digit BitLocker volumes—onto fresh Windows 11 with zero source-sector writes, zero intermediate archive overhead, and semantic 1:1 matching across OS accounts.</p>
+          <dl class="geo-spec-grid">
+            <div><dt>Best for</dt><dd>Motherboard-dead laptops, BSOD boot loops &amp; BitLocker SSD rescues</dd></div>
+            <div><dt>Transfer method</dt><dd>Direct USB NVMe/SATA dock read + offline NTUSER.DAT hive mount</dd></div>
+            <div><dt>Cache &amp; bloat</dt><dd>Skips 40+ cache directories &amp; pagefile/hiberfil automatically</dd></div>
+            <div><dt>Safety &amp; rollback</dt><dd>Source SSD untouched + per-app LIFO undo on the target PC</dd></div>
+          </dl>
+        </aside>
+        <div class="guide-screen-frame">
+          <img data-screen-base="app-drive" data-screen-key="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1550" alt="KitFerry attached-drive workflow scanning the ArthurDent profile directly from an external NVMe drive while leaving the source volume untouched." decoding="async" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="forensics-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Non-Destructive Bench Architecture</p>
+          <h2 class="section-title" id="forensics-title">Read-only on the dead drive. Native on the new PC.</h2>
+          <p class="section-lead section-desc">Dragging <code class="mono-inline">D:\Users</code> in File Explorer alters source NTFS ACL ownership, stalls on junction loops, and misses every registry-backed application setting.</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <span class="guide-card-num">01</span>
+            <h3>Dual BitLocker 48-digit unlock bay</h3>
+            <p>Consumer Windows 11 Home and Pro laptops routinely encrypt both OS and secondary data partitions under Microsoft Account Device Encryption. Unlock single or dual BitLocker volumes directly inside KitFerry's intake bay using 48-digit recovery keys or passwords.</p>
+          </article>
+          <article class="guide-card">
+            <span class="guide-card-num">02</span>
+            <h3>Offline NTUSER.DAT &amp; SOFTWARE hive mounting</h3>
+            <p>KitFerry inspects offline <code class="mono-inline">NTUSER.DAT</code> and <code class="mono-inline">Windows\System32\config\SOFTWARE</code> hives without writing to the pulled SSD—discovering installed package lists, HKCU preferences, QuickBooks paths, and custom shell folders.</p>
+          </article>
+          <article class="guide-card">
+            <span class="guide-card-num">03</span>
+            <h3>Zero-archive streaming + semantic 1:1 matching</h3>
+            <p>Stream selected modules straight from the USB dock into fresh WinGet-installed apps on the new PC without needing 500 GB of scratch disk space. Semantic 1:1 matching rewrites embedded user paths onto the target Windows 11 account.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rescue-matrix-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Dead-Drive Recovery Matrix</p>
+          <h2 class="section-title" id="rescue-matrix-title">KitFerry vs Windows Explorer ACL Takeover vs Sector Disk Clone</h2>
+          <p class="section-lead section-desc">What happens on the bench when a customer brings in a dead laptop and buys a brand-new Windows 11 replacement.</p>
+        </header>
+        <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="rescue-matrix-title" data-reveal>
+          <table class="compare compare-table">
+            <caption class="visually-hidden">Comparison of dead-drive SSD migration methods: KitFerry Attached-Drive Mode, Windows File Explorer ACL Takeover, and Sector Disk Clone</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Bench recovery requirement</th>
+                <th scope="col" class="is-us cell-kf">KitFerry</th>
+                <th scope="col">File Explorer Copy</th>
+                <th scope="col">Sector Disk Clone</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Preserves original SSD untouched (zero ACL mutation)</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Strict read-only extraction</span></td>
+                <td class="no">Mutates NTFS ownership across D:\Users</td>
+                <td>Read-only source, overwrites target OS</td>
+              </tr>
+              <tr>
+                <th scope="row">Single &amp; dual BitLocker volume workflow</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Guided dual 48-digit unlock bay</span></td>
+                <td>Manual drive-by-drive prompts</td>
+                <td class="no">BitLocker blocks raw partition resize</td>
+              </tr>
+              <tr>
+                <th scope="row">Offline registry settings (NTUSER.DAT &amp; SOFTWARE)</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Mounted &amp; mapped automatically</span></td>
+                <td class="no">Inaccessible from File Explorer</td>
+                <td>Cloned together with corrupted OS hives</td>
+              </tr>
+              <tr>
+                <th scope="row">Boot-looping or BSOD source Windows partition</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Extracts apps/data onto clean Win11</span></td>
+                <td>Files only, all apps lost</td>
+                <td class="no">Clones the exact BSOD onto the new PC</td>
+              </tr>
+              <tr>
+                <th scope="row">NTFS junction loops (Application Data / My Music)</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Resolved safely without recursion</span></td>
+                <td class="no">Path-too-long errors &amp; stalled copies</td>
+                <td>Cloned verbatim</td>
+              </tr>
+              <tr>
+                <th scope="row">40+ temporary &amp; shader cache directories</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Deflected before read (15–80 GB saved)</span></td>
+                <td>Drags gigabytes of AppData junk</td>
+                <td class="no">Copies pagefile, hiberfil &amp; caches</td>
+              </tr>
+              <tr>
+                <th scope="row">Program reinstallation on new CPU/GPU</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Fresh WinGet packages + profile restore</span></td>
+                <td class="no">Every app reinstalled &amp; configured manually</td>
+                <td>Brings mismatched OEM chipset drivers</td>
+              </tr>
+              <tr>
+                <th scope="row">Per-application undo &amp; signed client receipt</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">LIFO undo + white-label PDF report</span></td>
+                <td class="no">None</td>
+                <td class="no">None</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="bitlocker-split-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <p class="eyebrow">Bench Intake Checklist</p>
+            <h2 class="section-title" id="bitlocker-split-title">From dead motherboard to customer sign-off in one bay.</h2>
+            <p class="section-lead section-desc">Over 70% of modern Windows 11 laptops arriving at repair counters have BitLocker Device Encryption active even when the owner never set a password. Have the customer open <code class="mono-inline">aka.ms/myrecoverykey</code> on their phone at intake, paste the 48-digit key into KitFerry, and preview every recoverable profile in under two minutes.</p>
+            <p class="section-lead section-desc">Recovering accounting or MAPI mail archives from that drive? Read <a class="inline-link" href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook Migration</a>, compare <a class="inline-link" href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a> and <a class="inline-link" href="./vs-pc-transfer-tools.html">vs Legacy Transfer Wizards</a>, or see multi-seat USB licensing on <a class="inline-link" href="./for-repair-shops.html">KitFerry for Repair Shops &amp; MSPs</a>.</p>
+          </div>
+          <article class="guide-card">
+            <span class="guide-card-num">Hardware &amp; Media</span>
+            <h3>Supported drive &amp; partition layouts</h3>
+            <ul class="guide-checklist">
+              <li><strong>NVMe M.2 &amp; 2.5" SATA SSDs/HDDs:</strong> Works with any standard USB 3.2 / USB4 enclosure or dual-bay bench dock.</li>
+              <li><strong>Multi-user &amp; split D: data layouts:</strong> Detects multiple <code class="mono-inline">C:\Users</code> accounts plus external or secondary data partitions holding OBS scenes, Premiere assets, or Steam/Resolve libraries.</li>
+              <li><strong>PUP quarantine shield:</strong> Flags adware and browser hijackers sitting on the dead drive so they never enter the clean Windows 11 machine.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div class="faq-head" data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title" id="faq-title">Dead-drive &amp; BitLocker questions</h2>
+          <p class="section-lead section-desc">Questions about encrypted drives or offline registry recovery? Write to <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>Does KitFerry write anything to the customer's pulled SSD during recovery?</span>
+              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </summary>
+            <p>
+              No. Source volumes and offline registry hives (<code class="mono-inline">NTUSER.DAT</code> and <code class="mono-inline">SOFTWARE</code>) are read strictly for extraction so the original SSD remains intact as your untouched fallback backup.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>How does KitFerry handle Windows 11 Device Encryption and dual BitLocker partitions?</span>
+              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </summary>
+            <p>
+              Modern OEM laptops enable BitLocker Device Encryption by default on both <code class="mono-inline">C:</code> and secondary <code class="mono-inline">D:</code> data volumes. KitFerry's dual BitLocker unlock bay accepts 48-digit numerical recovery keys (from <code class="mono-inline">aka.ms/myrecoverykey</code> or Entra ID) or passphrases for both OS and data partitions in a single workflow.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Why does File Explorer ask for Administrator permission and freeze on D:\Users\&lt;Name&gt;?</span>
+              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </summary>
+            <p>
+              Clicking into an attached user folder in Windows Explorer permanently rewrites NTFS ACL ownership onto thousands of files on the old drive and still misses registry-stored app settings. KitFerry reads user profiles, AppData, and offline registry keys cleanly without mutating source NTFS ACLs.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Do I need double the free disk space for a temporary archive file?</span>
+              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </summary>
+            <p>
+              No. Attached-drive mode streams selected profiles, QuickBooks files, Outlook <code class="mono-inline">.pst</code> archives, and user documents directly from the USB-docked drive into their mapped destinations on the new Windows 11 PC with zero intermediate archive overhead.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 12h.01M10 12h.01M15 12h3"></path></svg>
+                </span>
+                <span class="bridge-label">Pulled SSD</span>
+              </div>
+
+              <span class="bridge-track">
+                <span class="bridge-pulse"></span>
+              </span>
+
+              <div class="bridge-hub bridge-vessel">
+                <img src="./assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+
+              <span class="bridge-track">
+                <span class="bridge-pulse bridge-pulse-delay"></span>
+              </span>
+
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">Fresh Windows 11</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">Plug in the drive and scan what survived—free.</h2>
+            <p class="closing-desc">Inspect every recoverable profile, preview up to 3 apps in isolation, and move 1 complete app live before paying. Repair shops get a 30-day Shop Pro bench key.</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
+      <button class="btn btn-ghost" type="button" data-close-modal aria-label="Close dialog"><span class="btn-label">Close</span></button>
+    </div>
+    <div class="modal-body" id="modal-copy"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">Cancel</span></button>
+      <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">Continue</span></a>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="KitFerry Home">
+            <img src="./assets/icons/kitferry.svg" alt="" width="20" height="20" decoding="async">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">Workstation migration &amp; repair bench software for Windows 10, Windows 11, and macOS.</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Product</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">How it works</a></li>
+            <li><a href="./index.html#adapters">Modules</a></li>
+            <li><a href="./index.html#compare">Compare</a></li>
+            <li><a href="./index.html#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Guides &amp; Comparisons</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a></li>
+            <li><a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html" aria-current="page">Dead-Drive &amp; BitLocker Rescue</a></li>
+            <li><a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Support</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@afterglow.now">support@afterglow.now</a></li>
+            <li><a href="./index.html#bench-trial">Shop trial</a></li>
+            <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
+            <li><a href="./llms-full.txt">Full Spec (llms-full.txt)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">Terms &amp; EULA</a></li>
+            <li><a href="./privacy.html">Privacy</a></li>
+            <li><a href="./refunds.html">Refunds &amp; Cancellation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · D-U-N-S 374225078</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/site-config.js"></script>
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

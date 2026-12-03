@@ -1,6 +1,7 @@
 const cfg = window.KITFERRY_SITE_CONFIG || {};
 const header = document.querySelector(".site-header");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointerQuery = window.matchMedia("(pointer: fine)");
 
 function setButtonLabel(el, text) {
   if (!el) return;
@@ -50,6 +51,89 @@ if (menuToggleBtn && mobileNavPanel) {
     }
   });
 }
+
+// Header Guides Dropdown Popover (works across index.html and all subpages)
+document.querySelectorAll(".nav-dropdown").forEach((dropdown) => {
+  const trigger = dropdown.querySelector(".nav-trigger");
+  const popover = dropdown.querySelector(".nav-popover");
+  if (!trigger || !popover) return;
+  const items = Array.from(popover.querySelectorAll("a"));
+  let closeTimer = 0;
+  let hoverOpenedAt = 0;
+
+  const setOpen = (open) => {
+    window.clearTimeout(closeTimer);
+    popover.hidden = !open;
+    trigger.setAttribute("aria-expanded", String(open));
+    if (!open) hoverOpenedAt = 0;
+  };
+
+  const scheduleClose = () => {
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(() => setOpen(false), 110);
+  };
+
+  trigger.addEventListener("click", () => {
+    const isOpen = trigger.getAttribute("aria-expanded") === "true";
+    if (isOpen && performance.now() - hoverOpenedAt < 500) {
+      hoverOpenedAt = 0;
+      return;
+    }
+    setOpen(!isOpen);
+  });
+
+  trigger.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setOpen(true);
+      items[0]?.focus();
+    } else if (e.key === "Escape" && !popover.hidden) {
+      e.preventDefault();
+      setOpen(false);
+    }
+  });
+
+  popover.addEventListener("keydown", (e) => {
+    const idx = items.indexOf(document.activeElement);
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setOpen(false);
+      trigger.focus();
+    } else if (e.key === "ArrowDown" && items.length) {
+      e.preventDefault();
+      items[(idx + 1) % items.length]?.focus();
+    } else if (e.key === "ArrowUp" && items.length) {
+      e.preventDefault();
+      items[(idx - 1 + items.length) % items.length]?.focus();
+    }
+  });
+
+  dropdown.addEventListener("mouseenter", () => {
+    if (finePointerQuery.matches) {
+      if (popover.hidden) hoverOpenedAt = performance.now();
+      setOpen(true);
+    }
+  });
+  dropdown.addEventListener("mouseleave", () => {
+    if (finePointerQuery.matches) scheduleClose();
+  });
+
+  dropdown.addEventListener("focusout", (e) => {
+    if (!dropdown.contains(e.relatedTarget)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("pointerdown", (e) => {
+    if (!popover.hidden && !dropdown.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+
+  items.forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
+});
 
 // Reusable ARIA tablist keyboard navigation helper
 function bindTablistKeyboard(tabs, onActivate) {
@@ -162,7 +246,6 @@ if (themeBtn) {
   });
 }
 
-// Keep all [data-screen-base] images in sync with programmatic data-theme updates
 const themeObserver = new MutationObserver(() => {
   syncRetinaImagesForTheme(getEffectiveTheme());
 });
@@ -171,7 +254,6 @@ themeObserver.observe(document.documentElement, {
   attributeFilter: ["data-theme"]
 });
 
-// Preload sibling Retina screens on idle so tab switching is instant
 if ("requestIdleCallback" in window) {
   window.requestIdleCallback(() => {
     const theme = getEffectiveTheme();
@@ -311,6 +393,80 @@ if (heroShowcase && screenTabs.length > 1) {
   }
 }
 
+// Section 4: #features Live Interactive Selective Sieve Simulator
+const sieveLedger = document.getElementById("sieve-ledger");
+if (sieveLedger) {
+  const checkboxes = Array.from(sieveLedger.querySelectorAll(".ledger-checkbox"));
+  const movesTotalEl = sieveLedger.querySelector("[data-ledger-moves-total]");
+  const movesPctEl = sieveLedger.querySelector("[data-ledger-moves-pct]");
+  const skipsTotalEl = sieveLedger.querySelector("[data-ledger-skips-total]");
+  const skipsPctEl = sieveLedger.querySelector("[data-ledger-skips-pct]");
+  const colMovesEl = sieveLedger.querySelector("[data-ledger-col-moves]");
+  const colSkipsEl = sieveLedger.querySelector("[data-ledger-col-skips]");
+  const meterMoveEl = sieveLedger.querySelector("[data-ledger-meter-move]");
+  const etaEl = sieveLedger.querySelector("[data-ledger-eta]");
+  const resetBtn = document.getElementById("ledger-reset");
+  const TOTAL_SCANNED_MB = 19700;
+
+  const formatMb = (mb) => {
+    if (mb <= 0) return "0 MB";
+    if (mb >= 1000) return `${(mb / 1000).toFixed(1)} GB`;
+    return `${Math.round(mb)} MB`;
+  };
+
+  const syncLedger = () => {
+    let selectedMoveMb = 0;
+    let uncheckedCount = 0;
+
+    checkboxes.forEach((cb) => {
+      const moveMb = Number(cb.getAttribute("data-move-mb")) || 0;
+      if (cb.checked) {
+        selectedMoveMb += moveMb;
+      } else {
+        uncheckedCount += 1;
+      }
+    });
+
+    const staysBehindMb = Math.max(0, TOTAL_SCANNED_MB - selectedMoveMb);
+    const movePct = Math.round((selectedMoveMb / TOTAL_SCANNED_MB) * 100);
+    const skipPct = 100 - movePct;
+    const moveLabel = formatMb(selectedMoveMb);
+    const skipLabel = formatMb(staysBehindMb);
+
+    if (movesTotalEl) movesTotalEl.textContent = moveLabel;
+    if (colMovesEl) colMovesEl.textContent = moveLabel;
+    if (skipsTotalEl) skipsTotalEl.textContent = skipLabel;
+    if (colSkipsEl) colSkipsEl.textContent = skipLabel;
+    if (movesPctEl) movesPctEl.textContent = `${movePct}%`;
+    if (skipsPctEl) skipsPctEl.textContent = `${skipPct}%`;
+    if (meterMoveEl) meterMoveEl.style.width = `${movePct}%`;
+
+    if (etaEl) {
+      if (selectedMoveMb <= 0) {
+        etaEl.textContent = "0 sec";
+      } else {
+        const secs = Math.max(1, Math.round(selectedMoveMb / 118));
+        etaEl.textContent = `~${secs} sec`;
+      }
+    }
+
+    if (resetBtn) {
+      resetBtn.hidden = uncheckedCount === 0;
+    }
+  };
+
+  checkboxes.forEach((cb) => cb.addEventListener("change", syncLedger));
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      checkboxes.forEach((cb) => {
+        cb.checked = true;
+      });
+      syncLedger();
+    });
+  }
+  syncLedger();
+}
+
 // Section 5: #who 4-Role Workbench Switcher
 const roleTabs = Array.from(document.querySelectorAll("[data-role-tab]"));
 const rolePanels = Array.from(document.querySelectorAll("[data-role-panel]"));
@@ -335,19 +491,75 @@ if (roleTabs.length && rolePanels.length) {
   bindTablistKeyboard(roleTabs, activateRoleTab);
 }
 
-// Section 6: #adapters Instant Module Filter (Highlights matches, softly dims non-matches)
+// Section 6: #adapters Category Pills + Instant Filter + Live 20-Module Manifest Inspector
 const moduleFilterInput = document.getElementById("module-filter");
 const moduleDirectory = document.getElementById("module-directory");
+const categoryPills = Array.from(document.querySelectorAll("[data-module-cat]"));
+const inspectorIcon = document.getElementById("inspector-icon");
+const inspectorName = document.getElementById("inspector-name");
+const inspectorMethod = document.getElementById("inspector-method");
+const inspectorMoves = document.getElementById("inspector-moves");
+const inspectorSkips = document.getElementById("inspector-skips");
 
-if (moduleFilterInput && moduleDirectory) {
+if (moduleDirectory) {
   const moduleGroups = Array.from(moduleDirectory.querySelectorAll(".module-group"));
   const moduleItems = Array.from(moduleDirectory.querySelectorAll(".module-list li"));
+  let activeCategory = "all";
+
+  const selectModuleForInspector = (item) => {
+    if (!item) return;
+    moduleItems.forEach((li) => {
+      if (li === item) {
+        li.dataset.active = "true";
+      } else {
+        delete li.dataset.active;
+      }
+    });
+
+    const img = item.querySelector("img");
+    const nameEl = item.querySelector(".module-name");
+    if (inspectorIcon && img) {
+      inspectorIcon.src = img.getAttribute("src") || "";
+      inspectorIcon.classList.toggle("app-ink", img.classList.contains("app-ink"));
+      inspectorIcon.classList.toggle("app-dark-badge", img.classList.contains("app-dark-badge"));
+    }
+    if (inspectorName && nameEl) {
+      inspectorName.textContent = nameEl.textContent || "";
+    }
+    if (inspectorMethod) {
+      inspectorMethod.textContent = item.getAttribute("data-method") || "WinGet + Semantic 1:1 Map";
+    }
+    if (inspectorMoves) {
+      inspectorMoves.textContent = item.getAttribute("data-moves") || "";
+    }
+    if (inspectorSkips) {
+      inspectorSkips.textContent = item.getAttribute("data-skips") || "";
+    }
+  };
+
+  moduleItems.forEach((item) => {
+    item.addEventListener("click", () => selectModuleForInspector(item));
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        selectModuleForInspector(item);
+      } else if (e.key === " ") {
+        e.preventDefault();
+      }
+    });
+    item.addEventListener("keyup", (e) => {
+      if (e.key === " ") {
+        selectModuleForInspector(item);
+      }
+    });
+  });
 
   const applyModuleFilter = () => {
-    const raw = moduleFilterInput.value.trim().toLowerCase();
+    const raw = moduleFilterInput ? moduleFilterInput.value.trim().toLowerCase() : "";
     const tokens = raw ? raw.split(/\s+/).filter(Boolean) : [];
+    const hasFilter = activeCategory !== "all" || tokens.length > 0;
 
-    if (!tokens.length) {
+    if (!hasFilter) {
       moduleItems.forEach((item) => {
         delete item.dataset.dimmed;
         delete item.dataset.matched;
@@ -358,16 +570,24 @@ if (moduleFilterInput && moduleDirectory) {
       return;
     }
 
+    let firstMatchingItem = null;
     moduleGroups.forEach((group) => {
       const items = Array.from(group.querySelectorAll(".module-list li"));
       let groupHits = 0;
       items.forEach((item) => {
+        const catMatch = activeCategory === "all" || item.getAttribute("data-cat") === activeCategory;
         const hay = `${item.getAttribute("data-search") || ""} ${item.textContent || ""}`.toLowerCase();
-        const hit = tokens.every((tok) => hay.includes(tok));
+        const textMatch = !tokens.length || tokens.every((tok) => hay.includes(tok));
+        const hit = catMatch && textMatch;
         if (hit) {
+          if (!firstMatchingItem) firstMatchingItem = item;
           groupHits += 1;
-          item.dataset.matched = "true";
           delete item.dataset.dimmed;
+          if (tokens.length > 0) {
+            item.dataset.matched = "true";
+          } else {
+            delete item.dataset.matched;
+          }
         } else {
           item.dataset.dimmed = "true";
           delete item.dataset.matched;
@@ -379,29 +599,99 @@ if (moduleFilterInput && moduleDirectory) {
         delete group.dataset.groupDimmed;
       }
     });
+
+    const currentActive = moduleItems.find((li) => li.dataset.active === "true");
+    if (firstMatchingItem && (!currentActive || currentActive.dataset.dimmed === "true")) {
+      selectModuleForInspector(firstMatchingItem);
+    }
   };
 
-  moduleFilterInput.addEventListener("input", applyModuleFilter);
-  moduleFilterInput.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && moduleFilterInput.value) {
-      e.preventDefault();
-      moduleFilterInput.value = "";
+  categoryPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      activeCategory = pill.getAttribute("data-module-cat") || "all";
+      categoryPills.forEach((p) => p.setAttribute("aria-pressed", String(p === pill)));
       applyModuleFilter();
-    }
+    });
   });
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
-    const tag = (e.target && e.target.tagName) || "";
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) {
-      return;
-    }
-    const rect = moduleDirectory.getBoundingClientRect();
-    if (rect.bottom > 0 && rect.top < window.innerHeight * 1.15) {
-      e.preventDefault();
-      moduleFilterInput.focus();
-    }
-  });
+  if (moduleFilterInput) {
+    moduleFilterInput.addEventListener("input", applyModuleFilter);
+    moduleFilterInput.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && moduleFilterInput.value) {
+        e.preventDefault();
+        moduleFilterInput.value = "";
+        applyModuleFilter();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) {
+        return;
+      }
+      const rect = moduleDirectory.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight * 1.15) {
+        e.preventDefault();
+        moduleFilterInput.focus();
+      }
+    });
+  }
+}
+
+// Repair Shop Economics Calculator (.roi-card on for-repair-shops.html)
+const roiJobsInput = document.getElementById("roi-jobs");
+if (roiJobsInput) {
+  const roiRateBtns = Array.from(document.querySelectorAll("[data-roi-rate]"));
+  const roiJobsVal = document.getElementById("roi-jobs-val");
+  const roiRevenue = document.getElementById("roi-revenue");
+  const roiHours = document.getElementById("roi-hours");
+  const roiCostPct = document.getElementById("roi-cost-pct");
+  const roiBreakeven = document.getElementById("roi-breakeven");
+
+  const getActiveRate = () => {
+    const activeBtn = roiRateBtns.find(
+      (b) => b.getAttribute("aria-selected") === "true" || b.getAttribute("aria-pressed") === "true"
+    );
+    return Number(activeBtn?.getAttribute("data-roi-rate")) || 129;
+  };
+
+  const syncRoiCalculator = () => {
+    const jobs = Math.max(1, Number(roiJobsInput.value) || 18);
+    const rate = getActiveRate();
+    const hoursSaved = Math.round(jobs * 1.5);
+    const revenue = jobs * rate;
+    const pct = `${((59 / revenue) * 100).toFixed(1)}%`;
+
+    if (roiJobsVal) roiJobsVal.textContent = `${jobs} PCs / month`;
+    if (roiRevenue) roiRevenue.textContent = `$${revenue.toLocaleString("en-US")} / mo`;
+    if (roiHours) roiHours.textContent = `~${hoursSaved} hrs bench labor saved`;
+    if (roiCostPct) roiCostPct.textContent = `Shop Pro ($59) = ${pct} of billing`;
+    if (roiBreakeven) roiBreakeven.textContent = "Paid off by Ticket #1";
+  };
+
+  roiJobsInput.addEventListener("input", syncRoiCalculator);
+
+  if (roiRateBtns.length) {
+    const activateRateBtn = (btn) => {
+      roiRateBtns.forEach((b) => {
+        const active = b === btn;
+        if (b.hasAttribute("aria-selected") || b.getAttribute("role") === "tab") {
+          b.setAttribute("aria-selected", String(active));
+          b.setAttribute("tabindex", active ? "0" : "-1");
+        } else {
+          b.setAttribute("aria-pressed", String(active));
+        }
+      });
+      syncRoiCalculator();
+    };
+    roiRateBtns.forEach((btn) => {
+      btn.addEventListener("click", () => activateRateBtn(btn));
+    });
+    bindTablistKeyboard(roiRateBtns, activateRateBtn);
+  }
+
+  syncRoiCalculator();
 }
 
 // Section 8: Billing cadence toggle (Monthly vs Annual, 2 months free, 0px layout shift)
@@ -629,11 +919,12 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
   });
 }
 
-// Section 1: Live Transfer Orbit (2.6s docking loop + interactive hover/click docking)
+// Section 1: Non-Overlapping Live Transfer Orbit + Tactile Hover Tooltip Pill
 const orbitStage = document.getElementById("orbit-stage");
 if (orbitStage) {
   const apps = Array.from(orbitStage.querySelectorAll(".orbit-app"));
   const core = orbitStage.querySelector(".orbit-core");
+  const tooltip = orbitStage.querySelector("[data-orbit-tooltip]");
   const card = {
     icon: orbitStage.querySelector("[data-transfer-icon]"),
     name: orbitStage.querySelector("[data-transfer-name]"),
@@ -645,6 +936,39 @@ if (orbitStage) {
   let timer = 0;
   let visible = true;
   let activeFlyer = null;
+  let hoveredTile = null;
+  let tooltipRaf = 0;
+
+  const updateTooltipPosition = () => {
+    if (!tooltip || !hoveredTile || tooltip.hidden) return;
+    const stageBox = orbitStage.getBoundingClientRect();
+    const tileBox = hoveredTile.getBoundingClientRect();
+    const ttWidth = tooltip.offsetWidth || 180;
+    const ttHeight = tooltip.offsetHeight || 28;
+    const rawX = tileBox.left - stageBox.left + tileBox.width / 2 - ttWidth / 2;
+    const clampedX = Math.max(8, Math.min(stageBox.width - ttWidth - 8, rawX));
+    const aboveY = tileBox.top - stageBox.top - ttHeight - 8;
+    const finalY = aboveY >= 6 ? aboveY : tileBox.bottom - stageBox.top + 8;
+    tooltip.style.transform = `translate3d(${Math.round(clampedX)}px, ${Math.round(finalY)}px, 0)`;
+    if (hoveredTile) {
+      tooltipRaf = window.requestAnimationFrame(updateTooltipPosition);
+    }
+  };
+
+  const showTooltip = (app, tile) => {
+    if (!tooltip) return;
+    hoveredTile = tile;
+    tooltip.textContent = `${app.dataset.name || ""} — ${app.dataset.size || ""}`;
+    tooltip.hidden = false;
+    window.cancelAnimationFrame(tooltipRaf);
+    updateTooltipPosition();
+  };
+
+  const hideTooltip = () => {
+    hoveredTile = null;
+    window.cancelAnimationFrame(tooltipRaf);
+    if (tooltip) tooltip.hidden = true;
+  };
 
   const showOnCard = (app, moved) => {
     const img = app.querySelector("img");
@@ -731,7 +1055,10 @@ if (orbitStage) {
     const paused = !visible || document.hidden || reducedMotionQuery.matches;
     orbitStage.dataset.paused = String(paused);
     window.clearTimeout(timer);
-    if (paused) return;
+    if (paused) {
+      hideTooltip();
+      return;
+    }
     timer = window.setTimeout(() => {
       dockIndex(step);
       syncOrbitRunning();
@@ -741,13 +1068,18 @@ if (orbitStage) {
   apps.forEach((app, idx) => {
     const tile = app.querySelector(".orbit-tile");
     if (!tile) return;
-    const handlePointerTrigger = () => {
+    tile.addEventListener("mouseenter", () => {
+      showTooltip(app, tile);
       window.clearTimeout(timer);
       dockIndex(idx);
       syncOrbitRunning();
-    };
-    tile.addEventListener("mouseenter", handlePointerTrigger);
-    tile.addEventListener("click", handlePointerTrigger);
+    });
+    tile.addEventListener("mouseleave", hideTooltip);
+    tile.addEventListener("click", () => {
+      window.clearTimeout(timer);
+      dockIndex(idx);
+      syncOrbitRunning();
+    });
   });
 
   if ("IntersectionObserver" in window) {

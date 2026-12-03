@@ -413,6 +413,12 @@ button:focus-visible {
   margin-top: 6px;
 }
 
+.product-cta {
+  margin: 16px 0 0 !important;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
 .ledger-table {
   background-color: var(--bg-surface);
   border: 1px solid var(--line);

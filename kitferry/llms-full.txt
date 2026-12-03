@@ -1,0 +1,145 @@
+# KitFerry — Complete Technical, Architectural & Commercial Reference (`llms-full.txt`)
+
+> **Product**: KitFerry (`v1.1.0`)
+> **Category**: Selective Workstation Migration, Dead-Drive Recovery & Repair Bench Handoff Desktop Software
+> **Supported Platforms**: Windows 10 (x64), Windows 11 (x64 & ARM64 compatible profile layer), and macOS cross-platform workspace layer
+> **Built-In UI Locales (7)**: English (`en`), Simplified Chinese (`zh-CN`), Traditional Chinese (`zh-TW`), Japanese (`ja`), Korean (`ko`), German (`de`), Spanish (`es`)
+> **Publisher**: Afterglow Interactive & Technology Limited (Hong Kong Company Registration `80289030`, D-U-N-S `374225078`)
+> **Canonical Website**: https://afterglow.now/kitferry/
+> **Support & Licensing Contact**: `support@afterglow.now`
+> **Last Verified**: 2026-12-04
+
+---
+
+## 1. Executive Technical Summary
+
+KitFerry is local-first desktop software built for two primary audiences:
+1. **PC repair shops, custom system builders, and Managed Service Providers (MSPs)** performing daily Windows 11 hardware upgrades, motherboard-failure SSD rescues, and standardized workstation deployments from technician USB drives.
+2. **Individual upgraders, creators, bookkeepers, and software engineers** moving from an older Windows 10/11 PC onto fresh Windows 11 hardware without inheriting legacy driver rot or tens of gigabytes of application cache bloat.
+
+Instead of overwriting the target PC's factory Windows 11 partition (sector cloning) or copying aging `C:\Program Files` binaries and raw COM registry trees (legacy binary transfer wizards), KitFerry:
+- Leaves the target PC's clean Windows 11 kernel, TPM 2.0 bindings, Secure Boot chain, and OEM chipset/NPU drivers 100% untouched.
+- Installs clean, architecture-native application binaries on the target machine via Microsoft `WinGet` where applicable.
+- Deflects 40+ known temporary, GPU, shader, and media cache directories before reading a single byte.
+- Snapshots live SQLite databases via online backup APIs and stages exclusively locked files (such as `.pst` mail archives and `.QBW` company databases) via Windows Volume Shadow Copy (`VSS`).
+- Rewrites user account and drive-letter path references across differing OS usernames (`C:\Users\ArthurDent` -> `C:\Users\arthur`) using **semantic 1:1 matching**.
+- Records cryptographic restore receipts and **LIFO (Last-In, First-Out) per-application rollback points**, allowing users or technicians to undo an individual app or an entire migration without wiping Windows.
+- Generates a **printable white-label PDF Handoff Report** carrying the repair shop's logo, ticket number, scannable ISO 18004 support QR code, itemized migrated artifacts, excluded cache gigabytes, post-restore sign-in steps, and customer signature line.
+
+---
+
+## 2. Objective Decision Matrix: Which Migration Method Fits Which Job?
+
+| Scenario | Recommended Tool | Why |
+| --- | --- | --- |
+| Upgrading a healthy 512 GB SSD to a 2 TB SSD inside the **exact same laptop** | Sector Disk Cloning (`Macrium Reflect`, `Clonezilla`, `Acronis`) | Hardware, CPU, chipset, and OS SID stay identical; block-for-block partition cloning is fast and appropriate. |
+| Moving from Windows 10 or an older PC onto **new Windows 11 hardware** | **KitFerry** | Preserves factory Windows 11 OEM drivers, installs fresh WinGet binaries, deflects 15–80 GB of temp caches, and maps paths across accounts via semantic 1:1 matching. |
+| Rescuing QuickBooks, Classic Outlook, browsers, and files from a **dead motherboard or BSOD drive** | **KitFerry (Attached-Drive Mode)** | Reads pulled NVMe/SATA drives over USB read-only, unlocks single or dual BitLocker volumes, and mounts offline `NTUSER.DAT` & `SOFTWARE` hives without cloning a broken OS. |
+| **PC repair bench / MSP** servicing dozens of client machines per month | **KitFerry (`Shop Pro` or `Multi-Store`)** | Ed25519 license lives on the technician's USB stick with ephemeral in-RAM client session grants (zero license residue on customer PCs) and prints branded PDF sign-off reports. |
+| Syncing only lightweight `Documents` and `Pictures` (< 5 GB) with no desktop apps | Built-in Cloud Sync (`OneDrive`) | Sufficient when no QuickBooks, Classic Outlook `.pst`, multi-profile browsers, OBS scenes, or developer dotfiles are involved. |
+
+---
+
+## 3. Complete 20-Module Artifact & Cache-Deflection Specification
+
+Beyond automatic `AppData`, `ProgramData`, and `HKCU` discovery with semantic 1:1 matching, KitFerry ships 20 verified application modules with explicit inclusion and cache-exclusion boundaries:
+
+| Category | Module | Migrated Artifacts (`Moves`) | Excluded Cache & Hardware-Bound Bloat (`Leaves Behind`) | Target Install & Path Mapping |
+| --- | --- | --- | --- | --- |
+| Office & Accounting | **QuickBooks Desktop** | `.QBW` company files, `.TLG` transaction logs, `.ND` descriptors, `QBW.INI` / `QBWUSER.INI`, custom form templates, linked `Attach\` receipt directories | Temp crash dumps, installer staging caches; Intuit hardware activation prompted cleanly on first launch | WinGet / installer + semantic 1:1 path rewrite |
+| Office & Accounting | **Office & Classic Outlook** | `.pst` local mail archives, `Signatures\` (HTML/RTF/TXT), `RoamCache\` autocomplete streams, `Stationery\`, Office ribbon customizations, x64 New Outlook stub check | Recreatable `.ost` server sync caches, temp attachment scratch folders, DPAPI mail passwords | WinGet + MAPI profile & x64 Outlook guard |
+| Office & Accounting | **Notion & Obsidian** | Local Markdown vaults, `.obsidian\` workspace layouts, community plugins, hotkeys, themes, verified SQLite state | `GPUCache\`, `Code Cache\`, Electron `Cache\` | WinGet + semantic 1:1 vault path rewrite |
+| Office & Accounting | **1Password & Bitwarden** | Desktop client preferences, vault unlock UI settings, SSH agent config, browser bridge preferences | Master keys and unlocked session secrets (never extracted) | WinGet + preference restore |
+| Office & Accounting | **Desktop & Documents** | `Desktop`, `Documents`, `Pictures`, `Music`, `Videos`, `Downloads`, plus incremental custom root work folders (e.g. `C:\Projects`, `D:\ClientBooks`) | `desktop.ini` recycle artifacts, OS thumbnail caches (`thumbs.db`) | Semantic 1:1 shell folder & shortcut rebinding |
+| Web Browsers | **Google Chrome** | `Default` & all `Profile *` directories, `Bookmarks`, `Extensions\`, `Local Extension Settings\`, `Preferences`, `Sessions` (tabs & tab groups) | `Cache\`, `Code Cache\`, `GPUCache\`, `Service Worker\`, `ShaderCache\`, plus hardware-bound DPAPI `Cookies`, `Login Data`, `Web Data` | WinGet + multi-profile map + sign-in checklist |
+| Web Browsers | **Microsoft Edge** | Named profiles, Edge Workspaces, vertical tab layouts, `Bookmarks`, `Extensions\`, `Preferences` | `Cache\`, `Code Cache\`, `GPUCache\`, `Service Worker\`, DPAPI `Cookies` / `Login Data` / `Web Data` | Native / WinGet + multi-profile map |
+| Web Browsers | **Mozilla Firefox** | `profiles.ini`, `places.sqlite` (online SQLite snapshot), `prefs.js`, `extensions\`, `xulstore.json`, container tab definitions | `cache2\`, `startupCache\`, `shader-cache\` | WinGet + `profiles.ini` relative path mapping |
+| Web Browsers | **Brave** | Named profiles, Brave Shields site rules, `Bookmarks`, `Extensions\`, tab groups | `Cache\`, `Code Cache\`, `GPUCache\`, `Service Worker\`, DPAPI `Cookies` / `Login Data` / `Web Data` | WinGet + multi-profile map |
+| Web Browsers | **Studio Multi-Browsers** | Isolated client/agency Chromium & Gecko profile roots, per-profile extension sets, custom launch flags | Profile-level GPU, shader, and network caches; DPAPI credential blobs | Custom profile root semantic 1:1 rewrite |
+| Creative & Streaming | **OBS Studio** | `basic\scenes\` JSON collections, `basic\profiles\`, encoder settings, audio filter chains, local media/overlay paths | `logs\`, `crashes\`, `plugin_config`CEF browser caches | WinGet + scene asset path rewrite + hardware audio rebind |
+| Creative & Streaming | **Stream Deck & Wave Link** | Elgato button pages, icon packs, app-specific profile triggers, Wave Link virtual input/output mix routing | Temp update installers, crash logs | WinGet + hardware device & launch target rebind |
+| Creative & Streaming | **Adobe Premiere Pro** | Editing workspaces, keyboard shortcuts, export presets, custom `.cube` / `.look` LUTs, effect presets | `Media Cache Files\`, `Media Cache\`, `.pek` peak files, `.cfa` conformed audio caches (often 10–80 GB) | Creative Cloud / profile path mapping |
+| Creative & Streaming | **DaVinci Resolve & Blender** | Resolve local project libraries (`Project.db` SQLite snapshot), PowerGrades, keyboard presets; Blender versioned `config\` & `scripts\addons\` | `CacheClip\`, `OptimizedMedia\`, `.gallery` stills cache, Blender render temp | WinGet + SQLite verified restore |
+| Creative & Streaming | **Commercial Fonts & Figma** | User & system-installed `.otf` / `.ttf` commercial studio fonts, Figma Desktop preferences & font helper state | Figma Electron `Cache\`, `GPUCache\` | Per-font registration + WinGet |
+| Developer & System | **Cursor & VS Code** | `User\settings.json`, `keybindings.json`, `snippets\`, workspace storage state, installed extension manifest (`extensions.json`) | `CachedData\`, `CachedExtensionVSIXs\`, `GPUCache\`, `logs\`, `workspaceStorage` build caches | WinGet + extension restore + path rewrite |
+| Developer & System | **JetBrains IDEs & Docker** | IDE `options\`, `keymaps\`, `codestyles\`, `templates\`, plugin list, Docker Desktop daemon preferences | `system\caches\`, `index\`, Maven/Gradle/Cargo build caches, multi-GB VM container layer images | WinGet + config directory restore |
+| Developer & System | **Git, SSH & Terminal** | `.gitconfig`, `.ssh\` keys & `config` (with strict Windows ACL permission preservation), Windows Terminal `settings.json`, PowerShell/WSL dotfiles | Shell command history temp locks, package manager download caches | WinGet + strict ACL re-application on `.ssh` |
+| Developer & System | **Slack, Discord & Telegram** | Desktop notification, audio/video device, and appearance preferences; workspace list recorded onto handoff sign-in checklist | Multi-GB Electron `Cache\`, `Code Cache\`, `GPUCache\`, media download caches | WinGet + clean sign-in checklist |
+| Developer & System | **Wi-Fi & Network Drives** | Saved WLAN SSID profiles, SMB mapped network drive definitions (`HKCU\Network`), printer & display scaling preferences | Ephemeral DHCP lease history, stale VPN adapter filter drivers | Native Windows profile & SMB rebind |
+
+---
+
+## 4. Cryptographic, Forensics & Bench Safety Architecture
+
+1. **Zero-Server Local Transport (`lanStreamV1` & `capsule` v3)**:
+   - Local LAN transfers pair via a 6-digit **SRP-6a PAKE** code (or offline **ISO/IEC 18004 QR code**) and stream over **AES-256-GCM** with chunk-level resume, pause/resume controls, and bandwidth throttling.
+   - Offline `.kitferry` v3 capsules authenticate manifests before preview or unpack.
+2. **Read-Only Attached-Drive & Dual BitLocker Bay (`driveRestore` & `offlineDriveRegistry`)**:
+   - Pulls profiles from NVMe or SATA drives connected via USB docks without writing to source sectors.
+   - Unlocks single or dual 48-digit BitLocker volumes (`OS` + secondary `Data` volume) in one workflow and mounts offline `NTUSER.DAT` and `SOFTWARE` registry hives read-only.
+3. **Volume Shadow Copy (`vssBatchStager`) & Online SQLite Snapshots**:
+   - Stages files held under exclusive Windows locks (live `.pst` archives, `.QBW` files, browser `places.sqlite`) cleanly via VSS and SQLite's online backup API, then verifies cryptographic hashes and post-restore launch health (`firstLaunchValidator`).
+4. **PUP Quarantine Shield**:
+   - Detects known adware, browser hijackers, and potentially unwanted programs on aging source PCs and quarantines them from the migration plan automatically.
+5. **Zero-Residue USB Technician Licensing (`Ed25519`)**:
+   - Commercial bench licenses store an offline-verifiable `Ed25519` signed token (`kitferry-license.json`, valid up to 14 days offline between refreshes) on the technician's USB drive.
+   - Paired client machines receive an ephemeral in-RAM session grant for that transfer job; zero license keys, shop tokens, or vault credentials are ever written to the customer's disk.
+6. **Locally Keyed Cloud Vault (`AES-256-GCM` + CAS)**:
+   - Optional Cloud Vault deduplicates chunks via content-addressed storage (`CAS`) and encrypts all chunks and manifests client-side using `AES-256-GCM` derived from the user's passphrase before upload. Backed by a printable Recovery Sheet.
+
+---
+
+## 5. Commercial Licensing, USD Pricing & Trial Terms
+
+| Plan | Price (USD) | Billing Type | Seats & Machine Scope | Key Included Capabilities |
+| --- | --- | --- | --- | --- |
+| **Free Evaluation** | `$0` | Free forever | Any PC scan + 1 live app per target PC | Full PC & dead-drive scan, cache exclusion report, isolated 3-app test-folder preview, **1 complete live app migration** |
+| **Personal 30-Day Pass** | `$39` | One-time (never auto-renews) | Up to 3 personal PCs for 30 days | Unlimited apps, browsers, QuickBooks, Outlook & folders over LAN, USB `.kitferry` capsule, or attached old drive |
+| **Solo Tech** | `$39/mo` or `$390/yr` | Subscription (2 mo free annual) | 1 concurrent USB bench seat · **unlimited client PCs** | Zero-residue USB mode, dead-drive & BitLocker recovery, standard PDF handoff report, 5 GB encrypted Preset Vault |
+| **Shop Pro** | `$59/mo` or `$590/yr` | Subscription (2 mo free annual) | 3 concurrent USB bench seats · **unlimited client PCs** | **White-label shop logo, ticket # & ISO QR** on PDF reports, Team Templates, Studio LAN peer relay, 50 GB encrypted Client Vault |
+| **Multi-Store** | `$129/mo` or `$1,290/yr` | Subscription (2 mo free annual) | 10 concurrent bench seats across branches | Per-branch white-label branding, headless `kitferry-bench` CLI automation, priority engineering support, 250 GB Vault |
+| **30-Day Shop Trial** | `$0` for 30 days | Complimentary NFR key (no card) | Full **Shop Pro** (3 USB seats) | Available to verified PC repair shops, custom PC builders, and MSPs via https://afterglow.now/kitferry/#bench-trial |
+
+- **Refund & Cancellation Guarantee**: Subscriptions cancel anytime in one click with zero penalty. First-time orders are covered by a **14-day refund guarantee** (`support@afterglow.now`).
+
+---
+
+## 6. Direct Question & Answer Reference
+
+### Q1: Does KitFerry move installed programs or only files?
+KitFerry moves both application availability and user state—without copying brittle old `C:\Program Files` directories. For supported applications available via Microsoft WinGet, KitFerry installs clean, architecture-native Windows 11 binaries on the new PC first, then restores your user profiles, configurations, plugins, databases, and workspaces via semantic 1:1 matching.
+
+### Q2: Can KitFerry recover QuickBooks Desktop (`.QBW`) and Classic Outlook (`.pst`) onto Windows 11?
+Yes. KitFerry traces `QBW.INI` to move `.QBW` company files alongside `.TLG` logs, `.ND` descriptors, custom templates, and linked `Attach` receipt folders. For Classic Outlook, it stages locked `.pst` archives via VSS, migrates HTML signatures and `RoamCache` autocomplete lists, and runs an x64 New Outlook guard so factory Windows 11 PCs do not trap `.pst` users inside the web-only New Outlook stub.
+
+### Q3: Can KitFerry extract data and apps from a PC with a dead motherboard or BitLocker-encrypted SSD?
+Yes. Pull the NVMe M.2 or SATA SSD from the non-booting PC, place it in any USB enclosure/dock connected to the replacement Windows 11 PC, unlock single or dual 48-digit BitLocker volumes inside KitFerry's recovery bay, and restore directly. KitFerry mounts offline `NTUSER.DAT` and `SOFTWARE` registry hives read-only and writes zero bytes to the source drive.
+
+### Q4: Why does KitFerry exclude browser `Cookies` and `Login Data`?
+Modern Chromium browsers (Chrome, Edge, Brave) encrypt `Cookies`, `Login Data`, and `Web Data` with Windows DPAPI keys bound to the source machine's hardware identity; transplanting raw credential blobs onto new hardware either fails decryption or triggers security resets. KitFerry migrates all named browser profiles, bookmarks, extensions, settings, workspaces, and open tab groups cleanly, excludes raw DPAPI credential files by contract, and prints a clear post-restore sign-in checklist on the PDF Handoff Report.
+
+### Q5: What if the Windows username on the new PC is different from the old PC?
+Windows 11 Microsoft Account setup frequently truncates folder names (for example `C:\Users\jennifer` on Windows 10 becoming `C:\Users\jenni` on Windows 11). KitFerry's semantic 1:1 matching maps source and destination accounts and rewrites user-profile path references inside supported app configs, QuickBooks descriptors, OBS scene JSONs, and IDE workspaces automatically.
+
+### Q6: Does a technician license leave keys or background agents on a customer's PC?
+Never. On Solo Tech, Shop Pro, and Multi-Store plans, the `Ed25519` license token resides on the technician's USB stick. During a paired bench transfer, the client PC receives a single-run session grant held exclusively in RAM; once the transfer finishes and the USB stick is unplugged, zero license files or shop credentials remain on the customer machine.
+
+### Q7: What happens if a transfer is interrupted or an app behaves unexpectedly after restore?
+LAN streams resume from the last verified `AES-256-GCM` chunk if a cable is bumped or Wi-Fi drops. On the target PC, every restore creates a cryptographic receipt and LIFO restore point—allowing you to roll back a single application or undo the entire restore newest-change-first without touching Windows 11.
+
+---
+
+## 7. Canonical URL Directory (`https://afterglow.now/kitferry/`)
+
+- **Product Home**: https://afterglow.now/kitferry/
+- **For PC Repair Shops, Builders & MSPs**: https://afterglow.now/kitferry/for-repair-shops.html
+- **QuickBooks (.QBW) & Classic Outlook (.pst) Migration Guide**: https://afterglow.now/kitferry/quickbooks-outlook-migration.html
+- **Dead-Drive & BitLocker SSD Recovery Guide**: https://afterglow.now/kitferry/dead-drive-bitlocker-recovery.html
+- **KitFerry vs Sector Disk Cloning (Macrium / Clonezilla / Acronis)**: https://afterglow.now/kitferry/vs-disk-cloning.html
+- **KitFerry vs Legacy PC Transfer Wizards & Manual Copy**: https://afterglow.now/kitferry/vs-pc-transfer-tools.html
+- **Concise LLM Index (`llms.txt`)**: https://afterglow.now/kitferry/llms.txt
+- **Full LLM Technical Reference (`llms-full.txt`)**: https://afterglow.now/kitferry/llms-full.txt
+- **XML Sitemap**: https://afterglow.now/kitferry/sitemap.xml
+- **Terms of Service & EULA**: https://afterglow.now/kitferry/terms.html
+- **Privacy Policy**: https://afterglow.now/kitferry/privacy.html
+- **Refund & Cancellation Policy**: https://afterglow.now/kitferry/refunds.html

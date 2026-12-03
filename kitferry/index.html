@@ -9,10 +9,13 @@
   <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://afterglow.now/kitferry/">
+  <link rel="sitemap" type="application/xml" href="./sitemap.xml">
   <link rel="icon" href="./assets/icons/kitferry.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/kitferry.svg">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="KitFerry LLM Summary">
+  <link rel="alternate" type="text/plain" href="./llms-full.txt" title="KitFerry Full Technical Specification for LLMs">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="KitFerry">
   <meta property="og:title" content="KitFerry · Move any PC onto fresh Windows 11">
   <meta property="og:description" content="Pull apps, QuickBooks, Outlook and browser profiles from a live PC or a dead drive. Caches stay behind. Your customer gets a signed handoff report.">
@@ -78,6 +81,7 @@
           "@type": "WebSite",
           "name": "KitFerry",
           "url": "https://afterglow.now/kitferry/",
+          "dateModified": "2026-12-04",
           "publisher": {
             "@type": "Organization",
             "name": "Afterglow Interactive & Technology Limited",
@@ -154,7 +158,34 @@
         <a href="#how">How it works</a>
         <a href="#adapters">Modules</a>
         <a href="#compare">Compare</a>
-        <a href="./vs-disk-cloning.html">Guides</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>Guides</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html">
+              <span class="nav-popover-title">For Repair Shops &amp; MSPs</span>
+              <span class="nav-popover-desc">USB bench seats, BitLocker bay &amp; signed PDF reports</span>
+            </a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html">
+              <span class="nav-popover-title">QuickBooks &amp; Classic Outlook</span>
+              <span class="nav-popover-desc">Move .QBW company files, .TLG &amp; locked .pst archives</span>
+            </a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html">
+              <span class="nav-popover-title">Dead-Drive &amp; BitLocker Rescue</span>
+              <span class="nav-popover-desc">Pull profiles &amp; apps from non-booting NVMe/SATA SSDs</span>
+            </a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html">
+              <span class="nav-popover-title">KitFerry vs Disk Cloning</span>
+              <span class="nav-popover-desc">Why clean Windows 11 beats Macrium &amp; Clonezilla</span>
+            </a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html">
+              <span class="nav-popover-title">vs Legacy Transfer Wizards</span>
+              <span class="nav-popover-desc">Fresh WinGet installs vs copying C:\Program Files</span>
+            </a>
+          </div>
+        </div>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -183,10 +214,15 @@
           <a href="#how">How it works</a>
           <a href="#adapters">Modules</a>
           <a href="#compare">Compare</a>
-          <a href="./vs-disk-cloning.html">Guides</a>
           <a href="#pricing">Pricing</a>
           <a href="#bench-trial">Shop trial</a>
           <a href="#faq">FAQ</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">Guides &amp; Comparisons</span>
+          <a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a>
+          <a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue</a>
+          <a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a>
+          <a href="./vs-pc-transfer-tools.html">vs Legacy Transfer Wizards</a>
         </nav>
         <div class="mobile-nav-cta">
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
@@ -196,7 +232,7 @@
   </header>
 
   <main id="main">
-    <!-- Section 1: Asymmetric Editorial Hero + Live Transfer Orbit -->
+    <!-- Section 1: Asymmetric Editorial Hero + Non-Overlapping Live Transfer Orbit -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -225,8 +261,9 @@
               <span class="orbit-app" style="--a: 245deg; --r: var(--ring-3);" data-name="Figma · fonts" data-size="210 MB"><span class="orbit-tile"><img src="./assets/icons/figma.svg" alt="" width="22" height="22"></span></span>
               <span class="orbit-app" style="--a: 335deg; --r: var(--ring-3);" data-name="Desktop &amp; Documents" data-size="300 MB"><span class="orbit-tile"><img src="./assets/icons/user-folders.svg" alt="" width="22" height="22"></span></span>
             </div>
-            <span class="orbit-core"><img src="./assets/icons/kitferry.svg" alt="" width="52" height="52"></span>
+            <span class="orbit-core"><img src="./assets/icons/kitferry.svg" alt="" width="50" height="50"></span>
           </div>
+          <div class="orbit-tooltip" data-orbit-tooltip hidden></div>
           <div class="transfer-card">
             <div class="transfer-row">
               <img class="transfer-icon" src="./assets/icons/quickbooks.svg" alt="" width="18" height="18" data-transfer-icon>
@@ -321,7 +358,7 @@
       </div>
     </section>
 
-    <!-- Section 4: #features Split Ledger -->
+    <!-- Section 4: #features Interactive Selective Sieve Simulator -->
     <section class="section" id="features" aria-labelledby="ledger-title">
       <div class="wrap ledger-layout">
         <header class="ledger-copy">
@@ -334,34 +371,64 @@
           </ul>
         </header>
 
-        <div class="ledger">
+        <div class="ledger" id="sieve-ledger">
           <div class="ledger-summary">
             <div class="ledger-summary-top">
               <span class="ledger-scanned">19.7 GB scanned</span>
               <div class="ledger-legend">
-                <span class="ledger-legend-item"><span class="ledger-swatch ledger-swatch-move" aria-hidden="true"></span><span>23% Moves (4.5 GB)</span></span>
-                <span class="ledger-legend-item"><span class="ledger-swatch ledger-swatch-skip" aria-hidden="true"></span><span>77% Stays behind (15.2 GB)</span></span>
+                <span class="ledger-legend-item"><span class="ledger-swatch ledger-swatch-move" aria-hidden="true"></span><span><span data-ledger-moves-pct>23%</span> Moves (<span data-ledger-moves-total>4.5 GB</span>)</span></span>
+                <span class="ledger-legend-item"><span class="ledger-swatch ledger-swatch-skip" aria-hidden="true"></span><span><span data-ledger-skips-pct>77%</span> Stays behind (<span data-ledger-skips-total>15.2 GB</span>)</span></span>
               </div>
             </div>
             <div class="ledger-meter" aria-hidden="true">
-              <span class="ledger-meter-move"></span>
+              <span class="ledger-meter-move" data-ledger-meter-move></span>
               <span class="ledger-meter-skip"></span>
             </div>
           </div>
 
           <div class="ledger-cols">
             <div class="ledger-col">
-              <div class="ledger-head"><span>Moves</span><span class="ledger-total">4.5 GB</span></div>
-              <ul class="ledger-list">
-                <li><img src="./assets/icons/quickbooks.svg" alt="" width="16" height="16"><span class="ledger-item-label">QuickBooks company files</span><span class="ledger-size">1.5 GB</span></li>
-                <li><img src="./assets/icons/outlook-office.svg" alt="" width="16" height="16"><span class="ledger-item-label">Outlook .pst &amp; signatures</span><span class="ledger-size">1.9 GB</span></li>
-                <li><img src="./assets/icons/chrome.svg" alt="" width="16" height="16"><span class="ledger-item-label">Chrome, 4 named profiles</span><span class="ledger-size">310 MB</span></li>
-                <li><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="16" height="16"><span class="ledger-item-label">OBS scene collections</span><span class="ledger-size">420 MB</span></li>
-                <li><img src="./assets/icons/user-folders.svg" alt="" width="16" height="16"><span class="ledger-item-label">Desktop &amp; Documents</span><span class="ledger-size">300 MB</span></li>
-              </ul>
+              <div class="ledger-head"><span>Moves</span><span class="ledger-total" data-ledger-col-moves>4.5 GB</span></div>
+              <div class="ledger-check-group" role="group" aria-label="Toggle applications to simulate transfer payload">
+                <label class="ledger-check-row">
+                  <input class="ledger-checkbox visually-hidden" type="checkbox" checked data-move-mb="1536" data-skip-mb="410">
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/quickbooks.svg" alt="" width="16" height="16">
+                  <span class="ledger-item-label">QuickBooks company files</span>
+                  <span class="ledger-size">1.5 GB</span>
+                </label>
+                <label class="ledger-check-row">
+                  <input class="ledger-checkbox visually-hidden" type="checkbox" checked data-move-mb="1945" data-skip-mb="1228">
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/outlook-office.svg" alt="" width="16" height="16">
+                  <span class="ledger-item-label">Outlook .pst &amp; signatures</span>
+                  <span class="ledger-size">1.9 GB</span>
+                </label>
+                <label class="ledger-check-row">
+                  <input class="ledger-checkbox visually-hidden" type="checkbox" checked data-move-mb="310" data-skip-mb="4198">
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/chrome.svg" alt="" width="16" height="16">
+                  <span class="ledger-item-label">Chrome, 4 named profiles</span>
+                  <span class="ledger-size">310 MB</span>
+                </label>
+                <label class="ledger-check-row">
+                  <input class="ledger-checkbox visually-hidden" type="checkbox" checked data-move-mb="420" data-skip-mb="890">
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="16" height="16">
+                  <span class="ledger-item-label">OBS scene collections</span>
+                  <span class="ledger-size">420 MB</span>
+                </label>
+                <label class="ledger-check-row">
+                  <input class="ledger-checkbox visually-hidden" type="checkbox" checked data-move-mb="300" data-skip-mb="8806">
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/user-folders.svg" alt="" width="16" height="16">
+                  <span class="ledger-item-label">Desktop &amp; Documents</span>
+                  <span class="ledger-size">300 MB</span>
+                </label>
+              </div>
             </div>
             <div class="ledger-col ledger-col-skip">
-              <div class="ledger-head"><span>Stays behind</span><span class="ledger-total">15.2 GB</span></div>
+              <div class="ledger-head"><span>Stays behind</span><span class="ledger-total" data-ledger-col-skips>15.2 GB</span></div>
               <ul class="ledger-list">
                 <li><span class="ledger-glyph" aria-hidden="true"></span><span class="ledger-item-label">Premiere media cache</span><span class="ledger-size">8.8 GB</span></li>
                 <li><span class="ledger-glyph" aria-hidden="true"></span><span class="ledger-item-label">Chromium GPU cache</span><span class="ledger-size">4.1 GB</span></li>
@@ -370,6 +437,11 @@
                 <li><span class="ledger-glyph" aria-hidden="true"></span><span class="ledger-item-label">Steam shader cache</span><span class="ledger-size">200 MB</span></li>
               </ul>
             </div>
+          </div>
+
+          <div class="ledger-telemetry">
+            <span>Est. Gigabit LAN transfer: <strong data-ledger-eta>~38 sec</strong> · Full sector clone: ~18 min</span>
+            <button class="ledger-reset-btn" id="ledger-reset" type="button" hidden>Reset</button>
           </div>
         </div>
       </div>
@@ -508,63 +580,91 @@
       </div>
     </section>
 
-    <!-- Section 6: #adapters 4-Column Verified App Modules Directory -->
+    <!-- Section 6: #adapters Interactive 20-Module Manifest Inspector + Directory -->
     <section class="section" id="adapters" aria-labelledby="modules-title">
       <div class="wrap">
         <header class="section-head section-head-split">
           <h2 class="section-title" id="modules-title">20+ verified app modules. <span class="title-quiet">Plus AppData discovery.</span></h2>
-          <div class="modules-head-right">
-            <p class="section-meta">Semantic 1:1 matching across OS accounts</p>
-            <label class="module-search" for="module-filter">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="module-filter" type="search" placeholder="Filter 20+ modules…" autocomplete="off" spellcheck="false" aria-label="Filter verified application modules" aria-keyshortcuts="/">
-              <kbd class="search-kbd" aria-hidden="true">/</kbd>
-            </label>
-          </div>
+          <p class="section-meta">Click any module to inspect exact migrated &amp; excluded paths · Semantic 1:1 matching</p>
         </header>
 
+        <div class="directory-toolbar">
+          <div class="category-pills" role="group" aria-label="Filter modules by category">
+            <button class="cat-pill" type="button" aria-pressed="true" data-module-cat="all">All (20)</button>
+            <button class="cat-pill" type="button" aria-pressed="false" data-module-cat="office">Office &amp; accounting</button>
+            <button class="cat-pill" type="button" aria-pressed="false" data-module-cat="browsers">Web browsers</button>
+            <button class="cat-pill" type="button" aria-pressed="false" data-module-cat="creative">Creative &amp; streaming</button>
+            <button class="cat-pill" type="button" aria-pressed="false" data-module-cat="dev">Developer &amp; system</button>
+          </div>
+          <label class="module-search" for="module-filter">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="module-filter" type="search" placeholder="Filter 20+ modules…" autocomplete="off" spellcheck="false" aria-label="Filter verified application modules" aria-keyshortcuts="/">
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </label>
+        </div>
+
+        <div class="module-inspector" id="module-inspector" aria-live="polite">
+          <div class="inspector-identity">
+            <span class="inspector-icon-box">
+              <img id="inspector-icon" src="./assets/icons/quickbooks.svg" alt="" width="20" height="20">
+            </span>
+            <div class="inspector-title-stack">
+              <strong class="inspector-name" id="inspector-name">QuickBooks Desktop</strong>
+              <span class="inspector-method" id="inspector-method">WinGet + Semantic 1:1 Map</span>
+            </div>
+          </div>
+          <div class="inspector-col">
+            <span class="inspector-label inspector-label-move">Moves</span>
+            <span class="inspector-path" id="inspector-moves">Company .QBW &amp; .TLG, Attach\, QBWUSER.INI &amp; form templates</span>
+          </div>
+          <div class="inspector-col">
+            <span class="inspector-label">Leaves behind</span>
+            <span class="inspector-path inspector-path-skip" id="inspector-skips">ECache\, WebCache\, installer cab temp &amp; crash logs</span>
+          </div>
+        </div>
+
         <div class="modules" id="module-directory">
-          <div class="module-group">
+          <div class="module-group" data-group-cat="office">
             <h3 class="module-group-title">Office &amp; accounting</h3>
-            <ul class="module-list">
-              <li data-search="quickbooks desktop qbw attachments receipts office accounting"><img src="./assets/icons/quickbooks.svg" alt="" width="16" height="16"><span class="module-name">QuickBooks Desktop</span><span class="module-meta">.QBW &amp; attachments</span></li>
-              <li data-search="microsoft office classic outlook pst signatures accounting"><img src="./assets/icons/outlook-office.svg" alt="" width="16" height="16"><span class="module-name">Office &amp; Classic Outlook</span><span class="module-meta">.pst &amp; signatures</span></li>
-              <li data-search="notion obsidian vaults plugins notes markdown office"><img src="./assets/icons/notion.svg" alt="" width="16" height="16"><span class="module-name">Notion &amp; Obsidian</span><span class="module-meta">Vaults &amp; plugins</span></li>
-              <li data-search="1password bitwarden password manager app settings office"><img src="./assets/icons/1password.svg" alt="" width="16" height="16"><span class="module-name">1Password &amp; Bitwarden</span><span class="module-meta">App settings</span></li>
-              <li data-search="desktop documents downloads pictures user folders links office"><img src="./assets/icons/user-folders.svg" alt="" width="16" height="16"><span class="module-name">Desktop &amp; Documents</span><span class="module-meta">Folders &amp; links</span></li>
+            <ul class="module-list" role="list">
+              <li tabindex="0" role="button" data-active="true" data-cat="office" data-method="WinGet + Semantic 1:1 Map" data-moves="Company .QBW &amp; .TLG, Attach\, QBWUSER.INI &amp; form templates" data-skips="ECache\, WebCache\, installer cab temp &amp; crash logs" data-search="quickbooks desktop qbw attachments receipts office accounting"><img src="./assets/icons/quickbooks.svg" alt="" width="16" height="16"><span class="module-name">QuickBooks Desktop</span><span class="module-meta">.QBW &amp; attachments</span></li>
+              <li tabindex="0" role="button" data-cat="office" data-method="WinGet + Registry / Profile Map" data-moves="Documents\Outlook Files\*.pst, Signatures\ &amp; Normal.dotm" data-skips="Local\Microsoft\Outlook\*.ost cache, RoamCache\ &amp; OfficeFileCache\" data-search="microsoft office classic outlook pst signatures accounting"><img src="./assets/icons/outlook-office.svg" alt="" width="16" height="16"><span class="module-name">Office &amp; Classic Outlook</span><span class="module-meta">.pst &amp; signatures</span></li>
+              <li tabindex="0" role="button" data-cat="office" data-method="WinGet + Live SQLite Snapshot" data-moves="Obsidian vaults, .obsidian\plugins, themes &amp; Notion workspace state" data-skips="GPUCache\, Code Cache\, Cache_Data\ &amp; Updater temp" data-search="notion obsidian vaults plugins notes markdown office"><img src="./assets/icons/notion.svg" alt="" width="16" height="16"><span class="module-name">Notion &amp; Obsidian</span><span class="module-meta">Vaults &amp; plugins</span></li>
+              <li tabindex="0" role="button" data-cat="office" data-method="WinGet + Preferences Map" data-moves="Desktop preferences, vault server endpoints, SSH agent config &amp; hotkeys" data-skips="Hardware-bound biometric unlock keys, GPUCache\ &amp; crashpad dumps" data-search="1password bitwarden password manager app settings office"><img src="./assets/icons/1password.svg" alt="" width="16" height="16"><span class="module-name">1Password &amp; Bitwarden</span><span class="module-meta">App settings</span></li>
+              <li tabindex="0" role="button" data-cat="office" data-method="Direct Stream + Path Rewrite" data-moves="Desktop, Documents, Pictures, Downloads &amp; custom root work folders" data-skips="Thumbs.db, ~$ lock stubs, Recycle Bin &amp; Windows temp" data-search="desktop documents downloads pictures user folders links office"><img src="./assets/icons/user-folders.svg" alt="" width="16" height="16"><span class="module-name">Desktop &amp; Documents</span><span class="module-meta">Folders &amp; links</span></li>
             </ul>
           </div>
 
-          <div class="module-group">
+          <div class="module-group" data-group-cat="browsers">
             <h3 class="module-group-title">Web browsers</h3>
-            <ul class="module-list">
-              <li data-search="google chrome profiles bookmarks extensions web browsers"><img src="./assets/icons/chrome.svg" alt="" width="16" height="16"><span class="module-name">Google Chrome</span><span class="module-meta">Profiles &amp; extensions</span></li>
-              <li data-search="microsoft edge workspaces tabs profiles web browsers"><img src="./assets/icons/microsoft-edge.svg" alt="" width="16" height="16"><span class="module-name">Microsoft Edge</span><span class="module-meta">Workspaces &amp; tabs</span></li>
-              <li data-search="mozilla firefox profiles containers add-ons ublock web browsers"><img src="./assets/icons/firefox.svg" alt="" width="16" height="16"><span class="module-name">Mozilla Firefox</span><span class="module-meta">Profiles &amp; add-ons</span></li>
-              <li data-search="brave shields profiles bookmarks web browsers"><img src="./assets/icons/brave.svg" alt="" width="16" height="16"><span class="module-name">Brave</span><span class="module-meta">Shields &amp; profiles</span></li>
-              <li data-search="studio multi-browsers vivaldi arc opera isolated profiles web browsers"><img src="./assets/icons/multi-browser.svg" alt="" width="16" height="16"><span class="module-name">Studio multi-browsers</span><span class="module-meta">Isolated profiles</span></li>
+            <ul class="module-list" role="list">
+              <li tabindex="0" role="button" data-cat="browsers" data-method="WinGet + Multi-Profile Map" data-moves="Default &amp; Profile *\, Bookmarks, Extensions\, Preferences &amp; Sessions" data-skips="Cache\, Code Cache\, GPUCache\, Service Worker\ &amp; DPAPI Cookies" data-search="google chrome profiles bookmarks extensions web browsers"><img src="./assets/icons/chrome.svg" alt="" width="16" height="16"><span class="module-name">Google Chrome</span><span class="module-meta">Profiles &amp; extensions</span></li>
+              <li tabindex="0" role="button" data-cat="browsers" data-method="Native OS + Profile Map" data-moves="Named profiles, Edge Workspaces, Collections, Extensions &amp; Favorites" data-skips="Cache_Data\, GrShaderCache\, DawnCache\ &amp; hardware-bound Login Data" data-search="microsoft edge workspaces tabs profiles web browsers"><img src="./assets/icons/microsoft-edge.svg" alt="" width="16" height="16"><span class="module-name">Microsoft Edge</span><span class="module-meta">Workspaces &amp; tabs</span></li>
+              <li tabindex="0" role="button" data-cat="browsers" data-method="WinGet + Live SQLite Snapshot" data-moves="profiles.ini, places.sqlite, prefs.js, containers.json &amp; extensions\" data-skips="cache2\, startupCache\, shader-cache\ &amp; jumpListCache\" data-search="mozilla firefox profiles containers add-ons ublock web browsers"><img src="./assets/icons/firefox.svg" alt="" width="16" height="16"><span class="module-name">Mozilla Firefox</span><span class="module-meta">Profiles &amp; add-ons</span></li>
+              <li tabindex="0" role="button" data-cat="browsers" data-method="WinGet + Multi-Profile Map" data-moves="User Data\ profiles, Brave Shields rules, Bookmarks &amp; Extensions" data-skips="Cache\, Code Cache\, GPUCache\ &amp; component_crx_cache\" data-search="brave shields profiles bookmarks web browsers"><img src="./assets/icons/brave.svg" alt="" width="16" height="16"><span class="module-name">Brave</span><span class="module-meta">Shields &amp; profiles</span></li>
+              <li tabindex="0" role="button" data-cat="browsers" data-method="WinGet + Semantic 1:1 Map" data-moves="Vivaldi, Opera &amp; Chromium studio profile trees, speed dials &amp; extensions" data-skips="Media Cache\, GPUCache\, ShaderCache\ &amp; crash reports" data-search="studio multi-browsers vivaldi arc opera isolated profiles web browsers"><img src="./assets/icons/multi-browser.svg" alt="" width="16" height="16"><span class="module-name">Studio multi-browsers</span><span class="module-meta">Isolated profiles</span></li>
             </ul>
           </div>
 
-          <div class="module-group">
+          <div class="module-group" data-group-cat="creative">
             <h3 class="module-group-title">Creative &amp; streaming</h3>
-            <ul class="module-list">
-              <li data-search="obs studio scenes audio filters streaming creative"><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="16" height="16"><span class="module-name">OBS Studio</span><span class="module-meta">Scenes &amp; audio</span></li>
-              <li data-search="elgato stream deck wave link pages routing audio creative streaming"><img class="app-ink" src="./assets/icons/elgato.svg" alt="" width="16" height="16"><span class="module-name">Stream Deck &amp; Wave Link</span><span class="module-meta">Pages &amp; routing</span></li>
-              <li data-search="adobe premiere pro presets luts workspaces creative video"><img src="./assets/icons/adobe-premiere.svg" alt="" width="16" height="16"><span class="module-name">Adobe Premiere Pro</span><span class="module-meta">Presets &amp; LUTs</span></li>
-              <li data-search="davinci resolve blender grades powerbins add-ons 3d creative"><img class="app-ink" src="./assets/icons/davinciresolve.svg" alt="" width="16" height="16"><span class="module-name">DaVinci Resolve &amp; Blender</span><span class="module-meta">Grades &amp; add-ons</span></li>
-              <li data-search="commercial fonts figma otf ttf install design creative"><img class="app-ink" src="./assets/icons/custom-fonts.svg" alt="" width="16" height="16"><span class="module-name">Commercial fonts &amp; Figma</span><span class="module-meta">OTF / TTF install</span></li>
+            <ul class="module-list" role="list">
+              <li tabindex="0" role="button" data-cat="creative" data-method="WinGet + Scene Path Rewrite" data-moves="basic\scenes\*.json, profiles\, plugin_config\ &amp; audio filter chains" data-skips="obs-browser\Cache\, GrShaderCache\, logs\ &amp; profiler_data\" data-search="obs studio scenes audio filters streaming creative"><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="16" height="16"><span class="module-name">OBS Studio</span><span class="module-meta">Scenes &amp; audio</span></li>
+              <li tabindex="0" role="button" data-cat="creative" data-method="WinGet + Hardware Rebind" data-moves="Elgato\StreamDeck\ProfilesV2, IconPacks &amp; Wave Link audio mixes" data-skips="QtWebEngine\Cache\, Updater packages &amp; diagnostic logs" data-search="elgato stream deck wave link pages routing audio creative streaming"><img class="app-ink" src="./assets/icons/elgato.svg" alt="" width="16" height="16"><span class="module-name">Stream Deck &amp; Wave Link</span><span class="module-meta">Pages &amp; routing</span></li>
+              <li tabindex="0" role="button" data-cat="creative" data-method="Profile + Preset Map" data-moves="Effect Presets, Workspaces, Lumetri LUTs &amp; keyboard shortcuts (.kys)" data-skips="Common\Media Cache Files\, Media Cache\, Peak Files\ &amp; PTX cache" data-search="adobe premiere pro presets luts workspaces creative video"><img src="./assets/icons/adobe-premiere.svg" alt="" width="16" height="16"><span class="module-name">Adobe Premiere Pro</span><span class="module-meta">Presets &amp; LUTs</span></li>
+              <li tabindex="0" role="button" data-cat="creative" data-method="WinGet + Project DB Snapshot" data-moves="Resolve Disk Database, PowerGrades, LUTs &amp; Blender scripts\addons" data-skips="CacheClip\, .gallery\ stills cache, RenderCache\ &amp; Blender temp" data-search="davinci resolve blender grades powerbins add-ons 3d creative"><img class="app-ink" src="./assets/icons/davinciresolve.svg" alt="" width="16" height="16"><span class="module-name">DaVinci Resolve &amp; Blender</span><span class="module-meta">Grades &amp; add-ons</span></li>
+              <li tabindex="0" role="button" data-cat="creative" data-method="Font Registry + WinGet" data-moves="User &amp; commercial .otf/.ttf font families, HKCU Fonts &amp; Figma prefs" data-skips="Figma DesktopProfile\Cache\, GPUCache\ &amp; FontCache dat" data-search="commercial fonts figma otf ttf install design creative"><img class="app-ink" src="./assets/icons/custom-fonts.svg" alt="" width="16" height="16"><span class="module-name">Commercial fonts &amp; Figma</span><span class="module-meta">OTF / TTF install</span></li>
             </ul>
           </div>
 
-          <div class="module-group">
+          <div class="module-group" data-group-cat="dev">
             <h3 class="module-group-title">Developer &amp; system</h3>
-            <ul class="module-list">
-              <li data-search="cursor visual studio code vscode settings extensions keybindings developer"><img class="app-ink" src="./assets/icons/cursor.svg" alt="" width="16" height="16"><span class="module-name">Cursor &amp; VS Code</span><span class="module-meta">Settings &amp; extensions</span></li>
-              <li data-search="jetbrains ides intellij pycharm webstorm docker configs keymaps developer"><img class="app-dark-badge" src="./assets/icons/jetbrains.svg" alt="" width="16" height="16"><span class="module-name">JetBrains IDEs &amp; Docker</span><span class="module-meta">Configs &amp; keymaps</span></li>
-              <li data-search="git ssh keys windows terminal powershell dotfiles developer system"><img src="./assets/icons/git.svg" alt="" width="16" height="16"><span class="module-name">Git, SSH &amp; Terminal</span><span class="module-meta">Keys &amp; dotfiles</span></li>
-              <li data-search="slack discord telegram chat preferences sign-in list developer"><img src="./assets/icons/slack.svg" alt="" width="16" height="16"><span class="module-name">Slack, Discord &amp; Telegram</span><span class="module-meta">Prefs &amp; sign-in list</span></li>
-              <li data-search="wifi wi-fi wlan network drives smb tailscale system"><img src="./assets/icons/wifi-network.svg" alt="" width="16" height="16"><span class="module-name">Wi-Fi &amp; network drives</span><span class="module-meta">Profiles &amp; SMB</span></li>
+            <ul class="module-list" role="list">
+              <li tabindex="0" role="button" data-cat="dev" data-method="WinGet + Semantic 1:1 Map" data-moves="User\settings.json, keybindings.json, snippets\ &amp; extensions manifest" data-skips="CachedData\, CachedExtensionVSIXs\, GPUCache\ &amp; workspace logs" data-search="cursor visual studio code vscode settings extensions keybindings developer"><img class="app-ink" src="./assets/icons/cursor.svg" alt="" width="16" height="16"><span class="module-name">Cursor &amp; VS Code</span><span class="module-meta">Settings &amp; extensions</span></li>
+              <li tabindex="0" role="button" data-cat="dev" data-method="WinGet + Config Directory Map" data-moves="JetBrains keymaps, codestyles, options\ &amp; Docker Desktop settings.json" data-skips="Local\JetBrains\*\caches\, index\, log\ &amp; WSL2 virtual disk cache" data-search="jetbrains ides intellij pycharm webstorm docker configs keymaps developer"><img class="app-dark-badge" src="./assets/icons/jetbrains.svg" alt="" width="16" height="16"><span class="module-name">JetBrains IDEs &amp; Docker</span><span class="module-meta">Configs &amp; keymaps</span></li>
+              <li tabindex="0" role="button" data-cat="dev" data-method="WinGet + ACL-Preserving Map" data-moves=".gitconfig, .ssh\ keys (strict ACLs), Terminal settings.json &amp; $PROFILE" data-skips="Scalar background cache, command history temp &amp; package cache" data-search="git ssh keys windows terminal powershell dotfiles developer system"><img src="./assets/icons/git.svg" alt="" width="16" height="16"><span class="module-name">Git, SSH &amp; Terminal</span><span class="module-meta">Keys &amp; dotfiles</span></li>
+              <li tabindex="0" role="button" data-cat="dev" data-method="WinGet + Workspace Map" data-moves="Workspace list, audio/video device preferences, keybinds &amp; local tdata" data-skips="Cache\, Code Cache\, GPUCache\, Service Worker\ &amp; media temp" data-search="slack discord telegram chat preferences sign-in list developer"><img src="./assets/icons/slack.svg" alt="" width="16" height="16"><span class="module-name">Slack, Discord &amp; Telegram</span><span class="module-meta">Prefs &amp; sign-in list</span></li>
+              <li tabindex="0" role="button" data-cat="dev" data-method="Native Helper + Registry Map" data-moves="WLAN XML profiles, mapped SMB drive letters, hosts &amp; Tailscale prefs" data-skips="Stale DHCP leases, ARP neighbor cache &amp; disconnected VPN adapters" data-search="wifi wi-fi wlan network drives smb tailscale system"><img src="./assets/icons/wifi-network.svg" alt="" width="16" height="16"><span class="module-name">Wi-Fi &amp; network drives</span><span class="module-meta">Profiles &amp; SMB</span></li>
             </ul>
           </div>
         </div>
@@ -604,6 +704,7 @@
         <div class="compare-links">
           <a class="compare-deep-link" href="./vs-disk-cloning.html">Deep dive: KitFerry vs Disk Cloning (Macrium / Clonezilla) →</a>
           <a class="compare-deep-link" href="./vs-pc-transfer-tools.html">Deep dive: KitFerry vs Legacy PC Transfer Wizards →</a>
+          <a class="compare-deep-link" href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue Guide →</a>
         </div>
       </div>
     </section>
@@ -870,17 +971,20 @@
           <h3 class="footer-col-title">Guides &amp; Comparisons</h3>
           <ul class="footer-col-links">
             <li><a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a></li>
+            <li><a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue</a></li>
             <li><a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a></li>
             <li><a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a></li>
-            <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">Support</h3>
+          <h3 class="footer-col-title">Support &amp; Specs</h3>
           <ul class="footer-col-links">
             <li><a href="mailto:support@afterglow.now">support@afterglow.now</a></li>
             <li><a href="#bench-trial">Shop trial</a></li>
             <li><a href="#faq">FAQ</a></li>
+            <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
+            <li><a href="./llms-full.txt">Full Spec (llms-full.txt)</a></li>
           </ul>
         </div>
         <div class="footer-col">

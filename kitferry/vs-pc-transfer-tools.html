@@ -9,6 +9,7 @@
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://afterglow.now/kitferry/vs-pc-transfer-tools.html">
+  <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="KitFerry Full Technical &amp; Commercial Specification (llms-full.txt)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KitFerry">
   <meta property="og:title" content="KitFerry vs Legacy PC Transfer Wizards &amp; Manual Copy on Windows 11">
@@ -116,10 +117,22 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="./index.html#how">How it works</a>
         <a href="./index.html#adapters">Modules</a>
-        <a href="./for-repair-shops.html">Repair shops</a>
-        <a href="./vs-disk-cloning.html">vs Disk Cloning</a>
-        <a href="./vs-pc-transfer-tools.html" aria-current="page">vs Transfer Wizards</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>Guides</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; signed PDF reports</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Move .QBW company files, .TLG &amp; locked .pst archives</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Pull profiles &amp; apps from non-booting NVMe/SATA SSDs</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>Why clean Windows 11 beats Macrium &amp; Clonezilla</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html" aria-current="page"><strong>vs Legacy Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
+          </div>
+        </div>
+        <a href="./index.html#compare">Compare</a>
         <a href="./index.html#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <div class="topbar-actions">
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color theme">
@@ -145,9 +158,11 @@
         <nav class="mobile-nav-links" aria-label="Mobile navigation">
           <a href="./index.html#how">How it works</a>
           <a href="./index.html#adapters">Modules</a>
-          <a href="./for-repair-shops.html">Repair shops</a>
-          <a href="./vs-disk-cloning.html">vs Disk Cloning</a>
-          <a href="./vs-pc-transfer-tools.html" aria-current="page">vs Transfer Wizards</a>
+          <a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a>
+          <a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue</a>
+          <a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a>
+          <a href="./vs-pc-transfer-tools.html" aria-current="page">vs Legacy Transfer Wizards</a>
           <a href="./index.html#pricing">Pricing</a>
           <a href="./index.html#bench-trial">Shop trial</a>
         </nav>
@@ -173,6 +188,16 @@
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
           <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
         </div>
+        <aside class="geo-summary" aria-label="Technical summary">
+          <div class="geo-summary-title">At-a-Glance Technical Verdict</div>
+          <p class="geo-summary-verdict">Instead of copying aging <code class="mono-inline">C:\Program Files</code> binaries and raw COM registry trees across OS generations, KitFerry installs clean architecture-native binaries via WinGet, snapshots live SQLite &amp; VSS-locked databases, and maps user profiles across accounts via semantic 1:1 matching.</p>
+          <dl class="geo-spec-grid">
+            <div><dt>Binary strategy</dt><dd>Clean WinGet Windows 11 install + verified user state</dd></div>
+            <div><dt>Account mapping</dt><dd>Semantic 1:1 matching across changed OS usernames</dd></div>
+            <div><dt>Transport &amp; resume</dt><dd>6-digit SRP-6a Gigabit LAN + chunk-level resume</dd></div>
+            <div><dt>Try before paying</dt><dd>Free scan, 3-app preview &amp; 1 complete live app move</dd></div>
+          </dl>
+        </aside>
         <div class="guide-screen-frame">
           <img data-screen-base="app-selection" data-screen-key="app-selection" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" alt="KitFerry module selection interface with QuickBooks Desktop 2026, Classic Outlook, Google Chrome, and OBS Studio ticked and 15.2 GB of cache excluded." loading="eager" fetchpriority="high">
         </div>
@@ -215,6 +240,7 @@
         </header>
         <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="mover-matrix-title" data-reveal>
           <table class="compare-table">
+            <caption class="visually-hidden">Architectural comparison of KitFerry WinGet-plus-profile migration vs legacy registry/binary movers and manual USB folder copying</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -350,19 +376,39 @@
       </div>
     </section>
 
-    <section class="section section-band" aria-labelledby="cta-title">
+    <section class="section closing" id="start" aria-labelledby="closing-title">
       <div class="wrap">
-        <header class="section-head section-head-split" data-reveal>
-          <div>
-            <p class="eyebrow">Get Started</p>
-            <h2 class="section-title" id="cta-title">Test one live application free on your new Windows 11 PC.</h2>
-            <p class="section-desc">Verify Chrome profiles, OBS scenes, VS Code settings, or QuickBooks files on your own hardware before unlocking full workstation migration.</p>
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+                </span>
+                <span class="bridge-label">Windows 10 PC</span>
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse"></span></span>
+              <div class="bridge-hub bridge-vessel">
+                <img src="./assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse bridge-pulse-delay"></span></span>
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">Fresh Windows 11</span>
+              </div>
+            </div>
           </div>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
-            <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">Test one live application free on your new Windows 11 PC.</h2>
+            <p class="closing-desc">Verify Chrome profiles, OBS scenes, VS Code settings, or QuickBooks files on your own hardware before unlocking full workstation migration.</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
+            </div>
           </div>
-        </header>
+        </div>
       </div>
     </section>
   </main>
@@ -404,9 +450,12 @@
           <h3 class="footer-col-title">Guides &amp; Comparisons</h3>
           <ul class="footer-col-links">
             <li><a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a></li>
+            <li><a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue</a></li>
             <li><a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a></li>
             <li><a href="./vs-pc-transfer-tools.html" aria-current="page">vs PC Transfer Wizards</a></li>
             <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
+            <li><a href="./llms-full.txt">Full Spec (llms-full.txt)</a></li>
           </ul>
         </div>
         <div class="footer-col">
