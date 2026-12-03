@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://afterglow.now/sitemap.xml
+Sitemap: https://afterglow.now/kitferry/sitemap.xml

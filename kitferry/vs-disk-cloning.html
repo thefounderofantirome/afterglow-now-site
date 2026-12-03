@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KitFerry vs Disk Cloning for Windows 11 Upgrades · Selective PC Migration</title>
+  <meta name="description" content="Compare selective workstation migration with sector disk cloning (Macrium Reflect, Clonezilla, Acronis) when moving to Windows 11. Keep clean drivers, skip 40+ cache directories, and read dead NVMe or SATA drives over USB.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://afterglow.now/kitferry/vs-disk-cloning.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="KitFerry vs Disk Cloning for Windows 11 Upgrades">
+  <meta property="og:description" content="Migrate to fresh Windows 11 hardware without cloning legacy chipset drivers, registry drift, or 15–80 GB of temporary cache bloat. Read dead NVMe and SATA drives directly over USB.">
+  <meta property="og:url" content="https://afterglow.now/kitferry/vs-disk-cloning.html">
+  <meta property="og:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KitFerry vs Disk Cloning for Windows 11 Upgrades">
+  <meta name="twitter:description" content="Keep your new PC's clean Windows 11 kernel and OEM drivers. Deflect 40+ cache folders and pull apps, QuickBooks, and Outlook from live PCs or dead drives.">
+  <meta name="twitter:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
+  <link rel="icon" href="./assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/kitferry.svg">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://afterglow.now/kitferry/vs-disk-cloning.html#article",
+          "headline": "KitFerry vs Disk Cloning for Windows 11 Upgrades",
+          "description": "Technical comparison between selective workstation migration (KitFerry) and block-level disk cloning tools (Macrium Reflect, Clonezilla, Acronis) when moving to fresh Windows 11 hardware or recovering unbootable drives.",
+          "url": "https://afterglow.now/kitferry/vs-disk-cloning.html",
+          "image": "https://afterglow.now/kitferry/assets/og/kitferry-og.png",
+          "datePublished": "2026-11-30",
+          "dateModified": "2026-12-04",
+          "author": {
+            "@type": "Organization",
+            "name": "Afterglow Interactive & Technology Limited",
+            "url": "https://afterglow.now"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Afterglow Interactive & Technology Limited",
+            "url": "https://afterglow.now",
+            "email": "support@afterglow.now"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://afterglow.now/kitferry/vs-disk-cloning.html"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://afterglow.now/kitferry/vs-disk-cloning.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://afterglow.now/kitferry/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "KitFerry vs Disk Cloning",
+              "item": "https://afterglow.now/kitferry/vs-disk-cloning.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://afterglow.now/kitferry/vs-disk-cloning.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can KitFerry pull data from a PC that blue-screens or won't boot?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Remove the NVMe or SATA drive from the dead PC, connect it to the new Windows 11 machine via a USB enclosure or dock, and open KitFerry's attached-drive mode. KitFerry mounts offline user profiles and registry hives read-only—including BitLocker-protected volumes once unlocked—without writing to the source media."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does disk cloning break OEM Windows 11 driver stacks on new CPUs?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Block cloning overwrites the factory Windows 11 partition on your new PC with the old machine's kernel, HAL, and third-party filter drivers. Moving from an older Intel or AMD platform onto modern hybrid-core silicon frequently triggers boot loops (INACCESSIBLE_BOOT_DEVICE), broken sleep states, or missing NPU and Wi-Fi 7 drivers. KitFerry leaves the factory Windows 11 OS untouched."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How are QuickBooks .QBW and Classic Outlook .pst files handled?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "KitFerry locates QuickBooks Desktop company files (.QBW, .TLG, and linked attachment folders) and Classic Outlook .pst archives, verifies file integrity after transfer, and applies semantic 1:1 matching so profile paths resolve cleanly even when your Windows username changes on the new PC."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I undo a migration without wiping the new PC?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every restore records a cryptographic receipt and LIFO restore point. You can roll back individual applications or reverse the entire restore newest-change-first, removing newly placed files and restoring any overwritten configuration files without touching Windows 11 itself."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="KitFerry Home">
+        <img src="./assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#how">How it works</a>
+        <a href="./index.html#adapters">Modules</a>
+        <a href="./for-repair-shops.html">Repair shops</a>
+        <a href="./vs-disk-cloning.html" aria-current="page">vs Disk Cloning</a>
+        <a href="./vs-pc-transfer-tools.html">vs Transfer Wizards</a>
+        <a href="./index.html#pricing">Pricing</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">Shop trial</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a href="./index.html#how">How it works</a>
+          <a href="./index.html#adapters">Modules</a>
+          <a href="./for-repair-shops.html">Repair shops</a>
+          <a href="./vs-disk-cloning.html" aria-current="page">vs Disk Cloning</a>
+          <a href="./vs-pc-transfer-tools.html">vs Transfer Wizards</a>
+          <a href="./index.html#pricing">Pricing</a>
+          <a href="./index.html#bench-trial">Shop trial</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">KitFerry</a>
+          <span aria-hidden="true">/</span>
+          <span>vs Disk Cloning</span>
+        </nav>
+        <p class="eyebrow">Comparison · Windows 11 Hardware Upgrades</p>
+        <h1 class="guide-title">Why selective migration beats sector cloning on new Windows 11 hardware.</h1>
+        <p class="guide-lead">Block-level disk cloners like Macrium Reflect, Clonezilla, and Acronis excel at disaster recovery onto identical hardware. Cloning an aging Windows 10 drive onto a new Windows 11 motherboard copies legacy chipset drivers, registry rot, and 15 to 80 GB of temporary cache bloat onto day-one silicon.</p>
+        <div class="hero-actions" id="download">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
+          <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
+        </div>
+        <div class="guide-screen-frame">
+          <img data-screen-base="app-drive" data-screen-key="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1550" alt="KitFerry attached-drive view recovering the ArthurDent profile directly from a USB-docked NVMe SSD while keeping the source volume untouched." loading="eager" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="breakdown-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Architecture</p>
+          <h2 class="section-title" id="breakdown-title">Keep the factory Windows 11 image intact.</h2>
+          <p class="section-desc">Boot the clean Windows 11 installation that shipped with your new PC, then pull across verified application packages, live databases, and user workspaces.</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <span class="guide-card-num">01</span>
+            <h3>Clean Windows 11 kernel &amp; drivers</h3>
+            <p>Modern Intel Core Ultra, AMD Ryzen, and OEM laptop motherboards rely on calibrated power states, storage controllers, and NPU drivers. KitFerry leaves the target Windows 11 kernel, TPM 2.0 bindings, and Secure Boot chain untouched while installing fresh app binaries via WinGet.</p>
+          </article>
+          <article class="guide-card">
+            <span class="guide-card-num">02</span>
+            <h3>40+ cache directories deflected before read</h3>
+            <p>Sector imaging copies Chromium GPU caches, Adobe Premiere media caches, Steam shader caches, VS Code CachedData, and Windows temp folders byte for byte. KitFerry excludes 40+ known cache locations before packing, routinely saving 15 to 80 GB of unnecessary SSD writes.</p>
+          </article>
+          <article class="guide-card">
+            <span class="guide-card-num">03</span>
+            <h3>Dead-drive &amp; BitLocker direct recovery</h3>
+            <p>When an old PC suffers motherboard failure or boot-loops on a corrupted update, cloning that partition reproduces the crash on the replacement PC. Dock the pulled NVMe or SATA drive over USB, unlock BitLocker volumes, and read user profiles and offline registry hives directly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="clone-matrix-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Side-by-Side Matrix</p>
+          <h2 class="section-title" id="clone-matrix-title">KitFerry vs Sector Disk Clone vs Manual Folder Copy</h2>
+          <p class="section-desc">How selective workstation migration compares against block-level imaging utilities (Macrium Reflect, Clonezilla, Acronis) and manual drag-and-drop copying.</p>
+        </header>
+        <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="clone-matrix-title" data-reveal>
+          <table class="compare-table">
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Migration dimension</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
+                <th scope="col">Sector Disk Clone</th>
+                <th scope="col">Manual Folder Copy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Target Windows 11 kernel &amp; OEM drivers</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Preserves fresh Windows 11 OS</td>
+                <td>Overwrites OS with old disk image</td>
+                <td>Preserves fresh Windows 11 OS</td>
+              </tr>
+              <tr>
+                <th scope="row">Cross-CPU &amp; motherboard transitions</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Hardware-independent app &amp; profile layer</td>
+                <td>Brings legacy chipset &amp; filter drivers</td>
+                <td>Files move; settings stay behind</td>
+              </tr>
+              <tr>
+                <th scope="row">40+ temp, media &amp; shader cache folders</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Deflected automatically pre-transfer</td>
+                <td>Cloned sector by sector onto new SSD</td>
+                <td>Copied unless pruned folder by folder</td>
+              </tr>
+              <tr>
+                <th scope="row">Application binaries &amp; runtimes</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Fresh WinGet install + profile restore</td>
+                <td>Clones aging Program Files state</td>
+                <td>Manual installer download per app</td>
+              </tr>
+              <tr>
+                <th scope="row">Cross-account user path mapping</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Semantic 1:1 matching across OS accounts</td>
+                <td>Locked to old OS account &amp; SID</td>
+                <td>Hardcoded C:\Users paths break</td>
+              </tr>
+              <tr>
+                <th scope="row">Unbootable or BSOD source SSD/HDD</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Read-only USB dock + offline registry</td>
+                <td>Clones broken boot state or aborts</td>
+                <td>Misses offline registry &amp; locked paths</td>
+              </tr>
+              <tr>
+                <th scope="row">Granular rollback after restore</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Per-app LIFO undo with restore receipt</td>
+                <td>Requires full partition wipe or re-image</td>
+                <td>No automated undo</td>
+              </tr>
+              <tr>
+                <th scope="row">Audit &amp; client handoff documentation</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Printable white-label PDF handoff report</td>
+                <td>Sector operation log only</td>
+                <td>None</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="use-case-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <p class="eyebrow">Right Tool for the Job</p>
+            <h2 class="section-title" id="use-case-title">Keep sector imaging for same-board SSD swaps. Use KitFerry when changing PCs.</h2>
+            <p class="section-desc">If you are upgrading a healthy 512 GB NVMe to a 2 TB NVMe inside the exact same laptop, Macrium Reflect or Clonezilla is fast and direct. Whenever you unbox a new Windows 11 machine, retire an unsupported Windows 10 desktop, or rescue data from a dead motherboard, selective migration avoids inheriting years of OS entropy.</p>
+            <p class="section-desc">Explore how KitFerry compares with legacy binary movers on <a class="inline-link" href="./vs-pc-transfer-tools.html">KitFerry vs PC Transfer Wizards</a>, see how repair benches run zero-residue USB transfers on <a class="inline-link" href="./for-repair-shops.html">KitFerry for Repair Shops &amp; MSPs</a>, or review our <a class="inline-link" href="./index.html#pricing">Personal 30-Day Pass &amp; commercial plans</a>.</p>
+          </div>
+          <article class="guide-card">
+            <span class="guide-card-num">Direct USB Read</span>
+            <h3>What KitFerry extracts from a pulled NVMe or SATA drive</h3>
+            <p>Connect the old drive via any USB-C NVMe or SATA dock—no intermediate archive file required. KitFerry scans offline user folders, <code class="mono-inline">NTUSER.DAT</code> registry hives, QuickBooks <code class="mono-inline">.QBW</code> company files, Classic Outlook <code class="mono-inline">.pst</code> archives, multi-profile browsers, OBS scenes, VS Code extensions, and custom fonts while leaving every sector on the source drive unmodified.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div class="faq-head" data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title" id="faq-title">Disk cloning &amp; dead-drive questions</h2>
+          <p class="section-desc">Need bench guidance for a specific drive layout? Email <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>Can KitFerry pull data from a PC that blue-screens or won't boot?</span>
+              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </summary>
+            <p>
+              Yes. Remove the NVMe or SATA drive from the dead PC, connect it to the new Windows 11 machine via a USB enclosure or dock, and open KitFerry's attached-drive mode. KitFerry mounts offline user profiles and registry hives read-only—including BitLocker-protected volumes once unlocked—without writing to the source media.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Does disk cloning break OEM Windows 11 driver stacks on new CPUs?</span>
+              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </summary>
+            <p>
+              Block cloning overwrites the factory Windows 11 partition on your new PC with the old machine's kernel, HAL, and third-party filter drivers. Moving from an older Intel or AMD platform onto modern hybrid-core silicon frequently triggers boot loops (<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>), broken sleep states, or missing NPU and Wi-Fi 7 drivers. KitFerry leaves the factory Windows 11 OS untouched.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>How are QuickBooks .QBW and Classic Outlook .pst files handled?</span>
+              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </summary>
+            <p>
+              KitFerry locates QuickBooks Desktop company files (<code class="mono-inline">.QBW</code>, <code class="mono-inline">.TLG</code>, and linked attachment folders) and Classic Outlook <code class="mono-inline">.pst</code> archives, verifies file integrity after transfer, and applies semantic 1:1 matching so profile paths resolve cleanly even when your Windows username changes on the new PC.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Can I undo a migration without wiping the new PC?</span>
+              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </summary>
+            <p>
+              Yes. Every restore records a cryptographic receipt and LIFO restore point. You can roll back individual applications or reverse the entire restore newest-change-first, removing newly placed files and restoring any overwritten configuration files without touching Windows 11 itself.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="cta-title">
+      <div class="wrap">
+        <header class="section-head section-head-split" data-reveal>
+          <div>
+            <p class="eyebrow">Try Before You Pay</p>
+            <h2 class="section-title" id="cta-title">Scan your drive free. Move one complete app live.</h2>
+            <p class="section-desc">See every recoverable app and exact cache gigabytes excluded before spending a dollar. Repair shops can request a complimentary 30-day Shop Pro bench key.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
+            <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
+          </div>
+        </header>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
+        <button class="btn btn-ghost" type="button" data-close-modal aria-label="Close dialog"><span class="btn-label">Close</span></button>
+      </div>
+      <div class="modal-body" id="modal-copy"></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">Cancel</span></button>
+        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">Continue</span></a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="KitFerry Home">
+            <img src="./assets/icons/kitferry.svg" alt="" width="20" height="20">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">Workstation migration &amp; repair bench software for Windows 10, Windows 11, and macOS.</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Product</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">How it works</a></li>
+            <li><a href="./index.html#adapters">Modules</a></li>
+            <li><a href="./index.html#compare">Compare</a></li>
+            <li><a href="./index.html#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Guides &amp; Comparisons</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a></li>
+            <li><a href="./vs-disk-cloning.html" aria-current="page">KitFerry vs Disk Cloning</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a></li>
+            <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Support</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@afterglow.now">support@afterglow.now</a></li>
+            <li><a href="./index.html#bench-trial">Shop trial</a></li>
+            <li><a href="./index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">Terms &amp; EULA</a></li>
+            <li><a href="./privacy.html">Privacy</a></li>
+            <li><a href="./refunds.html">Refunds &amp; Cancellation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · D-U-N-S 374225078</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/site-config.js"></script>
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

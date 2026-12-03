@@ -1,0 +1,81 @@
+# KitFerry
+
+> Selective Windows 10, Windows 11, and macOS workstation migration and repair bench desktop software (`v1.1.0`). Pulls applications, user profiles, QuickBooks Desktop, Classic Outlook, and creative/developer environments from live PCs or unbootable drives while deflecting 40+ temporary cache directories before read and rewriting cross-account paths via semantic 1:1 matching.
+
+KitFerry is self-serve downloadable commercial desktop software published by Afterglow Interactive & Technology Limited. All local transfers execute directly between user-owned devices over Gigabit LAN, encrypted `.kitferry` capsules, or USB-attached drives without routing user files through external servers.
+
+## Core Capabilities
+
+- **Three Local Transfer Channels**:
+  - **Gigabit LAN Direct Stream (`v1`)**: 6-digit SRP-6a PAKE pairing and `AES-256-GCM` encrypted streaming with chunk-level resume, bandwidth rate limiting, pause/resume controls, and offline ISO 18004 QR code pairing.
+  - **Encrypted Migration Capsule (`.kitferry` v3)**: Authenticated offline archive format with content-verified previews and cross-drive/cross-account path rewriting.
+  - **Attached Dead-Drive & BitLocker Recovery**: Direct read-only extraction from pulled NVMe or SATA drives over USB, including offline Windows registry hive mounting (`NTUSER.DAT`) and a dual BitLocker unlock bay—leaving source media untouched.
+- **Clean WinGet Binaries + Semantic 1:1 Matching**: Installs clean, architecture-native application binaries on fresh Windows 11 builds via Microsoft WinGet, then restores AppData, ProgramData, and HKCU user state using semantic 1:1 matching across differing OS account usernames.
+- **40+ Cache Directories Deflected Pre-Read**: Automatically excludes Chromium GPU caches, Adobe Premiere media caches, VS Code `CachedData`, Steam shader caches, and Windows temp trees before packing bytes.
+- **Database & Locked-File Safety**: Creates consistent online SQLite snapshots, stages locked files via Volume Shadow Copy (VSS), quarantines potentially unwanted programs (PUP shield), and validates integrity post-restore.
+- **Preview & LIFO Rollback**: Supports isolated test-folder previews of up to 3 applications prior to live restore, backed by per-application undo and LIFO restore points (newest change reverted first).
+- **White-Label PDF Client Handoff Report**: Generates a printable multi-language receipt listing migrated apps, QuickBooks/Outlook sizes, total cache gigabytes excluded, post-restore sign-in reminders, shop logo, ticket number, ISO support QR code, and customer signature line.
+- **Optional Locally Encrypted Cloud Vault & Team Templates**: Chunk-deduplicated (`CAS`) profile sync and standardized shop Windows 11 loadouts encrypted client-side with `AES-256-GCM` using keys derived locally from the user's passphrase, backed by a printable Recovery Sheet.
+- **7 Built-In UI Locales**: English (`en`), Simplified Chinese (`zh-CN`), Traditional Chinese (`zh-TW`), Japanese (`ja`), Korean (`ko`), German (`de`), and Spanish (`es`).
+
+## Supported Application Modules (20+ Verified Modules + AppData Discovery)
+
+- **Office & Accounting**:
+  - QuickBooks Desktop (`.QBW` company files, `.TLG`, and linked attachments)
+  - Microsoft Office & Classic Outlook (`.pst` archives, signatures, and mail profile settings)
+  - Notion & Obsidian (local vaults, community plugins, and workspace configs)
+  - 1Password & Bitwarden (desktop application preferences)
+  - Desktop & Documents (user shell folders, custom work roots, and shortcuts)
+- **Web Browsers**:
+  - Google Chrome (named profiles, bookmarks, extensions, and tab groups)
+  - Microsoft Edge (workspaces, profiles, and pinned tabs)
+  - Mozilla Firefox (profiles, `prefs.js`, and add-ons)
+  - Brave (Shields preferences and named profiles)
+  - Studio Multi-Browsers (isolated multi-account browser profiles)
+- **Creative & Streaming**:
+  - OBS Studio (scene collections, sources, and audio routing)
+  - Elgato Stream Deck & Wave Link (button pages and audio mix routing)
+  - Adobe Premiere Pro (editing presets, workspaces, and LUTs; media caches excluded)
+  - DaVinci Resolve & Blender (project libraries, power grades, keymaps, and add-ons)
+  - Commercial Fonts & Figma (OTF/TTF font installation and desktop preferences)
+- **Developer & System**:
+  - Cursor & VS Code (`settings.json`, keybindings, snippets, and extension lists)
+  - JetBrains IDEs & Docker (IDE configs, keymaps, and container desktop settings)
+  - Git, SSH & Terminal (`.gitconfig`, `.ssh` keys, and shell dotfiles)
+  - Slack, Discord & Telegram (desktop preferences and post-restore account sign-in checklist)
+  - Wi-Fi & Network Drives (WLAN profiles and SMB mapped drive definitions)
+- **Automatic Discovery**: Scans `AppData`, `ProgramData`, and `HKCU` registry entries with semantic 1:1 matching for additional desktop software beyond built-in modules.
+
+## Security & Privacy Invariants
+
+- **Local Transfers Stay Local**: LAN streams, `.kitferry` capsules, and attached-drive recoveries never upload user documents, browser profiles, or filenames to KitFerry servers.
+- **Browser Credential Boundary**: Hardware-bound Chromium DPAPI files (`Cookies`, `Login Data`, `Web Data`) are intentionally excluded; KitFerry migrates profiles, extensions, bookmarks, and tabs cleanly and prints a sign-in checklist for accounts requiring re-authentication.
+- **Zero License Residue on Client PCs**: Commercial USB bench seats store an offline-verifiable Ed25519 token (`kitferry-license.json`, valid up to 14 days offline between refreshes) on the technician's USB stick and issue an ephemeral in-RAM session grant during paired transfers—writing zero keys or credentials to customer drives.
+- **Zero-Knowledge Cloud Vault Keys**: Optional Cloud Vault blobs are encrypted locally with `AES-256-GCM` before upload; Afterglow Interactive & Technology Limited never possesses user vault passphrases or plaintext decryption keys.
+
+## Commercial Licensing & Pricing (USD)
+
+- **Free Evaluation Tier (`$0 USD`)**: Unlimited workstation scanning, unlimited isolated 3-app test-folder previews, and 1 complete live single-application migration per target PC. No credit card required.
+- **Personal 30-Day Pass (`$39 USD` one-time)**: Non-recurring 30-day license covering unlimited application and folder migrations across up to 3 personal computers owned by the purchaser. Never auto-renews.
+- **Solo Tech (`$39 USD/month` or `$390 USD/year`)**: 1 concurrent technician USB bench seat, unlimited client PCs with zero license residue, dead-drive recovery, standard handoff report, and 5 GB encrypted Preset Vault.
+- **Shop Pro (`$59 USD/month` or `$590 USD/year`)**: 3 concurrent technician USB bench seats, unlimited LAN/USB/dead-drive jobs, white-label shop logo, ticket number & ISO QR code on PDF Handoff Reports, Team Templates, Studio LAN peer relay, and 50 GB encrypted Client Environment Vault.
+- **Multi-Store (`$129 USD/month` or `$1,290 USD/year`)**: 10 concurrent bench seats across store locations, per-branch white-label reports, headless CLI automation (`kitferry-bench`), and 250 GB encrypted Vault.
+- **30-Day Free NFR Shop Trial (`$0 USD`)**: Complimentary 30-day Shop Pro bench license for verified PC repair shops, custom system builders, and MSPs (no credit card required).
+- **Cancellation & Refunds**: Subscriptions cancel anytime with zero penalty; first-time purchases include a 14-day refund guarantee.
+
+## Documentation, Comparison & Legal URLs
+
+- [KitFerry Overview, Modules & Pricing](https://afterglow.now/kitferry/): Primary product overview, interactive 20+ module directory, USD pricing, and 30-day repair shop trial request form.
+- [KitFerry for PC Repair Shops, System Builders & MSPs](https://afterglow.now/kitferry/for-repair-shops.html): Zero-residue USB technician workflow, dead-drive & BitLocker recovery bay, white-label PDF handoff reports, and Solo Tech vs Shop Pro vs Multi-Store comparison.
+- [KitFerry vs Disk Cloning for Windows 11 Upgrades](https://afterglow.now/kitferry/vs-disk-cloning.html): Technical comparison against sector disk cloning tools (Macrium Reflect, Clonezilla, Acronis) when moving to new Windows 11 hardware or rescuing unbootable SSDs.
+- [KitFerry vs Legacy PC Transfer Wizards & Manual Copy](https://afterglow.now/kitferry/vs-pc-transfer-tools.html): Architectural comparison of fresh WinGet installs, semantic 1:1 matching, live SQLite snapshots, and per-app LIFO rollback vs `C:\Program Files` binary copiers.
+- [Terms of Service & End-User License Agreement](https://afterglow.now/kitferry/terms.html): Software license grant by tier, acceptable commercial bench use, and warranty disclaimers.
+- [Privacy Policy](https://afterglow.now/kitferry/privacy.html): Local-first data handling, client-side `AES-256-GCM` Cloud Vault encryption, and licensing/billing privacy practices.
+- [Refund & Cancellation Policy](https://afterglow.now/kitferry/refunds.html): Anytime subscription cancellation rules and 14-day refund guarantee details.
+
+## Publisher & Support
+
+- **Publisher**: Afterglow Interactive & Technology Limited
+- **Registered Address**: Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong
+- **D-U-N-S**: `374225078`
+- **Support & Licensing Email**: `support@afterglow.now`

@@ -51,46 +51,75 @@ if (menuToggleBtn && mobileNavPanel) {
   });
 }
 
+// Reusable ARIA tablist keyboard navigation helper
+function bindTablistKeyboard(tabs, onActivate) {
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("keydown", (e) => {
+      let nextIdx = -1;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabs.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        const target = tabs[nextIdx];
+        target.focus();
+        onActivate(target);
+      }
+    });
+  });
+}
+
 // Screen map for 2.5x Retina real desktop & handoff report captures (WebP)
 const HERO_SCREENS = {
   selection: {
     base: "app-selection",
-    title: "Choose what to move",
+    title: "KitFerry · Choose what to move",
     alt: "KitFerry desktop application showing app selection, cache exclusion, and QuickBooks, Classic Outlook, Google Chrome, and OBS Studio modules."
   },
   drive: {
     base: "app-drive",
-    title: "Receive from attached drive",
+    title: "KitFerry · Receive from attached drive",
     alt: "KitFerry desktop application recovering ArthurDent user profile directly from an attached NVMe drive."
   },
   lan: {
     base: "app-lan",
-    title: "Pair the receiving PC",
+    title: "KitFerry · Pair the receiving PC",
     alt: "KitFerry desktop application displaying 6-digit Gigabit LAN pairing code 482 915."
   },
   cloud: {
     base: "app-cloud",
-    title: "Encrypted Cloud Profiles",
+    title: "KitFerry · Encrypted Cloud Profiles",
     alt: "KitFerry desktop application connected to Northside PC Repair Vault with encrypted client snapshots and Windows 11 shop templates."
   },
-  report: {
+  "report-handoff": {
     base: "report-handoff",
-    title: "Migration Handoff Report",
+    title: "Northside PC Repair · Migration Handoff Report",
     alt: "Printable Northside PC Repair Migration Handoff Report with ISO QR support badge and verified item checklist."
   }
 };
 
+function resolveHeroScreen(key) {
+  if (key === "report") return HERO_SCREENS["report-handoff"];
+  return HERO_SCREENS[key] || HERO_SCREENS.selection;
+}
+
 const heroShowcase = document.getElementById("hero-showcase");
 const heroViewport = document.querySelector(".desktop-viewport");
-const windowTitleEl = document.getElementById("window-title-label");
-const captionEl = document.getElementById("showcase-caption");
+const windowTitleEl =
+  document.getElementById("hero-window-title") ||
+  document.getElementById("window-title-label");
+const captionEl =
+  document.getElementById("hero-showcase-caption") ||
+  document.getElementById("showcase-caption");
 const screenTabs = Array.from(document.querySelectorAll("[data-screen-tab]"));
-const themedImgs = document.querySelectorAll("img.themed-screen[data-screen-key]");
 let switchSeq = 0;
 
 function getHeroLayers() {
   if (!heroViewport) return { front: document.getElementById("hero-screen-img"), back: null };
-  const front = heroViewport.querySelector(".desktop-screen-img.is-front") || document.getElementById("hero-screen-img");
+  const front =
+    heroViewport.querySelector(".desktop-screen-img.is-front") ||
+    document.getElementById("hero-screen-img");
   const back = heroViewport.querySelector(".desktop-screen-img.is-back");
   return { front, back };
 }
@@ -99,28 +128,17 @@ function syncRetinaImagesForTheme(theme) {
   const { front, back } = getHeroLayers();
   if (front) {
     const key = front.getAttribute("data-screen-current") || "selection";
-    const info = HERO_SCREENS[key] || HERO_SCREENS.selection;
-    const nextSrc = `./assets/screens/${info.base}-${theme}.webp`;
-    if (front.getAttribute("src") !== nextSrc) {
-      front.src = nextSrc;
-    }
-    if (back && back.getAttribute("src") !== nextSrc) {
-      back.src = nextSrc;
-    }
+    const info = resolveHeroScreen(key);
+    const src = `./assets/screens/${info.base}-${theme}.webp`;
+    front.src = src;
+    if (back) back.src = src;
   }
-  themedImgs.forEach((img) => {
-    const base = img.getAttribute("data-screen-key");
+  document.querySelectorAll("img[data-screen-base], img[data-screen-key]").forEach((img) => {
+    const base = img.getAttribute("data-screen-base") || img.getAttribute("data-screen-key");
     if (base) {
-      const nextSrc = `./assets/screens/${base}-${theme}.webp`;
-      if (img.getAttribute("src") !== nextSrc) {
-        img.src = nextSrc;
-      }
+      img.src = `./assets/screens/${base}-${theme}.webp`;
     }
   });
-}
-
-function refreshVisualThemes(theme) {
-  syncRetinaImagesForTheme(theme);
 }
 
 // Theme switcher (Light / Dark)
@@ -135,10 +153,23 @@ if (themeBtn) {
   themeBtn.addEventListener("click", () => {
     const next = getEffectiveTheme() === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("kitferry-site-theme", next);
-    refreshVisualThemes(next);
+    try {
+      localStorage.setItem("kitferry-site-theme", next);
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+    syncRetinaImagesForTheme(next);
   });
 }
+
+// Keep all [data-screen-base] images in sync with programmatic data-theme updates
+const themeObserver = new MutationObserver(() => {
+  syncRetinaImagesForTheme(getEffectiveTheme());
+});
+themeObserver.observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ["data-theme"]
+});
 
 // Preload sibling Retina screens on idle so tab switching is instant
 if ("requestIdleCallback" in window) {
@@ -151,14 +182,18 @@ if ("requestIdleCallback" in window) {
   });
 }
 
-// Hero chapter switcher with cross-fade and animationend autoplay
+// Section 2: #product chapter switcher with crossfade, keyboard nav & 5.2s autoplay
 async function activateHeroChapter(btn) {
   if (!btn) return;
   const target = btn.getAttribute("data-screen-tab") || "selection";
-  const info = HERO_SCREENS[target] || HERO_SCREENS.selection;
+  const info = resolveHeroScreen(target);
   const theme = getEffectiveTheme();
 
-  screenTabs.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+  screenTabs.forEach((b) => {
+    const selected = b === btn;
+    b.setAttribute("aria-selected", String(selected));
+    b.setAttribute("tabindex", selected ? "0" : "-1");
+  });
   if (captionEl) {
     captionEl.textContent = btn.getAttribute("data-caption") || "";
   }
@@ -184,7 +219,7 @@ async function activateHeroChapter(btn) {
   try {
     await back.decode();
   } catch {
-    // Proceed even if decode throws
+    // Proceed even if decode rejects
   }
   if (seq !== switchSeq) return;
 
@@ -203,15 +238,25 @@ async function activateHeroChapter(btn) {
   front.setAttribute("aria-hidden", "true");
 }
 
+function stopHeroAutoplay() {
+  if (!heroShowcase) return;
+  heroShowcase.setAttribute("data-autoplay", "off");
+  heroShowcase.setAttribute("data-paused", "false");
+}
+
 screenTabs.forEach((btn) => {
   btn.addEventListener("click", () => {
-    if (heroShowcase) {
-      heroShowcase.setAttribute("data-autoplay", "off");
-      heroShowcase.setAttribute("data-paused", "false");
-    }
+    stopHeroAutoplay();
     activateHeroChapter(btn);
   });
 });
+
+if (screenTabs.length > 1) {
+  bindTablistKeyboard(screenTabs, (targetBtn) => {
+    stopHeroAutoplay();
+    activateHeroChapter(targetBtn);
+  });
+}
 
 if (heroShowcase && screenTabs.length > 1) {
   let isHover = false;
@@ -251,7 +296,7 @@ if (heroShowcase && screenTabs.length > 1) {
           isInView = Boolean(entries[0]?.isIntersecting);
           syncPausedState();
         },
-        { threshold: 0.15 }
+        { threshold: 0.18 }
       );
       heroIo.observe(heroShowcase);
     }
@@ -266,279 +311,156 @@ if (heroShowcase && screenTabs.length > 1) {
   }
 }
 
-// #how step triggers -> jump smoothly to #product and activate matching tab
-document.querySelectorAll("[data-jump-screen]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const target = btn.getAttribute("data-jump-screen");
-    const tab = screenTabs.find((t) => t.getAttribute("data-screen-tab") === target);
-    if (tab) {
-      if (heroShowcase) {
-        heroShowcase.setAttribute("data-autoplay", "off");
-        heroShowcase.setAttribute("data-paused", "false");
-      }
-      activateHeroChapter(tab);
-    }
-    const productEl = document.getElementById("product");
-    if (productEl) {
-      productEl.scrollIntoView({ behavior: reducedMotionQuery.matches ? "auto" : "smooth", block: "center" });
-    }
+// Section 5: #who 4-Role Workbench Switcher
+const roleTabs = Array.from(document.querySelectorAll("[data-role-tab]"));
+const rolePanels = Array.from(document.querySelectorAll("[data-role-panel]"));
+
+function activateRoleTab(btn) {
+  if (!btn) return;
+  const roleKey = btn.getAttribute("data-role-tab");
+  roleTabs.forEach((t) => {
+    const selected = t === btn;
+    t.setAttribute("aria-selected", String(selected));
+    t.setAttribute("tabindex", selected ? "0" : "-1");
   });
-});
-
-// Magnetic Ferry Dock Strip: every 3.2s one app tile slides along the 1px sky rail and docks into the ferry hub
-const DOCK_STRIP_ITEMS = [
-  { name: "Outlook .pst", size: "1.9 GB" },
-  { name: "Chrome", size: "310 MB" },
-  { name: "VS Code", size: "96 MB" },
-  { name: "OBS Studio", size: "420 MB" }
-];
-
-const dockStrip = document.getElementById("ferry-dock-strip");
-if (dockStrip) {
-  const dockStage = dockStrip.querySelector(".ferry-dock-stage");
-  const tiles = Array.from(dockStrip.querySelectorAll(".ferry-app-tile"));
-  const hub = dockStrip.querySelector(".ferry-dock-hub");
-  const nameEl = dockStrip.querySelector("[data-dock-name]");
-  const sizeEl = dockStrip.querySelector("[data-dock-size]");
-
-  let dockIndex = 0;
-  let dockTimer = 0;
-  let dockHover = false;
-  let dockInView = true;
-
-  const updateDockTelemetry = (tile, idx) => {
-    const meta = DOCK_STRIP_ITEMS[idx] || {};
-    tiles.forEach((t) => t.classList.toggle("is-active", t === tile));
-    if (nameEl) nameEl.textContent = tile.getAttribute("data-dock-app") || meta.name || "";
-    if (sizeEl) sizeEl.textContent = tile.getAttribute("data-dock-size") || meta.size || "";
-  };
-
-  const runDockCycle = () => {
-    if (!dockStage || !hub || !tiles.length) return;
-    dockIndex = (dockIndex + 1) % tiles.length;
-    const tile = tiles[dockIndex];
-    const img = tile.querySelector("img");
-    if (!img) return;
-
-    const stageRect = dockStage.getBoundingClientRect();
-    const fromRect = tile.getBoundingClientRect();
-    const hubRect = hub.getBoundingClientRect();
-    if (stageRect.width <= 0 || fromRect.width <= 0) return;
-
-    const x0 = fromRect.left - stageRect.left;
-    const y0 = fromRect.top - stageRect.top;
-    const x1 = hubRect.left + hubRect.width / 2 - stageRect.left - fromRect.width / 2;
-    const y1 = hubRect.top + hubRect.height / 2 - stageRect.top - fromRect.height / 2;
-
-    const flyer = document.createElement("span");
-    flyer.className = "ferry-dock-flyer";
-    flyer.append(img.cloneNode(true));
-    dockStage.append(flyer);
-    tile.setAttribute("data-docking", "true");
-
-    const anim = flyer.animate(
-      [
-        { transform: `translate(${x0}px, ${y0}px) scale(1)`, opacity: 1 },
-        { transform: `translate(${(x0 + x1) * 0.55}px, ${y0 - 3}px) scale(0.95)`, opacity: 1, offset: 0.5 },
-        { transform: `translate(${x1}px, ${y1}px) scale(0.55)`, opacity: 0 }
-      ],
-      { duration: 760, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" }
-    );
-
-    anim.onfinish = () => {
-      flyer.remove();
-      hub.setAttribute("data-pulse", "true");
-      updateDockTelemetry(tile, dockIndex);
-      window.setTimeout(() => hub.removeAttribute("data-pulse"), 280);
-      window.setTimeout(() => tile.removeAttribute("data-docking"), 700);
-    };
-  };
-
-  const scheduleDock = () => {
-    window.clearTimeout(dockTimer);
-    if (dockHover || !dockInView || document.hidden || reducedMotionQuery.matches) return;
-    dockTimer = window.setTimeout(() => {
-      runDockCycle();
-      scheduleDock();
-    }, 3200);
-  };
-
-  dockStrip.addEventListener("mouseenter", () => {
-    dockHover = true;
-    scheduleDock();
-  });
-  dockStrip.addEventListener("mouseleave", () => {
-    dockHover = false;
-    scheduleDock();
-  });
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(
-      (entries) => {
-        dockInView = Boolean(entries[0]?.isIntersecting);
-        scheduleDock();
-      },
-      { threshold: 0.2 }
-    ).observe(dockStrip);
-  }
-  document.addEventListener("visibilitychange", scheduleDock);
-  scheduleDock();
-}
-
-// #features: Optical Sieve interactive highlight
-const sieveInstrument = document.getElementById("sieve-instrument");
-if (sieveInstrument) {
-  sieveInstrument.querySelectorAll("[data-sieve-group]").forEach((group) => {
-    const kind = group.getAttribute("data-sieve-group");
-    group.addEventListener("mouseenter", () => {
-      if (kind) sieveInstrument.setAttribute("data-sieve-active", kind);
-    });
-    group.addEventListener("mouseleave", () => {
-      sieveInstrument.removeAttribute("data-sieve-active");
-    });
+  rolePanels.forEach((panel) => {
+    panel.hidden = panel.getAttribute("data-role-panel") !== roleKey;
   });
 }
 
-// #adapters: Interactive Module Directory (tabs + "/" live filter across all 20)
-const moduleCatTabs = Array.from(document.querySelectorAll("[data-module-cat]"));
+if (roleTabs.length && rolePanels.length) {
+  roleTabs.forEach((btn) => {
+    btn.addEventListener("click", () => activateRoleTab(btn));
+  });
+  bindTablistKeyboard(roleTabs, activateRoleTab);
+}
+
+// Section 6: #adapters Instant Module Filter (Highlights matches, softly dims non-matches)
 const moduleFilterInput = document.getElementById("module-filter");
-const moduleRows = Array.from(document.querySelectorAll("#module-directory .module-row"));
-const moduleEmpty = document.getElementById("module-empty");
-const moduleResetBtn = document.getElementById("module-filter-reset");
-let activeModuleCat = "all";
+const moduleDirectory = document.getElementById("module-directory");
 
-function applyModuleFilter() {
-  if (!moduleRows.length) return;
-  const query = (moduleFilterInput?.value || "").trim().toLowerCase();
-  let visibleCount = 0;
+if (moduleFilterInput && moduleDirectory) {
+  const moduleGroups = Array.from(moduleDirectory.querySelectorAll(".module-group"));
+  const moduleItems = Array.from(moduleDirectory.querySelectorAll(".module-list li"));
 
-  moduleRows.forEach((row) => {
-    const cat = row.getAttribute("data-cat") || "";
-    const text = (row.getAttribute("data-search") || row.textContent || "").toLowerCase();
-    const matchesCat = query ? true : activeModuleCat === "all" || cat === activeModuleCat;
-    const matchesQuery = !query || text.includes(query);
-    const show = matchesCat && matchesQuery;
-    row.hidden = !show;
-    if (show) visibleCount += 1;
-  });
+  const applyModuleFilter = () => {
+    const raw = moduleFilterInput.value.trim().toLowerCase();
+    const tokens = raw ? raw.split(/\s+/).filter(Boolean) : [];
 
-  moduleCatTabs.forEach((tab) => {
-    const tabCat = tab.getAttribute("data-module-cat") || "all";
-    const selected = query ? tabCat === "all" : tabCat === activeModuleCat;
-    tab.setAttribute("aria-selected", String(selected));
-  });
-
-  if (moduleEmpty) {
-    moduleEmpty.hidden = visibleCount > 0;
-  }
-}
-
-moduleCatTabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    activeModuleCat = tab.getAttribute("data-module-cat") || "all";
-    if (moduleFilterInput && moduleFilterInput.value) {
-      moduleFilterInput.value = "";
+    if (!tokens.length) {
+      moduleItems.forEach((item) => {
+        delete item.dataset.dimmed;
+        delete item.dataset.matched;
+      });
+      moduleGroups.forEach((group) => {
+        delete group.dataset.groupDimmed;
+      });
+      return;
     }
-    applyModuleFilter();
-  });
-});
 
-if (moduleFilterInput) {
-  moduleFilterInput.addEventListener("input", applyModuleFilter);
-  moduleFilterInput.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      moduleFilterInput.value = "";
-      applyModuleFilter();
-      moduleFilterInput.blur();
-    }
-  });
-}
-
-if (moduleResetBtn) {
-  moduleResetBtn.addEventListener("click", () => {
-    activeModuleCat = "all";
-    if (moduleFilterInput) {
-      moduleFilterInput.value = "";
-      moduleFilterInput.focus();
-    }
-    applyModuleFilter();
-  });
-}
-
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
-  const active = document.activeElement;
-  if (active && (active.matches("input, textarea, select") || active.isContentEditable)) return;
-  const actionModal = document.getElementById("action-modal");
-  if (actionModal && !actionModal.hidden) return;
-  if (moduleFilterInput) {
-    e.preventDefault();
-    moduleFilterInput.focus();
-  }
-});
-
-// Scroll reveal observer
-const revealNodes = Array.from(document.querySelectorAll("[data-reveal]"));
-if (!reducedMotionQuery.matches && "IntersectionObserver" in window && revealNodes.length) {
-  document.documentElement.classList.add("js-reveal");
-  const revealIo = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          observer.unobserve(entry.target);
+    moduleGroups.forEach((group) => {
+      const items = Array.from(group.querySelectorAll(".module-list li"));
+      let groupHits = 0;
+      items.forEach((item) => {
+        const hay = `${item.getAttribute("data-search") || ""} ${item.textContent || ""}`.toLowerCase();
+        const hit = tokens.every((tok) => hay.includes(tok));
+        if (hit) {
+          groupHits += 1;
+          item.dataset.matched = "true";
+          delete item.dataset.dimmed;
+        } else {
+          item.dataset.dimmed = "true";
+          delete item.dataset.matched;
         }
       });
-    },
-    { threshold: 0.1, rootMargin: "0px 0px -5% 0px" }
-  );
-  revealNodes.forEach((node) => revealIo.observe(node));
-} else {
-  revealNodes.forEach((node) => node.classList.add("is-in"));
-}
-
-// Keep the product screens in step with any theme change, including ones made by tests
-const themeObserver = new MutationObserver(() => {
-  refreshVisualThemes(getEffectiveTheme());
-});
-themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-
-// Billing cadence toggle (Monthly vs Annual, 2 months free, 0px layout shift)
-const billingTabs = document.querySelectorAll("[data-billing-cycle]");
-const priceNodes = document.querySelectorAll("[data-price-monthly]");
-billingTabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    const cycle = tab.getAttribute("data-billing-cycle");
-    billingTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-    document.body.setAttribute("data-billing", cycle);
-    priceNodes.forEach((node) => {
-      const monthly = node.getAttribute("data-price-monthly");
-      const annual = node.getAttribute("data-price-annual");
-      const noteEl = node.closest(".plan-head")?.querySelector("[data-billing-note]");
-      const formattedAnnual =
-        noteEl?.getAttribute("data-annual-display") ||
-        `$${Number(annual || 0).toLocaleString("en-US")}/yr`;
-      if (cycle === "annual") {
-        node.textContent = node.getAttribute("data-price-annual-monthly-equiv") || monthly;
-        if (noteEl) {
-          noteEl.textContent = `Billed ${formattedAnnual} USD · 2 months free`;
-        }
+      if (groupHits === 0) {
+        group.dataset.groupDimmed = "true";
       } else {
-        node.textContent = monthly;
-        if (noteEl) {
-          noteEl.textContent = `Billed monthly · or ${formattedAnnual}`;
-        }
+        delete group.dataset.groupDimmed;
       }
     });
-  });
-});
+  };
 
-// Smoked-glass modal helper for checkout / download readiness
+  moduleFilterInput.addEventListener("input", applyModuleFilter);
+  moduleFilterInput.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && moduleFilterInput.value) {
+      e.preventDefault();
+      moduleFilterInput.value = "";
+      applyModuleFilter();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) {
+      return;
+    }
+    const rect = moduleDirectory.getBoundingClientRect();
+    if (rect.bottom > 0 && rect.top < window.innerHeight * 1.15) {
+      e.preventDefault();
+      moduleFilterInput.focus();
+    }
+  });
+}
+
+// Section 8: Billing cadence toggle (Monthly vs Annual, 2 months free, 0px layout shift)
+const billingTabs = Array.from(document.querySelectorAll("[data-billing-cycle]"));
+const priceNodes = document.querySelectorAll("[data-price-monthly]");
+
+function activateBillingTab(tab) {
+  if (!tab) return;
+  const cycle = tab.getAttribute("data-billing-cycle") || "monthly";
+  billingTabs.forEach((t) => {
+    const selected = t === tab;
+    t.setAttribute("aria-selected", String(selected));
+    t.setAttribute("tabindex", selected ? "0" : "-1");
+  });
+  document.body.setAttribute("data-billing", cycle);
+  priceNodes.forEach((node) => {
+    const monthly = node.getAttribute("data-price-monthly");
+    const annual = node.getAttribute("data-price-annual");
+    const noteEl = node.closest(".plan-head")?.querySelector("[data-billing-note]");
+    const formattedAnnual =
+      noteEl?.getAttribute("data-annual-display") ||
+      `$${Number(annual || 0).toLocaleString("en-US")}/yr`;
+    if (cycle === "annual") {
+      node.textContent = node.getAttribute("data-price-annual-monthly-equiv") || monthly;
+      if (noteEl) {
+        noteEl.textContent = `Billed ${formattedAnnual} USD · 2 months free`;
+      }
+    } else {
+      node.textContent = monthly;
+      if (noteEl) {
+        noteEl.textContent = `Billed monthly · or ${formattedAnnual}`;
+      }
+    }
+  });
+}
+
+if (billingTabs.length) {
+  billingTabs.forEach((tab) => {
+    tab.addEventListener("click", () => activateBillingTab(tab));
+  });
+  bindTablistKeyboard(billingTabs, activateBillingTab);
+}
+
+// Modal helper supporting native <dialog> and legacy .modal-backdrop overlays
 const modal = document.getElementById("action-modal");
 const modalTitle = document.getElementById("modal-title");
 const modalCopy = document.getElementById("modal-copy");
 const modalPrimary = document.getElementById("modal-primary-link");
 const modalCloseBtns = document.querySelectorAll("[data-close-modal]");
+const isNativeDialog = typeof HTMLDialogElement !== "undefined" && modal instanceof HTMLDialogElement;
+
+function closeModal() {
+  if (!modal) return;
+  if (isNativeDialog) {
+    if (modal.open) modal.close();
+  } else {
+    modal.hidden = true;
+  }
+}
 
 function openModal({ title, copy, href, ctaLabel }) {
   if (!modal || !modalTitle || !modalCopy || !modalPrimary) return;
@@ -546,20 +468,39 @@ function openModal({ title, copy, href, ctaLabel }) {
   modalCopy.textContent = copy;
   modalPrimary.href = href;
   setButtonLabel(modalPrimary, ctaLabel);
-  modal.hidden = false;
-  modalPrimary.focus();
+  if (isNativeDialog) {
+    if (!modal.open) modal.showModal();
+  } else {
+    modal.hidden = false;
+    modalPrimary.focus();
+  }
 }
 
 modalCloseBtns.forEach((b) => {
-  b.addEventListener("click", () => {
-    if (modal) modal.hidden = true;
+  b.addEventListener("click", closeModal);
+});
+
+if (isNativeDialog && !("closedBy" in HTMLDialogElement.prototype)) {
+  const outsideDialog = (e, dlg) => {
+    const r = dlg.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let pressedOutside = false;
+  modal.addEventListener("pointerdown", (e) => {
+    pressedOutside = outsideDialog(e, modal);
   });
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && modal && !modal.hidden) {
-    modal.hidden = true;
-  }
-});
+  modal.addEventListener("pointerup", (e) => {
+    if (pressedOutside && outsideDialog(e, modal)) {
+      modal.close();
+    }
+  });
+} else if (!isNativeDialog && modal) {
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) {
+      closeModal();
+    }
+  });
+}
 
 // Plan checkout triggers
 document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
@@ -606,48 +547,22 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
     const trialSection = document.getElementById("bench-trial");
     const subject = encodeURIComponent(`KitFerry ${cfg.productVersion || "1.1.0"} Signed Installer Build`);
     openModal({
-      title: "Download KitFerry v" + (cfg.productVersion || "1.1.0") + " for Windows 10/11",
+      title: `Download KitFerry v${cfg.productVersion || "1.1.0"} for Windows 10/11`,
       copy: "Scan any Windows PC, run an isolated test-folder preview, and transfer 1 complete application live at zero cost. Repair shops can also request a 30-day Shop Pro USB Bench key below.",
       href: trialSection ? "#bench-trial" : `mailto:${cfg.supportEmail || "support@afterglow.now"}?subject=${subject}`,
       ctaLabel: trialSection ? "Get Repair Shop Bench Build" : "Request Direct Installer Link"
     });
     if (trialSection && modalPrimary) {
-      modalPrimary.onclick = () => {
-        if (modal) modal.hidden = true;
-      };
+      modalPrimary.onclick = () => closeModal();
     }
   });
 });
 
-// Repair Shop 30-Day Free NFR Bench Trial form -> Ruled Rows seam validation & submit
+// Section 9: Repair Shop 30-Day Free NFR Bench Trial form -> POST /v1/trial/bench-request
 const trialForm = document.getElementById("bench-trial-form");
 const trialNotice = document.getElementById("bench-trial-notice");
 const trialNoticeText = document.getElementById("bench-trial-notice-text");
 const trialSubmit = document.getElementById("bench-trial-submit");
-
-if (trialForm) {
-  trialForm.querySelectorAll(".ruled-row").forEach((row) => {
-    const input = row.querySelector("input");
-    const select = row.querySelector("select");
-    if (input) {
-      const syncInputValid = () => {
-        const valid = input.value.trim().length > 0 && input.checkValidity();
-        if (valid) {
-          row.setAttribute("data-valid", "true");
-        } else {
-          row.removeAttribute("data-valid");
-        }
-      };
-      input.addEventListener("input", syncInputValid);
-      input.addEventListener("blur", syncInputValid);
-    }
-    if (select) {
-      select.addEventListener("change", () => {
-        row.setAttribute("data-valid", "true");
-      });
-    }
-  });
-}
 
 if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
   trialForm.addEventListener("submit", async (e) => {
@@ -666,7 +581,6 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
         `Shop Name: ${payload.shopName}\nWork Email: ${payload.contactEmail}\nShop Website / Google Maps: ${payload.websiteOrMapsUrl}\nMonthly Migrations: ${payload.monthlyMigrations}`
       );
       const mailtoHref = `mailto:${cfg.salesEmail || "support@afterglow.now"}?subject=${subject}&body=${body}`;
-      trialNotice.setAttribute("data-tone", "info");
       trialNoticeText.innerHTML = "";
       const span = document.createElement("span");
       span.textContent = "Pre-filled Bench Trial email ready: ";
@@ -702,21 +616,150 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
       if (!res.ok) {
         throw new Error(data.error || "Please check your shop name, email, and website or Google Maps URL.");
       }
-      trialNotice.setAttribute("data-tone", "ok");
       trialNoticeText.textContent =
-        "Application received (" +
-        (data.requestId || "logged") +
-        "). After quick shop verification, your 30-day Shop Pro Bench key will be sent to " +
-        payload.contactEmail +
-        ".";
+        `Application received (${data.requestId || "logged"}). After quick shop verification, your 30-day Shop Pro Bench key will be sent to ${payload.contactEmail}.`;
       trialNotice.hidden = false;
       trialForm.reset();
-      trialForm.querySelectorAll(".ruled-row[data-valid]").forEach((row) => row.removeAttribute("data-valid"));
-    } catch (_err) {
+    } catch {
       openPrefilledBenchMail(false);
     } finally {
       trialSubmit.disabled = false;
       setButtonLabel(trialSubmit, "Request 30-Day Bench Key");
     }
   });
+}
+
+// Section 1: Live Transfer Orbit (2.6s docking loop + interactive hover/click docking)
+const orbitStage = document.getElementById("orbit-stage");
+if (orbitStage) {
+  const apps = Array.from(orbitStage.querySelectorAll(".orbit-app"));
+  const core = orbitStage.querySelector(".orbit-core");
+  const card = {
+    icon: orbitStage.querySelector("[data-transfer-icon]"),
+    name: orbitStage.querySelector("[data-transfer-name]"),
+    size: orbitStage.querySelector("[data-transfer-size]"),
+    fill: orbitStage.querySelector("[data-transfer-fill]"),
+    count: orbitStage.querySelector("[data-transfer-count]")
+  };
+  let step = 1;
+  let timer = 0;
+  let visible = true;
+  let activeFlyer = null;
+
+  const showOnCard = (app, moved) => {
+    const img = app.querySelector("img");
+    if (card.icon && img) {
+      card.icon.src = img.getAttribute("src") || "";
+      card.icon.classList.toggle("app-ink", img.classList.contains("app-ink"));
+    }
+    if (card.name) card.name.textContent = app.dataset.name || "";
+    if (card.size) card.size.textContent = app.dataset.size || "";
+    if (card.count) card.count.textContent = String(moved);
+    if (card.fill) card.fill.style.width = `${(moved / apps.length) * 100}%`;
+  };
+
+  const triggerCoreArrival = () => {
+    if (!core) return;
+    core.classList.add("is-docked");
+    core.dataset.pulse = "true";
+    window.setTimeout(() => {
+      core.classList.remove("is-docked");
+      core.dataset.pulse = "false";
+    }, 320);
+  };
+
+  const dockIndex = (targetIdx) => {
+    const idx = ((targetIdx % apps.length) + apps.length) % apps.length;
+    const app = apps[idx];
+    const tile = app?.querySelector(".orbit-tile");
+    const moved = idx + 1;
+    step = idx + 1;
+    if (!app || !tile || !core) return;
+
+    if (reducedMotionQuery.matches || typeof tile.animate !== "function") {
+      showOnCard(app, moved);
+      return;
+    }
+
+    if (activeFlyer) {
+      activeFlyer.remove();
+      activeFlyer = null;
+    }
+
+    const stageBox = orbitStage.getBoundingClientRect();
+    const scale = stageBox.width / (orbitStage.offsetWidth || 1) || 1;
+    const from = tile.getBoundingClientRect();
+    const to = core.getBoundingClientRect();
+    const x0 = (from.left - stageBox.left) / scale;
+    const y0 = (from.top - stageBox.top) / scale;
+    const x1 = (to.left + to.width / 2 - stageBox.left) / scale - from.width / scale / 2;
+    const y1 = (to.top + to.height / 2 - stageBox.top) / scale - from.height / scale / 2;
+    const mx = (x0 + x1) / 2 + (y1 - y0) * 0.24;
+    const my = (y0 + y1) / 2 - (x1 - x0) * 0.24;
+
+    const flyer = document.createElement("span");
+    flyer.className = "orbit-flyer";
+    flyer.style.width = `${from.width / scale}px`;
+    flyer.style.height = `${from.height / scale}px`;
+    const iconClone = tile.querySelector("img")?.cloneNode(true);
+    if (iconClone) flyer.append(iconClone);
+    orbitStage.append(flyer);
+    activeFlyer = flyer;
+    tile.dataset.docking = "true";
+
+    const anim = flyer.animate(
+      [
+        { transform: `translate(${x0}px, ${y0}px) scale(1)`, opacity: 1 },
+        { transform: `translate(${mx}px, ${my}px) scale(0.92)`, opacity: 1, offset: 0.54 },
+        { transform: `translate(${x1}px, ${y1}px) scale(0.46)`, opacity: 0 }
+      ],
+      { duration: 840, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" }
+    );
+
+    anim.onfinish = () => {
+      if (activeFlyer === flyer) activeFlyer = null;
+      flyer.remove();
+      triggerCoreArrival();
+      showOnCard(app, moved);
+      window.setTimeout(() => {
+        delete tile.dataset.docking;
+      }, 1100);
+    };
+  };
+
+  const syncOrbitRunning = () => {
+    const paused = !visible || document.hidden || reducedMotionQuery.matches;
+    orbitStage.dataset.paused = String(paused);
+    window.clearTimeout(timer);
+    if (paused) return;
+    timer = window.setTimeout(() => {
+      dockIndex(step);
+      syncOrbitRunning();
+    }, 2600);
+  };
+
+  apps.forEach((app, idx) => {
+    const tile = app.querySelector(".orbit-tile");
+    if (!tile) return;
+    const handlePointerTrigger = () => {
+      window.clearTimeout(timer);
+      dockIndex(idx);
+      syncOrbitRunning();
+    };
+    tile.addEventListener("mouseenter", handlePointerTrigger);
+    tile.addEventListener("click", handlePointerTrigger);
+  });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      (entries) => {
+        visible = Boolean(entries[0]?.isIntersecting);
+        syncOrbitRunning();
+      },
+      { threshold: 0.18 }
+    ).observe(orbitStage);
+  }
+  document.addEventListener("visibilitychange", syncOrbitRunning);
+  reducedMotionQuery.addEventListener?.("change", syncOrbitRunning);
+  syncOrbitRunning();
 }
