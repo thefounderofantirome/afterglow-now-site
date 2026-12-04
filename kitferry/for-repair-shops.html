@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PC Migration &amp; White-Label Handoff Software for Repair Shops &amp; MSPs · KitFerry</title>
-  <meta name="description" content="Bench migration software for PC repair shops, custom system builders, and MSPs. Zero-residue USB technician seats, dead-drive &amp; BitLocker recovery, signed white-label PDF handoff reports, and a free 30-day Shop Pro key.">
+  <title>PC Migration Software for Repair Shops &amp; MSPs · KitFerry</title>
+  <meta name="description" content="Move customer PCs from one USB stick: pair the old and new PC with a 6-digit code or read a dead PC's drive in a dock, then print a report with your logo and ticket number. Shop Pro is free for 30 days.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
@@ -12,15 +12,15 @@
   <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="KitFerry Full Technical &amp; Commercial Specification (llms-full.txt)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KitFerry">
-  <meta property="og:title" content="PC Migration &amp; White-Label Handoff Software for Repair Shops &amp; MSPs">
-  <meta property="og:description" content="Zero-residue USB bench seats, dead-drive &amp; BitLocker direct recovery, and printable white-label PDF handoff reports with your shop logo, ticket number, and support QR code.">
+  <meta property="og:title" content="KitFerry for Repair Shops &amp; MSPs">
+  <meta property="og:description" content="Run KitFerry from your USB stick on every customer PC. The license stays on the stick, and each job ends with a report carrying your logo, ticket number and support QR code.">
   <meta property="og:url" content="https://afterglow.now/kitferry/for-repair-shops.html">
   <meta property="og:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PC Migration &amp; White-Label Handoff Software for Repair Shops &amp; MSPs">
-  <meta name="twitter:description" content="Run unlimited client PC migrations from your technician USB drive with zero license residue. Request a free 30-day Shop Pro NFR key.">
+  <meta name="twitter:title" content="KitFerry for Repair Shops &amp; MSPs">
+  <meta name="twitter:description" content="Move customer PCs from one USB stick and hand back a report with your logo. Try Shop Pro free for 30 days, no card.">
   <meta name="twitter:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
   <link rel="icon" href="./assets/icons/kitferry.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/kitferry.svg">
@@ -33,13 +33,13 @@
         {
           "@type": "SoftwareApplication",
           "@id": "https://afterglow.now/kitferry/for-repair-shops.html#software",
-          "name": "KitFerry Technician Bench",
+          "name": "KitFerry",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Windows 10, Windows 11, macOS",
           "softwareVersion": "1.1.0",
           "url": "https://afterglow.now/kitferry/for-repair-shops.html",
           "image": "https://afterglow.now/kitferry/assets/og/kitferry-og.png",
-          "description": "Commercial PC migration and white-label handoff report software for independent computer repair shops, custom PC builders, and MSPs. Includes zero-residue USB bench seats, dead-drive and BitLocker recovery, Team Templates, and locally keyed AES-256-GCM Cloud Vault.",
+          "description": "PC migration software for repair shops, PC builders and MSPs. It runs from a technician's USB stick, moves apps, settings and files between customer PCs or from the drive of a PC that won't start, and prints a handoff report with the shop's logo and ticket number.",
           "offers": {
             "@type": "AggregateOffer",
             "lowPrice": "39",
@@ -78,34 +78,34 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How does the zero-residue USB bench license work across unlimited customer PCs?",
+              "name": "Does anything stay on the customer's PC?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "You activate your seat onto your technician USB stick, where KitFerry stores an offline-verifiable Ed25519 token (kitferry-license.json, valid up to 14 days offline between refreshes). When transferring to or from a client PC, the session grant lives strictly in RAM for that job and never writes license keys or vault credentials onto the customer's drive."
+                "text": "No license file and no shop key. Run the portable KitFerry from your USB stick and the license stays on the stick. During a paired transfer the customer's PC gets a permission that ends with the job. The only thing KitFerry keeps on the new PC is the undo copy for that restore, and you can remove it from the history."
               }
             },
             {
               "@type": "Question",
-              "name": "How do verified repair shops qualify for the 30-day free Shop Pro NFR key?",
+              "name": "How do we get the free 30-day Shop Pro key?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Submit your shop or MSP name, work email, and public website or Google Maps listing via the 30-day bench trial form. No credit card is collected, nothing auto-bills at day 30, and verified shops receive a full 3-seat Shop Pro NFR key within one business day."
+                "text": "Send your shop name, work email and your website or Google Maps listing through the shop trial form. We check that you run a shop and email a key for 3 technicians within one business day. No card, and nothing bills on day 30."
               }
             },
             {
               "@type": "Question",
-              "name": "Can we customize the PDF Handoff Report with our shop logo, ticket number, and support QR code?",
+              "name": "Can the report carry our logo, ticket number and support link?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Shop Pro and Multi-Store plans let you add your shop name, custom logo, service ticket ID, and a scannable ISO 18004 QR code pointing to your booking or support URL. The report itemizes migrated apps, QuickBooks and Outlook data sizes, excluded cache gigabytes, any post-restore sign-in steps, and a customer signature line."
+                "text": "Yes, on every shop plan. Add your shop name, logo, ticket number and support link, and the report prints a QR code for that link. It lists what moved, the temporary files left out and what the customer still needs to do, such as signing in to Chrome, with signature lines for you and the customer."
               }
             },
             {
               "@type": "Question",
-              "name": "What happens to client data if we use the optional Cloud Vault?",
+              "name": "Where does customer data go if we use the cloud vault?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every Cloud Vault chunk and manifest is encrypted on your local bench machine with AES-256-GCM using keys derived locally from your vault passphrase before upload. Afterglow Interactive & Technology Limited never holds plaintext keys, and local LAN, USB capsule, and attached-drive migrations never touch our servers at all."
+                "text": "Into your vault, encrypted on your bench PC with your vault passphrase before upload. We never hold that passphrase. Network transfers, backup files and old-drive copies don't go through our servers at all."
               }
             }
           ]
@@ -133,11 +133,11 @@
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html" aria-current="page"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; printed PDF reports</span></a>
-            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Move .QBW company files, .TLG &amp; locked .pst archives</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Pull profiles &amp; apps from non-booting NVMe/SATA SSDs</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>Why clean Windows 11 beats Macrium &amp; Clonezilla</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html" aria-current="page"><strong>For Repair Shops &amp; MSPs</strong><span>Run from a USB stick, print reports with your logo</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Company files, attachments and .pst mail</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Read the drive of a PC that won't start</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>When to clone and when to use KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh app installs, then your settings</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">Pricing</a>
@@ -193,48 +193,44 @@
           <span aria-hidden="true">/</span>
           <span>For Repair Shops &amp; MSPs</span>
         </nav>
-        <p class="eyebrow">Technician Bench · System Builders · MSPs</p>
-        <h1 class="guide-title">Turn every new PC build or <span class="nowrap">dead-drive</span> rescue into a signed bench handoff.</h1>
-        <p class="guide-lead">Run KitFerry from your technician USB drive across unlimited client PCs with zero license residue left behind. Recover QuickBooks, Classic Outlook, and <span class="nowrap">multi-profile</span> browsers from live workstations or <span class="nowrap">BitLocker-locked</span> SSDs, then print a branded PDF handoff report your customer signs at pickup.</p>
+        <h1 class="guide-title">Move customer PCs from one USB stick.</h1>
+        <p class="guide-lead">Your license stays on the stick, so no key or license file is left on the customer's PC. Pair the old and new PC with a 6-digit code, or read the old drive in a USB dock. At pickup, print a report with your logo, the ticket number, what moved and what the customer still has to sign in to.</p>
         <div class="hero-actions" id="download">
           <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
           <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
         </div>
-        <aside class="geo-summary" aria-label="Technical summary">
-          <div class="geo-summary-title">At-a-Glance Bench Specification</div>
-          <p class="geo-summary-verdict">KitFerry equips PC repair shops, custom system builders, and MSPs with offline-verifiable Ed25519 USB technician seats that run unlimited customer PC migrations with zero license residue left on client drives, direct dead-drive &amp; BitLocker recovery, and printable white-label PDF handoff reports.</p>
+        <div class="guide-screen-frame">
+          <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="./assets/screens/report-handoff-light.webp" width="2150" height="1550" alt="Sample handoff report from Northside PC Repair for ticket #4819, with a support QR code: 10 items now on this PC, 5.3 GB, and a Still to do list: install QuickBooks Desktop yourself, sign in to Google Chrome, Microsoft Edge, Microsoft Office &amp; Outlook and Slack, and sign back in to mail in Classic Outlook." loading="eager" fetchpriority="high">
+        </div>
+        <aside class="geo-summary" aria-label="Key facts">
           <dl class="geo-spec-grid">
-            <div><dt>Licensing model</dt><dd>1–10 concurrent USB bench seats · unlimited client PCs</dd></div>
-            <div><dt>Client disk residue</dt><dd>Zero keys or background agents written to customer SSDs</dd></div>
-            <div><dt>Customer proof</dt><dd>Branded PDF report with shop logo, ticket #, QR &amp; sign-off</dd></div>
-            <div><dt>Shop evaluation</dt><dd>Free 30-day Shop Pro NFR key ($0, no card required)</dd></div>
+            <div><dt>Technicians at a time</dt><dd>1, 3 or 10, by plan</dd></div>
+            <div><dt>Customer PCs</dt><dd>Unlimited</dd></div>
+            <div><dt>Left on the customer PC</dt><dd>No license or key</dd></div>
+            <div><dt>Shop Pro trial</dt><dd>30&nbsp;days, no card</dd></div>
           </dl>
         </aside>
-        <div class="guide-screen-frame">
-          <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="./assets/screens/report-handoff-light.webp" width="2150" height="1550" alt="Printable Northside PC Repair Migration Handoff Report with shop logo, ticket reference, verified QuickBooks and Outlook items, 18.4&nbsp;GB cache cleaned summary, ISO QR support badge, and customer signature line." loading="eager" fetchpriority="high">
-        </div>
       </div>
     </section>
 
     <section class="section section-band" aria-labelledby="bench-workflow-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <p class="eyebrow">Bench Workflow</p>
-          <h2 class="section-title" id="bench-workflow-title">Built around real repair shop economics and zero callbacks.</h2>
-          <p class="section-desc">Standardize how every technician handles Windows 11 upgrades, motherboard swaps, and custom PC customer onboarding.</p>
+          <h2 class="section-title" id="bench-workflow-title">From intake to pickup</h2>
+          <p class="section-desc">Every job runs from your USB stick, whether the customer's old PC still starts or not.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <h3>Zero license residue on customer PCs</h3>
-            <p>Your offline-verifiable Ed25519 license lives on your technician USB stick (<code class="mono-inline">kitferry-license.json</code>). Paired transfers issue an ephemeral in-RAM session grant to the client PC and write zero license tokens or shop credentials onto customer storage.</p>
+            <h3>The license stays on your stick</h3>
+            <p>Run the portable KitFerry from your USB stick. The license file lives there and needs an internet check-in at least every 14&nbsp;days. A paired customer PC gets a permission for that one job, and no key or license file is written to it.</p>
           </article>
           <article class="guide-card">
-            <h3><span class="nowrap">Dead-drive</span> &amp; BitLocker bench recovery</h3>
-            <p>Dock NVMe or SATA drives pulled from non-booting laptops, unlock single or dual BitLocker volumes in one bay, mount offline Windows registry hives read-only, and map accounts onto fresh Windows 11 installs via semantic 1:1 matching.</p>
+            <h3>When the old PC won't start</h3>
+            <p>Put its drive in a USB dock on the new PC and unlock BitLocker with the 48-digit recovery key. KitFerry only reads from that drive and lists any file it couldn't read.</p>
           </article>
           <article class="guide-card">
-            <h3>Signed <span class="nowrap">white-label</span> PDF handoff report</h3>
-            <p>Close every ticket with printed proof: your shop logo, ticket number, support QR code, itemized sizes for QuickBooks, Outlook, browsers, and folders, total cache gigabytes excluded, and a customer sign-off line.</p>
+            <h3>A report for pickup</h3>
+            <p>Print or save a PDF with your logo, the ticket number and a QR code to your support page. It lists what moved, the temporary files and bundled bloatware left out, and what the customer still has to do, with signature lines for you and the customer.</p>
           </article>
         </div>
       </div>
@@ -244,13 +240,12 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <p class="eyebrow">Gigabit LAN · Team Templates · Vault</p>
-            <h2 class="section-title" id="lan-vault-title">Pair bays with a <span class="nowrap">6-digit</span> code. Standardize presets across technicians.</h2>
-            <p class="section-desc">Connect source and target workstations over bench Ethernet with a 6-digit SRP-6a PAKE code or offline ISO 18004 QR code. Streams run encrypted under <code class="mono-inline">AES-256-GCM</code> with chunk-level resume, bandwidth throttling, and PUP quarantine shielding so adware stays on the old machine.</p>
-            <p class="section-desc">Save standard Windows 11 shop loadouts as Team Templates, automate multi-bay deployments on Multi-Store plans with the headless <code class="mono-inline">kitferry-bench</code> CLI, and keep optional client snapshots in a locally keyed <code class="mono-inline">AES-256-GCM</code> Cloud Vault. Compare bench migration against <a class="inline-link" href="./vs-disk-cloning.html">sector disk cloning</a> and <a class="inline-link" href="./vs-pc-transfer-tools.html">legacy transfer wizards</a>.</p>
+            <h2 class="section-title" id="lan-vault-title">Pair two PCs with a <span class="nowrap">6-digit</span> code</h2>
+            <p class="section-desc">Open KitFerry on both PCs on the same network, by cable or Wi-Fi, and type the old PC's 6-digit code on the new one. The transfer is encrypted and picks up where it stopped if a cable comes loose. A new PC without KitFerry can download it from a local address the old PC shows.</p>
+            <p class="section-desc">Save a standard setup as a cloud profile, without passwords or sign-ins, and apply it on the next PC from any bench. Compare bench migration with <a class="inline-link" href="./vs-disk-cloning.html">disk cloning</a> and <a class="inline-link" href="./vs-pc-transfer-tools.html">older transfer tools</a>.</p>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-lan" data-screen-key="app-lan" src="./assets/screens/app-lan-light.webp" width="2400" height="1550" alt="KitFerry Gigabit LAN pairing screen showing 6-digit SRP-6a verification code 482 915 for zero-residue bench transfers." decoding="async">
+            <img data-screen-base="app-lan" data-screen-key="app-lan" src="./assets/screens/app-lan-light.webp" width="2400" height="1550" alt="KitFerry's Pair the receiving PC screen with a 6-digit pairing code, a local address for downloading KitFerry on the other PC, and Waiting for the receiving PC." decoding="async">
           </div>
         </div>
       </div>
@@ -259,25 +254,24 @@
     <section class="section section-band" aria-labelledby="bench-tiers-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <p class="eyebrow">Commercial Bench Tiers &amp; ROI</p>
-          <h2 class="section-title" id="bench-tiers-title">One $99–$149 migration ticket covers your whole month.</h2>
-          <p class="section-desc">Model your bench's monthly migration revenue and technician hours saved, then compare our three unlimited-client tiers below.</p>
+          <h2 class="section-title" id="bench-tiers-title">One ticket covers the month</h2>
+          <p class="section-desc">Shop Pro costs $59 a month, so one migration job at $99 or more pays for it. Set your monthly jobs and your fee to see the plan as a share of what you bill, then compare the three plans.</p>
         </header>
 
-        <div class="roi-card" style="margin-bottom: 32px;" aria-label="Repair shop monthly ROI calculator">
+        <div class="roi-card" style="margin-bottom: 32px;" aria-label="Shop Pro cost against your migration billing">
           <div class="roi-controls">
             <div class="roi-control-group">
               <div class="roi-control-head">
-                <label for="roi-jobs">Monthly PC upgrades &amp; dead-drive rescues</label>
+                <label for="roi-jobs">Migration jobs per month</label>
                 <span id="roi-jobs-val">18 PCs / month</span>
               </div>
               <input id="roi-jobs" type="range" min="2" max="80" step="1" value="18">
             </div>
             <div class="roi-control-group">
               <div class="roi-control-head">
-                <span>Your shop's data migration service fee</span>
+                <span>Your fee per migration job</span>
               </div>
-              <div class="roi-rates" role="tablist" aria-label="Migration service fee">
+              <div class="roi-rates" role="tablist" aria-label="Fee per migration job">
                 <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="99">$99 / job</button>
                 <button type="button" role="tab" aria-selected="true" tabindex="0" data-roi-rate="129">$129 / job</button>
                 <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="149">$149 / job</button>
@@ -288,19 +282,18 @@
           <div class="roi-results" aria-live="polite">
             <div>
               <div class="roi-big-metric" id="roi-revenue">$2,322 / mo</div>
-              <p class="roi-metric-caption">Gross migration ticket billing with signed PDF handoffs</p>
+              <p class="roi-metric-caption">What you bill for migrations in a month</p>
             </div>
             <div class="roi-breakdown">
-              <div><span>Bench time reclaimed</span><strong id="roi-hours">~27 hrs bench labor saved</strong></div>
-              <div><span>License overhead</span><strong id="roi-cost-pct">Shop Pro ($59) = 2.5% of billing</strong></div>
-              <div><span>Payback threshold</span><strong id="roi-breakeven">Paid off by Ticket #1</strong></div>
+              <div><span>Share of billing</span><strong id="roi-cost-pct">Shop Pro ($59) = 2.5% of billing</strong></div>
+              <div><span>Break-even</span><strong id="roi-breakeven">Paid off by Ticket #1</strong></div>
             </div>
           </div>
         </div>
 
         <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="bench-tiers-title" data-reveal>
           <table class="compare-table">
-            <caption class="visually-hidden">Comparison of KitFerry Solo Tech ($39/mo), Shop Pro ($59/mo), and Multi-Store ($129/mo) commercial technician bench plans</caption>
+            <caption class="visually-hidden">KitFerry plans for repair shops: Solo Tech ($39 a month), Shop Pro ($59 a month) and Multi-Store ($129 a month)</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-other">
@@ -309,7 +302,7 @@
             </colgroup>
             <thead>
               <tr>
-                <th scope="col">Bench capability</th>
+                <th scope="col">Plan</th>
                 <th scope="col">Solo Tech · $39</th>
                 <th scope="col" class="cell-kf">Shop Pro · $59</th>
                 <th scope="col">Multi-Store · $129</th>
@@ -317,52 +310,52 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">USD billing (monthly / annual)</th>
-                <td>$39/mo or $390/yr</td>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>$59/mo or $590/yr (2 mo free)</td>
-                <td>$129/mo or $1,290/yr</td>
+                <th scope="row">Price</th>
+                <td>$39 a month or $390 a year</td>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>$59 a month or $590 a year</td>
+                <td>$129 a month or $1,290 a year</td>
               </tr>
               <tr>
-                <th scope="row">Concurrent USB technician seats</th>
-                <td>1 USB bench seat</td>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>3 concurrent USB bench seats</td>
-                <td>10 bench seats across stores</td>
+                <th scope="row">Technicians at a time</th>
+                <td>1</td>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>3</td>
+                <td>10, across stores</td>
               </tr>
               <tr>
-                <th scope="row">Client PC limit &amp; license residue</th>
-                <td>Unlimited client PCs · zero residue</td>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Unlimited client PCs · zero residue</td>
-                <td>Unlimited fleet &amp; bay rollouts</td>
+                <th scope="row">Customer PCs</th>
+                <td>Unlimited</td>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Unlimited</td>
+                <td>Unlimited</td>
               </tr>
               <tr>
-                <th scope="row">Transfer channels &amp; BitLocker bay</th>
-                <td>LAN, .kitferry capsule &amp; dead-drive USB</td>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>All channels + Studio LAN peer relay</td>
-                <td>All channels + multi-branch relay</td>
+                <th scope="row">Ways to move</th>
+                <td>Network, backup file, old drive</td>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>All three, plus relay through another bench PC</td>
+                <td>Same as Shop Pro</td>
               </tr>
               <tr>
-                <th scope="row">Printable PDF Handoff Report</th>
-                <td>Standard checklist &amp; cache summary</td>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>White-label shop logo, ticket # &amp; QR</td>
-                <td>Per-branch white-label branding</td>
+                <th scope="row">Handoff report</th>
+                <td>Your logo, ticket number and QR code</td>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Your logo, ticket number and QR code</td>
+                <td>Each store's own logo</td>
               </tr>
               <tr>
-                <th scope="row">Team Templates &amp; CLI automation</th>
-                <td>Individual technician presets</td>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Shared Team Templates &amp; PUP shield</td>
-                <td>Team Templates + kitferry-bench CLI</td>
+                <th scope="row">Shared setups</th>
+                <td>Cloud profiles for your own bench</td>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Cloud profiles shared by your technicians</td>
+                <td>Shared cloud profiles, plus a command-line tool for imaging bays</td>
               </tr>
               <tr>
-                <th scope="row">Locally encrypted Cloud Vault</th>
-                <td>5&nbsp;GB Preset Vault</td>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>50&nbsp;GB Client Environment Vault</td>
-                <td>250&nbsp;GB Multi-Branch Vault</td>
+                <th scope="row">Encrypted cloud vault</th>
+                <td>5&nbsp;GB</td>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>50&nbsp;GB</td>
+                <td>250&nbsp;GB</td>
               </tr>
               <tr>
-                <th scope="row">Evaluation &amp; refund policy</th>
-                <td>14-day refund guarantee</td>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>30-day free NFR shop key + 14-day refund</td>
-                <td>30-day NFR evaluation + 14-day refund</td>
+                <th scope="row">Trial and refunds</th>
+                <td><span class="nowrap">14-day</span> refund on your first order</td>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>30&nbsp;days free, then a <span class="nowrap">14-day</span> refund</td>
+                <td><span class="nowrap">30-day</span> trial, <span class="nowrap">14-day</span> refund</td>
               </tr>
             </tbody>
           </table>
@@ -373,45 +366,44 @@
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-layout">
         <div class="faq-head" data-reveal>
-          <p class="eyebrow">Shop &amp; MSP FAQ</p>
-          <h2 class="section-title" id="faq-title">Licensing, <span class="nowrap">white-label</span> reports &amp; vault security</h2>
-          <p class="section-desc">Questions about multi-store seats or builder bundles? Write to <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
+          <h2 class="section-title" id="faq-title">Shop questions</h2>
+          <p class="section-desc">Multi-store seats or builder bundles? Write to <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>
-              <span>How does the zero-residue USB bench license work across unlimited customer PCs?</span>
+              <span>Does anything stay on the customer's PC?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              You activate your seat onto your technician USB stick, where KitFerry stores an offline-verifiable Ed25519 token (<code class="mono-inline">kitferry-license.json</code>, valid up to 14 days offline between refreshes). When transferring to or from a client PC, the session grant lives strictly in RAM for that job and never writes license keys or vault credentials onto the customer's drive.
+              No license file and no shop key. Run the portable KitFerry from your USB stick and the license stays on the stick. During a paired transfer the customer's PC gets a permission that ends with the job. The only thing KitFerry keeps on the new PC is the undo copy for that restore, and you can remove it from the history.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>How do verified repair shops qualify for the 30-day free Shop Pro NFR key?</span>
+              <span>How do we get the free 30-day Shop Pro key?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Submit your shop or MSP name, work email, and public website or Google Maps listing via the <a class="inline-link" href="./index.html#bench-trial">30-day bench trial form</a>. No credit card is collected, nothing auto-bills at day 30, and verified shops receive a full 3-seat Shop Pro NFR key within one business day.
+              Send your shop name, work email and your website or Google Maps listing through the <a class="inline-link" href="./index.html#bench-trial">shop trial form</a>. We check that you run a shop and email a key for 3 technicians within one business day. No card, and nothing bills on day 30.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Can we customize the PDF Handoff Report with our shop logo, ticket number, and support QR code?</span>
+              <span>Can the report carry our logo, ticket number and support link?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Yes. Shop Pro and Multi-Store plans let you add your shop name, custom logo, service ticket ID, and a scannable ISO 18004 QR code pointing to your booking or support URL. The report itemizes migrated apps, QuickBooks and Outlook data sizes, excluded cache gigabytes, any post-restore sign-in steps, and a customer signature line.
+              Yes, on every shop plan. Add your shop name, logo, ticket number and support link, and the report prints a QR code for that link. It lists what moved, the temporary files left out and what the customer still needs to do, such as signing in to Chrome, with signature lines for you and the customer.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>What happens to client data if we use the optional Cloud Vault?</span>
+              <span>Where does customer data go if we use the cloud vault?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Every Cloud Vault chunk and manifest is encrypted on your local bench machine with <code class="mono-inline">AES-256-GCM</code> using keys derived locally from your vault passphrase before upload. Afterglow Interactive &amp; Technology Limited never holds plaintext keys, and local LAN, USB capsule, and attached-drive migrations never touch our servers at all.
+              Into your vault, encrypted on your bench PC with your vault passphrase before upload. We never hold that passphrase. Network transfers, backup files and old-drive copies don't go through our servers at all.
             </p>
           </details>
         </div>
@@ -427,7 +419,7 @@
                 <span class="bridge-tile">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
                 </span>
-                <span class="bridge-label">Client PC or Dead SSD</span>
+                <span class="bridge-label">Old PC or its drive</span>
               </div>
               <span class="bridge-track"><span class="bridge-pulse"></span></span>
               <div class="bridge-hub bridge-vessel">
@@ -438,13 +430,13 @@
                 <span class="bridge-tile bridge-tile-target">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                 </span>
-                <span class="bridge-label">Signed Windows 11 Handoff</span>
+                <span class="bridge-label">New PC and report</span>
               </div>
             </div>
           </div>
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">Put Shop Pro on three bench USB sticks free for 30 days.</h2>
-            <p class="closing-desc">Verified PC repair shops, custom builders, and MSPs get 3 concurrent USB seats, white-label PDF handoff reports, and 50&nbsp;GB encrypted vault storage with no card required.</p>
+            <h2 class="closing-title" id="closing-title">Try Shop Pro free for 30&nbsp;days.</h2>
+            <p class="closing-desc">For verified repair shops, PC builders and MSPs: 3&nbsp;technicians, reports with your logo and 50&nbsp;GB of encrypted vault storage. No card needed.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#pricing"><span class="btn-label">View all plans</span></a>

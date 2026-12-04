@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KitFerry vs Disk Cloning for Windows 11 Upgrades · Selective PC Migration</title>
-  <meta name="description" content="Compare selective workstation migration with sector disk cloning (Macrium Reflect, Clonezilla, Acronis) when moving to Windows 11. Keep clean drivers, skip 40+ cache directories, and read dead NVMe or SATA drives over USB.">
+  <title>Disk Clone or KitFerry: Which to Use for a New Windows 11 PC</title>
+  <meta name="description" content="Clone when you put a bigger SSD in the same PC. Use KitFerry when the PC is new or the old one won't start: apps install fresh on the new PC's own Windows and their settings and files move over.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
@@ -12,15 +12,15 @@
   <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="KitFerry Full Technical &amp; Commercial Specification (llms-full.txt)">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="KitFerry">
-  <meta property="og:title" content="KitFerry vs Disk Cloning for Windows 11 Upgrades">
-  <meta property="og:description" content="Migrate to fresh Windows 11 hardware without cloning legacy chipset drivers, registry drift, or 15–80 GB of temporary cache bloat. Read dead NVMe and SATA drives directly over USB.">
+  <meta property="og:title" content="Disk Clone or KitFerry: Which to Use for a New Windows 11 PC">
+  <meta property="og:description" content="A clone brings the old Windows, its drivers and its caches onto the new PC. KitFerry keeps the new PC's Windows and moves apps, settings and files, even from a drive that won't boot.">
   <meta property="og:url" content="https://afterglow.now/kitferry/vs-disk-cloning.html">
   <meta property="og:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KitFerry vs Disk Cloning for Windows 11 Upgrades">
-  <meta name="twitter:description" content="Keep your new PC's clean Windows 11 kernel and OEM drivers. Deflect 40+ cache folders and pull apps, QuickBooks, and Outlook from live PCs or dead drives.">
+  <meta name="twitter:title" content="Disk Clone or KitFerry: Which to Use When">
+  <meta name="twitter:description" content="Clone for a bigger SSD in the same PC. Use KitFerry for a new PC or a dead one: fresh apps, your settings, caches left behind.">
   <meta name="twitter:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
   <link rel="icon" href="./assets/icons/kitferry.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/kitferry.svg">
@@ -33,8 +33,8 @@
         {
           "@type": "TechArticle",
           "@id": "https://afterglow.now/kitferry/vs-disk-cloning.html#article",
-          "headline": "KitFerry vs Disk Cloning for Windows 11 Upgrades",
-          "description": "Technical comparison between selective workstation migration (KitFerry) and block-level disk cloning tools (Macrium Reflect, Clonezilla, Acronis) when moving to fresh Windows 11 hardware or recovering unbootable drives.",
+          "headline": "Disk clone or KitFerry: which to use when",
+          "description": "When to clone a drive (Macrium Reflect, Clonezilla, Acronis) and when to move apps, settings and files with KitFerry: a new Windows 11 PC, or an old PC that won't start.",
           "url": "https://afterglow.now/kitferry/vs-disk-cloning.html",
           "image": "https://afterglow.now/kitferry/assets/og/kitferry-og.png",
           "datePublished": "2026-11-30",
@@ -79,34 +79,34 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Can KitFerry pull data from a PC that blue-screens or won't boot?",
+              "name": "Can KitFerry get data off a PC that won't start?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Remove the NVMe or SATA drive from the dead PC, connect it to the new Windows 11 machine via a USB enclosure or dock, and open KitFerry's attached-drive mode. KitFerry mounts offline user profiles and registry hives read-only—including BitLocker-protected volumes once unlocked—without writing to the source media."
+                "text": "Yes. Take the drive out, connect it to the new PC in a USB enclosure or dock, and choose Receive, then Old drive. Unlock BitLocker with the recovery key if asked. KitFerry only reads from the old drive."
               }
             },
             {
               "@type": "Question",
-              "name": "Does disk cloning break OEM Windows 11 driver stacks on new CPUs?",
+              "name": "Why not clone the old drive onto a new PC?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Block cloning overwrites the factory Windows 11 partition on your new PC with the old machine's kernel, HAL, and third-party filter drivers. Moving from an older Intel or AMD platform onto modern hybrid-core silicon frequently triggers boot loops (INACCESSIBLE_BOOT_DEVICE), broken sleep states, or missing NPU and Wi-Fi 7 drivers. KitFerry leaves the factory Windows 11 OS untouched."
+                "text": "A clone replaces the new PC's Windows with the old one, including drivers for the old hardware. On different hardware that can fail to boot (INACCESSIBLE_BOOT_DEVICE) or leave sleep, Wi-Fi and other devices without the right drivers. KitFerry leaves the new PC's Windows and drivers as they came."
               }
             },
             {
               "@type": "Question",
-              "name": "How are QuickBooks .QBW and Classic Outlook .pst files handled?",
+              "name": "How are QuickBooks and Outlook files handled?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry locates QuickBooks Desktop company files (.QBW, .TLG, and linked attachment folders) and Classic Outlook .pst archives, verifies file integrity after transfer, and applies semantic 1:1 matching so profile paths resolve cleanly even when your Windows username changes on the new PC."
+                "text": "KitFerry finds QuickBooks company files (.QBW) with their transaction logs and Attach folders, and Outlook .pst archives. It checks each file after the copy and updates paths with semantic 1:1 matching when the Windows username changes."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I undo a migration without wiping the new PC?",
+              "name": "Can I undo a move without wiping the new PC?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Every restore records a cryptographic receipt and LIFO restore point. You can roll back individual applications or reverse the entire restore newest-change-first, removing newly placed files and restoring any overwritten configuration files without touching Windows 11 itself."
+                "text": "Yes. Undo one app or the whole restore from the history. Files and settings go back to how they were, Windows itself isn't touched, and apps KitFerry installed stay installed."
               }
             }
           ]
@@ -134,11 +134,11 @@
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; printed PDF reports</span></a>
-            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Move .QBW company files, .TLG &amp; locked .pst archives</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Pull profiles &amp; apps from non-booting NVMe/SATA SSDs</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html" aria-current="page"><strong>KitFerry vs Disk Cloning</strong><span>Why clean Windows 11 beats Macrium &amp; Clonezilla</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>Run from a USB stick, print reports with your logo</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Company files, attachments and .pst mail</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Read the drive of a PC that won't start</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html" aria-current="page"><strong>KitFerry vs Disk Cloning</strong><span>When to clone and when to use KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh app installs, then your settings</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">Pricing</a>
@@ -194,48 +194,44 @@
           <span aria-hidden="true">/</span>
           <span>vs Disk Cloning</span>
         </nav>
-        <p class="eyebrow">Comparison · Windows 11 Hardware Upgrades</p>
-        <h1 class="guide-title">Why selective migration beats sector cloning on new Windows 11 hardware.</h1>
-        <p class="guide-lead"><span class="nowrap">Block-level</span> disk cloners like Macrium Reflect, Clonezilla, and Acronis excel at disaster recovery onto identical hardware. Cloning an aging Windows 10 drive onto a new Windows 11 motherboard copies legacy chipset drivers, registry rot, and 15 to 80&nbsp;GB of temporary cache bloat onto <span class="nowrap">day-one</span> silicon.</p>
+        <h1 class="guide-title">Clone or KitFerry: which to use when.</h1>
+        <p class="guide-lead">Clone when you put a bigger SSD in the same PC. Use KitFerry when the PC itself is new, or the old one won't start.</p>
         <div class="hero-actions" id="download">
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
           <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
         </div>
-        <aside class="geo-summary" aria-label="Technical summary">
-          <div class="geo-summary-title">At-a-Glance Technical Verdict</div>
-          <p class="geo-summary-verdict">Use sector disk cloning (Macrium Reflect, Clonezilla, Acronis) when swapping a larger SSD into the exact same motherboard. Use KitFerry whenever moving onto new Windows 11 hardware or rescuing a dead SSD so the factory Windows 11 kernel stays untouched, 40+ temp caches stay behind, and paths map via semantic 1:1 matching.</p>
+        <div class="guide-screen-frame">
+          <img data-screen-base="app-drive" data-screen-key="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1550" alt="KitFerry reading the old drive of a PC that won't start, Arthur at D:\Users\Arthur, with a note that the original drive stays untouched: Google Chrome, Microsoft Edge and OBS Studio ticked, Firefox left unticked, and 10 selected, 5.3 GB." loading="eager" fetchpriority="high">
+        </div>
+        <aside class="geo-summary" aria-label="Key facts">
           <dl class="geo-spec-grid">
-            <div><dt>Target OS kernel</dt><dd>Preserves clean OEM Windows 11 &amp; NPU drivers</dd></div>
-            <div><dt>Cache deflection</dt><dd>Skips 15–80&nbsp;GB of GPU, shader &amp; media caches</dd></div>
-            <div><dt>Dead-drive support</dt><dd>Read-only USB NVMe/SATA + dual BitLocker bay</dd></div>
-            <div><dt>Rollback safety</dt><dd>Per-app LIFO undo without wiping the partition</dd></div>
+            <div><dt>Same PC, bigger SSD</dt><dd>Clone the drive</dd></div>
+            <div><dt>New PC</dt><dd>Use KitFerry</dd></div>
+            <div><dt>Old PC won't start</dt><dd>Use KitFerry and a dock</dd></div>
+            <div><dt>Undo with KitFerry</dt><dd>Per app, no wipe</dd></div>
           </dl>
         </aside>
-        <div class="guide-screen-frame">
-          <img data-screen-base="app-drive" data-screen-key="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1550" alt="KitFerry attached-drive view recovering the ArthurDent profile directly from a USB-docked NVMe SSD while keeping the source volume untouched." loading="eager" fetchpriority="high">
-        </div>
       </div>
     </section>
 
     <section class="section section-band" aria-labelledby="breakdown-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <p class="eyebrow">Architecture</p>
-          <h2 class="section-title" id="breakdown-title">Keep the factory Windows 11 image intact.</h2>
-          <p class="section-desc">Boot the clean Windows 11 installation that shipped with your new PC, then pull across verified application packages, live databases, and user workspaces.</p>
+          <h2 class="section-title" id="breakdown-title">The new PC keeps its own Windows</h2>
+          <p class="section-desc">Start from the Windows that came on the new PC, then bring over apps, settings and files.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <h3>Clean Windows 11 kernel &amp; drivers</h3>
-            <p>Modern Intel Core Ultra, AMD Ryzen, and OEM laptop motherboards rely on calibrated power states, storage controllers, and NPU drivers. KitFerry leaves the target Windows 11 kernel, TPM 2.0 bindings, and Secure Boot chain untouched while installing fresh app binaries via WinGet.</p>
+            <h3>Drivers made for the new hardware</h3>
+            <p>A new PC ships with drivers for its own chipset, storage and power management. KitFerry leaves them alone and installs current versions of your apps from WinGet where a package exists.</p>
           </article>
           <article class="guide-card">
-            <h3>40+ cache directories deflected before read</h3>
-            <p>Sector imaging copies Chromium GPU caches, Adobe Premiere media caches, Steam shader caches, VS Code CachedData, and Windows temp folders byte for byte. KitFerry excludes 40+ known cache locations before packing, routinely saving 15 to 80&nbsp;GB of unnecessary SSD writes.</p>
+            <h3>Caches stay on the old drive</h3>
+            <p>A clone copies browser and graphics caches, Premiere's media cache and VS Code's <code class="mono-inline">CachedData</code> byte for byte. KitFerry leaves more than 40 known cache folders behind, and the scan shows how much that is on your PC before you copy.</p>
           </article>
           <article class="guide-card">
-            <h3><span class="nowrap">Dead-drive</span> &amp; BitLocker direct recovery</h3>
-            <p>When an old PC suffers motherboard failure or boot-loops on a corrupted update, cloning that partition reproduces the crash on the replacement PC. Dock the pulled NVMe or SATA drive over USB, unlock BitLocker volumes, and read user profiles and offline registry hives directly.</p>
+            <h3>When the old PC won't start</h3>
+            <p>Cloning a drive that won't boot gives the new PC the same problem. KitFerry reads the old drive in a USB dock, unlocks BitLocker with the recovery key, and copies only user folders and app settings.</p>
           </article>
         </div>
       </div>
@@ -244,13 +240,12 @@
     <section class="section" aria-labelledby="clone-matrix-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <p class="eyebrow">Side-by-Side Matrix</p>
-          <h2 class="section-title" id="clone-matrix-title">KitFerry vs Sector Disk Clone vs Manual Folder Copy</h2>
-          <p class="section-desc">How selective workstation migration compares against block-level imaging utilities (Macrium Reflect, Clonezilla, Acronis) and manual drag-and-drop copying.</p>
+          <h2 class="section-title" id="clone-matrix-title">KitFerry, a disk clone or a folder copy</h2>
+          <p class="section-desc">How each method handles a move to a new Windows 11 PC. Macrium Reflect, Clonezilla and Acronis are disk clone tools.</p>
         </header>
         <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="clone-matrix-title" data-reveal>
           <table class="compare-table">
-            <caption class="visually-hidden">Technical comparison of KitFerry selective workstation migration vs sector disk cloning and manual folder copy</caption>
+            <caption class="visually-hidden">Moving to a new Windows 11 PC with KitFerry, a disk clone or a manual folder copy</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -259,59 +254,59 @@
             </colgroup>
             <thead>
               <tr>
-                <th scope="col">Migration dimension</th>
+                <th scope="col">Moving to a new PC</th>
                 <th scope="col" class="cell-kf">KitFerry</th>
-                <th scope="col">Sector Disk Clone</th>
-                <th scope="col">Manual Folder Copy</th>
+                <th scope="col">Disk clone</th>
+                <th scope="col">Manual folder copy</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Target Windows 11 kernel &amp; OEM drivers</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Preserves fresh Windows 11 OS</td>
-                <td>Overwrites OS with old disk image</td>
-                <td>Preserves fresh Windows 11 OS</td>
+                <th scope="row">Windows on the new PC</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Kept as it came</td>
+                <td>Replaced by the old drive's Windows</td>
+                <td>Kept as it came</td>
               </tr>
               <tr>
-                <th scope="row">Cross-CPU &amp; motherboard transitions</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Hardware-independent app &amp; profile layer</td>
-                <td>Brings legacy chipset &amp; filter drivers</td>
+                <th scope="row">Different hardware</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Apps and settings; drivers stay as the new PC shipped</td>
+                <td>Brings old chipset and filter drivers</td>
                 <td>Files move; settings stay behind</td>
               </tr>
               <tr>
-                <th scope="row">40+ temp, media &amp; shader cache folders</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Deflected automatically pre-transfer</td>
-                <td>Cloned sector by sector onto new SSD</td>
-                <td>Copied unless pruned folder by folder</td>
+                <th scope="row">Cache folders</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Left behind, size shown first</td>
+                <td>Copied sector by sector</td>
+                <td>Copied unless you prune them</td>
               </tr>
               <tr>
-                <th scope="row">Application binaries &amp; runtimes</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Fresh WinGet install + profile restore</td>
-                <td>Clones aging Program Files state</td>
-                <td>Manual installer download per app</td>
+                <th scope="row">Apps</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Fresh install from WinGet, then settings</td>
+                <td>Copies old Program Files</td>
+                <td>Download and install each app</td>
               </tr>
               <tr>
-                <th scope="row">Cross-account user path mapping</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Semantic 1:1 matching across OS accounts</td>
-                <td>Locked to old OS account &amp; SID</td>
-                <td>Hardcoded C:\Users paths break</td>
+                <th scope="row">Different Windows username</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Paths updated with semantic 1:1 matching</td>
+                <td>Keeps the old account</td>
+                <td>Hard-coded C:\Users paths break</td>
               </tr>
               <tr>
-                <th scope="row">Unbootable or BSOD source SSD/HDD</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Read-only USB dock + offline registry</td>
-                <td>Clones broken boot state or aborts</td>
-                <td>Misses offline registry &amp; locked paths</td>
+                <th scope="row">Old PC won't boot</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Reads the drive in a USB dock</td>
+                <td>Only if the drive still reads, and the broken Windows comes along</td>
+                <td>By hand, without registry settings</td>
               </tr>
               <tr>
-                <th scope="row">Granular rollback after restore</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Per-app LIFO undo with restore receipt</td>
-                <td>Requires full partition wipe or re-image</td>
-                <td>No automated undo</td>
+                <th scope="row">Undo after the move</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Per app, from the history</td>
+                <td>Re-image the whole drive</td>
+                <td>Delete files by hand</td>
               </tr>
               <tr>
-                <th scope="row">Audit &amp; client handoff documentation</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Printable white-label PDF handoff report</td>
-                <td>Sector operation log only</td>
+                <th scope="row">Record for the customer</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Printable report</td>
+                <td>Clone log only</td>
                 <td>None</td>
               </tr>
             </tbody>
@@ -324,15 +319,13 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <p class="eyebrow">Right Tool for the Job</p>
-            <h2 class="section-title" id="use-case-title">Keep sector imaging for <span class="nowrap">same-board</span> SSD swaps. Use KitFerry when changing PCs.</h2>
-            <p class="section-desc">If you are upgrading a healthy 512&nbsp;GB NVMe to a 2&nbsp;TB NVMe inside the exact same laptop, Macrium Reflect or Clonezilla is fast and direct. Whenever you unbox a new Windows 11 machine, retire an unsupported Windows 10 desktop, or rescue data from a dead motherboard, selective migration avoids inheriting years of OS entropy.</p>
-            <p class="section-desc">Explore how KitFerry compares with legacy binary movers on <a class="inline-link" href="./vs-pc-transfer-tools.html">KitFerry vs PC Transfer Wizards</a>, see how repair benches run zero-residue USB transfers on <a class="inline-link" href="./for-repair-shops.html">KitFerry for Repair Shops &amp; MSPs</a>, or review our <a class="inline-link" href="./index.html#pricing">Personal 30-Day Pass &amp; commercial plans</a>.</p>
+            <h2 class="section-title" id="use-case-title">When a clone is the right tool</h2>
+            <p class="section-desc">Moving a healthy 512&nbsp;GB SSD to a 2&nbsp;TB SSD in the same laptop? Macrium Reflect or Clonezilla does that quickly. For a new PC, a retired Windows 10 desktop or a dead motherboard, start from fresh Windows and bring over only what you use.</p>
+            <p class="section-desc">Compare <a class="inline-link" href="./vs-pc-transfer-tools.html">older PC transfer tools</a>, see how shops use <a class="inline-link" href="./for-repair-shops.html">KitFerry for repair shops</a>, or check <a class="inline-link" href="./index.html#pricing">the personal pass and shop plans</a>.</p>
           </div>
           <article class="guide-card">
-            <span class="guide-card-num">Direct USB Read</span>
-            <h3>What KitFerry extracts from a pulled NVMe or SATA drive</h3>
-            <p>Connect the old drive via any USB-C NVMe or SATA dock—no intermediate archive file required. KitFerry scans offline user folders, <code class="mono-inline">NTUSER.DAT</code> registry hives, QuickBooks <code class="mono-inline">.QBW</code> company files, Classic Outlook <code class="mono-inline">.pst</code> archives, multi-profile browsers, OBS scenes, VS Code extensions, and custom fonts while leaving every sector on the source drive unmodified.</p>
+            <h3>What KitFerry reads from an old drive</h3>
+            <p>Connect it with any USB enclosure or dock, with no archive file in between. KitFerry reads user folders, the old registry, QuickBooks company files, Outlook <code class="mono-inline">.pst</code> archives, browser profiles, OBS scenes, VS Code extensions and installed fonts, and writes nothing to the drive.</p>
           </article>
         </div>
       </div>
@@ -341,45 +334,44 @@
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-layout">
         <div class="faq-head" data-reveal>
-          <p class="eyebrow">FAQ</p>
-          <h2 class="section-title" id="faq-title">Disk cloning &amp; <span class="nowrap">dead-drive</span> questions</h2>
-          <p class="section-desc">Need bench guidance for a specific drive layout? Email <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
+          <h2 class="section-title" id="faq-title">Cloning and <span class="nowrap">old-drive</span> questions</h2>
+          <p class="section-desc">Need advice on a specific drive layout? Email <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>
-              <span>Can KitFerry pull data from a PC that blue-screens or won't boot?</span>
+              <span>Can KitFerry get data off a PC that won't start?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Yes. Remove the NVMe or SATA drive from the dead PC, connect it to the new Windows 11 machine via a USB enclosure or dock, and open KitFerry's attached-drive mode. KitFerry mounts offline user profiles and registry hives read-only—including BitLocker-protected volumes once unlocked—without writing to the source media.
+              Yes. Take the drive out, connect it to the new PC in a USB enclosure or dock, and choose Receive, then Old drive. Unlock BitLocker with the recovery key if asked. KitFerry only reads from the old drive.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Does disk cloning break OEM Windows 11 driver stacks on new CPUs?</span>
+              <span>Why not clone the old drive onto a new PC?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Block cloning overwrites the factory Windows 11 partition on your new PC with the old machine's kernel, HAL, and third-party filter drivers. Moving from an older Intel or AMD platform onto modern hybrid-core silicon frequently triggers boot loops (<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>), broken sleep states, or missing NPU and Wi-Fi 7 drivers. KitFerry leaves the factory Windows 11 OS untouched.
+              A clone replaces the new PC's Windows with the old one, including drivers for the old hardware. On different hardware that can fail to boot (<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>) or leave sleep, Wi-Fi and other devices without the right drivers. KitFerry leaves the new PC's Windows and drivers as they came.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>How are QuickBooks .QBW and Classic Outlook .pst files handled?</span>
+              <span>How are QuickBooks and Outlook files handled?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              KitFerry locates QuickBooks Desktop company files (<code class="mono-inline">.QBW</code>, <code class="mono-inline">.TLG</code>, and linked attachment folders) and Classic Outlook <code class="mono-inline">.pst</code> archives, verifies file integrity after transfer, and applies semantic 1:1 matching so profile paths resolve cleanly even when your Windows username changes on the new PC.
+              KitFerry finds QuickBooks company files (<code class="mono-inline">.QBW</code>) with their transaction logs and Attach folders, and Outlook <code class="mono-inline">.pst</code> archives. It checks each file after the copy and updates paths with semantic 1:1 matching when the Windows username changes.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Can I undo a migration without wiping the new PC?</span>
+              <span>Can I undo a move without wiping the new PC?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Yes. Every restore records a cryptographic receipt and LIFO restore point. You can roll back individual applications or reverse the entire restore newest-change-first, removing newly placed files and restoring any overwritten configuration files without touching Windows 11 itself.
+              Yes. Undo one app or the whole restore from the history. Files and settings go back to how they were, Windows itself isn't touched, and apps KitFerry installed stay installed.
             </p>
           </details>
         </div>
@@ -395,7 +387,7 @@
                 <span class="bridge-tile">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
                 </span>
-                <span class="bridge-label">Old PC or Pulled SSD</span>
+                <span class="bridge-label">Old PC or its drive</span>
               </div>
               <span class="bridge-track"><span class="bridge-pulse"></span></span>
               <div class="bridge-hub bridge-vessel">
@@ -406,13 +398,13 @@
                 <span class="bridge-tile bridge-tile-target">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                 </span>
-                <span class="bridge-label">Fresh Windows 11</span>
+                <span class="bridge-label">New PC</span>
               </div>
             </div>
           </div>
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">Scan your drive free. Move one complete app live.</h2>
-            <p class="closing-desc">See every recoverable app and exact cache gigabytes excluded before spending a dollar. Repair shops can request a complimentary 30-day Shop Pro bench key.</p>
+            <h2 class="closing-title" id="closing-title">Scan your old PC free.</h2>
+            <p class="closing-desc">See every app KitFerry finds and how much cache stays behind before you pay. One app moves for real at no cost. Repair shops can get a 30-day Shop Pro key.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>

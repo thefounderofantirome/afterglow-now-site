@@ -174,27 +174,27 @@ const HERO_SCREENS = {
   selection: {
     base: "app-selection",
     title: "KitFerry · Choose what to move",
-    alt: "KitFerry desktop application showing app selection, cache exclusion, and QuickBooks, Classic Outlook, Google Chrome, and OBS Studio modules."
+    alt: "KitFerry's Choose what to move screen for Arthur: Google Chrome and Microsoft Edge ticked, Firefox left unticked, Microsoft Office & Outlook and QuickBooks Desktop ticked, and 10 selected, 5.3 GB, with 8.3 GB of temporary files left out."
   },
   drive: {
     base: "app-drive",
-    title: "KitFerry · Receive from attached drive",
-    alt: "KitFerry desktop application recovering ArthurDent user profile directly from an attached NVMe drive."
+    title: "KitFerry · Receive from old drive",
+    alt: "KitFerry on the new PC reading Arthur's old drive at D:\\Users\\Arthur: Google Chrome, Microsoft Edge and OBS Studio ticked, Firefox left unticked, 10 selected, 5.3 GB, and a note that the original drive stays untouched."
   },
   lan: {
     base: "app-lan",
     title: "KitFerry · Pair the receiving PC",
-    alt: "KitFerry desktop application displaying 6-digit Gigabit LAN pairing code 482 915."
+    alt: "KitFerry's Pair the receiving PC screen: pairing code 482 915 for 10 selected, 5.3 GB, 6 apps that install automatically, and Waiting for the receiving PC."
   },
   cloud: {
     base: "app-cloud",
-    title: "KitFerry · Encrypted Cloud Profiles",
-    alt: "KitFerry desktop application connected to Northside PC Repair Vault with encrypted client snapshots and Windows 11 shop templates."
+    title: "KitFerry · Cloud profiles",
+    alt: "KitFerry's Cloud profiles connected to Northside PC Repair Vault: Arthur's saved setup, Ticket #4819 · ARTHUR-OLD, version 2 with 10 items and 5.3 GB, Firefox left out, ready to apply."
   },
   "report-handoff": {
     base: "report-handoff",
-    title: "Northside PC Repair · Migration Handoff Report",
-    alt: "Printable Northside PC Repair Migration Handoff Report with ISO QR support badge and verified item checklist."
+    title: "Northside PC Repair · Migration handoff report",
+    alt: "Northside PC Repair's handoff report for ticket #4819, with a support QR code: 10 items now on this PC, 5.3 GB, and a Still to do list: install QuickBooks Desktop yourself, and sign in to Google Chrome, Microsoft Edge, Microsoft Office & Outlook and Slack."
   }
 };
 
@@ -263,10 +263,6 @@ if (themeBtn) {
   themeBtn.addEventListener("click", toggleSiteTheme);
 }
 
-document.querySelectorAll("[data-kf-theme-toggle]").forEach((btn) => {
-  btn.addEventListener("click", toggleSiteTheme);
-});
-
 const themeObserver = new MutationObserver(() => {
   syncRetinaImagesForTheme(getEffectiveTheme());
 });
@@ -275,418 +271,642 @@ themeObserver.observe(document.documentElement, {
   attributeFilter: ["data-theme"]
 });
 
-// Commercial Upgrade & Trial Router (Routes paid/commercial triggers to real pricing or shop trial)
-let planHighlightTimer = 0;
-function routeToUpgrade(targetKey) {
-  const scrollBehavior = reducedMotionQuery.matches ? "auto" : "smooth";
+// Section 2: #product. The real KitFerry app runs in two same-origin iframes (site/app-demo; the message protocol is
+// documented at the top of src/renderer/demo/demoDesktop.ts): the old PC in front, the new PC behind. Under 900px or
+// with reduced motion the same five steps show as real stills of the app instead.
+const demoRoot = document.querySelector("[data-demo]");
+if (demoRoot) {
+  const demoBox = demoRoot.querySelector(".demo-box");
+  const gate = document.getElementById("kf-conversion-overlay");
+  const gateTitle = document.getElementById("demo-gate-title");
+  const gateBody = document.getElementById("demo-gate-body");
+  const railButtons = Array.from(demoRoot.querySelectorAll("[data-demo-step]"));
+  const resumeAllBtn = demoRoot.querySelector("[data-demo-resume-all]");
+  const origin = window.location.origin;
+  const liveQuery = window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)");
 
-  if (targetKey === "bench_trial") {
-    const trialSection = document.getElementById("bench-trial");
-    if (trialSection) {
-      trialSection.scrollIntoView({ behavior: scrollBehavior, block: "start" });
-      const shopInput = document.getElementById("shop-name");
-      if (shopInput) window.setTimeout(() => shopInput.focus({ preventScroll: true }), 320);
-    }
-    return;
-  }
+  // Five rail steps over the app's six: its Send screen belongs to pairing, and its transfer is the rail's Send.
+  const RAIL = [
+    { seek: "scan", still: "scan", alt: "KitFerry on Arthur's old PC, checking each installed app" },
+    { seek: "choose", still: "choose", alt: "KitFerry on Arthur's old PC with 10 apps and folders chosen, 5.3 GB to move" },
+    { seek: "send", still: "pair", alt: "KitFerry on Arthur's old PC showing the pairing code 482 915" },
+    { seek: "transfer", still: "transfer", alt: "KitFerry sending Arthur's apps and folders to the new PC" },
+    { seek: "done", still: "done", alt: "KitFerry on Arthur's old PC after the move: 1 transfer completed, verified" }
+  ];
+  const RAIL_OF = { scan: 0, choose: 1, send: 2, pair: 2, transfer: 3, done: 4 };
+  const stepTimes = { scan: 0, choose: 4600, send: 10300, pair: 12500, transfer: 17000, done: 27200 };
+  let storyLength = 31000;
 
-  const cardKey = targetKey || "personal_30d";
-  const targetCard = document.querySelector(`[data-plan-card="${cardKey}"]`);
-  const pricingSection = document.getElementById("pricing");
-  const scrollTarget = targetCard || pricingSection;
+  const wins = Array.from(demoRoot.querySelectorAll("[data-demo-win]")).map((el) => ({
+    role: el.getAttribute("data-demo-win"),
+    el,
+    view: el.querySelector("[data-demo-src]"),
+    poster: el.querySelector(".demo-poster"),
+    frame: null,
+    ready: false,
+    mode: "idle",
+    step: null
+  }));
+  const sender = wins.find((w) => w.role === "sender");
+  const receiver = wins.find((w) => w.role === "receiver");
 
-  if (scrollTarget) {
-    scrollTarget.scrollIntoView({ behavior: scrollBehavior, block: "center" });
-  }
+  let mode = "";
+  let started = false;
+  let inView = false;
+  let nearView = false;
+  let pendingSeek = -1;
+  let gateWin = null;
+  let railIndex = 1;
 
-  if (targetCard) {
-    document.querySelectorAll("[data-plan-highlighted]").forEach((el) => {
-      delete el.dataset.planHighlighted;
+  // Download buttons name the visitor's own system; the existing data-download-kind handler does the rest.
+  const onMac = (() => {
+    const platform = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || "";
+    return /mac/i.test(platform) && !(navigator.maxTouchPoints > 1);
+  })();
+  if (onMac) {
+    demoRoot.querySelectorAll("[data-demo-download]").forEach((link) => {
+      link.setAttribute("data-download-kind", "macUniversalUrl");
+      if (link.querySelector(".btn-label")) setButtonLabel(link, "Download for macOS");
     });
-    targetCard.dataset.planHighlighted = "true";
-    window.clearTimeout(planHighlightTimer);
-    planHighlightTimer = window.setTimeout(() => {
-      delete targetCard.dataset.planHighlighted;
-    }, 2800);
+  }
 
-    const cta = targetCard.querySelector("[data-checkout-plan]");
-    if (cta) {
-      window.setTimeout(() => cta.focus({ preventScroll: true }), 340);
+  // The page keeps one story clock for both windows: it runs while the stage is on screen and a window plays.
+  const clock = { base: 0, since: 0, running: false };
+  let rafId = 0;
+  const clockNow = () => Math.min(storyLength, clock.base + (clock.running ? performance.now() - clock.since : 0));
+  const setClock = (t) => {
+    clock.base = t;
+    clock.since = performance.now();
+  };
+  const active = () => inView && !document.hidden;
+
+  function paintRail() {
+    const btn = railButtons[railIndex];
+    if (!btn || mode !== "live" || !started) return;
+    const from = stepTimes[RAIL[railIndex].seek];
+    const to = railIndex + 1 < RAIL.length ? stepTimes[RAIL[railIndex + 1].seek] : storyLength;
+    const share = Math.max(0, Math.min(1, (clockNow() - from) / Math.max(1, to - from)));
+    btn.style.setProperty("--p", share.toFixed(3));
+  }
+
+  function tick() {
+    rafId = 0;
+    paintRail();
+    if (clock.running) rafId = window.requestAnimationFrame(tick);
+  }
+
+  function syncClock() {
+    const run = mode === "live" && started && active() && wins.some((w) => w.mode === "autoplay");
+    if (run !== clock.running) {
+      setClock(clockNow());
+      clock.running = run;
+    }
+    if (run && !rafId) rafId = window.requestAnimationFrame(tick);
+  }
+
+  function setRail(index) {
+    railIndex = index;
+    railButtons.forEach((btn, i) => {
+      if (i === index) btn.setAttribute("aria-current", "step");
+      else btn.removeAttribute("aria-current");
+      btn.toggleAttribute("data-past", i < index);
+      if (i !== index) btn.style.removeProperty("--p");
+    });
+    if (mode === "live" && started) {
+      railButtons[index]?.style.setProperty("--p", "0");
+      paintRail();
     }
   }
-}
 
-// Section 2: #kf-demo Conversion-Engineered Interactive KitFerry Workbench
-const kfApp = document.getElementById("kf-demo");
-if (kfApp) {
-  const sceneTabs = Array.from(kfApp.querySelectorAll("[data-kf-scene]"));
-  const panels = Array.from(kfApp.querySelectorAll("[data-kf-panel]"));
+  function syncTools() {
+    if (resumeAllBtn) resumeAllBtn.hidden = !(mode === "live" && wins.some((w) => w.mode === "visitor"));
+  }
 
-  const modeSelect = document.getElementById("kf-transfer-mode");
-  const benchStrip = document.getElementById("kf-bench-strip");
-  const catButtons = Array.from(kfApp.querySelectorAll("[data-kf-cat]"));
-  const appRows = Array.from(kfApp.querySelectorAll(".kf-row[data-kf-item-cat]"));
-  const appChecks = Array.from(kfApp.querySelectorAll("input[data-kf-mb]"));
-  const selTotalEl = document.getElementById("kf-sel-total");
-  const continueBtn = document.getElementById("kf-continue-btn");
-  const selectAllBtn = document.getElementById("kf-select-all");
-  const selectClearBtn = document.getElementById("kf-select-clear");
+  function post(win, message) {
+    if (!win.ready || !win.frame?.contentWindow) return;
+    win.frame.contentWindow.postMessage({ kf: "demo", ...message }, origin);
+  }
 
-  const blToggle = document.getElementById("kf-bitlocker-toggle");
-  const driveRestoreBtn = document.getElementById("kf-drive-restore-btn");
+  function loadFrames() {
+    wins.forEach((win) => {
+      if (win.frame || !win.view) return;
+      const frame = document.createElement("iframe");
+      frame.className = "demo-frame";
+      frame.title = win.role === "sender" ? "KitFerry on Arthur's old PC" : "KitFerry on Arthur's new PC";
+      frame.width = "1100";
+      frame.height = "720";
+      frame.inert = true;
+      frame.src = `${win.view.getAttribute("data-demo-src")}&theme=${getEffectiveTheme()}`;
+      frame.addEventListener("focus", () => raise(win));
+      win.view.append(frame);
+      win.frame = frame;
+    });
+  }
 
-  const askForm = document.getElementById("kf-ask-form");
-  const askInput = document.getElementById("kf-ask-input");
-  const askReply = document.getElementById("kf-ask-reply");
-  const askUserText = document.getElementById("kf-ask-user-text");
-  const askAgentText = document.getElementById("kf-ask-agent-text");
-  const askAppInline = document.getElementById("kf-ask-app-inline");
-  const promptChips = Array.from(kfApp.querySelectorAll("[data-kf-prompt]"));
+  function raise(win) {
+    if (win.el.hasAttribute("data-front")) return;
+    wins.forEach((w) => w.el.toggleAttribute("data-front", w === win));
+    if (gateWin && gateWin !== win) closeGate(true, false);
+  }
 
-  const gateOverlay = document.getElementById("kf-conversion-overlay");
-  const gateTitle = document.getElementById("kf-gate-title");
-  const gateDesc = document.getElementById("kf-gate-desc");
-  const gateCloseBtn = document.getElementById("kf-gate-close");
+  function leader() {
+    return sender.mode === "visitor" && receiver.mode !== "visitor" ? receiver : sender;
+  }
 
-  let activeScene = "send";
+  function startStory() {
+    started = true;
+    wins.forEach((w) => {
+      w.mode = "autoplay";
+      post(w, { type: "start" });
+    });
+    setClock(0);
+  }
 
-  const fmtSize = (mb) => {
-    if (mb <= 0) return "0\u00a0MB";
-    return mb >= 1000 ? `${(mb / 1000).toFixed(1)}\u00a0GB` : `${Math.round(mb)}\u00a0MB`;
-  };
+  function maybeStart() {
+    if (started || mode !== "live" || !active() || !wins.every((w) => w.ready)) return;
+    startStory();
+    setRail(0);
+    syncClock();
+    if (pendingSeek >= 0) seekTo(pendingSeek);
+    pendingSeek = -1;
+  }
 
-  const getSelectionStats = () => {
-    let count = 0;
-    let totalMb = 0;
-    appChecks.forEach((cb) => {
-      if (cb.checked) {
-        count += 1;
-        totalMb += Number(cb.getAttribute("data-kf-mb")) || 0;
+  // On screen the windows play; scrolled away or in a background tab they hold where they are.
+  function onViewChange() {
+    if (mode === "stills") {
+      syncStillsTimer();
+      return;
+    }
+    if (!started) {
+      maybeStart();
+      return;
+    }
+    wins.forEach((w) => {
+      if (w.mode === "autoplay") post(w, { type: active() ? "start" : "pause" });
+    });
+    syncClock();
+  }
+
+  // The visitor's own windows rejoin the story at the time the other window is showing, so both stay in step.
+  function storyTimeFor(win) {
+    const other = wins.find((w) => w !== win && w.mode === "autoplay");
+    let t;
+    try {
+      t = other?.frame?.contentWindow?.__kfDemo?.state().t;
+    } catch {
+      t = undefined;
+    }
+    return Number.isFinite(t) ? t : clockNow();
+  }
+
+  function keepWatching(win) {
+    if (win.mode !== "visitor") return;
+    const t = Math.round(storyTimeFor(win));
+    win.mode = "autoplay";
+    post(win, { type: "resume", t });
+    setClock(t);
+    syncClock();
+    syncTools();
+  }
+
+  function seekTo(index) {
+    if (mode === "stills") {
+      showStill(index, true);
+      return;
+    }
+    closeGate(false, false);
+    setRail(index);
+    if (!wins.every((w) => w.ready)) {
+      pendingSeek = index;
+      return;
+    }
+    if (!started) startStory();
+    const step = RAIL[index].seek;
+    wins.forEach((w) => {
+      w.mode = "autoplay";
+      post(w, { type: "seek", step });
+    });
+    setClock(stepTimes[step]);
+    syncClock();
+    syncTools();
+  }
+
+  function replay() {
+    closeGate(false, false);
+    if (!wins.every((w) => w.ready)) return;
+    started = true;
+    wins.forEach((w) => {
+      w.mode = "autoplay";
+      post(w, { type: "restart" });
+    });
+    setClock(0);
+    setRail(0);
+    syncClock();
+    syncTools();
+  }
+
+  // The gate speaks for the app, with the visitor's own selection in it.
+  const unbreak = (text) => String(text || "").replace(/ /g, "\u00a0");
+  function readyLine(selection) {
+    const count = Number(selection?.count) || 0;
+    if (!count) return "";
+    const size = selection?.size ? ` (${unbreak(selection.size)})` : "";
+    return count === 1 ? `Your 1 item${size} is ready.` : `Your ${count} items${size} are ready.`;
+  }
+
+  function gateCopy(intent, selection) {
+    const ready = readyLine(selection);
+    const say = (title, body) => ({ title, body: body.trim() });
+    switch (intent) {
+      case "startPairing":
+        return say("Pairing needs KitFerry on both PCs.", `${ready} Install KitFerry on the old PC and the new one; the old PC shows a code you type on the new one.`);
+      case "exportBackup":
+        return say("Saving a backup happens on your old PC.", `${ready} On your PC, KitFerry saves them as one encrypted .kitferry file you carry over on a USB stick.`);
+      case "receiveFromPC":
+        return say("This box pairs two real PCs.", "Open KitFerry on the new PC and type the code your old PC shows.");
+      case "chooseDrive":
+      case "unlockBitLockerDrive":
+        return say("KitFerry reads your old drive on your own PC.", "Connect it by USB and pick it here. It only reads from it, BitLocker included.");
+      case "chooseBackup":
+        return say("Opening a backup needs your own file.", "Save one encrypted .kitferry file on the old PC, carry it over, and open it here.");
+      case "addCustomFolder":
+      case "rescan":
+        return say("Scanning reads your own disk.", "The free scan lists every app and folder on your PC, with sizes, before anything moves.");
+      case "viewReport":
+      case "saveReportPdf":
+        return say("Reports come from a finished move on your PC.", "The report lists what moved, which sites to sign in to again, and anything still to do.");
+      case "closeSourceApps":
+        return say("Closing apps happens on your own PC.", "Before a real move, KitFerry lists the apps still holding files open and closes them when you say so.");
+      case "rollbackItem":
+        return say("Undo needs a finished move on your PC.", "Every restore keeps a restore point for each app, so you can undo just that one.");
+      default:
+        return say("This step needs KitFerry on your PC.", `${ready} Install KitFerry and this step runs for real.`);
+    }
+  }
+
+  function placeGate() {
+    if (!gateWin || !demoBox) return;
+    const box = demoBox.getBoundingClientRect();
+    const view = gateWin.view.getBoundingClientRect();
+    const width = Math.min(500, view.width - 48);
+    gate.style.width = `${Math.round(width)}px`;
+    gate.style.left = `${Math.round(view.left - box.left + (view.width - width) / 2)}px`;
+    // The lower part of the window, but inside the part of it that is on screen.
+    const lowest = view.bottom - Math.max(16, view.height * 0.04);
+    const highest = view.top + view.height * 0.3 + gate.offsetHeight;
+    const bottom = Math.max(Math.min(lowest, window.innerHeight - 16), Math.min(highest, lowest));
+    gate.style.bottom = `${Math.round(box.bottom - bottom)}px`;
+  }
+
+  function openGate(win, intent, selection) {
+    if (!gate || mode !== "live") return;
+    const copy = gateCopy(intent, selection);
+    if (gateTitle) gateTitle.textContent = copy.title;
+    if (gateBody) gateBody.textContent = copy.body;
+    raise(win);
+    gateWin = win;
+    gate.setAttribute("data-intent", String(intent || "other"));
+    gate.hidden = false;
+    placeGate();
+    gate.focus({ preventScroll: true });
+  }
+
+  // Closing the callout in any way hands the window back to the story ("Keep watching"); a step that waits
+  // for a real PC (Send over network, Receive transfer) would otherwise sit at "Preparing".
+  function closeGate(resume = true, returnFocus = true) {
+    if (!gateWin) return;
+    const win = gateWin;
+    gateWin = null;
+    gate.hidden = true;
+    if (resume) keepWatching(win);
+    if (returnFocus) win.frame?.focus({ preventScroll: true });
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.origin !== origin) return;
+    const win = wins.find((w) => w.frame && event.source === w.frame.contentWindow);
+    const data = event.data;
+    if (!win || !data || typeof data !== "object" || data.kf !== "demo" || data.role !== win.role) return;
+    if (data.type === "ready") {
+      win.ready = true;
+      if (data.steps && typeof data.steps === "object") {
+        Object.keys(stepTimes).forEach((key) => {
+          if (Number.isFinite(data.steps[key])) stepTimes[key] = data.steps[key];
+        });
       }
-    });
-    return { count, totalMb, sizeStr: fmtSize(totalMb) };
-  };
-
-  const syncAppSelection = () => {
-    const { count, sizeStr } = getSelectionStats();
-    if (selTotalEl) {
-      selTotalEl.textContent = `${count} selected · ${sizeStr}`;
-    }
-    if (continueBtn) {
-      continueBtn.disabled = count === 0;
-      setButtonLabel(
-        continueBtn,
-        count === 0
-          ? "Select an app to continue"
-          : `Continue with ${count} ${count === 1 ? "app" : "apps"} →`
-      );
-    }
-    if (benchStrip && modeSelect) {
-      benchStrip.hidden = !modeSelect.value.includes("Bench");
-    }
-  };
-
-  const closeConversionGate = () => {
-    if (!gateOverlay) return;
-    gateOverlay.hidden = true;
-    panels.forEach((p) => {
-      p.hidden = p.getAttribute("data-kf-panel") !== activeScene;
-    });
-  };
-
-  const openConversionGate = (kind) => {
-    if (!gateOverlay) return;
-    const { count, sizeStr } = getSelectionStats();
-    if (gateTitle && gateDesc) {
-      if (kind === "drive") {
-        gateTitle.textContent = "Ready to rescue D:\\Users\\ArthurDent (4.0 GB) from an attached SSD?";
-        gateDesc.textContent =
-          "Run KitFerry locally to unlock BitLocker, mount offline NTUSER.DAT read-only, preview up to 3 apps in an isolated folder, and rescue 1 complete app free.";
-      } else if (kind === "folder") {
-        gateTitle.textContent = "Add any custom root or project folder in KitFerry Desktop";
-        gateDesc.textContent =
-          "Pick C:\\Work, tax directories, CAD libraries, or external drives locally, then preview and rewrite account paths with semantic 1:1 matching.";
+      if (Number.isFinite(data.duration)) storyLength = data.duration;
+      post(win, { type: "theme", theme: getEffectiveTheme() });
+      win.frame.inert = false;
+      // The still under a live window is decoration now; the iframe carries the name.
+      if (win.poster) win.poster.alt = "";
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => win.el.setAttribute("data-live", "")));
+      if (started) {
+        // A window that loads again after the story began joins it at the page's story time.
+        win.mode = "autoplay";
+        post(win, { type: "resume", t: Math.round(clockNow()) });
       } else {
-        const n = Math.max(1, count);
-        gateTitle.textContent = `Ready to move ${n} ${n === 1 ? "app" : "apps"} (${sizeStr}) onto fresh Windows 11?`;
-        gateDesc.textContent =
-          "Run KitFerry on your PC to scan every installed app, test up to 3 apps inside an isolated preview folder, and transfer 1 complete app live at $0 — no card needed.";
+        maybeStart();
       }
+    } else if (data.type === "step" && data.step in RAIL_OF) {
+      win.step = data.step;
+      if (win === leader() && mode === "live") setRail(RAIL_OF[data.step]);
+    } else if (data.type === "user") {
+      win.mode = "visitor";
+      post(win, { type: "pause" });
+      raise(win);
+      syncClock();
+      syncTools();
+    } else if (data.type === "gate") {
+      openGate(win, data.intent, data.selection);
     }
+  });
 
-    if (window.matchMedia("(max-width: 760px)").matches) {
-      panels.forEach((p) => {
-        p.hidden = true;
-      });
-    }
-    gateOverlay.hidden = false;
-    gateCloseBtn?.focus({ preventScroll: true });
-  };
-
-  const activateScene = (tab) => {
-    if (!tab) return;
-    const target = tab.getAttribute("data-kf-scene") || "send";
-    activeScene = target;
-    kfApp.dataset.view = target;
-    if (gateOverlay) gateOverlay.hidden = true;
-    sceneTabs.forEach((t) => {
-      const selected = t === tab;
-      t.setAttribute("aria-selected", String(selected));
-      t.setAttribute("tabindex", selected ? "0" : "-1");
+  wins.forEach((win) => {
+    win.el.querySelector("[data-demo-raise]")?.addEventListener("click", () => {
+      raise(win);
+      win.frame?.focus({ preventScroll: true });
     });
-    panels.forEach((p) => {
-      p.hidden = p.getAttribute("data-kf-panel") !== target;
-    });
-  };
-
-  if (sceneTabs.length) {
-    sceneTabs.forEach((tab) => {
-      tab.addEventListener("click", () => activateScene(tab));
-    });
-    bindTablistKeyboard(sceneTabs, activateScene);
-  }
-
-  appChecks.forEach((cb) => cb.addEventListener("change", syncAppSelection));
-  if (modeSelect) modeSelect.addEventListener("change", syncAppSelection);
-
-  if (selectAllBtn) {
-    selectAllBtn.addEventListener("click", () => {
-      appChecks.forEach((cb) => {
-        if (!cb.closest(".kf-row")?.hidden) cb.checked = true;
-      });
-      syncAppSelection();
-    });
-  }
-
-  if (selectClearBtn) {
-    selectClearBtn.addEventListener("click", () => {
-      appChecks.forEach((cb) => {
-        if (!cb.closest(".kf-row")?.hidden) cb.checked = false;
-      });
-      syncAppSelection();
-    });
-  }
-
-  catButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const cat = btn.getAttribute("data-kf-cat") || "all";
-      catButtons.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-      appRows.forEach((row) => {
-        row.hidden = cat !== "all" && row.getAttribute("data-kf-item-cat") !== cat;
-      });
+    win.el.querySelector(".demo-bar")?.addEventListener("pointerdown", (e) => {
+      if (!e.target.closest("a, button")) raise(win);
     });
   });
 
-  if (blToggle) {
-    blToggle.addEventListener("click", () => {
-      const unlocked = blToggle.getAttribute("data-unlocked") === "true";
-      const next = !unlocked;
-      blToggle.setAttribute("data-unlocked", String(next));
-      blToggle.textContent = next ? "BitLocker: Unlocked" : "Unlock 48-digit BitLocker";
-      if (driveRestoreBtn) driveRestoreBtn.disabled = !next;
-    });
-  }
-
-  const renderAppPromptReply = (rawQuery) => {
-    const clean = String(rawQuery || "").trim().replace(/\s+/g, " ").slice(0, 64);
-    if (!clean || !askReply) return;
-
-    const lower = clean.toLowerCase();
-    const matchedCard = Array.from(document.querySelectorAll(".marquee-app-card[data-app-name]")).find((card) =>
-      (card.getAttribute("data-app-name") || "").toLowerCase().includes(lower)
-    );
-
-    const displayApp = matchedCard ? matchedCard.getAttribute("data-app-name") || clean : clean;
-    const movesDetail = matchedCard
-      ? matchedCard.getAttribute("data-moves")
-      : "AppData\\, ProgramData\\, HKCU registry keys & local workspaces";
-    const skipsDetail = matchedCard
-      ? matchedCard.getAttribute("data-skips")
-      : "Cache\\, GPUCache\\, Temp\\ & hardware-bound session tokens";
-
-    if (askUserText) {
-      askUserText.textContent = `Map "${displayApp}" for fresh Windows 11`;
-    }
-    if (askAgentText) {
-      askAgentText.textContent = "";
-      const strong = document.createElement("strong");
-      strong.textContent = displayApp;
-      const body = document.createTextNode(
-        ` is supported via 17 local probes + AI Brain v2: moves ${movesDetail} with semantic 1:1 matching while leaving ${skipsDetail} behind.`
-      );
-      askAgentText.append(strong, body);
-    }
-    if (askAppInline) {
-      askAppInline.textContent = displayApp;
-    }
-    askReply.hidden = false;
-  };
-
-  if (askForm && askInput) {
-    askForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const val = askInput.value.trim() || "Drake Tax";
-      renderAppPromptReply(val);
-    });
-  }
-
-  promptChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const sample = chip.getAttribute("data-kf-prompt") || "Drake Tax";
-      if (askInput) askInput.value = sample;
-      renderAppPromptReply(sample);
-    });
-  });
-
-  kfApp.querySelectorAll("[data-kf-gate]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      openConversionGate(btn.getAttribute("data-kf-gate") || "send");
-    });
-  });
-
-  if (gateCloseBtn) {
-    gateCloseBtn.addEventListener("click", closeConversionGate);
-  }
-
-  if (gateOverlay) {
-    gateOverlay.addEventListener("click", (e) => {
-      if (e.target === gateOverlay) closeConversionGate();
-    });
-    gateOverlay.querySelectorAll("[data-download-kind]").forEach((dlBtn) => {
-      dlBtn.addEventListener("click", () => closeConversionGate());
-    });
-  }
-
+  gate?.querySelector("[data-demo-keep-watching]")?.addEventListener("click", () => closeGate(true, true));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && gateOverlay && !gateOverlay.hidden) {
-      closeConversionGate();
-    }
+    if (e.key !== "Escape" || !gateWin) return;
+    const focus = document.activeElement;
+    if (focus && focus !== document.body && !gate.contains(focus)) return;
+    e.preventDefault();
+    closeGate(true, true);
   });
 
-  kfApp.querySelectorAll("[data-kf-upgrade]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      closeConversionGate();
-      routeToUpgrade(btn.getAttribute("data-kf-upgrade") || "personal_30d");
+  resumeAllBtn?.addEventListener("click", () => {
+    if (gateWin) closeGate(true, false);
+    wins.forEach(keepWatching);
+  });
+  demoRoot.querySelector("[data-demo-replay]")?.addEventListener("click", replay);
+
+  railButtons.forEach((btn, i) => {
+    btn.addEventListener("click", () => seekTo(i));
+    btn.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const j = (i + d + railButtons.length) % railButtons.length;
+      railButtons[j].focus();
+      seekTo(j);
     });
   });
 
-  syncAppSelection();
+  new MutationObserver(() => {
+    const theme = getEffectiveTheme();
+    wins.forEach((w) => post(w, { type: "theme", theme }));
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // Stills: the same five steps as real screenshots of the app, for phones and for reduced motion.
+  let stillIndex = 1;
+  let stillTimer = 0;
+  let stillsAuto = false;
+
+  function showStill(index, byVisitor) {
+    stillIndex = (index + RAIL.length) % RAIL.length;
+    const step = RAIL[stillIndex];
+    const theme = getEffectiveTheme();
+    if (sender.poster) {
+      sender.poster.setAttribute("data-screen-base", `demo-sender-${step.still}`);
+      sender.poster.src = `./assets/screens/demo-sender-${step.still}-${theme}.webp`;
+      sender.poster.alt = step.alt;
+    }
+    setRail(stillIndex);
+    if (byVisitor && stillsAuto) {
+      stillsAuto = false;
+      syncStillsTimer();
+    }
+    const next = RAIL[(stillIndex + 1) % RAIL.length];
+    new Image().src = `./assets/screens/demo-sender-${next.still}-${theme}.webp`;
+  }
+
+  function syncStillsTimer() {
+    window.clearInterval(stillTimer);
+    stillTimer = 0;
+    if (mode === "stills" && stillsAuto && active()) {
+      stillTimer = window.setInterval(() => showStill(stillIndex + 1, false), 4000);
+    }
+  }
+
+  demoRoot.querySelector("[data-demo-prev]")?.addEventListener("click", () => showStill(stillIndex - 1, true));
+  demoRoot.querySelector("[data-demo-next]")?.addEventListener("click", () => showStill(stillIndex + 1, true));
+  if (sender.view) {
+    let swipeFrom = null;
+    sender.view.addEventListener("pointerdown", (e) => {
+      swipeFrom = mode === "stills" ? e.clientX : null;
+    });
+    sender.view.addEventListener("pointerup", (e) => {
+      if (swipeFrom === null) return;
+      const dx = e.clientX - swipeFrom;
+      swipeFrom = null;
+      if (Math.abs(dx) > 40) showStill(stillIndex + (dx < 0 ? 1 : -1), true);
+    });
+    sender.view.addEventListener("pointercancel", () => {
+      swipeFrom = null;
+    });
+  }
+
+  // Phones can't install it, so the callout hands over a link to open on the PC.
+  const copyBtn = demoRoot.querySelector("[data-demo-copy]");
+  const copyStatus = demoRoot.querySelector("[data-demo-copy-status]");
+  if (copyBtn) {
+    let copyTimer = 0;
+    copyBtn.addEventListener("click", async () => {
+      const page = document.querySelector('link[rel="canonical"]')?.href || window.location.href.split("#")[0];
+      const url = `${page}#download`;
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+      setButtonLabel(copyBtn, copied ? "Link copied" : url);
+      if (copyStatus) copyStatus.textContent = copied ? "Download link copied" : "";
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        setButtonLabel(copyBtn, "Copy download link");
+        if (copyStatus) copyStatus.textContent = "";
+      }, copied ? 2400 : 8000);
+    });
+  }
+
+  function applyMode() {
+    const next = liveQuery.matches && origin !== "null" ? "live" : "stills";
+    if (next === mode) return;
+    mode = next;
+    demoRoot.setAttribute("data-mode", mode);
+    if (mode === "live") {
+      window.clearInterval(stillTimer);
+      stillTimer = 0;
+      if (nearView) loadFrames();
+      setRail(RAIL_OF[leader().step] ?? railIndex);
+      onViewChange();
+    } else {
+      closeGate(false, false);
+      wins.forEach((w) => {
+        if (w.mode === "autoplay") post(w, { type: "pause" });
+      });
+      syncClock();
+      stillsAuto = !reducedMotionQuery.matches;
+      showStill(stillsAuto ? 0 : 1, false);
+      syncStillsTimer();
+    }
+    syncTools();
+  }
+
+  if ("IntersectionObserver" in window && demoBox) {
+    new IntersectionObserver(
+      (entries) => {
+        nearView = entries.some((entry) => entry.isIntersecting);
+        if (nearView && mode === "live") loadFrames();
+      },
+      { rootMargin: "900px 0px" }
+    ).observe(demoBox);
+    new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        if (entry.intersectionRatio >= 0.5 && !inView) {
+          inView = true;
+          onViewChange();
+        } else if (!entry.isIntersecting && inView) {
+          inView = false;
+          onViewChange();
+        }
+      },
+      { threshold: [0, 0.5] }
+    ).observe(demoBox);
+  }
+  document.addEventListener("visibilitychange", onViewChange);
+  if (typeof ResizeObserver === "function" && demoBox) new ResizeObserver(placeGate).observe(demoBox);
+  liveQuery.addEventListener?.("change", applyMode);
+  applyMode();
 }
 
-
-// Section 4: #features Live Interactive Selective Sieve Simulator
+// Section 4: #features. Each row carries its own bytes from site/assets/example-pc.json (the one dataset every part of the
+// site shows). Unticking a row takes both of its numbers out of both totals; the times come from the same bytes.
 const sieveLedger = document.getElementById("sieve-ledger");
 if (sieveLedger) {
-  const checkboxes = Array.from(sieveLedger.querySelectorAll(".ledger-checkbox"));
-  const movesTotalEl = sieveLedger.querySelector("[data-ledger-moves-total]");
-  const movesPctEl = sieveLedger.querySelector("[data-ledger-moves-pct]");
-  const skipsTotalEls = Array.from(sieveLedger.querySelectorAll("[data-ledger-skips-total]"));
-  const skipsPctEl = sieveLedger.querySelector("[data-ledger-skips-pct]");
-  const colMovesEl = sieveLedger.querySelector("[data-ledger-col-moves]");
-  const colSkipsEl = sieveLedger.querySelector("[data-ledger-col-skips]");
-  const meterMoveEl = sieveLedger.querySelector("[data-ledger-meter-move]");
-  const etaEl = sieveLedger.querySelector("[data-ledger-eta]");
+  const rows = Array.from(sieveLedger.querySelectorAll(".ledger-row"));
+  const each = (selector) => Array.from(sieveLedger.querySelectorAll(selector));
+  const moveTotals = each("[data-ledger-move-total]");
+  const stayTotals = each("[data-ledger-stay-total]");
+  const allTotal = sieveLedger.querySelector("[data-ledger-all-total]");
+  const stayShare = sieveLedger.querySelector("[data-ledger-stay-share]");
+  const countEl = sieveLedger.querySelector("[data-ledger-count]");
+  const fullTime = sieveLedger.querySelector("[data-ledger-full-time]");
+  const kfTime = sieveLedger.querySelector("[data-ledger-kf-time]");
+  const kfBar = sieveLedger.querySelector("[data-ledger-kf-bar]");
   const resetBtn = document.getElementById("ledger-reset");
-  const TOTAL_SCANNED_MB = 19700;
+  let bytesPerSecond = 115343360;
 
-  const formatMb = (mb) => {
-    if (mb <= 0) return "0\u00a0MB";
-    if (mb >= 1000) return `${(mb / 1000).toFixed(1)}\u00a0GB`;
-    return `${Math.round(mb)}\u00a0MB`;
+  // The app's own formatBytes (src/renderer/features/workflow.ts): 1 GB = 2^30 bytes, at most one decimal.
+  const formatBytes = (bytes) => {
+    for (const [size, unit] of [[2 ** 30, "GB"], [2 ** 20, "MB"], [1024, "KB"]]) {
+      if (bytes >= size) return `${Number((bytes / size).toFixed(1))}\u00a0${unit}`;
+    }
+    return `${bytes}\u00a0B`;
+  };
+  const formatSeconds = (seconds) => {
+    const s = Math.round(seconds);
+    if (s < 60) return `${s}\u00a0s`;
+    const rest = s % 60;
+    return rest ? `${Math.floor(s / 60)}\u00a0min ${rest}\u00a0s` : `${s / 60}\u00a0min`;
+  };
+  const setText = (el, text) => {
+    if (el && el.textContent !== text) el.textContent = text;
   };
 
-  const syncLedger = () => {
-    let selectedMoveMb = 0;
-    let uncheckedCount = 0;
-
-    checkboxes.forEach((cb) => {
-      const moveMb = Number(cb.getAttribute("data-move-mb")) || 0;
-      if (cb.checked) {
-        selectedMoveMb += moveMb;
-      } else {
-        uncheckedCount += 1;
-      }
-    });
-
-    const staysBehindMb = Math.max(0, TOTAL_SCANNED_MB - selectedMoveMb);
-    const movePct = Math.round((selectedMoveMb / TOTAL_SCANNED_MB) * 100);
-    const skipPct = 100 - movePct;
-    const moveLabel = formatMb(selectedMoveMb);
-    const skipLabel = formatMb(staysBehindMb);
-
-    if (movesTotalEl) movesTotalEl.textContent = moveLabel;
-    if (colMovesEl) colMovesEl.textContent = moveLabel;
-    skipsTotalEls.forEach((el) => {
-      el.textContent = skipLabel;
-    });
-    if (colSkipsEl) colSkipsEl.textContent = skipLabel;
-    if (movesPctEl) movesPctEl.textContent = `${movePct}%`;
-    if (skipsPctEl) skipsPctEl.textContent = `${skipPct}%`;
-    if (meterMoveEl) meterMoveEl.style.width = `${movePct}%`;
-
-    if (etaEl) {
-      if (selectedMoveMb <= 0) {
-        etaEl.textContent = "0 sec";
-      } else {
-        const secs = Math.max(1, Math.round(selectedMoveMb / 118));
-        etaEl.textContent = `~${secs} sec`;
-      }
-    }
-
-    if (resetBtn) {
-      resetBtn.hidden = uncheckedCount === 0;
-    }
-  };
-
-  checkboxes.forEach((cb) => cb.addEventListener("change", syncLedger));
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
-      checkboxes.forEach((cb) => {
-        cb.checked = true;
-      });
-      syncLedger();
+  // Each split bar is drawn against the largest row, so a small app reads small.
+  function paintBars() {
+    const largest = Math.max(1, ...rows.map((row) => Number(row.dataset.moveBytes) + Number(row.dataset.stayBytes)));
+    const share = (bytes) => (bytes > 0 ? `${Math.max(0.4, (bytes / largest) * 100).toFixed(2)}%` : "0%");
+    rows.forEach((row) => {
+      const move = row.querySelector(".ledger-split-move");
+      const stay = row.querySelector(".ledger-split-stay");
+      if (move) move.style.width = share(Number(row.dataset.moveBytes));
+      if (stay) stay.style.width = share(Number(row.dataset.stayBytes));
     });
   }
+
+  function syncLedger() {
+    let move = 0;
+    let stay = 0;
+    let ticked = 0;
+    rows.forEach((row) => {
+      const on = Boolean(row.querySelector(".ledger-checkbox")?.checked);
+      row.toggleAttribute("data-off", !on);
+      if (!on) return;
+      ticked += 1;
+      move += Number(row.dataset.moveBytes) || 0;
+      stay += Number(row.dataset.stayBytes) || 0;
+    });
+    const total = move + stay;
+    moveTotals.forEach((el) => setText(el, formatBytes(move)));
+    stayTotals.forEach((el) => setText(el, formatBytes(stay)));
+    setText(allTotal, formatBytes(total));
+    setText(stayShare, `${total ? Math.round((stay / total) * 100) : 0}%`);
+    setText(countEl, String(ticked));
+    setText(fullTime, formatSeconds(total / bytesPerSecond));
+    setText(kfTime, formatSeconds(move / bytesPerSecond));
+    if (kfBar) kfBar.style.width = `${total ? ((move / total) * 100).toFixed(2) : 0}%`;
+    if (resetBtn) resetBtn.hidden = ticked === rows.length;
+  }
+
+  rows.forEach((row) => {
+    row.querySelector(".ledger-checkbox")?.addEventListener("change", syncLedger);
+    const more = row.querySelector(".ledger-more");
+    const detail = row.querySelector(".ledger-detail");
+    more?.addEventListener("click", () => {
+      const open = more.getAttribute("aria-expanded") !== "true";
+      more.setAttribute("aria-expanded", String(open));
+      if (detail) detail.hidden = !open;
+      row.toggleAttribute("data-open", open);
+    });
+  });
+  resetBtn?.addEventListener("click", () => {
+    rows.forEach((row) => {
+      const box = row.querySelector(".ledger-checkbox");
+      if (box) box.checked = true;
+    });
+    syncLedger();
+  });
+
+  // The HTML already carries the dataset's numbers for no-JS readers; the JSON keeps them in step if it is rebuilt.
+  fetch("./assets/example-pc.json")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data || !Array.isArray(data.items)) return;
+      if (Number(data.network?.bytesPerSecond) > 0) bytesPerSecond = Number(data.network.bytesPerSecond);
+      rows.forEach((row) => {
+        const item = data.items.find((it) => it.id === row.dataset.item);
+        if (!item) return;
+        row.dataset.moveBytes = String(item.moveBytes);
+        row.dataset.stayBytes = String(item.leftOutBytes);
+        setText(row.querySelector("[data-ledger-row-move]"), String(item.moveSize).replace(/ /g, "\u00a0"));
+        setText(row.querySelector("[data-ledger-row-stay]"), item.leftOutBytes > 0 ? String(item.leftOutSize).replace(/ /g, "\u00a0") : "nothing");
+      });
+      paintBars();
+      syncLedger();
+    })
+    .catch(() => {});
+
+  paintBars();
   syncLedger();
 }
 
-// Section 5: #who 4-Role Workbench Switcher
-const roleTabs = Array.from(document.querySelectorAll("[data-role-tab]"));
-const rolePanels = Array.from(document.querySelectorAll("[data-role-panel]"));
-
-function activateRoleTab(btn) {
-  if (!btn) return;
-  const roleKey = btn.getAttribute("data-role-tab");
-  roleTabs.forEach((t) => {
-    const selected = t === btn;
-    t.setAttribute("aria-selected", String(selected));
-    t.setAttribute("tabindex", selected ? "0" : "-1");
-  });
-  rolePanels.forEach((panel) => {
-    panel.hidden = panel.getAttribute("data-role-panel") !== roleKey;
-  });
-}
-
-if (roleTabs.length && rolePanels.length) {
-  roleTabs.forEach((btn) => {
-    btn.addEventListener("click", () => activateRoleTab(btn));
-  });
-  bindTablistKeyboard(roleTabs, activateRoleTab);
-}
-
-// Section 6: #adapters "All your apps are on the list." 3-Row Infinite App Marquee + AI Brain v2 Universal Inspector
+// Section 6: #adapters. "All your apps are on the list." Each card says honestly what it has: a ready rule that reinstalls the
+// app, a ready rule for its settings only, or no rule, in which case the scan maps it on the visitor's own PC. Typed names
+// that match nothing get that same third answer, with no paths invented for them.
 const appWall = document.getElementById("app-wall");
-const moduleFilterInput = document.getElementById("module-filter");
-const inspectorIconBox = document.getElementById("inspector-icon-box");
-const inspectorName = document.getElementById("inspector-name");
-const inspectorMethod = document.getElementById("inspector-method");
-const inspectorMoves = document.getElementById("inspector-moves");
-const inspectorSkips = document.getElementById("inspector-skips");
-const inspectorCtaLabel = document.getElementById("inspector-cta-label");
-const brainSamplePills = Array.from(document.querySelectorAll("[data-brain-sample]"));
-
 if (appWall) {
-  // Clone each marquee-group once for a seamless infinite 50% loop while keeping screen-reader & tab trees clean
+  // Clone each marquee-group once for a seamless 50% loop while keeping screen-reader & tab trees clean
   appWall.querySelectorAll(".marquee-track").forEach((track) => {
     const group = track.querySelector(".marquee-group");
     if (!group) return;
@@ -700,116 +920,212 @@ if (appWall) {
   });
 
   const allCards = Array.from(appWall.querySelectorAll(".marquee-app-card"));
-  const primaryCards = Array.from(
-    appWall.querySelectorAll('.marquee-group:not([aria-hidden="true"]) .marquee-app-card')
-  );
+  const primaryCards = Array.from(appWall.querySelectorAll('.marquee-group:not([aria-hidden="true"]) .marquee-app-card'));
+  const filterInput = document.getElementById("module-filter");
+  const inspector = document.getElementById("module-inspector");
+  const iconBox = document.getElementById("inspector-icon-box");
+  const nameEl = document.getElementById("inspector-name");
+  const statusEl = document.getElementById("inspector-status");
+  const movesLabel = document.getElementById("inspector-moves-label");
+  const movesEl = document.getElementById("inspector-moves");
+  const noteEl = document.getElementById("inspector-note");
+  const skipsCol = document.getElementById("inspector-skips-col");
+  const skipsEl = document.getElementById("inspector-skips");
 
-  const renderGenericBrainIcon = () => {
-    if (!inspectorIconBox) return;
-    inspectorIconBox.innerHTML =
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg>';
+  const STATUS = {
+    auto: "Ready rule · reinstalls automatically",
+    manual: "Ready rule · install the app yourself",
+    files: "Ready rule · nothing to install",
+    scan: "Not on the list · mapped by the scan"
   };
 
-  const selectAppCard = (card) => {
-    if (!card) return;
-    const name = card.getAttribute("data-app-name") || "Application";
+  // Ready rules with no card on the wall: built-in adapters (src/adapters/registry.mjs) and curated recipes
+  // (src/server/brain/seedRecipes.json). [name, other names, state, what moves, what stays]
+  const MORE_RULES = [
+    ["7-Zip", ["7zip"], "auto", "File manager and context-menu settings.", ""],
+    ["VLC media player", ["VLC"], "auto", "Player settings, hotkeys and toolbar layout.", "Album art cache"],
+    ["Notepad++", [], "auto", "Preferences, recent files, shortcuts, macros and unsaved tabs.", ""],
+    ["foobar2000", [], "auto", "Layout, components, playlists and DSP presets.", ""],
+    ["Audacity", [], "auto", "Preferences, audio device choice and macros. Plugins reinstall from the list it gives you.", "Recovery scratch audio"],
+    ["REAPER", [], "auto", "Settings, VST paths, actions, keymaps, FX chains and track templates.", ""],
+    ["GIMP", [], "auto", "Brushes, scripts, tool presets and shortcuts.", ""],
+    ["Inkscape", [], "auto", "Preferences, export paths, extensions and shortcuts.", ""],
+    ["FileZilla", [], "auto", "Site Manager hosts, layout and local folder preferences.", "Recent connection history"],
+    ["KeePassXC", ["KeePass"], "auto", "Database locations and browser integration settings.", ""],
+    ["Everything", ["voidtools"], "auto", "Search preferences, bookmarks and filters.", "Its index, which rebuilds on the new PC"],
+    ["ShareX", [], "auto", "Workflows, capture folder and hotkeys.", "Uploader sign-ins"],
+    ["PowerToys", [], "auto", "FancyZones layouts, Keyboard Manager remaps and PowerToys Run settings.", ""],
+    ["WinSCP", [], "auto", "Saved sessions and preferences.", ""],
+    ["PuTTY", [], "auto", "Saved SSH sessions and terminal appearance.", ""],
+    ["Voicemeeter", [], "auto", "Strip routing, macro buttons and saved profiles.", ""],
+    ["Logitech G HUB", ["G HUB", "GHUB", "Logitech"], "auto", "Device DPI, lighting and macro profiles.", "GPU shader cache and the account sign-in"],
+    ["AutoHotkey", ["AHK"], "auto", "Your scripts, the Lib folder and scripts that start with Windows.", ""],
+    ["Ditto", [], "auto", "Clipboard history, groups, pinned clips and hotkeys.", ""],
+    ["CapCut", [], "auto", "Draft projects, with media paths updated for the new PC.", "Render, preview and proxy caches"],
+    ["Claude Desktop", ["Claude"], "auto", "MCP server settings. Extensions reinstall from Settings.", "Logs"],
+    ["Windsurf", [], "auto", "Settings, shortcuts, snippets, MCP config, rules and memories.", "CachedData, CachedExtensionVSIXs, logs and per-workspace caches"],
+    ["Zen Browser", ["Zen"], "auto", "Every profile: bookmarks, workspaces, containers, settings and extensions.", "Disk and startup cache, plus saved passwords and cookies"],
+    ["Dia", ["Dia Browser"], "manual", "Every profile: bookmarks, preferences and history.", "Cache, Code Cache, GPUCache, plus saved passwords and cookies"],
+    ["Affinity", ["Affinity Photo", "Affinity Designer", "Affinity Publisher"], "manual", "Brushes, macros, assets, LUTs, studio presets and shortcuts.", "Autosave scratch files, crash reports"],
+    ["Streamer.bot", [], "manual", "Actions, triggers, OBS WebSocket rules and backups.", "Logs"],
+    ["VTube Studio", [], "manual", "Calibration, hotkeys, tracking presets and model bindings.", "Logs"],
+    ["Waves Central", ["Waves"], "manual", "Preferences and plugin presets.", "The license file, which you return to the Waves cloud first"],
+    ["iLok License Manager", ["iLok", "PACE"], "manual", "Nothing: iLok activations belong to the old PC, so the rule reminds you to activate again.", "The machine-bound activation"],
+    ["Codex", ["OpenAI Codex"], "manual", "Configuration, sign-in session and custom skills.", "Temp files, logs, local backups and worktrees"],
+    ["Microsoft Sticky Notes", ["Sticky Notes"], "manual", "Your pinned notes.", ""],
+    ["WhatsApp Desktop", ["WhatsApp"], "manual", "Its app settings. You link WhatsApp again on the new PC.", "Cache, Logs, Temp, Media, CrashDumps"],
+    ["iTerm2, Ghostty & Warp", ["iTerm", "Ghostty", "Warp"], "manual", "Color schemes, keybindings and profiles, on a Mac.", "Cache, logs, Crash Reports"],
+    ["AdsPower, DICloak & Dolphin", ["Dolphin Anty", "antidetect"], "manual", "Local workspace profiles, proxy settings and extension packs.", "Browser cache folders"],
+    ["LocalLow app data", ["LocalLow", "Unity"], "files", "Unity and VR saves, Java and peripheral app settings.", "Temp, Cache, CrashDumps, Logs and other cache folders"]
+  ];
+
+  // Other names visitors type for the apps on the wall.
+  const ALIASES = {
+    "QuickBooks Desktop": ["QuickBooks", "Intuit", "QuickBooks Pro", "QuickBooks Premier"],
+    "Classic Outlook": ["Outlook"],
+    "Microsoft 365": ["Office", "Word", "Excel", "PowerPoint", "Microsoft Word", "Microsoft Excel"],
+    "Desktop & Work Folders": ["Documents", "Downloads", "Pictures"],
+    "Google Chrome": ["Chrome"],
+    "Microsoft Edge": ["Edge"],
+    "Mozilla Firefox": ["Firefox"],
+    "Brave Browser": ["Brave"],
+    "Adobe Premiere Pro": ["Premiere"],
+    "DaVinci Resolve": ["Resolve"],
+    "Ableton & FL Studio": ["Ableton Live", "FL"],
+    "Stream Deck & Wave": ["Elgato", "Wave Link"],
+    "Figma & Pro Fonts": ["Fonts"],
+    "Visual Studio Code": ["VS Code", "VSCode"],
+    "JetBrains IDEs": ["IntelliJ", "PyCharm", "WebStorm", "Rider", "GoLand", "CLion", "PhpStorm", "DataGrip"],
+    "Git & OpenSSH": ["SSH"],
+    "Terminal & WSL": ["Windows Terminal"],
+    "Telegram Desktop": ["Telegram"],
+    "WeChat Desktop": ["WeChat", "Weixin"],
+    "Steam & Saves": ["Saved Games"],
+    "Tailscale & VPNs": ["WireGuard", "VPN"],
+    "Wi-Fi & Network Drives": ["WiFi", "Network drives", "Mapped drives"],
+    "Sage 50 Accounting": ["Peachtree"],
+    "Adobe Acrobat Pro": ["Acrobat"],
+    "Zoom Workplace": ["Zoom"]
+  };
+
+  const norm = (text) => String(text || "").toLowerCase().replace(/[^a-z0-9+]+/g, "");
+  const namesOf = (name, extra = []) => [name, ...name.split(/\s*(?:,|&)\s*/), ...extra].map(norm).filter(Boolean);
+
+  const entries = [
+    ...primaryCards.map((card) => {
+      const name = card.getAttribute("data-app-name") || "";
+      return {
+        name,
+        keys: namesOf(name, ALIASES[name]),
+        rule: card.getAttribute("data-rule") || "scan",
+        status: card.getAttribute("data-status") || "",
+        moves: card.getAttribute("data-moves") || "",
+        skips: card.getAttribute("data-skips") || "",
+        note: card.getAttribute("data-note") || "",
+        card
+      };
+    }),
+    ...MORE_RULES.map(([name, extra, rule, moves, skips]) => ({ name, keys: namesOf(name, extra), rule, status: STATUS[rule], moves, skips, note: "", card: null }))
+  ];
+
+  const GENERIC_ICON =
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg>';
+
+  function paintIcon(card) {
+    if (!iconBox) return;
+    iconBox.replaceChildren();
+    const icons = card ? Array.from(card.querySelectorAll(".app-icons img")) : [];
+    if (!icons.length) {
+      iconBox.innerHTML = GENERIC_ICON;
+      return;
+    }
+    const stack = card.querySelector(".app-icons").cloneNode(true);
+    stack.removeAttribute("aria-hidden");
+    iconBox.append(stack);
+  }
+
+  function show(entry, typedName) {
     allCards.forEach((c) => {
-      if (c.getAttribute("data-app-name") === name) {
-        c.dataset.active = "true";
-      } else {
-        delete c.dataset.active;
-      }
+      if (entry.card && c.getAttribute("data-app-name") === entry.name) c.dataset.active = "true";
+      else delete c.dataset.active;
     });
+    paintIcon(entry.card);
+    const listed = entry.rule !== "scan";
+    const name = typedName || entry.name;
+    if (inspector) inspector.dataset.rule = entry.rule;
+    if (nameEl) nameEl.textContent = name;
+    if (statusEl) statusEl.textContent = entry.status || STATUS[entry.rule] || STATUS.scan;
+    if (movesLabel) movesLabel.textContent = listed ? "Moves" : "When you scan";
+    if (movesEl) {
+      movesEl.textContent = listed
+        ? entry.moves
+        : `${name} isn't on the ready list yet. When you scan, KitFerry looks for its settings in your user folders and the registry and shows what it found before anything moves.`;
+    }
+    if (noteEl) {
+      noteEl.textContent = listed ? entry.note : "";
+      noteEl.hidden = !(listed && entry.note);
+    }
+    if (skipsEl) skipsEl.textContent = entry.skips;
+    if (skipsCol) skipsCol.hidden = !(listed && entry.skips);
+  }
 
-    if (inspectorIconBox) {
-      inspectorIconBox.innerHTML = "";
-      const img = card.querySelector("img");
-      const glyphSvg = card.querySelector(".app-glyph-tile svg");
-      if (img) {
-        const cloneImg = img.cloneNode(true);
-        cloneImg.width = 20;
-        cloneImg.height = 20;
-        inspectorIconBox.append(cloneImg);
-      } else if (glyphSvg) {
-        inspectorIconBox.append(glyphSvg.cloneNode(true));
-      } else {
-        renderGenericBrainIcon();
+  // Whole names first, then a typed word or the start of a name, then a longer known name inside what was typed.
+  function find(typed) {
+    const q = norm(typed);
+    if (!q) return null;
+    const words = String(typed).split(/\s+/).map(norm).filter(Boolean);
+    let best = null;
+    let bestScore = 0;
+    for (const entry of entries) {
+      for (const key of entry.keys) {
+        let score = 0;
+        if (key === q) score = 3;
+        else if (words.includes(key) || (q.length >= 3 && key.startsWith(q))) score = 2;
+        else if (key.length >= 5 && q.includes(key)) score = 1;
+        if (score > bestScore) {
+          best = entry;
+          bestScore = score;
+        }
       }
+      if (bestScore === 3) break;
     }
+    return best;
+  }
 
-    if (inspectorName) inspectorName.textContent = name;
-    if (inspectorMethod) inspectorMethod.textContent = card.getAttribute("data-method") || "17 Probes + Semantic 1:1 Map";
-    if (inspectorMoves) inspectorMoves.textContent = card.getAttribute("data-moves") || "";
-    if (inspectorSkips) inspectorSkips.textContent = card.getAttribute("data-skips") || "";
-    if (inspectorCtaLabel) {
-      const short = name.length > 20 ? "this app" : name;
-      inspectorCtaLabel.textContent = `Scan ${short} free →`;
-    }
-  };
-
-  const synthesizeUniversalApp = (rawInput) => {
-    const clean = String(rawInput || "").trim().replace(/\s+/g, " ").slice(0, 56);
+  function lookUp(raw) {
+    const clean = String(raw || "").trim().replace(/\s+/g, " ").slice(0, 56);
     if (!clean) {
-      if (primaryCards[0]) selectAppCard(primaryCards[0]);
+      show(entries[0]);
       return;
     }
-
-    const tokens = clean.toLowerCase().split(" ").filter(Boolean);
-    const matched = primaryCards.find((card) => {
-      const hay = `${card.getAttribute("data-app-name") || ""} ${card.getAttribute("data-moves") || ""} ${card.textContent || ""}`.toLowerCase();
-      return tokens.every((tok) => hay.includes(tok));
-    });
-
-    if (matched) {
-      selectAppCard(matched);
-      return;
-    }
-
-    // Dynamic universal AI Brain v2 + 17-probe synthesis for ANY custom, niche, or unlisted desktop software
-    allCards.forEach((c) => {
-      delete c.dataset.active;
-    });
-    renderGenericBrainIcon();
-    const slug = clean.replace(/[^a-zA-Z0-9_-]/g, "") || "App";
-
-    if (inspectorName) inspectorName.textContent = clean;
-    if (inspectorMethod) inspectorMethod.textContent = "17 Probes + AI Brain v2 Synthesis";
-    if (inspectorMoves) {
-      inspectorMoves.textContent = `AppData\\Roaming\\${slug}, ProgramData\\${slug}, HKCU\\Software\\${slug} & local workspaces (semantic 1:1 matching)`;
-    }
-    if (inspectorSkips) {
-      inspectorSkips.textContent = "Cache\\, Temp\\, GPUCache\\, CrashDumps\\ & hardware-bound DPAPI session tokens via planCompiler";
-    }
-    if (inspectorCtaLabel) {
-      const short = clean.length > 20 ? "this app" : clean;
-      inspectorCtaLabel.textContent = `Scan ${short} free →`;
-    }
-  };
+    const entry = find(clean);
+    if (entry) show(entry);
+    else show({ name: clean, rule: "scan", status: STATUS.scan, moves: "", skips: "", note: "", card: null }, clean);
+  }
 
   allCards.forEach((card) => {
     card.addEventListener("click", () => {
-      if (moduleFilterInput) moduleFilterInput.value = "";
-      selectAppCard(card);
+      if (filterInput) filterInput.value = "";
+      const entry = entries.find((e) => e.card && e.name === card.getAttribute("data-app-name"));
+      if (entry) show(entry);
     });
   });
 
-  brainSamplePills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const sample = pill.getAttribute("data-brain-sample") || "";
-      if (moduleFilterInput) moduleFilterInput.value = sample;
-      synthesizeUniversalApp(sample);
+  document.querySelectorAll("[data-lookup-sample]").forEach((sample) => {
+    sample.addEventListener("click", () => {
+      const text = sample.getAttribute("data-lookup-sample") || "";
+      if (filterInput) filterInput.value = text;
+      lookUp(text);
     });
   });
 
-  if (moduleFilterInput) {
-    moduleFilterInput.addEventListener("input", () => {
-      synthesizeUniversalApp(moduleFilterInput.value);
-    });
-    moduleFilterInput.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && moduleFilterInput.value) {
+  if (filterInput) {
+    filterInput.addEventListener("input", () => lookUp(filterInput.value));
+    filterInput.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && filterInput.value) {
         e.preventDefault();
-        moduleFilterInput.value = "";
-        synthesizeUniversalApp("");
+        filterInput.value = "";
+        lookUp("");
       }
     });
 
@@ -824,10 +1140,49 @@ if (appWall) {
       const rect = section.getBoundingClientRect();
       if (rect.bottom > 0 && rect.top < window.innerHeight * 1.15) {
         e.preventDefault();
-        moduleFilterInput.focus();
+        filterInput.focus();
       }
     });
   }
+}
+
+// Section 7: #after. Three parts of the finish, one real screen each: the per-app Undo, the sign-in list, the report.
+const afterFigure = document.getElementById("after-figure");
+if (afterFigure) {
+  const afterTabs = Array.from(document.querySelectorAll("[data-after-shot]"));
+  const afterCaption = afterFigure.querySelector("[data-after-caption]");
+  const CAPTIONS = {
+    undo: "KitFerry · Restore complete",
+    signin: "Handoff report · Still to do",
+    report: "Handoff report · Ticket #4819"
+  };
+  const selectShot = (tab, focus = false) => {
+    afterTabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    const shot = tab.getAttribute("data-after-shot") || "undo";
+    afterFigure.dataset.shot = shot;
+    afterFigure.setAttribute("aria-labelledby", tab.id);
+    if (afterCaption) afterCaption.textContent = CAPTIONS[shot] || "";
+    if (focus) tab.focus();
+  };
+  afterTabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectShot(tab));
+    tab.addEventListener("keydown", (e) => {
+      const last = afterTabs.length - 1;
+      const next =
+        e.key === "ArrowDown" || e.key === "ArrowRight" ? (i + 1) % afterTabs.length
+        : e.key === "ArrowUp" || e.key === "ArrowLeft" ? (i - 1 + afterTabs.length) % afterTabs.length
+        : e.key === "Home" ? 0
+        : e.key === "End" ? last
+        : -1;
+      if (next < 0) return;
+      e.preventDefault();
+      selectShot(afterTabs[next], true);
+    });
+  });
 }
 
 // Repair Shop Economics Calculator (.roi-card on for-repair-shops.html)
@@ -836,7 +1191,6 @@ if (roiJobsInput) {
   const roiRateBtns = Array.from(document.querySelectorAll("[data-roi-rate]"));
   const roiJobsVal = document.getElementById("roi-jobs-val");
   const roiRevenue = document.getElementById("roi-revenue");
-  const roiHours = document.getElementById("roi-hours");
   const roiCostPct = document.getElementById("roi-cost-pct");
   const roiBreakeven = document.getElementById("roi-breakeven");
 
@@ -850,13 +1204,11 @@ if (roiJobsInput) {
   const syncRoiCalculator = () => {
     const jobs = Math.max(1, Number(roiJobsInput.value) || 18);
     const rate = getActiveRate();
-    const hoursSaved = Math.round(jobs * 1.5);
     const revenue = jobs * rate;
     const pct = `${((59 / revenue) * 100).toFixed(1)}%`;
 
     if (roiJobsVal) roiJobsVal.textContent = `${jobs} PCs / month`;
     if (roiRevenue) roiRevenue.textContent = `$${revenue.toLocaleString("en-US")} / mo`;
-    if (roiHours) roiHours.textContent = `~${hoursSaved} hrs bench labor saved`;
     if (roiCostPct) roiCostPct.textContent = `Shop Pro ($59) = ${pct} of billing`;
     if (roiBreakeven) roiBreakeven.textContent = "Paid off by Ticket #1";
   };
@@ -1008,7 +1360,7 @@ document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
     const subject = encodeURIComponent(`Purchase ${label} (${cycle})`);
     openModal({
       title: label,
-      copy: "Instant online card checkout is completing merchant activation. Request an immediate invoice link by email or start with the free 1-app trial download.",
+      copy: "Card checkout opens soon. Ask for an invoice link by email, or start with the free trial: scan everything and move one app.",
       href: `mailto:${cfg.salesEmail || "support@afterglow.now"}?subject=${subject}`,
       ctaLabel: "Request Instant Checkout Link"
     });
@@ -1029,9 +1381,9 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
     const subject = encodeURIComponent(`KitFerry ${cfg.productVersion || "1.1.0"} Signed Installer Build`);
     openModal({
       title: `Download KitFerry v${cfg.productVersion || "1.1.0"} for Windows 10/11`,
-      copy: "Scan any Windows PC, run an isolated test-folder preview, and transfer 1 complete application live at zero cost. Repair shops can also request a 30-day Shop Pro USB Bench key below.",
+      copy: "The free trial scans everything on the old PC and test-runs as many apps as you like. One app moves for real at no cost, no card needed. Repair shops can request a 30-day Shop Pro key below.",
       href: trialSection ? "#bench-trial" : `mailto:${cfg.supportEmail || "support@afterglow.now"}?subject=${subject}`,
-      ctaLabel: trialSection ? "Get Repair Shop Bench Build" : "Request Direct Installer Link"
+      ctaLabel: trialSection ? "Get a 30-day shop key" : "Request the installer link"
     });
     if (trialSection && modalPrimary) {
       modalPrimary.onclick = () => closeModal();
@@ -1123,6 +1475,8 @@ if (orbitStage) {
     fill: orbitStage.querySelector("[data-transfer-fill]"),
     count: orbitStage.querySelector("[data-transfer-count]")
   };
+  // The card counts the example PC's story items; the orbit shows eight of them, each with its place in the story.
+  const storyTotal = Number(orbitStage.querySelector("[data-transfer-total]")?.textContent) || apps.length;
   let step = 1;
   let timer = 0;
   let visible = true;
@@ -1170,7 +1524,7 @@ if (orbitStage) {
     if (card.name) card.name.textContent = app.dataset.name || "";
     if (card.size) card.size.textContent = app.dataset.size || "";
     if (card.count) card.count.textContent = String(moved);
-    if (card.fill) card.fill.style.width = `${(moved / apps.length) * 100}%`;
+    if (card.fill) card.fill.style.width = `${(moved / storyTotal) * 100}%`;
   };
 
   const triggerCoreArrival = () => {
@@ -1187,7 +1541,7 @@ if (orbitStage) {
     const idx = ((targetIdx % apps.length) + apps.length) % apps.length;
     const app = apps[idx];
     const tile = app?.querySelector(".orbit-tile");
-    const moved = idx + 1;
+    const moved = Number(app?.dataset.story) || idx + 1;
     step = idx + 1;
     if (!app || !tile || !core) return;
 
@@ -1288,8 +1642,8 @@ if (orbitStage) {
 }
 
 // Art pass: scroll reveal, number roll, range fill. No dependencies.
-// Gates: never runs under navigator.webdriver (html[data-headless]) or prefers-reduced-motion,
-// and the hidden "before" state exists only after this script adds html.kf-motion.
+// Gate: never runs under prefers-reduced-motion, and the hidden "before" state exists only after this script
+// adds html.kf-motion.
 (() => {
   const root = document.documentElement;
 
@@ -1305,7 +1659,7 @@ if (orbitStage) {
   });
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (root.getAttribute("data-headless") === "true" || reduce.matches || !("IntersectionObserver" in window)) return;
+  if (reduce.matches || !("IntersectionObserver" in window)) return;
   root.classList.add("kf-motion");
 
   // What reveals, and which groups stagger (index -> 70ms steps, capped at 5).
@@ -1314,11 +1668,14 @@ if (orbitStage) {
     ".faq-head",
     ".sieve-stat",
     ".ledger",
-    ".role-index",
-    ".brain-search-bar",
+    ".sieve-foot",
+    ".lookup-bar",
     ".module-inspector",
     ".compare-scroll, .compare-wrap",
-    ".pass-row",
+    ".audience-home",
+    ".audience-shop-head",
+    ".after-copy",
+    ".after-shot",
     ".trial-copy",
     ".form-card",
     ".closing-stage",
@@ -1326,7 +1683,7 @@ if (orbitStage) {
     ".geo-summary",
     ".roi-card",
   ];
-  const staggered = [".channel-grid > .channel-card", ".role-index > .role-row", ".plans > .plan", ".faq-list > .faq-item", ".guide-grid-3 > .guide-card"];
+  const staggered = [".channel-grid > .channel-card", ".plans > .plan", ".faq-list > .faq-item", ".guide-grid-3 > .guide-card"];
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -1357,12 +1714,11 @@ if (orbitStage) {
     // A staggered group reveals child by child; its wrapper stays put.
     parents.forEach((_, parent) => parent && parent.removeAttribute("data-reveal"));
   });
-  document.querySelectorAll(".role-index").forEach((el) => el.removeAttribute("data-reveal"));
   document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
   // Number roll: when a live figure changes, the new value rises 0.2em and sharpens in 320ms.
   const rollTargets = document.querySelectorAll(
-    "[data-transfer-count], [data-ledger-moves-total], [data-ledger-skips-total], [data-ledger-moves-pct], [data-ledger-skips-pct], [data-ledger-eta], #roi-revenue, #roi-jobs-val"
+    "[data-transfer-count], [data-ledger-move-total], [data-ledger-stay-total], [data-ledger-full-time], [data-ledger-kf-time], #roi-revenue, #roi-jobs-val"
   );
   const roll = (el) => {
     if (typeof el.animate !== "function") return;

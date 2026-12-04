@@ -1,0 +1,514 @@
+[
+  {
+    "file": "1password-v2-light.svg",
+    "brand": "1Password (v2 keyhole, light)",
+    "source_url": "https://1password.com/favicon/icon-v2-light.svg",
+    "licence": "Vendor favicon, no open licence",
+    "attribution_required": false,
+    "notes": "No open licence: vendor-hosted asset used as is to name the app (nominative use). Light variant for dark backgrounds."
+  },
+  {
+    "file": "1password-v2.svg",
+    "brand": "1Password (v2 keyhole, dark)",
+    "source_url": "https://1password.com/favicon/icon-v2.svg",
+    "licence": "Vendor favicon, no open licence",
+    "attribution_required": false,
+    "notes": "No open licence: vendor-hosted asset used as is to name the app (nominative use). Dark grey: use on light backgrounds only."
+  },
+  {
+    "file": "1password.svg",
+    "brand": "1Password",
+    "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.30.0/icons/1password.svg",
+    "licence": "CC0-1.0 (Simple Icons)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. One-colour mark. Same file as src/ui/assets/icons/1password.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "ableton.svg",
+    "brand": "Ableton Live",
+    "source_url": "https://cdn.jsdelivr.net/gh/tandpfun/skill-icons@main/icons/Ableton-Light.svg",
+    "licence": "MIT (skill-icons)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2022 tandpfun. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Light tile variant."
+  },
+  {
+    "file": "acrobat.svg",
+    "brand": "Adobe Acrobat",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/acrobat-reader/default.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. thesvg names it Acrobat Reader; same red tile as Acrobat Pro."
+  },
+  {
+    "file": "adobe-premiere.svg",
+    "brand": "Adobe Premiere",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/adobe-premiere.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/adobe-premiere.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "after-effects.svg",
+    "brand": "Adobe After Effects",
+    "source_url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/adobe-after-effects.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Coordinates rounded (visually identical)."
+  },
+  {
+    "file": "arc.svg",
+    "brand": "Arc browser",
+    "source_url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/arc.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Coordinates rounded (visually identical)."
+  },
+  {
+    "file": "autocad.svg",
+    "brand": "Autodesk AutoCAD",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/autocad/default.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "bitwarden-app.png",
+    "brand": "Bitwarden (full-colour app icon)",
+    "source_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/33/b3/3833b357-e587-e8d0-75a1-578de846dce8/icon.png/512x512bb.png",
+    "licence": "Vendor app icon, no open licence",
+    "attribution_required": false,
+    "notes": "No open licence: the vendor's own app icon as served by Apple's App Store CDN (iTunes Lookup), used to name the app (nominative use). macOS padding and shadow trimmed. Chosen over the selfh.st SVG (CC BY 4.0) so no attribution is needed."
+  },
+  {
+    "file": "bitwarden.svg",
+    "brand": "Bitwarden",
+    "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.30.0/icons/bitwarden.svg",
+    "licence": "CC0-1.0 (Simple Icons)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. One-colour mark. Same file as src/ui/assets/icons/bitwarden.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "blender.svg",
+    "brand": "Blender",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/blender.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/blender.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "brave.svg",
+    "brand": "Brave",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/brave.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/brave.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "bruno.svg",
+    "brand": "Bruno API client",
+    "source_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/bruno/bruno-original.svg",
+    "licence": "MIT (devicon)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2015 konpa. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Coordinates rounded (visually identical)."
+  },
+  {
+    "file": "calibre.svg",
+    "brand": "calibre",
+    "source_url": "https://raw.githubusercontent.com/kovidgoyal/calibre/master/imgsrc/calibre.svg",
+    "licence": "GPL-3.0 (calibre repository)",
+    "attribution_required": false,
+    "notes": "GPL-3.0; keep this notice: Copyright (C) 2008-2026 Kovid Goyal; licence text https://www.gnu.org/licenses/gpl-3.0.html. The SVG is its own source. Minified: editor metadata and unused defs removed, coordinates rounded (visually identical). Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "chrome.svg",
+    "brand": "Chrome",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/chrome.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/chrome.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "cursor.svg",
+    "brand": "Cursor",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/cursor-icon.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/cursor.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "custom-fonts.svg",
+    "brand": "Light Font",
+    "source_url": "https://cdn.jsdelivr.net/npm/@iconify-json/vscode-icons@1.2.30/icons.json (icon file-type-light-font)",
+    "licence": "MIT (vscode-icons)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright The vscode-icons Contributors. Generic font-file artwork, no brand."
+  },
+  {
+    "file": "davinci-resolve-app.png",
+    "brand": "DaVinci Resolve (current app icon)",
+    "source_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/32/2f/60/322f6011-2108-1d5c-2760-ddd97f660546/Resolve.png/512x512bb.png",
+    "licence": "Vendor app icon, no open licence",
+    "attribution_required": false,
+    "notes": "No open licence: the vendor's own app icon as served by Apple's App Store CDN (iTunes Lookup), used to name the app (nominative use). macOS padding and shadow trimmed."
+  },
+  {
+    "file": "davinciresolve.svg",
+    "brand": "DaVinci Resolve",
+    "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.30.0/icons/davinciresolve.svg",
+    "licence": "CC0-1.0 (Simple Icons)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. One-colour mark. Same file as src/ui/assets/icons/davinciresolve.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "dbeaver.svg",
+    "brand": "DBeaver",
+    "source_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/dbeaver/dbeaver-original.svg",
+    "licence": "MIT (devicon)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2015 konpa. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "discord.svg",
+    "brand": "Discord",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/discord-icon.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/discord.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "docker.svg",
+    "brand": "Docker",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/docker-icon.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/docker.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "drake-tax.png",
+    "brand": "Drake Tax (Drake Software)",
+    "source_url": "https://www.drakesoftware.com/apple-touch-icon.png",
+    "licence": "Vendor apple-touch-icon, no open licence",
+    "attribution_required": false,
+    "notes": "No open licence: vendor-hosted asset used as is to name the app (nominative use). Black square corners masked off to the blue disc. Lacerte has no product icon of its own."
+  },
+  {
+    "file": "elgato.svg",
+    "brand": "Elgato",
+    "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.30.0/icons/elgato.svg",
+    "licence": "CC0-1.0 (Simple Icons)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. One-colour mark. Same file as src/ui/assets/icons/elgato.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "excel.svg",
+    "brand": "Microsoft Excel (Fluent icon)",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-excel/default.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "figma.svg",
+    "brand": "Figma",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/figma.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/figma.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "firefox.svg",
+    "brand": "Firefox",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/firefox.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/firefox.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "fl-studio.png",
+    "brand": "FL Studio",
+    "source_url": "https://www.image-line.com/static/assets/fl-studio-download-logo.d9934c3.png",
+    "licence": "Vendor asset, no open licence",
+    "attribution_required": false,
+    "notes": "No open licence: vendor-hosted asset used as is to name the app (nominative use). Transparent padding and drop shadow trimmed. The URL carries a build hash and may change."
+  },
+  {
+    "file": "git.svg",
+    "brand": "Git",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/git-icon.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/git.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "jetbrains.svg",
+    "brand": "JetBrains (current logo)",
+    "source_url": "https://www.jetbrains.com/icon.svg",
+    "licence": "Vendor asset, no open licence",
+    "attribution_required": false,
+    "notes": "No open licence: vendor-hosted asset used as is to name the app (nominative use). Replaces the older gilbarbara/logos jetbrains-icon black block."
+  },
+  {
+    "file": "lightroom-classic.svg",
+    "brand": "Adobe Lightroom Classic",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/lightroom-classic/default.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "microsoft-edge.svg",
+    "brand": "Microsoft Edge",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/microsoft-edge.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/microsoft-edge.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "nodejs.svg",
+    "brand": "Node.js",
+    "source_url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/nodejs-icon.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "notion.svg",
+    "brand": "Notion",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/notion-icon.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/notion.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "obs-app.svg",
+    "brand": "OBS Studio (full-colour app icon)",
+    "source_url": "https://raw.githubusercontent.com/obsproject/obs-studio/master/frontend/cmake/linux/icons/obs-logo-scalable.svg",
+    "licence": "GPL-2.0-or-later (obs-studio repository)",
+    "attribution_required": false,
+    "notes": "GPL-2.0; keep the licence reference https://www.gnu.org/licenses/old-licenses/gpl-2.0.html. The SVG is its own source. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "obsidian.svg",
+    "brand": "Obsidian",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/obsidian-icon.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/obsidian.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "obsstudio.svg",
+    "brand": "OBS Studio",
+    "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.30.0/icons/obsstudio.svg",
+    "licence": "CC0-1.0 (Simple Icons)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. One-colour mark. Same file as src/ui/assets/icons/obsstudio.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "opera.svg",
+    "brand": "Opera",
+    "source_url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/opera.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "outlook-office.svg",
+    "brand": "Outlook",
+    "source_url": "https://cdn.jsdelivr.net/npm/@iconify-json/vscode-icons@1.2.30/icons.json (icon file-type-outlook)",
+    "licence": "MIT (vscode-icons)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright The vscode-icons Contributors. vscode-icons file-type artwork of the older Outlook mark. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "outlook.svg",
+    "brand": "Microsoft Outlook (2025 Fluent icon)",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-outlook/default.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "photoshop.svg",
+    "brand": "Adobe Photoshop",
+    "source_url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/adobe-photoshop.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Coordinates rounded (visually identical)."
+  },
+  {
+    "file": "postman.svg",
+    "brand": "Postman",
+    "source_url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/postman-icon.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Coordinates rounded (visually identical)."
+  },
+  {
+    "file": "python.svg",
+    "brand": "Python",
+    "source_url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/python.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "quickbooks.svg",
+    "brand": "QuickBooks",
+    "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.30.0/icons/quickbooks.svg",
+    "licence": "CC0-1.0 (Simple Icons)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. One-colour mark. Same file as src/ui/assets/icons/quickbooks.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "sage.svg",
+    "brand": "Sage (wordmark)",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/sage/default.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. A wordmark, not a square app icon."
+  },
+  {
+    "file": "slack.svg",
+    "brand": "Slack",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/slack-icon.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/slack.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "solidworks.svg",
+    "brand": "SOLIDWORKS (3DS mark)",
+    "source_url": "https://cdn.jsdelivr.net/npm/simple-icons/icons/dassaultsystemes.svg",
+    "licence": "CC0-1.0 (Simple Icons)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. The Dassault Systemes 3DS mark recoloured to #E63F41, the red of the solidworks.com favicon (SOLIDWORKS uses the 3DS mark in red); title set to SOLIDWORKS. No vector SOLIDWORKS icon exists under an open licence; the vendor favicon is 16-32 px."
+  },
+  {
+    "file": "steam.svg",
+    "brand": "Steam",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/steam.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/steam.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "tableplus.png",
+    "brand": "TablePlus",
+    "source_url": "https://tableplus.com/resources/favicons/apple-icon-180x180.png",
+    "licence": "Vendor apple-touch-icon, no open licence",
+    "attribution_required": false,
+    "notes": "No open licence: vendor-hosted asset used as is to name the app (nominative use)."
+  },
+  {
+    "file": "tailscale.svg",
+    "brand": "Tailscale",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/tailscale.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/tailscale.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "teams.svg",
+    "brand": "Microsoft Teams (2025 Fluent icon)",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-teams/default.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "telegram.svg",
+    "brand": "Telegram",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/telegram.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/telegram.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "thunderbird.png",
+    "brand": "Mozilla Thunderbird",
+    "source_url": "https://www.thunderbird.net/media/img/thunderbird/thunderbird-256.png",
+    "licence": "Vendor asset, no open licence (Mozilla trademark policy)",
+    "attribution_required": false,
+    "notes": "No open licence: vendor-hosted asset used as is to name the app (nominative use). Trimmed and resized to 192 px."
+  },
+  {
+    "file": "uv.svg",
+    "brand": "uv (Astral)",
+    "source_url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/uv.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "visual-studio-code.svg",
+    "brand": "VS Code",
+    "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/visual-studio-code.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/visual-studio-code.svg (see icons-credits.json there)."
+  },
+  {
+    "file": "vivaldi.svg",
+    "brand": "Vivaldi",
+    "source_url": "https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/vivaldi-icon.svg",
+    "licence": "CC0-1.0 (gilbarbara/logos)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Coordinates rounded (visually identical)."
+  },
+  {
+    "file": "wechat.svg",
+    "brand": "WeChat",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/wechat/default.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "windows-terminal.svg",
+    "brand": "Windows Terminal",
+    "source_url": "https://raw.githubusercontent.com/microsoft/terminal/main/res/terminal/Terminal.svg",
+    "licence": "CC BY-ND 4.0 (microsoft/terminal res/LICENSE)",
+    "attribution_required": true,
+    "notes": "Attribution required and no derivatives: credit \"Windows Terminal icon by Microsoft, CC BY-ND 4.0 (https://creativecommons.org/licenses/by-nd/4.0/)\". Used unmodified apart from the sanitizer's technical clean-up (fixed width/height removed). Do not recolour, crop or minify. No open-licence full-colour alternative exists (thesvg, gilbarbara/logos and devicon have none; Simple Icons has a one-colour glyph only). Microsoft trademark."
+  },
+  {
+    "file": "wireguard.svg",
+    "brand": "WireGuard",
+    "source_url": "https://cdn.jsdelivr.net/npm/simple-icons/icons/wireguard.svg",
+    "licence": "CC0-1.0 (Simple Icons)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. One-colour black; needs .app-ink in dark mode."
+  },
+  {
+    "file": "word.svg",
+    "brand": "Microsoft Word (Fluent icon)",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/microsoft-word/default.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
+    "file": "wsl.png",
+    "brand": "Windows Subsystem for Linux",
+    "source_url": "https://raw.githubusercontent.com/microsoft/WSL/master/Images/wsl.ico",
+    "licence": "MIT (microsoft/WSL repository)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) Microsoft Corporation. Converted from .ico (largest frame) to PNG. Microsoft trademark and brand guidelines apply."
+  },
+  {
+    "file": "zoom.png",
+    "brand": "Zoom Workplace (current app icon)",
+    "source_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8e/8d/83/8e8d8334-d896-6873-9823-8a7ac6d41b3d/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.png",
+    "licence": "Vendor app icon, no open licence",
+    "attribution_required": false,
+    "notes": "No open licence: the vendor's own app icon as served by Apple's App Store CDN (iTunes Lookup), used to name the app (nominative use). Full-bleed iPad square; corners rounded (22.5% radius) to sit like an app tile."
+  },
+  {
+    "file": "zotero.svg",
+    "brand": "Zotero",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/zotero/default.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  }
+]

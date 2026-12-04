@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ceramic-bg" x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FAF9F7"/>
+      <stop offset="1" stop-color="#EAEAEF"/>
+    </linearGradient>
+    <linearGradient id="alu-rim" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D4D6DC"/>
+      <stop offset="1" stop-color="#B8BCC6"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#ceramic-bg)" stroke="url(#alu-rim)" stroke-width="1.5"/>
+  <path d="M18 25C18 23.3431 19.3431 22 21 22H38.5L34.5 28H21C19.3431 28 18 26.6569 18 25Z" fill="#1D1D1F"/>
+  <path d="M36 18L46 25L36 32V18Z" fill="#1D1D1F"/>
+  <path d="M46 39C46 40.6569 44.6569 42 43 42H25.5L29.5 36H43C44.6569 36 46 37.3431 46 39Z" fill="#7A7F89"/>
+  <path d="M28 46L18 39L28 32V46Z" fill="#7A7F89"/>
+</svg>

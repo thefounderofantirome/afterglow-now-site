@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Move QuickBooks Desktop (.QBW) &amp; Classic Outlook (.pst) to Windows 11 · KitFerry</title>
-  <meta name="description" content="Migrate QuickBooks Desktop company files (.QBW, .TLG, QBW.INI, attached receipts) and Classic Outlook (.pst archives, signatures, autocomplete) to fresh Windows 11 with VSS locked-file staging and semantic 1:1 matching.">
+  <title>Move QuickBooks Desktop &amp; Outlook to a New Windows 11 PC · KitFerry</title>
+  <meta name="description" content="Move QuickBooks Desktop company files with their attachments, and Outlook .pst mail, signatures, templates and autocomplete, to a new Windows 11 PC, even while the apps are open. Paths follow a changed Windows username.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
@@ -12,15 +12,15 @@
   <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="KitFerry Full Technical &amp; Commercial Specification (llms-full.txt)">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="KitFerry">
-  <meta property="og:title" content="Move QuickBooks Desktop (.QBW) &amp; Classic Outlook (.pst) to Windows 11">
-  <meta property="og:description" content="Stage locked .QBW and .pst files safely via Volume Shadow Copy, guard against x64 New Outlook profile traps, rewrite paths with semantic 1:1 matching, and print a signed handoff report.">
+  <meta property="og:title" content="Move QuickBooks Desktop &amp; Outlook to a New Windows 11 PC">
+  <meta property="og:description" content="KitFerry copies QuickBooks company files with their Attach folders and Outlook .pst archives, signatures and autocomplete, and warns you if the new PC only has the new Outlook app.">
   <meta property="og:url" content="https://afterglow.now/kitferry/quickbooks-outlook-migration.html">
   <meta property="og:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Move QuickBooks Desktop (.QBW) &amp; Classic Outlook (.pst) to Windows 11">
-  <meta name="twitter:description" content="Zero missing .TLG logs, zero broken .pst paths, and an x64 New Outlook guard built for accounting workstations and repair benches.">
+  <meta name="twitter:title" content="Move QuickBooks Desktop &amp; Outlook to a New Windows 11 PC">
+  <meta name="twitter:description" content="Company files, attachments, .pst mail, signatures and autocomplete moved to Windows 11, with a report of what still needs a license or password.">
   <meta name="twitter:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
   <link rel="icon" href="./assets/icons/kitferry.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/kitferry.svg">
@@ -33,27 +33,26 @@
         {
           "@type": "HowTo",
           "@id": "https://afterglow.now/kitferry/quickbooks-outlook-migration.html#howto",
-          "name": "How to migrate QuickBooks Desktop (.QBW) and Classic Outlook (.pst) to a new Windows 11 PC",
-          "description": "Step-by-step workflow to transfer QuickBooks company files, transaction logs, attached documents, and Classic Outlook .pst archives onto fresh Windows 11 hardware using KitFerry.",
-          "totalTime": "PT20M",
+          "name": "How to move QuickBooks Desktop and Outlook to a new Windows 11 PC",
+          "description": "Move QuickBooks Desktop company files, transaction logs and attachment folders, and Outlook .pst archives, signatures and autocomplete, to a new Windows 11 PC with KitFerry.",
           "step": [
             {
               "@type": "HowToStep",
               "position": 1,
-              "name": "Scan the source PC over LAN or USB drive dock",
-              "text": "Run KitFerry on the source accounting PC (or mount its pulled NVMe/SATA SSD in a USB dock). KitFerry locates QuickBooks .QBW company files, .TLG logs, QBW.INI references, Attach folders, and Classic Outlook .pst files, signatures, and RoamCache autocomplete streams."
+              "name": "Scan the old PC",
+              "text": "Open KitFerry on the old PC, or connect its drive to the new PC in a USB dock. The scan finds QuickBooks company files in Documents and Public Documents with the Attach folders beside them, and Outlook .pst archives, signatures, templates and autocomplete."
             },
             {
               "@type": "HowToStep",
               "position": 2,
-              "name": "Stage locked databases via Volume Shadow Copy and exclude caches",
-              "text": "Select QuickBooks Desktop and Office & Classic Outlook. KitFerry stages exclusively locked .QBW and .pst files through Windows Volume Shadow Copy (VSS) while skipping OST cloud caches and temporary browser/media bloat."
+              "name": "Choose what to move",
+              "text": "Tick QuickBooks Desktop and Microsoft Office & Outlook. Files the apps still hold open are copied from a Windows shadow copy; anything still locked is listed so you can close the app and copy it again. Outlook's offline .ost cache stays behind because Outlook downloads it again from the mail server."
             },
             {
               "@type": "HowToStep",
               "position": 3,
-              "name": "Restore onto fresh Windows 11 with semantic 1:1 matching and x64 New Outlook guard",
-              "text": "Pair over 6-digit SRP-6a Gigabit LAN or unlock an offline .kitferry capsule. KitFerry installs clean binaries via WinGet, checks for the Windows 11 New Outlook stub so Classic Outlook .pst profiles open natively, rewrites user paths via semantic 1:1 matching, and prints a signed PDF handoff report."
+              "name": "Move it to the new PC",
+              "text": "Pair the two PCs with a 6-digit code, or carry a .kitferry backup file on a USB drive. Office installs automatically; install QuickBooks yourself and enter its license when it asks. Paths follow the new Windows username with semantic 1:1 matching, and the report lists what still needs you."
             }
           ]
         },
@@ -81,34 +80,34 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "What happens if Outlook or QuickBooks Database Server Manager still has the .pst or .QBW file locked?",
+              "name": "What if Outlook or QuickBooks still has a file open?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry uses Volume Shadow Copy (VSS) batch staging to read exclusively locked .pst and .QBW files cleanly without forcing unclean process kills, then verifies file hashes and database readability after restore."
+                "text": "KitFerry copies open files from a Windows shadow copy, so you don't have to force anything closed. If a file is still locked, the summary lists it; close the app and copy it again."
               }
             },
             {
               "@type": "Question",
-              "name": "Why do Classic Outlook .pst files fail to open on many factory Windows 11 PCs?",
+              "name": "Why won't my .pst files open on the new PC?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Many new Windows 11 OEM builds pre-install the web-based New Outlook app, which lacks full Classic Outlook MAPI .pst profile parity. KitFerry's x64 New Outlook guard detects this mismatch during planning, ensures Classic Outlook desktop support is present, and preserves your .pst paths, HTML signatures, and autocomplete streams."
+                "text": "Many new Windows 11 PCs come with only the new Outlook app, which ignores classic Outlook profiles and the old autocomplete list. KitFerry checks the new PC before the move and warns you if classic Outlook is missing, so you can install it first."
               }
             },
             {
               "@type": "Question",
-              "name": "Are QuickBooks attached receipts, .TLG logs, and custom form templates preserved?",
+              "name": "Do attachments and transaction logs come along?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. KitFerry traces the active QBW.INI recent-company registry and directory graph so .QBW files move alongside companion .TLG transaction logs, .ND network descriptors, custom invoice templates, and linked Attach receipt folders, rewriting paths via semantic 1:1 matching when the Windows username changes."
+                "text": "Yes. KitFerry copies the QuickBooks folders in Documents and Public Documents whole, so company files (.QBW), transaction logs (.TLG) and the Attach folder beside them move together. The recent-company list is updated to the new Windows username with semantic 1:1 matching. If you keep company files somewhere else, add that folder before you copy."
               }
             },
             {
               "@type": "Question",
-              "name": "Do Intuit product license numbers or email account passwords auto-authenticate without user consent?",
+              "name": "Will QuickBooks and Outlook ask for passwords again?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Hardware-bound DPAPI mail passwords and Intuit entitlement activations require quick re-authentication on the new motherboard. KitFerry migrates all company data, local .pst mail archives, signatures, and settings intact, and prints an itemized post-restore checklist on the PDF handoff report."
+                "text": "Yes, once. QuickBooks asks for its license on the new PC, and Outlook asks for each mail account's password, because Windows ties saved passwords to the old PC. The report lists both. Company files, .pst archives, signatures and settings arrive as they were."
               }
             }
           ]
@@ -136,11 +135,11 @@
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; printed PDF reports</span></a>
-            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html" aria-current="page"><strong>QuickBooks &amp; Classic Outlook</strong><span>Move .QBW company files, .TLG &amp; locked .pst archives</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Pull profiles &amp; apps from non-booting NVMe/SATA SSDs</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>Why clean Windows 11 beats Macrium &amp; Clonezilla</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>Run from a USB stick, print reports with your logo</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html" aria-current="page"><strong>QuickBooks &amp; Classic Outlook</strong><span>Company files, attachments and .pst mail</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Read the drive of a PC that won't start</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>When to clone and when to use KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh app installs, then your settings</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">Pricing</a>
@@ -196,48 +195,44 @@
           <span aria-hidden="true">/</span>
           <span>QuickBooks &amp; Classic Outlook Migration</span>
         </nav>
-        <p class="eyebrow">Pillar Guide · Accounting &amp; Office Workstations</p>
-        <h1 class="guide-title">Move QuickBooks Desktop (.QBW) &amp; Classic Outlook (.pst) onto Windows 11 intact.</h1>
-        <p class="guide-lead">Bookkeepers and office managers lose hours when a PC replacement orphans <code class="mono-inline">Attach</code> receipt folders, drops Outlook HTML signatures and autocomplete lists, or opens into the wrong Windows 11 New Outlook stub. KitFerry stages locked files safely, rewrites account paths, and prints a signed audit receipt.</p>
+        <h1 class="guide-title">Move QuickBooks and Outlook to Windows 11.</h1>
+        <p class="guide-lead">KitFerry copies QuickBooks company files with their attachments, and Outlook <code class="mono-inline">.pst</code> archives, signatures, templates and autocomplete, even while the apps are open. Anything still locked is listed so you can close the app and copy it again.</p>
         <div class="hero-actions" id="download">
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
           <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
         </div>
-        <aside class="geo-summary" aria-label="Technical summary">
-          <div class="geo-summary-title">At-a-Glance Technical Verdict</div>
-          <p class="geo-summary-verdict">KitFerry migrates QuickBooks Desktop (<code class="mono-inline">.QBW</code>, <code class="mono-inline">.TLG</code>, <code class="mono-inline">QBW.INI</code>, and <code class="mono-inline">Attach</code> folders) and Classic Outlook (<code class="mono-inline">.pst</code> archives, HTML signatures, and <code class="mono-inline">RoamCache</code> autocomplete streams) to fresh Windows 11 via VSS locked-file staging, x64 New Outlook stub detection, and semantic 1:1 matching across OS accounts.</p>
+        <div class="guide-screen-frame">
+          <img data-screen-base="app-selection" data-screen-key="app-selection" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" alt="KitFerry's Choose what to move screen for Arthur: Desktop &amp; Documents, Microsoft Office &amp; Outlook and QuickBooks Desktop ticked under Office &amp; Accounting, each with its size, and 10 selected, 5.3 GB, with 8.3 GB of temporary files left out under the total." decoding="async" fetchpriority="high">
+        </div>
+        <aside class="geo-summary" aria-label="Key facts">
           <dl class="geo-spec-grid">
-            <div><dt>Best for</dt><dd>CPA firms, bookkeepers, SMB offices &amp; MSP bench upgrades</dd></div>
-            <div><dt>Transfer method</dt><dd>6-digit SRP-6a Gigabit LAN, .kitferry capsule, or dead-drive USB</dd></div>
-            <div><dt>Cache &amp; bloat</dt><dd>Skips recreatable .ost caches &amp; 40+ temp folders automatically</dd></div>
-            <div><dt>Safety &amp; rollback</dt><dd>VSS exclusive-lock staging, hash check &amp; per-app LIFO undo</dd></div>
+            <div><dt>Moves</dt><dd>Company files and mail</dd></div>
+            <div><dt>Stays behind</dt><dd>Outlook's .ost cache</dd></div>
+            <div><dt>Asks again on the new PC</dt><dd>License and passwords</dd></div>
+            <div><dt>Free to try</dt><dd>Scan, test, move 1&nbsp;app</dd></div>
           </dl>
         </aside>
-        <div class="guide-screen-frame">
-          <img data-screen-base="app-selection" data-screen-key="app-selection" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" alt="KitFerry desktop inventory showing QuickBooks Desktop 2026 (1.5&nbsp;GB) and Classic Outlook .pst (1.9&nbsp;GB) ticked for Windows 11 migration with 15.2&nbsp;GB of cache excluded." decoding="async" fetchpriority="high">
-        </div>
       </div>
     </section>
 
     <section class="section section-band" aria-labelledby="artifacts-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <p class="eyebrow">Deep Artifact Coverage</p>
-          <h2 class="section-title" id="artifacts-title">Every hidden file that manual copying forgets.</h2>
-          <p class="section-lead section-desc">Copying <code class="mono-inline">Documents</code> alone leaves behind scattered <code class="mono-inline">ProgramData</code> company paths, signature folders, and locked MAPI stores.</p>
+          <h2 class="section-title" id="artifacts-title">Files a folder copy misses</h2>
+          <p class="section-lead section-desc">Copying Documents leaves out the shared QuickBooks folder in Public Documents, Outlook's signatures and autocomplete in AppData, and any file an app is holding open.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <h3>QuickBooks .QBW, .TLG &amp; Attach graphs</h3>
-            <p>KitFerry parses <code class="mono-inline">QBW.INI</code> and Intuit <code class="mono-inline">ProgramData</code> pointers to gather active <code class="mono-inline">.QBW</code> company files, <code class="mono-inline">.TLG</code> transaction logs, <code class="mono-inline">.ND</code> descriptors, custom templates, and linked <code class="mono-inline">Attach</code> receipt directories—even when stored outside standard user folders.</p>
+            <h3>QuickBooks company files</h3>
+            <p>KitFerry copies the QuickBooks folders in Documents and Public Documents whole: company files (<code class="mono-inline">.QBW</code>), transaction logs (<code class="mono-inline">.TLG</code>) and the <code class="mono-inline">Attach</code> folder beside them. The recent-company list follows the new Windows username. Install QuickBooks on the new PC yourself, and deactivate the license on the old PC before you retire it.</p>
           </article>
           <article class="guide-card">
-            <h3>Classic Outlook .pst, signatures &amp; autocomplete</h3>
-            <p>Moves local <code class="mono-inline">.pst</code> archives across custom drives, <code class="mono-inline">AppData\Roaming\Microsoft\Signatures</code> HTML/image assets, stationery, and <code class="mono-inline">Stream_Autocomplete</code> caches while skipping bloated Exchange <code class="mono-inline">.ost</code> files that Office rebuilds cleanly.</p>
+            <h3>Outlook mail, signatures and autocomplete</h3>
+            <p>Local <code class="mono-inline">.pst</code> archives, HTML signatures, templates, custom dictionaries and the autocomplete list move with the classic Outlook profile. The offline <code class="mono-inline">.ost</code> cache stays behind; Outlook downloads it again from the mail server.</p>
           </article>
           <article class="guide-card">
-            <h3>VSS staging &amp; x64 New Outlook guard</h3>
-            <p>Exclusively locked <code class="mono-inline">.QBW</code> and <code class="mono-inline">.pst</code> files are staged via Windows Volume Shadow Copy (VSS). On the new PC, KitFerry's x64 New Outlook guard flags pre-installed web-stub conflicts so Classic Outlook opens your <code class="mono-inline">.pst</code> archives on first launch.</p>
+            <h3>Open files and the new Outlook</h3>
+            <p>Files QuickBooks or Outlook hold open are copied from a Windows shadow copy. Before the move, KitFerry checks the new PC; if it only has the new Outlook app, it tells you to install classic Outlook so your <code class="mono-inline">.pst</code> files and autocomplete open.</p>
           </article>
         </div>
       </div>
@@ -246,13 +241,12 @@
     <section class="section" aria-labelledby="qb-matrix-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <p class="eyebrow">Artifact-by-Artifact Comparison</p>
-          <h2 class="section-title" id="qb-matrix-title">KitFerry vs Manual USB Copy vs OneDrive Backup</h2>
-          <p class="section-lead section-desc">Why accounting and Classic Outlook workstations fail under consumer cloud sync and manual folder drags.</p>
+          <h2 class="section-title" id="qb-matrix-title">KitFerry, a manual copy or OneDrive</h2>
+          <p class="section-lead section-desc">What happens to each part of an accounting PC with each method.</p>
         </header>
         <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="qb-matrix-title" data-reveal>
           <table class="compare compare-table">
-            <caption class="visually-hidden">Comparison of QuickBooks Desktop and Classic Outlook migration across KitFerry, Manual USB Copy, and OneDrive Backup</caption>
+            <caption class="visually-hidden">QuickBooks Desktop and Outlook migration with KitFerry, a manual USB copy and OneDrive backup</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -261,58 +255,58 @@
             </colgroup>
             <thead>
               <tr>
-                <th scope="col">Accounting &amp; mail artifact</th>
+                <th scope="col">Accounting and mail data</th>
                 <th scope="col" class="is-us cell-kf">KitFerry</th>
-                <th scope="col">Manual USB Copy</th>
-                <th scope="col">OneDrive Backup</th>
+                <th scope="col">Manual USB copy</th>
+                <th scope="col">OneDrive backup</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">QuickBooks .QBW in C:\Users\Public or custom drives</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Auto-discovered via QBW.INI</span></td>
+                <th scope="row">QuickBooks files in Public Documents</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Found by the scan</span></td>
                 <td>Easy to miss outside Documents</td>
-                <td class="no">Outside OneDrive Known Folders</td>
+                <td class="no">Outside the folders OneDrive backs up</td>
               </tr>
               <tr>
-                <th scope="row">Companion .TLG logs &amp; Attach receipt folders</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Moved together with paths intact</span></td>
-                <td>Broken links if paths shift</td>
-                <td class="no">Sync locks corrupt live .QBW/.TLG</td>
+                <th scope="row">Transaction logs and Attach folders</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Move with the company file</span></td>
+                <td>Move only if you copy the whole folder</td>
+                <td class="no">Backed up only inside a synced folder</td>
               </tr>
               <tr>
-                <th scope="row">Locked .pst &amp; .QBW files in background use</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Staged safely via Windows VSS</span></td>
-                <td>Explorer aborts with file-in-use error</td>
-                <td class="no">Blocks or throttles large .pst sync</td>
+                <th scope="row">Files open in QuickBooks or Outlook</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Copied from a shadow copy</span></td>
+                <td>File Explorer stops: file in use</td>
+                <td class="no">Can't sync while the file is open</td>
               </tr>
               <tr>
-                <th scope="row">Outlook HTML signatures &amp; autocomplete list</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Restored to matching AppData paths</span></td>
-                <td>Hidden deep in Roaming/Local AppData</td>
-                <td class="no">Local autocomplete omitted</td>
+                <th scope="row">Outlook signatures and autocomplete</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Restored to the matching AppData folders</span></td>
+                <td>Hidden in AppData</td>
+                <td class="no">AppData isn't backed up</td>
               </tr>
               <tr>
-                <th scope="row">Windows 11 x64 New Outlook stub conflict</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Pre-flight guard preserves Classic MAPI</span></td>
-                <td>User opens New Outlook; .pst invisible</td>
-                <td class="no">No profile compatibility check</td>
+                <th scope="row">New PC has only the new Outlook</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Warned before the move</span></td>
+                <td>Found when the .pst files don't show</td>
+                <td class="no">No check</td>
               </tr>
               <tr>
-                <th scope="row">Changed Windows username on target PC</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Semantic 1:1 matching rewrites paths</span></td>
-                <td>Recent-company &amp; PST links break</td>
-                <td class="no">Hardcoded local paths break</td>
+                <th scope="row">Different Windows username</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Paths updated with semantic 1:1 matching</span></td>
+                <td>Recent-company and .pst links break</td>
+                <td class="no">Local paths break</td>
               </tr>
               <tr>
-                <th scope="row">Storage ceiling &amp; transfer speed</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Full Gigabit LAN / USB · no GB cap</span></td>
-                <td>USB copy speed, manual sorting</td>
-                <td class="no">Hits 5&nbsp;GB free OneDrive paywall</td>
+                <th scope="row">Size</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">No cap over the network or a backup file</span></td>
+                <td>Limited by the USB drive</td>
+                <td class="no">Limited by your OneDrive storage</td>
               </tr>
               <tr>
-                <th scope="row">Accountant / client sign-off proof</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Printable PDF handoff report</span></td>
+                <th scope="row">Record of the move</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Printable report</span></td>
                 <td>None</td>
                 <td class="no">None</td>
               </tr>
@@ -326,18 +320,16 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <p class="eyebrow">Live PC or Pulled SSD</p>
-            <h2 class="section-title" id="workflow-split-title">Works whether the old office PC boots or died overnight.</h2>
-            <p class="section-lead section-desc">If the old Windows 10 desktop still boots, pair over Gigabit LAN with a <span class="nowrap">6-digit</span> <span class="nowrap">SRP-6a</span> code and stream directly onto the replacement Windows 11 PC. If the power supply or motherboard failed before tax deadline, pull the SSD into a USB dock and use <a class="inline-link" href="./dead-drive-bitlocker-recovery.html">KitFerry's <span class="nowrap">dead-drive</span> &amp; BitLocker recovery bay</a> to extract QuickBooks and Outlook <span class="nowrap">read-only</span>.</p>
-            <p class="section-lead section-desc">Managing office rollouts for paying clients? See <a class="inline-link" href="./for-repair-shops.html">KitFerry for Repair Shops &amp; MSPs</a>, compare against <a class="inline-link" href="./vs-disk-cloning.html">sector disk cloning</a> and <a class="inline-link" href="./vs-pc-transfer-tools.html">legacy transfer wizards</a>, or check <a class="inline-link" href="./index.html#pricing">USD Pricing</a>.</p>
+            <h2 class="section-title" id="workflow-split-title">Whether the old PC starts or not</h2>
+            <p class="section-lead section-desc">If the old PC still starts, pair it with the new one using a 6-digit code and copy over the network. If it doesn't, put its drive in a USB dock on the new PC and use <a class="inline-link" href="./dead-drive-bitlocker-recovery.html">old-drive recovery</a>. KitFerry only reads from that drive.</p>
+            <p class="section-lead section-desc">Setting up offices for clients? See <a class="inline-link" href="./for-repair-shops.html">KitFerry for repair shops</a>, compare <a class="inline-link" href="./vs-disk-cloning.html">disk cloning</a> and <a class="inline-link" href="./vs-pc-transfer-tools.html">older transfer tools</a>, or check <a class="inline-link" href="./index.html#pricing">pricing</a>.</p>
           </div>
           <article class="guide-card">
-            <span class="guide-card-num">3-Step Office Cutover</span>
-            <h3>Zero guesswork on Monday morning</h3>
+            <h3>Three steps on cutover day</h3>
             <ul class="guide-checklist">
-              <li><strong>01 · Scan &amp; verify sizes:</strong> Confirm exact <code class="mono-inline">.QBW</code> company files and <code class="mono-inline">.pst</code> archives before touching the new PC, or test in an isolated 3-app preview folder.</li>
-              <li><strong>02 · Clean install + semantic 1:1 matching:</strong> Reinstall supported Office/utility packages cleanly via WinGet and map source-to-target user paths automatically.</li>
-              <li><strong>03 · First-launch check &amp; PDF receipt:</strong> Hand the office manager a printed report listing verified company files, excluded gigabytes of temp bloat, and license activation reminders.</li>
+              <li><strong>Scan first.</strong> See every company file and <code class="mono-inline">.pst</code> archive with its size before you touch the new PC. Test runs are free.</li>
+              <li><strong>Move.</strong> Office installs automatically; install QuickBooks yourself. Paths follow the new Windows username.</li>
+              <li><strong>Hand over.</strong> Print the report: what moved, what was left out, and which licenses and passwords to enter again.</li>
             </ul>
           </article>
         </div>
@@ -347,45 +339,44 @@
     <section class="section section-faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-layout">
         <div class="faq-head" data-reveal>
-          <p class="eyebrow">FAQ</p>
           <h2 class="section-title" id="faq-title">QuickBooks &amp; Outlook questions</h2>
-          <p class="section-lead section-desc">Need help planning a <span class="nowrap">multi-seat</span> office cutover? Email <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
+          <p class="section-lead section-desc">Planning a cutover for several desks? Email <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>
-              <span>What happens if Outlook or QuickBooks Database Server Manager still has the .pst or .QBW file locked?</span>
+              <span>What if Outlook or QuickBooks still has a file open?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              KitFerry uses Volume Shadow Copy (VSS) batch staging to read exclusively locked <code class="mono-inline">.pst</code> and <code class="mono-inline">.QBW</code> files cleanly without forcing unclean process kills, then verifies file hashes and database readability after restore.
+              KitFerry copies open files from a Windows shadow copy, so you don't have to force anything closed. If a file is still locked, the summary lists it; close the app and copy it again.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Why do Classic Outlook .pst files fail to open on many factory Windows 11 PCs?</span>
+              <span>Why won't my .pst files open on the new PC?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Many new Windows 11 OEM builds pre-install the web-based New Outlook app, which lacks full Classic Outlook MAPI <code class="mono-inline">.pst</code> profile parity. KitFerry's x64 New Outlook guard detects this mismatch during planning, ensures Classic Outlook desktop support is present, and preserves your <code class="mono-inline">.pst</code> paths, HTML signatures, and autocomplete streams.
+              Many new Windows 11 PCs come with only the new Outlook app, which ignores classic Outlook profiles and the old autocomplete list. KitFerry checks the new PC before the move and warns you if classic Outlook is missing, so you can install it first.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Are QuickBooks attached receipts, .TLG logs, and custom form templates preserved?</span>
+              <span>Do attachments and transaction logs come along?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Yes. KitFerry traces the active <code class="mono-inline">QBW.INI</code> recent-company registry and directory graph so <code class="mono-inline">.QBW</code> files move alongside companion <code class="mono-inline">.TLG</code> transaction logs, <code class="mono-inline">.ND</code> network descriptors, custom invoice templates, and linked <code class="mono-inline">Attach</code> receipt folders, rewriting paths via semantic 1:1 matching when the Windows username changes.
+              Yes. KitFerry copies the QuickBooks folders in Documents and Public Documents whole, so company files (<code class="mono-inline">.QBW</code>), transaction logs (<code class="mono-inline">.TLG</code>) and the <code class="mono-inline">Attach</code> folder beside them move together. The recent-company list is updated to the new Windows username with semantic 1:1 matching. If you keep company files somewhere else, add that folder before you copy.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Do Intuit product license numbers or email account passwords auto-authenticate without user consent?</span>
+              <span>Will QuickBooks and Outlook ask for passwords again?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Hardware-bound DPAPI mail passwords and Intuit entitlement activations require quick re-authentication on the new motherboard. KitFerry migrates all company data, local <code class="mono-inline">.pst</code> mail archives, signatures, and settings intact, and prints an itemized post-restore checklist on the PDF handoff report.
+              Yes, once. QuickBooks asks for its license on the new PC, and Outlook asks for each mail account's password, because Windows ties saved passwords to the old PC. The report lists both. Company files, <code class="mono-inline">.pst</code> archives, signatures and settings arrive as they were.
             </p>
           </details>
         </div>
@@ -401,33 +392,28 @@
                 <span class="bridge-tile">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
                 </span>
-                <span class="bridge-label">Old Office PC</span>
+                <span class="bridge-label">Old office PC</span>
               </div>
-
               <span class="bridge-track">
                 <span class="bridge-pulse"></span>
               </span>
-
               <div class="bridge-hub bridge-vessel">
                 <img src="./assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
               </div>
-
               <span class="bridge-track">
                 <span class="bridge-pulse bridge-pulse-delay"></span>
               </span>
-
               <div class="bridge-node">
                 <span class="bridge-tile bridge-tile-target">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                 </span>
-                <span class="bridge-label">Fresh Windows 11</span>
+                <span class="bridge-label">New PC</span>
               </div>
             </div>
           </div>
-
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">Scan your QuickBooks &amp; Outlook files free.</h2>
-            <p class="closing-desc">Preview every detected .QBW and .pst archive and move one complete app live at zero cost. Repair shops can request a 30-day Shop Pro bench key.</p>
+            <h2 class="closing-title" id="closing-title">Scan your QuickBooks and Outlook files free.</h2>
+            <p class="closing-desc">See every company file and .pst archive the scan finds, with sizes. Test runs are free, and one app moves for real at no cost.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>

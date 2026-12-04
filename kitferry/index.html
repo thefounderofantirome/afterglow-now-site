@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KitFerry · Move any PC onto fresh Windows 11</title>
-  <meta name="description" content="Windows 11 migration for homes, repair shops and MSPs. Pull apps, QuickBooks, Outlook and browser profiles from a live PC or a dead drive. Caches stay behind.">
+  <title>KitFerry · Move your apps to a fresh Windows 11 PC</title>
+  <meta name="description" content="Move QuickBooks files, Outlook mail, browser profiles and app settings to a fresh Windows 11 PC, from a PC that still runs or a drive that won't boot. Apps reinstall clean, and their caches stay behind.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)">
@@ -17,20 +17,19 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="KitFerry">
-  <meta property="og:title" content="KitFerry · Move any PC onto fresh Windows 11">
-  <meta property="og:description" content="Pull apps, QuickBooks, Outlook and browser profiles from a live PC or a dead drive. Caches stay behind. Shops print a branded handoff report.">
+  <meta property="og:title" content="KitFerry · Move your apps to a fresh Windows 11 PC">
+  <meta property="og:description" content="Move QuickBooks files, Outlook mail, browser profiles and app settings from a PC that still runs or a drive that won't boot. Repair shops hand back a report with their logo.">
   <meta property="og:url" content="https://afterglow.now/kitferry/">
   <meta property="og:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="KitFerry desktop PC migration software showing selective app transfer onto Windows 11 with temporary caches excluded.">
+  <meta property="og:image:alt" content="KitFerry choosing which apps and folders move to a new Windows 11 PC, with temporary files left out.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KitFerry · Move any PC onto fresh Windows 11">
-  <meta name="twitter:description" content="Pull apps, QuickBooks, Outlook and browser profiles from a live PC or a dead drive. Caches stay behind. Shops print a branded handoff report.">
+  <meta name="twitter:title" content="KitFerry · Move your apps to a fresh Windows 11 PC">
+  <meta name="twitter:description" content="Move QuickBooks files, Outlook mail, browser profiles and app settings from a PC that still runs or a drive that won't boot. Repair shops hand back a report with their logo.">
   <meta name="twitter:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
-  <meta name="twitter:image:alt" content="KitFerry desktop PC migration software showing selective app transfer onto Windows 11 with temporary caches excluded.">
-  <link rel="preload" as="image" href="./assets/screens/app-selection-light.webp" fetchpriority="high">
-  <script>try{if(navigator.webdriver)document.documentElement.setAttribute("data-headless","true");var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <meta name="twitter:image:alt" content="KitFerry choosing which apps and folders move to a new Windows 11 PC, with temporary files left out.">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="stylesheet" href="./assets/styles.css">
   <script type="application/ld+json">
     {
@@ -49,14 +48,15 @@
         "https://afterglow.now/kitferry/assets/screens/app-lan-light.png",
         "https://afterglow.now/kitferry/assets/screens/report-handoff-light.png"
       ],
-      "description": "Selective Windows PC migration and repair bench software with semantic 1:1 matching across OS accounts. Moves apps, QuickBooks, Outlook, and browser profiles from live PCs or attached drives while excluding temporary caches.",
+      "description": "Selective PC migration for homes and repair shops. Moves apps, QuickBooks files, Outlook mail and browser profiles from a PC that still runs or from its drive, maps settings to the new user folder with semantic 1:1 matching, and leaves temporary caches on the old PC.",
       "featureList": [
-        "Universal desktop application coverage via 17 local probes and AI Brain v2 synthesis",
-        "Offline NVMe and SATA dead-drive reading with offline registry hive mounting",
-        "Gigabit LAN PAKE direct streaming with 6-digit pairing code",
-        "Automatic exclusion of 40+ temporary and GPU cache directories",
-        "Fresh application reinstallation via WinGet with semantic 1:1 matching across user accounts",
-        "LIFO per-application restore undo and printable customer handoff report"
+        "Ready rules for about 70 common apps and folders; the free scan maps any other app with semantic 1:1 matching",
+        "Reads the drive of a PC that won't boot, BitLocker included, without writing to it",
+        "Direct, encrypted transfer between two PCs on the same network with a one-time 6-digit code",
+        "Encrypted .kitferry backup file for moves without a network",
+        "Leaves browser, shader and app caches on the old PC",
+        "Reinstalls apps through WinGet where a package exists, then restores their settings",
+        "Undo per app and a printable handoff report"
       ],
       "offers": {
         "@type": "AggregateOffer",
@@ -96,7 +96,23 @@
               "name": "Can I try it before paying?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. The free trial scans any PC, runs an isolated preview of up to 3 apps, and moves one complete app live with no card required. Verified repair shops can request a 30-day Shop Pro bench key."
+                "text": "Yes. Scan and test-run as many apps as you like into a temporary folder. One app moves for real at no cost, with no card needed. Moving folders or more apps takes a license, and repair shops can request a 30-day Shop Pro key."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What doesn't move?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Saved browser passwords and cookies, licenses tied to the old PC (QuickBooks asks for its license again), drivers, and Windows itself. The report lists each app to sign in to again and anything else still to do."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do both PCs need to be on?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Only for a network transfer. Otherwise save a backup file on the old PC and open it on the new one, or read the old PC's drive in a USB enclosure."
               }
             },
             {
@@ -104,7 +120,7 @@
               "name": "What if a restore goes wrong?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Every restore keeps a local receipt. Undo restore removes what was added and puts back what was replaced, newest change first, down to individual applications."
+                "text": "Every restore keeps a restore point. Undo restore removes what it added and puts back what it replaced, for the whole restore or a single app. If you have edited a file since, KitFerry asks before it touches it."
               }
             },
             {
@@ -112,39 +128,39 @@
               "name": "Are programs copied or reinstalled?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Apps with a WinGet package are reinstalled fresh during restore, then their settings and profiles move over with semantic 1:1 matching. If an install fails, KitFerry lists the exact command to run it by hand."
+                "text": "Reinstalled. Apps with a WinGet package install fresh on the new PC, then their settings and profiles move over with semantic 1:1 matching. Apps without one, such as QuickBooks Desktop, are listed for you to install, with their files already in place. If an install fails, KitFerry shows the exact command to run it by hand."
               }
             },
             {
               "@type": "Question",
-              "name": "Does a Technician Bench license leave keys on customer computers?",
+              "name": "Do license keys stay on customer PCs?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Never. Your license stays on your technician USB stick (kitferry-license.json) and issues a single-run session grant during paired transfers without saving license tokens on the client PC."
+                "text": "No. The license file stays on your USB stick. During a paired transfer the customer's PC gets a one-time permission that ends with the job. Nothing is saved on it."
               }
             },
             {
               "@type": "Question",
-              "name": "How are Windows 11 browser logins handled?",
+              "name": "Do browser logins move over?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Chromium binds live cookies to the old PC's hardware security chip. KitFerry moves all named profiles, bookmarks, extensions, and tab groups intact, then lists accounts needing a fresh sign-in on the handoff report."
+                "text": "Chrome and Edge lock saved passwords and cookies to the old PC's Windows account, so they can't be copied. KitFerry moves profiles, bookmarks, extensions and tab groups, and lists each account to sign in to again."
               }
             },
             {
               "@type": "Question",
-              "name": "What if I use niche accounting, CAD, or custom industry software?",
+              "name": "What about niche accounting or CAD software?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "All your apps are on the list. Alongside instant rules for popular office, browser, studio, and developer suites, KitFerry runs 17 local probes across AppData, ProgramData, HKCU registry trees, and SQLite databases, then uses multi-model AI synthesis compiled via planCompiler to map settings and strip caches for virtually any desktop application with semantic 1:1 matching."
+                "text": "About 70 common apps and folders have a ready rule. For anything else, the free scan looks for its settings in AppData, ProgramData and the registry, maps them with semantic 1:1 matching, and shows what it found, with sizes, before anything moves."
               }
             },
             {
               "@type": "Question",
-              "name": "Is KitFerry self-serve software, and how do cancellations and refunds work?",
+              "name": "How do cancellations and refunds work?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry is self-serve downloadable desktop software published by Afterglow Interactive & Technology Limited. Cancel subscriptions anytime in one click, and first-time orders are covered by a 14-day refund guarantee."
+                "text": "KitFerry is self-serve desktop software published by Afterglow Interactive & Technology Limited. Cancel a shop plan anytime, and first orders are covered by a 14-day refund. The details are on our Refund & Cancellation Policy page."
               }
             }
           ]
@@ -174,23 +190,23 @@
           <div class="nav-popover" id="guides-menu" hidden>
             <a class="nav-popover-item" href="./for-repair-shops.html">
               <span class="nav-popover-title">For Repair Shops &amp; MSPs</span>
-              <span class="nav-popover-desc">USB bench seats, BitLocker bay &amp; printed PDF reports</span>
+              <span class="nav-popover-desc">Run from a USB stick, print reports with your logo</span>
             </a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html">
               <span class="nav-popover-title">QuickBooks &amp; Classic Outlook</span>
-              <span class="nav-popover-desc">Move .QBW company files, .TLG &amp; locked .pst archives</span>
+              <span class="nav-popover-desc">Company files, attachments and .pst mail</span>
             </a>
             <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html">
               <span class="nav-popover-title">Dead-Drive &amp; BitLocker Rescue</span>
-              <span class="nav-popover-desc">Pull profiles &amp; apps from non-booting NVMe/SATA SSDs</span>
+              <span class="nav-popover-desc">Read the drive of a PC that won't start</span>
             </a>
             <a class="nav-popover-item" href="./vs-disk-cloning.html">
               <span class="nav-popover-title">KitFerry vs Disk Cloning</span>
-              <span class="nav-popover-desc">Why clean Windows 11 beats Macrium &amp; Clonezilla</span>
+              <span class="nav-popover-desc">When to clone and when to use KitFerry</span>
             </a>
             <a class="nav-popover-item" href="./vs-pc-transfer-tools.html">
               <span class="nav-popover-title">vs PC Transfer Wizards</span>
-              <span class="nav-popover-desc">Fresh WinGet installs vs copying C:\Program Files</span>
+              <span class="nav-popover-desc">Fresh app installs, then your settings</span>
             </a>
           </div>
         </div>
@@ -245,13 +261,13 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
 
-          <h1 class="hero-title" id="hero-title">Move any PC onto fresh Windows 11.</h1>
-          <p class="hero-lead">Pull apps, QuickBooks, Outlook and browser profiles from a live PC or a dead drive. <span class="hero-lead-quiet">The caches stay on the old one.</span></p>
+          <h1 class="hero-title" id="hero-title">Move your apps to a fresh <span class="nowrap">Windows 11 PC.</span></h1>
+          <p class="hero-lead">QuickBooks files, Outlook mail, browser profiles and app settings, from a PC that still runs or a drive that won't boot. <span class="hero-lead-quiet">Apps reinstall clean, and their caches stay behind.</span></p>
           <div class="hero-actions" id="download">
             <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
             <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
           </div>
-          <p class="hero-meta">Windows 10 &amp; 11 · macOS · 1 app free, no card needed</p>
+          <p class="hero-meta">Free scan of everything, one app moved free, no card · Windows 10 &amp; 11 · macOS</p>
         </div>
 
         <div class="orbit-stage" id="orbit-stage" aria-hidden="true">
@@ -260,378 +276,131 @@
             <span class="orbit-ring orbit-ring-2"></span>
             <span class="orbit-ring orbit-ring-3"></span>
             <div class="orbit-spin">
-              <span class="orbit-app" style="--a: 20deg; --r: var(--ring-2);" data-name="QuickBooks Desktop 2026" data-size="1.5&nbsp;GB"><span class="orbit-tile"><img src="./assets/icons/quickbooks.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 110deg; --r: var(--ring-2);" data-name="Classic Outlook · .pst" data-size="1.9&nbsp;GB"><span class="orbit-tile"><img src="./assets/icons/outlook-office.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 200deg; --r: var(--ring-2);" data-name="Google Chrome · 4 profiles" data-size="310&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/chrome.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 290deg; --r: var(--ring-2);" data-name="OBS Studio · scenes" data-size="420&nbsp;MB"><span class="orbit-tile"><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app orbit-app-far" style="--a: 65deg; --r: var(--ring-3);" data-name="VS Code · settings" data-size="96&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/visual-studio-code.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app orbit-app-far" style="--a: 155deg; --r: var(--ring-3);" data-name="Slack · preferences" data-size="38&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/slack.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app orbit-app-far" style="--a: 245deg; --r: var(--ring-3);" data-name="Figma · fonts" data-size="210&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/figma.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app orbit-app-far" style="--a: 335deg; --r: var(--ring-3);" data-name="Desktop &amp; Documents" data-size="300&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/user-folders.svg" alt="" width="22" height="22"></span></span>
+              <span class="orbit-app" style="--a: 200deg; --r: var(--ring-2);" data-story="1" data-name="Google Chrome" data-size="586&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/chrome.svg" alt="" width="22" height="22"></span></span>
+              <span class="orbit-app orbit-app-far" style="--a: 245deg; --r: var(--ring-3);" data-story="2" data-name="Microsoft Edge" data-size="262&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/microsoft-edge.svg" alt="" width="22" height="22"></span></span>
+              <span class="orbit-app" style="--a: 290deg; --r: var(--ring-2);" data-story="3" data-name="OBS Studio" data-size="214&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/obs-app.svg" alt="" width="22" height="22"></span></span>
+              <span class="orbit-app orbit-app-far" style="--a: 335deg; --r: var(--ring-3);" data-story="5" data-name="Desktop &amp; Documents" data-size="1.4&nbsp;GB"><span class="orbit-tile"><img src="./assets/icons/user-folders.svg" alt="" width="22" height="22"></span></span>
+              <span class="orbit-app" style="--a: 110deg; --r: var(--ring-2);" data-story="6" data-name="Microsoft Office &amp; Outlook" data-size="1.2&nbsp;GB"><span class="orbit-tile"><img src="./assets/icons/outlook.svg" alt="" width="22" height="22"></span></span>
+              <span class="orbit-app" style="--a: 20deg; --r: var(--ring-2);" data-story="7" data-name="QuickBooks Desktop" data-size="968&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/quickbooks.svg" alt="" width="22" height="22"></span></span>
+              <span class="orbit-app orbit-app-far" style="--a: 65deg; --r: var(--ring-3);" data-story="9" data-name="Cursor &amp; VS Code" data-size="386&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/visual-studio-code.svg" alt="" width="22" height="22"></span></span>
+              <span class="orbit-app orbit-app-far" style="--a: 155deg; --r: var(--ring-3);" data-story="10" data-name="Slack" data-size="132&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/slack.svg" alt="" width="22" height="22"></span></span>
             </div>
             <span class="orbit-core"><img src="./assets/icons/kitferry.svg" alt="" width="50" height="50"></span>
           </div>
           <div class="orbit-tooltip" data-orbit-tooltip hidden></div>
           <div class="transfer-card">
             <div class="transfer-row">
-              <img class="transfer-icon" src="./assets/icons/quickbooks.svg" alt="" width="18" height="18" data-transfer-icon>
-              <span class="transfer-name" data-transfer-name>QuickBooks Desktop 2026</span>
-              <span class="transfer-size" data-transfer-size>1.5&nbsp;GB</span>
+              <img class="transfer-icon" src="./assets/icons/chrome.svg" alt="" width="18" height="18" data-transfer-icon>
+              <span class="transfer-name" data-transfer-name>Google Chrome</span>
+              <span class="transfer-size" data-transfer-size>586&nbsp;MB</span>
             </div>
             <span class="transfer-bar"><span class="transfer-fill" data-transfer-fill></span></span>
             <div class="transfer-foot">
-              <span><span data-transfer-count>1</span> of 8 moved</span>
-              <span>15.2&nbsp;GB cache skipped</span>
+              <span><span data-transfer-count>1</span> of <span data-transfer-total>10</span> moved</span>
+              <span>5.3&nbsp;GB to send</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: #product Conversion-Engineered Interactive KitFerry Workbench -->
-    <section class="product" id="product" aria-label="Interactive KitFerry desktop application preview">
-      <div class="wrap-wide">
-        <div class="kf-app" id="kf-demo" data-view="send">
-          <!-- Native Frameless WorkspaceShell Chrome with Persistent Conversion Anchors -->
-          <div class="kf-chrome">
-            <div class="kf-chrome-left">
-              <div class="kf-brand" id="kf-brand-slot">
-                <img src="./assets/icons/kitferry.svg" alt="" width="20" height="20">
-                <span>KitFerry</span>
+    <!-- Section 2: #product The real app on an example PC: old PC in front, new PC behind. Protocol: src/renderer/demo/demoDesktop.ts -->
+    <section class="product" id="product" aria-labelledby="product-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 class="section-title" id="product-title">Watch KitFerry move Arthur's old PC.</h2>
+          <p class="section-lead">This is the real app running in your browser on an example PC. Tick and untick anything; when a step needs your own PCs, the app says so.</p>
+        </header>
+      </div>
+
+      <div class="wrap demo" data-demo>
+        <div class="demo-box">
+          <div class="demo-stage">
+            <div class="demo-win" data-demo-win="receiver" role="group" aria-label="New PC, ARTHUR-NEW">
+              <div class="demo-bar">
+                <span class="demo-bar-label"><img src="./assets/icons/kitferry.svg" alt="" width="14" height="14">New PC · ARTHUR-NEW</span>
+                <a class="demo-get" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download>Get KitFerry</a>
+                <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
               </div>
+              <div class="demo-view" data-demo-src="./app-demo/index.html?role=receiver">
+                <img class="demo-poster" src="./assets/screens/demo-receiver-scan-light.webp" data-screen-base="demo-receiver-scan" alt="KitFerry on Arthur's new PC, open on its first screen" width="1100" height="720" loading="lazy" decoding="async">
+              </div>
+              <button class="demo-raise" type="button" data-demo-raise aria-label="Bring the new PC window to the front"></button>
             </div>
 
-            <div class="kf-chrome-center">
-              <div class="kf-text-tabs kf-scene-tabs" role="tablist" aria-label="Interactive workbench scenarios">
-                <button class="kf-chip-tab" type="button" role="tab" aria-selected="true" data-kf-scene="send">This PC · Send</button>
-                <button class="kf-chip-tab" type="button" role="tab" aria-selected="false" data-kf-scene="drive">Dead SSD · BitLocker</button>
-                <button class="kf-chip-tab" type="button" role="tab" aria-selected="false" data-kf-scene="shop">Shop Report &amp; Vault</button>
-              </div>
-            </div>
-
-            <div class="kf-chrome-right">
-              <button class="kf-quota-pill" type="button" data-kf-upgrade="personal_30d" title="View full license options and pricing">
-                <span class="kf-quota-dot" aria-hidden="true"></span>
-                <span>Trial · 1 free app</span>
-                <span class="kf-quota-cta">Upgrade</span>
-              </button>
-              <button class="kf-icon-btn" type="button" data-kf-theme-toggle aria-label="Toggle app theme" title="Switch Light / Dark">
-                <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-                <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-              </button>
-              <a class="btn btn-primary kf-get-btn" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Get KitFerry</span></a>
-            </div>
-          </div>
-
-          <!-- Live App Viewport (Bounded Interactive Taste + Peak-Intent Conversion Gates) -->
-          <div class="kf-viewport">
-            <!-- SCENE 1: Live PC Selection + Interactive AI Brain App Prompt -->
-            <div class="kf-panel kf-panel-collection" data-kf-panel="send">
-              <div class="kf-col-head">
-                <div>
-                  <h3 class="kf-page-title">Choose what to move</h3>
-                  <p class="kf-page-sub">Arthur-Desktop · 24 apps detected · Original PC stays untouched.</p>
-                </div>
-                <label class="kf-mode-label" for="kf-transfer-mode">
-                  <span>Transfer mode</span>
-                  <select id="kf-transfer-mode" class="kf-select">
-                    <option value="Personal">Personal (1 free live app)</option>
-                    <option value="Bench USB (Zero-residue)">Bench USB · Zero-residue (Shop Pro)</option>
-                  </select>
-                </label>
-              </div>
-
-              <div class="kf-sieve-strip" id="kf-bench-strip" hidden>
-                <svg width="38" height="16" viewBox="0 0 38 16" fill="none" aria-hidden="true">
-                  <line x1="2" y1="4" x2="36" y2="4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-                  <line x1="2" y1="8" x2="36" y2="8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-                  <path d="M2 12H17L23 15" stroke="var(--amber)" stroke-width="1.35" stroke-dasharray="2.5 2" stroke-linecap="round"/>
-                  <line x1="19" y1="1.5" x2="19" y2="14.5" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
-                </svg>
-                <span class="kf-strip-copy"><strong>Zero-residue Bench USB:</strong> License stays on your thumb drive; raw client cookies stay behind.</span>
-                <span class="kf-strip-links">
-                  <button class="kf-inline-cta" type="button" data-kf-upgrade="bench_trial">30-day free Shop Key →</button>
-                  <button class="kf-inline-cta" type="button" data-kf-upgrade="shop_pro">Shop Pro ($59/mo) →</button>
+            <div class="demo-win" data-demo-win="sender" data-front role="group" aria-label="Old PC, ARTHUR-OLD">
+              <div class="demo-bar">
+                <span class="demo-bar-label"><img src="./assets/icons/kitferry.svg" alt="" width="14" height="14">Old PC · ARTHUR-OLD</span>
+                <a class="demo-get" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download>Get KitFerry</a>
+                <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
+                <span class="demo-flip">
+                  <button type="button" data-demo-prev aria-label="Previous step"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+                  <button type="button" data-demo-next aria-label="Next step"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
                 </span>
               </div>
-
-              <div class="kf-toolbar">
-                <div class="kf-text-tabs" role="tablist" aria-label="Filter items">
-                  <button class="kf-chip-tab" type="button" role="tab" aria-selected="true" data-kf-cat="all">Featured (6)</button>
-                  <button class="kf-chip-tab" type="button" role="tab" aria-selected="false" data-kf-cat="office">Office &amp; Books</button>
-                  <button class="kf-chip-tab" type="button" role="tab" aria-selected="false" data-kf-cat="browsers">Browsers</button>
-                  <button class="kf-chip-tab" type="button" role="tab" aria-selected="false" data-kf-cat="studio">Studio &amp; CAD</button>
-                  <button class="kf-chip-tab" type="button" role="tab" aria-selected="false" data-kf-cat="dev">Dev</button>
-                </div>
-                <div class="kf-toolbar-right">
-                  <button class="kf-text-action" type="button" id="kf-select-all">Select all</button>
-                  <button class="kf-text-action" type="button" id="kf-select-clear">Clear</button>
-                  <button class="kf-text-action kf-add-folder-btn" type="button" data-kf-gate="folder">+ Custom folder</button>
-                  <span class="kf-cache-note"><span class="kf-dot-accent"></span>16.2&nbsp;GB cache stripped</span>
-                </div>
+              <div class="demo-view" data-demo-src="./app-demo/index.html?role=sender">
+                <img class="demo-poster" src="./assets/screens/demo-sender-choose-light.webp" data-screen-base="demo-sender-choose" alt="KitFerry on Arthur's old PC with 10 apps and folders chosen, 5.3 GB to move" width="1100" height="720" loading="lazy" decoding="async">
               </div>
-
-              <div class="kf-rows" role="group" aria-label="Detected applications and folders">
-                <label class="kf-row" data-kf-item-cat="office">
-                  <input class="ledger-checkbox" type="checkbox" checked data-kf-app="QuickBooks Desktop 2026" data-kf-mb="1536">
-                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
-                  <img src="./assets/icons/quickbooks.svg" alt="" width="17" height="17">
-                  <span class="kf-row-name">QuickBooks Desktop 2026</span>
-                  <span class="kf-row-desc">Company .QBW, .TLG &amp; Attach\ · &minus;410&nbsp;MB cache skipped</span>
-                  <span class="kf-row-size">1.5&nbsp;GB</span>
-                </label>
-                <label class="kf-row" data-kf-item-cat="office">
-                  <input class="ledger-checkbox" type="checkbox" checked data-kf-app="Classic Outlook" data-kf-mb="1945">
-                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
-                  <img src="./assets/icons/outlook-office.svg" alt="" width="17" height="17">
-                  <span class="kf-row-name">Microsoft Office &amp; Classic Outlook</span>
-                  <span class="kf-row-desc">Local .pst archives &amp; HTML signatures · &minus;1.2&nbsp;GB .ost skipped</span>
-                  <span class="kf-row-size">1.9&nbsp;GB</span>
-                </label>
-                <label class="kf-row" data-kf-item-cat="browsers">
-                  <input class="ledger-checkbox" type="checkbox" checked data-kf-app="Google Chrome" data-kf-mb="310">
-                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
-                  <img src="./assets/icons/chrome.svg" alt="" width="17" height="17">
-                  <span class="kf-row-name">Google Chrome</span>
-                  <span class="kf-row-desc">4 named profiles, bookmarks &amp; extensions · &minus;4.1&nbsp;GB GPU cache skipped</span>
-                  <span class="kf-row-size">310&nbsp;MB</span>
-                </label>
-                <label class="kf-row" data-kf-item-cat="studio">
-                  <input class="ledger-checkbox" type="checkbox" checked data-kf-app="OBS Studio" data-kf-mb="420">
-                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
-                  <img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="17" height="17">
-                  <span class="kf-row-name">OBS Studio</span>
-                  <span class="kf-row-desc">Scene collections, audio filters &amp; LUTs · &minus;890&nbsp;MB cache skipped</span>
-                  <span class="kf-row-size">420&nbsp;MB</span>
-                </label>
-                <label class="kf-row" data-kf-item-cat="dev">
-                  <input class="ledger-checkbox" type="checkbox" checked data-kf-app="Cursor &amp; VS Code" data-kf-mb="96">
-                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
-                  <img src="./assets/icons/visual-studio-code.svg" alt="" width="17" height="17">
-                  <span class="kf-row-name">Cursor &amp; VS Code</span>
-                  <span class="kf-row-desc">Settings, MCP rules, keybindings &amp; extensions · &minus;1.2&nbsp;GB skipped</span>
-                  <span class="kf-row-size">96&nbsp;MB</span>
-                </label>
-                <label class="kf-row" data-kf-item-cat="studio">
-                  <input class="ledger-checkbox" type="checkbox" checked data-kf-app="AutoCAD 2026" data-kf-mb="280">
-                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
-                  <span class="app-glyph-sm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 20 3 20"/><path d="M7.5 15h9"/></svg></span>
-                  <span class="kf-row-name">AutoCAD 2026 <span class="kf-ai-tag">AI Brain v2</span></span>
-                  <span class="kf-row-desc">.cuix ribbons, plotter styles &amp; templates · &minus;8.4&nbsp;GB temp skipped</span>
-                  <span class="kf-row-size">280&nbsp;MB</span>
-                </label>
-              </div>
-
-              <!-- Cursor-Style Interactive App Prompt: Typing & Submitting Triggers Inline Download / Upgrade Hook -->
-              <div class="kf-composer-wrap">
-                <form class="kf-composer" id="kf-ask-form" autocomplete="off">
-                  <span class="kf-composer-arrow" aria-hidden="true">→</span>
-                  <input id="kf-ask-input" type="text" placeholder="Ask KitFerry to map another app on your PC (e.g. Drake Tax, SolidWorks, WeChat)…" aria-label="Ask KitFerry how it migrates any desktop application" maxlength="80">
-                  <div class="kf-composer-chips" aria-label="Quick app examples">
-                    <button class="kf-prompt-chip" type="button" data-kf-prompt="Drake Tax">Drake Tax</button>
-                    <button class="kf-prompt-chip" type="button" data-kf-prompt="SolidWorks">SolidWorks</button>
-                    <button class="kf-prompt-chip" type="button" data-kf-prompt="WeChat">WeChat</button>
-                  </div>
-                  <button class="kf-composer-send" type="submit">Map app</button>
-                </form>
-
-                <div class="kf-ask-reply" id="kf-ask-reply" role="status" aria-live="polite" hidden>
-                  <div class="kf-ask-user">
-                    <span class="kf-ask-badge">You</span>
-                    <span id="kf-ask-user-text">Map Drake Tax for Windows 11</span>
-                  </div>
-                  <div class="kf-ask-agent">
-                    <p id="kf-ask-agent-text"><strong>Drake Tax</strong> is supported via 17 local probes + AI Brain v2: maps <code class="mono-inline">AppData</code>, <code class="mono-inline">HKCU</code> registry settings, and local workspaces with semantic 1:1 matching while stripping temp caches.</p>
-                    <div class="kf-ask-ctas">
-                      <span>To scan <strong id="kf-ask-app-inline">Drake Tax</strong> on your PC,</span>
-                      <a class="kf-inline-cta kf-inline-cta-primary" href="#download" data-download-kind="windowsInstallerUrl">download KitFerry free →</a>
-                      <span aria-hidden="true">·</span>
-                      <button class="kf-inline-cta" type="button" data-kf-upgrade="personal_30d">Unlock unlimited apps ($39 Pass) →</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="kf-dock">
-                <div class="kf-dock-left">
-                  <strong class="kf-dock-total" id="kf-sel-total">6 selected · 4.5&nbsp;GB</strong>
-                  <span class="kf-dock-sub">16.2&nbsp;GB of temporary caches stay behind automatically</span>
-                </div>
-                <div class="kf-dock-actions">
-                  <button class="btn btn-secondary" type="button" data-kf-upgrade="personal_30d"><span class="btn-label">Unlock all 24 apps · $39</span></button>
-                  <button class="btn btn-primary" type="button" id="kf-continue-btn" data-kf-gate="send"><span class="btn-label">Continue with 6 apps →</span></button>
-                </div>
-              </div>
+              <button class="demo-raise" type="button" data-demo-raise aria-label="Bring the old PC window to the front"></button>
             </div>
+          </div>
 
-            <!-- SCENE 2: Pulled Dead SSD & BitLocker Rescue -->
-            <div class="kf-panel kf-panel-collection" data-kf-panel="drive" hidden>
-              <div class="kf-col-head">
-                <div>
-                  <h3 class="kf-page-title">Rescue from an attached dead SSD</h3>
-                  <p class="kf-page-sub">Pull apps, databases, and profiles from a non-booting NVMe or SATA drive over USB.</p>
-                </div>
-                <button class="btn btn-secondary kf-bl-btn" type="button" id="kf-bitlocker-toggle" data-unlocked="true">BitLocker: Unlocked</button>
-              </div>
-
-              <div class="kf-drive-card">
-                <div class="kf-drive-bar">
-                  <span class="kf-drive-status"><span class="kf-dot-accent"></span><strong>D:\Users\ArthurDent</strong> · NVMe USB-C Bay</span>
-                  <span class="kf-drive-readonly">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <span>Read-only · Zero writes to client SSD</span>
-                  </span>
-                </div>
-                <div class="kf-drive-body">
-                  <div class="kf-drive-id">
-                    <strong>Offline NTUSER.DAT registry hive mounted</strong>
-                    <span>Maps cleanly to <strong>C:\Users\Arthur</strong> on fresh Windows 11 via semantic 1:1 matching</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="kf-rows">
-                <div class="kf-row kf-row-static">
-                  <img src="./assets/icons/quickbooks.svg" alt="" width="17" height="17">
-                  <span class="kf-row-name">QuickBooks Desktop 2026</span>
-                  <span class="kf-row-desc">.QBW company files, .TLG &amp; Attach\ · &minus;410&nbsp;MB temp skipped</span>
-                  <span class="kf-row-size">1.5&nbsp;GB</span>
-                </div>
-                <div class="kf-row kf-row-static">
-                  <img src="./assets/icons/outlook-office.svg" alt="" width="17" height="17">
-                  <span class="kf-row-name">Microsoft Office &amp; Classic Outlook</span>
-                  <span class="kf-row-desc">Locked .pst mail archive &amp; HTML signatures · &minus;1.2&nbsp;GB .ost skipped</span>
-                  <span class="kf-row-size">1.9&nbsp;GB</span>
-                </div>
-                <div class="kf-row kf-row-static">
-                  <img src="./assets/icons/chrome.svg" alt="" width="17" height="17">
-                  <span class="kf-row-name">Google Chrome + Desktop &amp; Documents</span>
-                  <span class="kf-row-desc">4 named profiles, bookmarks, extensions &amp; shell folders · &minus;9.2&nbsp;GB cache skipped</span>
-                  <span class="kf-row-size">610&nbsp;MB</span>
-                </div>
-              </div>
-
-              <div class="kf-dock">
-                <div class="kf-dock-left">
-                  <strong class="kf-dock-total">4 items ready · 4.0&nbsp;GB</strong>
-                  <span class="kf-dock-sub">10.8&nbsp;GB temp cache skipped · Bad sectors bypassed without aborting</span>
-                </div>
-                <div class="kf-dock-actions">
-                  <button class="btn btn-secondary" type="button" data-kf-upgrade="shop_pro"><span class="btn-label">Shop Pro 3-seat USB · $59/mo</span></button>
-                  <button class="btn btn-primary" type="button" id="kf-drive-restore-btn" data-kf-gate="drive"><span class="btn-label">Rescue to this PC →</span></button>
-                </div>
-              </div>
+          <div class="demo-gate" id="kf-conversion-overlay" role="dialog" aria-modal="false" aria-labelledby="demo-gate-title" aria-describedby="demo-gate-body" tabindex="-1" hidden>
+            <h3 class="demo-gate-title" id="demo-gate-title">Pairing needs KitFerry on both PCs.</h3>
+            <p class="demo-gate-body" id="demo-gate-body">Your 10 items (5.3&nbsp;GB) are ready. Install KitFerry on the old PC and the new one; the old PC shows a code you type on the new one.</p>
+            <div class="demo-gate-actions">
+              <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download><span class="btn-label">Download for Windows</span></a>
+              <button class="btn btn-quiet" type="button" data-demo-keep-watching><span class="btn-label">Keep watching Arthur's transfer</span></button>
             </div>
+          </div>
+        </div>
 
-            <!-- SCENE 3: Printable White-Label PDF Handoff Report & Shop Vault -->
-            <div class="kf-panel kf-panel-collection" data-kf-panel="shop" hidden>
-              <div class="kf-report-sheet">
-                <div class="kf-report-top">
-                  <div>
-                    <strong class="kf-report-shop">Northside PC Repair</strong>
-                    <span class="kf-report-ticket">Migration handoff report · Ticket #4819 · Dell XPS 8960 · Windows 11 Pro</span>
-                  </div>
-                  <div class="kf-report-qr" aria-label="Support QR code">
-                    <svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
-                      <path d="M2 2h12v12H2V2zm2 2v8h8V4H4zm2 2h4v4H6V6zm16-4h12v12H22V2zm2 2v8h8V4h-8zm2 2h4v4h-4V6zM2 22h12v12H2V22zm2 2v8h8v-8H4zm2 2h4v4H6v-4zm12-10h4v4h-4v-4zm6 6h4v4h-4v-4zm-6 6h4v6h-4v-6zm6 2h8v4h-8v-4zm4-12h4v6h-4v-6z"/>
-                    </svg>
-                    <span>Scan for shop support</span>
-                  </div>
-                </div>
+        <div class="demo-foot">
+          <ol class="demo-rail" aria-label="What happens in a move">
+            <li><button type="button" data-demo-step="scan"><strong>Scan.</strong> KitFerry reads what's installed. Nothing on the old PC changes.</button></li>
+            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>Choose.</strong> Pick apps and folders; sizes and left-out caches update as you go.</button></li>
+            <li><button type="button" data-demo-step="pair"><strong>Pair.</strong> A one-time 6-digit code links the two PCs on the same network.</button></li>
+            <li><button type="button" data-demo-step="send"><strong>Send.</strong> Files go straight between the PCs, encrypted, and pick up again if the link drops.</button></li>
+            <li><button type="button" data-demo-step="done"><strong>Done.</strong> Apps reinstall on the new PC and settings land in Arthur's new user folder.</button></li>
+          </ol>
+          <p class="demo-tools">
+            <button class="demo-tool" type="button" data-demo-resume-all hidden>Keep watching</button>
+            <button class="demo-tool" type="button" data-demo-replay>Replay</button>
+          </p>
+        </div>
 
-                <div class="kf-report-hero">
-                  <h4>6 items verified on fresh Windows 11</h4>
-                  <p>Mapped from <strong>ArthurDent</strong> to <strong>Arthur</strong> (4.5&nbsp;GB moved · <strong>16.2&nbsp;GB temp cache cleaned</strong> · Est. 1 hr 25 min bench labor saved).</p>
-                </div>
-
-                <div class="kf-report-cols">
-                  <div>
-                    <span class="kf-report-label">Verified on this PC</span>
-                    <ul class="kf-report-list">
-                      <li>QuickBooks Desktop 2026 (.QBW &amp; Attach\)</li>
-                      <li>Classic Outlook (.pst &amp; HTML signatures)</li>
-                      <li>Google Chrome (4 profiles), AutoCAD &amp; VS Code</li>
-                      <li>OBS Studio scenes, Desktop &amp; Wi-Fi</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <span class="kf-report-label">Quick sign-in steps at pickup</span>
-                    <ul class="kf-report-list kf-report-todo">
-                      <li>Sign in to Google Chrome once on first open</li>
-                      <li>Confirm QuickBooks license prompt if asked</li>
-                      <li>Customer sign-off: ______________________</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <div class="kf-dock">
-                <div class="kf-dock-left">
-                  <strong class="kf-dock-total">Shop Pro · White-label PDF &amp; 50&nbsp;GB Encrypted Vault</strong>
-                  <span class="kf-dock-sub">Print your shop logo, QR &amp; ticket on every handoff · 3 concurrent zero-residue USB seats</span>
-                </div>
-                <div class="kf-dock-actions">
-                  <button class="btn btn-secondary" type="button" data-kf-upgrade="shop_pro"><span class="btn-label">View Shop Pro · $59/mo</span></button>
-                  <button class="btn btn-primary" type="button" data-kf-upgrade="bench_trial"><span class="btn-label">Get 30-Day Free Shop Key →</span></button>
-                </div>
-              </div>
-            </div>
-
-            <!-- PEAK-INTENT CONVERSION GATE OVERLAY (Replaces full mock completion so visitors convert to Download or License) -->
-            <div class="kf-gate-veil" id="kf-conversion-overlay" role="dialog" aria-modal="false" aria-labelledby="kf-gate-title" hidden>
-              <div class="kf-gate-dialog">
-                <div class="kf-gate-top">
-                  <span class="kf-gate-pill">Desktop Engine Required · Windows 10 / 11 &amp; macOS</span>
-                  <button class="kf-gate-close" type="button" id="kf-gate-close" aria-label="Back to interactive preview">← Back to preview</button>
-                </div>
-                <h3 class="kf-gate-title" id="kf-gate-title">Ready to move 6 apps (4.5&nbsp;GB) onto fresh Windows 11?</h3>
-                <p class="kf-gate-desc" id="kf-gate-desc">Run KitFerry on your PC to scan every installed app, test up to 3 apps inside an isolated preview folder, and transfer 1 complete app live at $0 — no card needed.</p>
-
-                <div class="kf-gate-tracks">
-                  <div class="kf-gate-card kf-gate-card-primary">
-                    <span class="kf-gate-card-tag">Free Desktop Trial · $0</span>
-                    <strong>Scan your PC &amp; move 1 live app free</strong>
-                    <p>Full local inventory scan, cache breakdown, 3-app isolated preview, and 1 live app transfer.</p>
-                    <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download for Windows</span></a>
-                  </div>
-
-                  <div class="kf-gate-card">
-                    <span class="kf-gate-card-tag">Full Unlimited Unlock</span>
-                    <strong>Move every app or run a repair bench</strong>
-                    <p>Unlock up to 3 home PCs for $39 once, or run unlimited zero-residue client jobs on Shop Pro.</p>
-                    <div class="kf-gate-subactions">
-                      <button class="btn btn-secondary" type="button" data-kf-upgrade="personal_30d"><span class="btn-label">Buy $39 Pass</span></button>
-                      <button class="btn btn-quiet" type="button" data-kf-upgrade="bench_trial"><span class="btn-label">30-Day Shop Key →</span></button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="demo-note">
+          <p class="demo-note-title">Pairing needs KitFerry on both PCs.</p>
+          <p class="demo-note-body">Arthur's 10 items (5.3&nbsp;GB) are ready. Install KitFerry on the old PC and the new one; the old PC shows a code you type on the new one.</p>
+          <div class="demo-note-actions">
+            <button class="btn btn-secondary demo-note-copy" type="button" data-demo-copy><span class="btn-label">Copy download link</span></button>
+            <a class="btn btn-primary demo-note-download" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download><span class="btn-label">Download for Windows</span></a>
+            <span class="visually-hidden" role="status" data-demo-copy-status></span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: #how Three Connection Channels (Bespoke Architectural Schematics, Zero Repeated Screenshots) -->
+    <!-- Section 3: #how. Three routes, each with its own lit stage: the network code, the old drive in a dock, the backup file. -->
     <section class="section section-band" id="how" aria-labelledby="how-title">
       <span id="proof" class="anchor-compat" aria-hidden="true"></span>
       <span id="workflow" class="anchor-compat" aria-hidden="true"></span>
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title" id="how-title">Three ways in. One clean finish.</h2>
-          <p class="section-lead">Over the network, off a dead drive, or encrypted on USB.</p>
+          <h2 class="section-title" id="how-title">Old PC on, dead, or across town.</h2>
+          <p class="section-lead">Pick the route that fits. Each ends the same way: apps reinstall, settings land in the new user folder, and you get a report.</p>
         </header>
         <div class="channel-grid">
           <article class="channel-card">
             <div class="channel-stage" aria-hidden="true">
               <div class="ch-lan-diagram">
                 <span class="ch-radar"><span class="ch-radar-beam"></span></span>
-                <span class="ch-code-chip">482 – 915</span>
+                <span class="ch-code-chip">482 915</span>
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">Pair two PCs over Gigabit LAN</h3>
-              <p class="step-desc">Type a 6-digit code. Files stream encrypted and never touch the cloud.</p>
+              <h3 class="step-title">On the same network</h3>
+              <p class="step-desc">Open KitFerry on both PCs and type the <span class="nowrap">6-digit</span> code from the old one. Files go straight between the two, encrypted. A dropped connection picks up where it stopped.</p>
             </div>
           </article>
 
@@ -640,312 +409,259 @@
               <div class="ch-drive-diagram">
                 <span class="ch-ssd-box">
                   <span class="ch-ssd-led"></span>
-                  <span class="ch-ssd-label">NVMe · Read-only</span>
+                  <span class="ch-ssd-label">Old drive · read-only</span>
                 </span>
-                <span class="ch-lock-tag">BitLocker bay</span>
+                <span class="ch-lock-tag">BitLocker key</span>
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">Read a dead PC's drive</h3>
-              <p class="step-desc">Dock it over USB, unlock BitLocker, copy apps. Nothing on it changes.</p>
+              <h3 class="step-title">From a drive that won't boot</h3>
+              <p class="step-desc">Put the old drive in a USB enclosure. Unlock BitLocker with the <span class="nowrap">48-digit</span> recovery key, pick apps and folders, copy. KitFerry only reads from that drive and lists any file it could not read.</p>
             </div>
           </article>
 
           <article class="channel-card">
             <div class="channel-stage" aria-hidden="true">
-              <div class="ch-handoff-diagram">
-                <span class="ch-receipt-mini">
-                  <span class="ch-receipt-head">Handoff report · Ticket 4819</span>
-                  <span class="ch-receipt-row"><span>QuickBooks</span><span>1.5&nbsp;GB</span></span>
-                  <span class="ch-receipt-row"><span>Outlook .pst</span><span>1.9&nbsp;GB</span></span>
-                  <span class="ch-receipt-ok">Reinstalled via WinGet</span>
+              <div class="ch-backup-diagram">
+                <span class="ch-usb">
+                  <span class="ch-usb-plug"></span>
+                  <span class="ch-usb-body"><span class="ch-usb-led"></span>USB stick</span>
                 </span>
+                <span class="ch-lock-tag ch-file-tag">Arthur.kitferry</span>
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">Reinstall clean. Print the report.</h3>
-              <p class="step-desc">Apps reinstall from WinGet. Settings follow the new username via semantic 1:1 matching.</p>
+              <h3 class="step-title">With a backup file</h3>
+              <p class="step-desc">Save one encrypted .kitferry file to a USB stick, carry it over, open it on the new PC. No network needed between them.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: #features Interactive Selective Sieve Simulator -->
+    <!-- Section 4: #features. What moves and what stays, row by row, from site/assets/example-pc.json (app.js keeps the numbers in step). -->
     <section class="section section-dark" id="features" aria-labelledby="ledger-title">
       <div class="wrap sieve" id="sieve-ledger">
         <header class="sieve-stat">
-          <h2 class="sieve-title" id="ledger-title"><span class="sieve-num" data-ledger-skips-total>15.2&nbsp;GB</span> <span class="sieve-line">stays on the old PC.</span></h2>
-          <p class="section-lead">KitFerry skips 40+ known cache folders and rechecks open databases after restore. Untick an app to see the split change.</p>
+          <h2 class="sieve-title" id="ledger-title"><span class="sieve-line-move"><span data-ledger-move-total>5.3&nbsp;GB</span> moves.</span> <span class="sieve-line-stay"><span data-ledger-stay-total>8.3&nbsp;GB</span> of cache stays.</span></h2>
+          <p class="section-lead">Of the <span data-ledger-all-total>13.6&nbsp;GB</span> in these apps' folders, <span data-ledger-stay-share>61%</span> is cache: browser caches, shader caches built for the old graphics card, logs, temp files and downloaded packages. Apps rebuild it the first time they run, so KitFerry leaves it on the old PC, and the new drive starts clean.</p>
         </header>
 
         <div class="ledger">
-          <div class="ledger-summary">
-            <div class="ledger-summary-top">
-              <span class="ledger-scanned">19.7&nbsp;GB scanned</span>
-              <div class="ledger-legend">
-                <span class="ledger-legend-item"><span class="ledger-swatch ledger-swatch-move" aria-hidden="true"></span><span><span data-ledger-moves-pct>23%</span> Moves (<span data-ledger-moves-total>4.5&nbsp;GB</span>)</span></span>
-                <span class="ledger-legend-item"><span class="ledger-swatch ledger-swatch-skip" aria-hidden="true"></span><span><span data-ledger-skips-pct>77%</span> Stays behind (<span data-ledger-skips-total>15.2&nbsp;GB</span>)</span></span>
+          <div class="ledger-legend">
+            <span class="ledger-legend-title">Arthur's apps and folders</span>
+            <span class="ledger-legend-item"><span class="ledger-swatch ledger-swatch-move" aria-hidden="true"></span>Moves</span>
+            <span class="ledger-legend-item"><span class="ledger-swatch ledger-swatch-stay" aria-hidden="true"></span>Stays on the old PC</span>
+          </div>
+          <ul class="ledger-rows" aria-label="Untick an app to take both of its numbers out of the totals">
+            <li class="ledger-row" data-item="google-chrome" data-move-bytes="614465536" data-stay-bytes="3649044480">
+              <div class="ledger-line">
+                <label class="ledger-pick">
+                  <input class="ledger-checkbox" type="checkbox" checked>
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/chrome.svg" alt="" width="20" height="20">
+                  <span class="ledger-name">Google Chrome</span>
+                </label>
+                <span class="ledger-split" aria-hidden="true"><span class="ledger-split-move" style="width: 14.41%"></span><span class="ledger-split-stay" style="width: 85.59%"></span></span>
+                <span class="ledger-nums">moves <b data-ledger-row-move>586&nbsp;MB</b> · leaves <b data-ledger-row-stay>3.4&nbsp;GB</b></span>
+                <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-google-chrome" aria-label="What Google Chrome leaves out"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
-            </div>
-            <div class="ledger-meter" aria-hidden="true">
-              <span class="ledger-meter-move" data-ledger-meter-move></span>
-              <span class="ledger-meter-skip"></span>
-            </div>
+              <div class="ledger-detail" id="ledger-more-google-chrome" hidden>
+                <p class="ledger-folders"><span class="ledger-detail-label">Left out:</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>Service Worker</code> <code>GrShaderCache</code> <code>DawnWebGPUCache</code> <code>component_crx_cache</code> <code>Crashpad</code></p>
+                <p>Browser caches refill as you browse, and shader caches belong to the old graphics card.</p>
+                <p>Saved passwords and cookies stay too: sign in again on the new PC.</p>
+              </div>
+            </li>
+            <li class="ledger-row" data-item="microsoft-edge" data-move-bytes="274726912" data-stay-bytes="1394606080">
+              <div class="ledger-line">
+                <label class="ledger-pick">
+                  <input class="ledger-checkbox" type="checkbox" checked>
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/microsoft-edge.svg" alt="" width="20" height="20">
+                  <span class="ledger-name">Microsoft Edge</span>
+                </label>
+                <span class="ledger-split" aria-hidden="true"><span class="ledger-split-move" style="width: 6.44%"></span><span class="ledger-split-stay" style="width: 32.71%"></span></span>
+                <span class="ledger-nums">moves <b data-ledger-row-move>262&nbsp;MB</b> · leaves <b data-ledger-row-stay>1.3&nbsp;GB</b></span>
+                <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-microsoft-edge" aria-label="What Microsoft Edge leaves out"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
+              </div>
+              <div class="ledger-detail" id="ledger-more-microsoft-edge" hidden>
+                <p class="ledger-folders"><span class="ledger-detail-label">Left out:</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>Service Worker</code> <code>ShaderCache</code> <code>Edge Shopping</code> <code>Crashpad</code></p>
+                <p>Browser caches refill as you browse, and shader caches belong to the old graphics card.</p>
+                <p>Saved passwords and cookies stay too: sign in again on the new PC.</p>
+              </div>
+            </li>
+            <li class="ledger-row" data-item="obs-studio" data-move-bytes="224395264" data-stay-bytes="39845888">
+              <div class="ledger-line">
+                <label class="ledger-pick">
+                  <input class="ledger-checkbox" type="checkbox" checked>
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/obs-app.svg" alt="" width="20" height="20">
+                  <span class="ledger-name">OBS Studio</span>
+                </label>
+                <span class="ledger-split" aria-hidden="true"><span class="ledger-split-move" style="width: 5.26%"></span><span class="ledger-split-stay" style="width: 0.93%"></span></span>
+                <span class="ledger-nums">moves <b data-ledger-row-move>214&nbsp;MB</b> · leaves <b data-ledger-row-stay>38&nbsp;MB</b></span>
+                <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-obs-studio" aria-label="What OBS Studio leaves out"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
+              </div>
+              <div class="ledger-detail" id="ledger-more-obs-studio" hidden>
+                <p class="ledger-folders"><span class="ledger-detail-label">Left out:</span> <code>logs</code> <code>crashes</code> <code>plugin_config_cache</code> <code>Cache</code></p>
+                <p>Session logs and crash dumps describe the old PC; OBS writes new ones.</p>
+              </div>
+            </li>
+            <li class="ledger-row" data-item="user-custom-fonts" data-move-bytes="195035136" data-stay-bytes="0">
+              <div class="ledger-line">
+                <label class="ledger-pick">
+                  <input class="ledger-checkbox" type="checkbox" checked>
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img class="app-ink" src="./assets/icons/custom-fonts.svg" alt="" width="20" height="20">
+                  <span class="ledger-name">Installed Fonts</span>
+                </label>
+                <span class="ledger-split" aria-hidden="true"><span class="ledger-split-move" style="width: 4.57%"></span><span class="ledger-split-stay" style="width: 0%"></span></span>
+                <span class="ledger-nums">moves <b data-ledger-row-move>186&nbsp;MB</b> · leaves <b data-ledger-row-stay>nothing</b></span>
+                <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-user-custom-fonts" aria-label="What Installed Fonts leaves out"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
+              </div>
+              <div class="ledger-detail" id="ledger-more-user-custom-fonts" hidden>
+                <p>Nothing to leave out: all of it moves.</p>
+              </div>
+            </li>
+            <li class="ledger-row" data-item="personal-desktop-documents" data-move-bytes="1505755136" data-stay-bytes="671088640">
+              <div class="ledger-line">
+                <label class="ledger-pick">
+                  <input class="ledger-checkbox" type="checkbox" checked>
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/user-folders.svg" alt="" width="20" height="20">
+                  <span class="ledger-name">Desktop &amp; Documents</span>
+                </label>
+                <span class="ledger-split" aria-hidden="true"><span class="ledger-split-move" style="width: 35.32%"></span><span class="ledger-split-stay" style="width: 15.74%"></span></span>
+                <span class="ledger-nums">moves <b data-ledger-row-move>1.4&nbsp;GB</b> · leaves <b data-ledger-row-stay>640&nbsp;MB</b></span>
+                <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-personal-desktop-documents" aria-label="What Desktop &amp; Documents leaves out"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
+              </div>
+              <div class="ledger-detail" id="ledger-more-personal-desktop-documents" hidden>
+                <p class="ledger-folders"><span class="ledger-detail-label">Left out:</span> <code>node_modules</code></p>
+                <p>node_modules is a rebuildable download of website packages; npm installs it again in one command.</p>
+              </div>
+            </li>
+            <li class="ledger-row" data-item="microsoft-outlook-office" data-move-bytes="1283457024" data-stay-bytes="48234496">
+              <div class="ledger-line">
+                <label class="ledger-pick">
+                  <input class="ledger-checkbox" type="checkbox" checked>
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/outlook.svg" alt="" width="20" height="20">
+                  <span class="ledger-name">Microsoft Office &amp; Outlook</span>
+                </label>
+                <span class="ledger-split" aria-hidden="true"><span class="ledger-split-move" style="width: 30.10%"></span><span class="ledger-split-stay" style="width: 1.13%"></span></span>
+                <span class="ledger-nums">moves <b data-ledger-row-move>1.2&nbsp;GB</b> · leaves <b data-ledger-row-stay>46&nbsp;MB</b></span>
+                <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-microsoft-outlook-office" aria-label="What Microsoft Office &amp; Outlook leaves out"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
+              </div>
+              <div class="ledger-detail" id="ledger-more-microsoft-outlook-office" hidden>
+                <p class="ledger-folders"><span class="ledger-detail-label">Left out:</span> <code>Temp</code> <code>Cache</code></p>
+                <p>Outlook's temporary attachment copies are rebuilt when you open mail.</p>
+                <p>Sign in once on the new PC.</p>
+              </div>
+            </li>
+            <li class="ledger-row" data-item="intuit-quickbooks" data-move-bytes="1015021568" data-stay-bytes="125829120">
+              <div class="ledger-line">
+                <label class="ledger-pick">
+                  <input class="ledger-checkbox" type="checkbox" checked>
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/quickbooks.svg" alt="" width="20" height="20">
+                  <span class="ledger-name">QuickBooks Desktop</span>
+                </label>
+                <span class="ledger-split" aria-hidden="true"><span class="ledger-split-move" style="width: 23.81%"></span><span class="ledger-split-stay" style="width: 2.95%"></span></span>
+                <span class="ledger-nums">moves <b data-ledger-row-move>968&nbsp;MB</b> · leaves <b data-ledger-row-stay>120&nbsp;MB</b></span>
+                <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-intuit-quickbooks" aria-label="What QuickBooks Desktop leaves out"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
+              </div>
+              <div class="ledger-detail" id="ledger-more-intuit-quickbooks" hidden>
+                <p class="ledger-folders"><span class="ledger-detail-label">Left out:</span> <code>Temp</code> <code>Logs</code></p>
+                <p>QuickBooks scratch files and diagnostic logs are recreated on first launch.</p>
+                <p>QuickBooks Desktop has no automatic installer: install it yourself, and its files are already in place.</p>
+              </div>
+            </li>
+            <li class="ledger-row" data-item="mapped-network-drives" data-move-bytes="3072" data-stay-bytes="0">
+              <div class="ledger-line">
+                <label class="ledger-pick">
+                  <input class="ledger-checkbox" type="checkbox" checked>
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/work-folder.svg" alt="" width="20" height="20">
+                  <span class="ledger-name">Mapped Network Drives</span>
+                </label>
+                <span class="ledger-split" aria-hidden="true"><span class="ledger-split-move" style="width: 0.40%"></span><span class="ledger-split-stay" style="width: 0%"></span></span>
+                <span class="ledger-nums">moves <b data-ledger-row-move>3&nbsp;KB</b> · leaves <b data-ledger-row-stay>nothing</b></span>
+                <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-mapped-network-drives" aria-label="What Mapped Network Drives leaves out"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
+              </div>
+              <div class="ledger-detail" id="ledger-more-mapped-network-drives" hidden>
+                <p>Nothing to leave out: all of it moves.</p>
+              </div>
+            </li>
+            <li class="ledger-row" data-item="cursor-vscode" data-move-bytes="404750336" data-stay-bytes="1719664640">
+              <div class="ledger-line">
+                <label class="ledger-pick">
+                  <input class="ledger-checkbox" type="checkbox" checked>
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/visual-studio-code.svg" alt="" width="20" height="20">
+                  <span class="ledger-name">Cursor &amp; VS Code</span>
+                </label>
+                <span class="ledger-split" aria-hidden="true"><span class="ledger-split-move" style="width: 9.49%"></span><span class="ledger-split-stay" style="width: 40.33%"></span></span>
+                <span class="ledger-nums">moves <b data-ledger-row-move>386&nbsp;MB</b> · leaves <b data-ledger-row-stay>1.6&nbsp;GB</b></span>
+                <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-cursor-vscode" aria-label="What Cursor &amp; VS Code leaves out"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
+              </div>
+              <div class="ledger-detail" id="ledger-more-cursor-vscode" hidden>
+                <p class="ledger-folders"><span class="ledger-detail-label">Left out:</span> <code>Cache</code> <code>CachedData</code> <code>CachedExtensionVSIXs</code> <code>Code Cache</code> <code>GPUCache</code> <code>logs</code> <code>workspaceStorage</code></p>
+                <p>Downloaded extension installers and per-folder editor state are rebuilt the first time VS Code opens a folder.</p>
+              </div>
+            </li>
+            <li class="ledger-row" data-item="longtail-slack" data-move-bytes="138412032" data-stay-bytes="1289748480">
+              <div class="ledger-line">
+                <label class="ledger-pick">
+                  <input class="ledger-checkbox" type="checkbox" checked>
+                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
+                  <img src="./assets/icons/slack.svg" alt="" width="20" height="20">
+                  <span class="ledger-name">Slack</span>
+                </label>
+                <span class="ledger-split" aria-hidden="true"><span class="ledger-split-move" style="width: 3.25%"></span><span class="ledger-split-stay" style="width: 30.25%"></span></span>
+                <span class="ledger-nums">moves <b data-ledger-row-move>132&nbsp;MB</b> · leaves <b data-ledger-row-stay>1.2&nbsp;GB</b></span>
+                <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-longtail-slack" aria-label="What Slack leaves out"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
+              </div>
+              <div class="ledger-detail" id="ledger-more-longtail-slack" hidden>
+                <p class="ledger-folders"><span class="ledger-detail-label">Left out:</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>CacheStorage</code> <code>DawnCache</code> <code>logs</code> <code>Crashpad</code></p>
+                <p>Slack downloads messages and images again from its servers after you sign in.</p>
+                <p>Sign in once on the new PC.</p>
+              </div>
+            </li>
+          </ul>
+          <div class="ledger-total-row">
+            <span><span data-ledger-count>10</span> of 10 ticked <button class="ledger-reset-btn" id="ledger-reset" type="button" hidden>Tick all</button></span>
+            <span class="ledger-nums">moves <b data-ledger-move-total>5.3&nbsp;GB</b> · leaves <b data-ledger-stay-total>8.3&nbsp;GB</b></span>
           </div>
 
-          <div class="ledger-cols">
-            <div class="ledger-col">
-              <div class="ledger-head"><span>Moves</span><span class="ledger-total" data-ledger-col-moves>4.5&nbsp;GB</span></div>
-              <div class="ledger-check-group" role="group" aria-label="Toggle applications to simulate transfer payload">
-                <label class="ledger-check-row">
-                  <input class="ledger-checkbox visually-hidden" type="checkbox" checked data-move-mb="1536" data-skip-mb="410">
-                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
-                  <img src="./assets/icons/quickbooks.svg" alt="" width="16" height="16">
-                  <span class="ledger-item-label">QuickBooks files</span>
-                  <span class="ledger-size">1.5&nbsp;GB</span>
-                </label>
-                <label class="ledger-check-row">
-                  <input class="ledger-checkbox visually-hidden" type="checkbox" checked data-move-mb="1945" data-skip-mb="1228">
-                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
-                  <img src="./assets/icons/outlook-office.svg" alt="" width="16" height="16">
-                  <span class="ledger-item-label">Outlook .pst &amp; signatures</span>
-                  <span class="ledger-size">1.9&nbsp;GB</span>
-                </label>
-                <label class="ledger-check-row">
-                  <input class="ledger-checkbox visually-hidden" type="checkbox" checked data-move-mb="310" data-skip-mb="4198">
-                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
-                  <img src="./assets/icons/chrome.svg" alt="" width="16" height="16">
-                  <span class="ledger-item-label">Chrome, 4 profiles</span>
-                  <span class="ledger-size">310&nbsp;MB</span>
-                </label>
-                <label class="ledger-check-row">
-                  <input class="ledger-checkbox visually-hidden" type="checkbox" checked data-move-mb="420" data-skip-mb="890">
-                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
-                  <img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="16" height="16">
-                  <span class="ledger-item-label">OBS scenes</span>
-                  <span class="ledger-size">420&nbsp;MB</span>
-                </label>
-                <label class="ledger-check-row">
-                  <input class="ledger-checkbox visually-hidden" type="checkbox" checked data-move-mb="300" data-skip-mb="8806">
-                  <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
-                  <img src="./assets/icons/user-folders.svg" alt="" width="16" height="16">
-                  <span class="ledger-item-label">Desktop &amp; Documents</span>
-                  <span class="ledger-size">300&nbsp;MB</span>
-                </label>
-              </div>
+          <div class="ledger-time" aria-label="Time to send over the network">
+            <div class="ledger-time-row">
+              <span class="ledger-time-label">Copy every folder</span>
+              <span class="ledger-time-bar" aria-hidden="true"><span style="width: 100%"></span></span>
+              <strong data-ledger-full-time>2&nbsp;min 7&nbsp;s</strong>
             </div>
-            <div class="ledger-col ledger-col-skip">
-              <div class="ledger-head"><span>Stays behind</span><span class="ledger-total" data-ledger-col-skips>15.2&nbsp;GB</span></div>
-              <ul class="ledger-list">
-                <li><span class="ledger-glyph" aria-hidden="true"></span><span class="ledger-item-label">Premiere media cache</span><span class="ledger-size">8.8&nbsp;GB</span></li>
-                <li><span class="ledger-glyph" aria-hidden="true"></span><span class="ledger-item-label">Chrome GPU cache</span><span class="ledger-size">4.1&nbsp;GB</span></li>
-                <li><span class="ledger-glyph" aria-hidden="true"></span><span class="ledger-item-label">VS Code cache</span><span class="ledger-size">1.2&nbsp;GB</span></li>
-                <li><span class="ledger-glyph" aria-hidden="true"></span><span class="ledger-item-label">Windows temp</span><span class="ledger-size">900&nbsp;MB</span></li>
-                <li><span class="ledger-glyph" aria-hidden="true"></span><span class="ledger-item-label">Steam shader cache</span><span class="ledger-size">200&nbsp;MB</span></li>
-              </ul>
+            <div class="ledger-time-row ledger-time-kf">
+              <span class="ledger-time-label">KitFerry</span>
+              <span class="ledger-time-bar" aria-hidden="true"><span data-ledger-kf-bar style="width: 38.76%"></span></span>
+              <strong data-ledger-kf-time>49&nbsp;s</strong>
             </div>
+            <p class="ledger-assume">Both at 110&nbsp;MB/s, a full gigabit network link, for the apps ticked above.</p>
           </div>
+        </div>
 
-          <div class="ledger-telemetry">
-            <span>Over Gigabit LAN: <strong data-ledger-eta>~38 sec</strong> · Disk clone: ~18 min</span>
-            <button class="ledger-reset-btn" id="ledger-reset" type="button" hidden>Reset</button>
-          </div>
+        <div class="sieve-foot">
+          <p class="sieve-note">Saved browser passwords and cookies stay too. They only work under the old PC's Windows account, so the report lists each site to sign in to again.</p>
+          <p class="sieve-cta"><span>The free scan shows this split for every app on your PC.</span> <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a></p>
+          <p class="sieve-footnote">Example PC. Your scan shows your own numbers.</p>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: #who Scannable 2x2 Audience Bento Grid (Zero Tab Fatigue, Zero Repeated Screenshots) -->
-    <section class="section" id="who" aria-labelledby="who-title">
-      <div class="wrap">
-        <header class="section-head">
-          <h2 class="section-title" id="who-title">Built for the way you move PCs.</h2>
-        </header>
-
-        <div class="role-index">
-          <article class="role-row">
-            <div class="role-row-name">
-              <h3 class="role-row-title">Repair shops, builders &amp; MSPs</h3>
-              <span class="role-icons" aria-hidden="true"><img src="./assets/icons/quickbooks.svg" alt="" width="24" height="24"><img src="./assets/icons/outlook-office.svg" alt="" width="24" height="24"><img src="./assets/icons/chrome.svg" alt="" width="24" height="24"></span>
-            </div>
-            <p class="role-row-desc">Run unlimited jobs from one USB stick. Print your logo on every report.</p>
-            <div class="role-row-actions">
-              <a class="btn btn-primary" href="#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
-              <a class="role-guide-link" href="./for-repair-shops.html">Repair shop guide &amp; ROI calculator →</a>
-            </div>
-          </article>
-
-          <article class="role-row">
-            <div class="role-row-name">
-              <h3 class="role-row-title">Bookkeepers &amp; offices</h3>
-              <span class="role-icons" aria-hidden="true"><img src="./assets/icons/quickbooks.svg" alt="" width="24" height="24"><img src="./assets/icons/outlook-office.svg" alt="" width="24" height="24"><img src="./assets/icons/1password.svg" alt="" width="24" height="24"></span>
-            </div>
-            <p class="role-row-desc">Move QuickBooks files and Outlook mail, even while they're open.</p>
-            <div class="role-row-actions">
-              <a class="role-guide-link" href="./quickbooks-outlook-migration.html">QuickBooks &amp; Outlook guide →</a>
-            </div>
-          </article>
-
-          <article class="role-row">
-            <div class="role-row-name">
-              <h3 class="role-row-title">Creators &amp; studios</h3>
-              <span class="role-icons" aria-hidden="true"><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="24" height="24"><img class="app-dark-badge" src="./assets/icons/adobe-premiere.svg" alt="" width="24" height="24"><img class="app-ink" src="./assets/icons/elgato.svg" alt="" width="24" height="24"></span>
-            </div>
-            <p class="role-row-desc">Move OBS scenes, Premiere presets and fonts. Skip 10–80&nbsp;GB of cache.</p>
-            <div class="role-row-actions">
-              <a class="role-guide-link" href="./vs-disk-cloning.html">Why studios skip cloning →</a>
-            </div>
-          </article>
-
-          <article class="role-row">
-            <div class="role-row-name">
-              <h3 class="role-row-title">Developers &amp; home upgraders</h3>
-              <span class="role-icons" aria-hidden="true"><img class="app-ink" src="./assets/icons/cursor.svg" alt="" width="24" height="24"><img src="./assets/icons/git.svg" alt="" width="24" height="24"><img src="./assets/icons/firefox.svg" alt="" width="24" height="24"></span>
-            </div>
-            <p class="role-row-desc">Move VS Code settings, SSH keys and Wi-Fi. Try one app free.</p>
-            <div class="role-row-actions">
-              <a class="role-guide-link" href="./vs-pc-transfer-tools.html">vs PC transfer tools →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 6: #adapters "All your apps are on the list." 3-Row Infinite App Marquee + AI Brain v2 Universal Inspector -->
-    <section class="section" id="adapters" aria-labelledby="modules-title">
-      <div class="wrap">
-        <header class="section-head section-head-center">
-          <h2 class="section-title section-title-statement" id="modules-title">All your apps are on the list.</h2>
-          <p class="section-lead">Popular apps have ready rules. Everything else is mapped on your PC with semantic 1:1 matching.</p>
-        </header>
-      </div>
-
-      <!-- Full-Bleed Edge-Masked 3-Row Counter-Scrolling Application Wall (48 Unique Apps) -->
-      <div class="app-wall" id="app-wall" aria-label="Supported desktop applications">
-        <!-- Row 1: Office, Accounting, Finance, Legal & Business -->
-        <div class="marquee-viewport">
-          <div class="marquee-track marquee-left" style="--marquee-duration: 54s;">
-            <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-active="true" data-app-name="QuickBooks Desktop" data-method="Verified Rule + WinGet" data-moves="Company .QBW &amp; .TLG, Attach\, QBWUSER.INI &amp; form templates" data-skips="ECache\, WebCache\, installer cab temp &amp; crash logs"><img src="./assets/icons/quickbooks.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>QuickBooks Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Classic Outlook" data-method="Verified Rule + Registry Map" data-moves="Documents\Outlook Files\*.pst, Signatures\ &amp; autocomplete stream" data-skips="Local\Microsoft\Outlook\*.ost cache &amp; RoamCache\"><img src="./assets/icons/outlook-office.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Classic Outlook</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Microsoft 365 Apps" data-method="WinGet + Template Map" data-moves="Normal.dotm, XLSTART\ macros, custom dictionaries &amp; Quick Access ribbons" data-skips="OfficeFileCache\, Wef\ web add-in temp &amp; telemetry logs"><img src="./assets/icons/outlook-office.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Microsoft 365</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="1Password" data-method="WinGet + Preferences Map" data-moves="Desktop preferences, SSH agent config, vault endpoints &amp; shortcuts" data-skips="Hardware-bound biometric unlock keys, GPUCache\ &amp; crashpad"><img src="./assets/icons/1password.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>1Password</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Bitwarden" data-method="WinGet + Preferences Map" data-moves="Self-hosted vault URLs, lock timer rules &amp; browser integration prefs" data-skips="DPAPI session tokens, Cache_Data\ &amp; GPUCache\"><img src="./assets/icons/bitwarden.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Bitwarden</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Notion" data-method="WinGet + SQLite Snapshot" data-moves="Workspace tabs, window layout state &amp; offline SQLite cache index" data-skips="Code Cache\, GPUCache\, DawnCache\ &amp; updater packages"><img src="./assets/icons/notion.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Notion</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Obsidian" data-method="WinGet + Vault Path Rewrite" data-moves="Markdown vaults, .obsidian\plugins, community themes &amp; hotkeys" data-skips="GPUCache\, Cache_Data\ &amp; Electron blob_storage\"><img src="./assets/icons/obsidian.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Obsidian</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Adobe Acrobat Pro" data-method="17 Probes + AI Brain v2" data-moves="Custom PDF stamps, digital appearance profiles, Action Wizard &amp; HKCU prefs" data-skips="Acrobat\Cache\, Updater\ &amp; ARM telemetry temp"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/></svg></span><span class="marquee-app-text"><strong>Adobe Acrobat Pro</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Mozilla Thunderbird" data-method="WinGet + SQLite Snapshot" data-moves="ImapMail\, Mail\ local folders, abook.sqlite &amp; calendar.sqlite" data-skips="cache2\, startupCache\ &amp; shader-cache\"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span class="marquee-app-text"><strong>Thunderbird</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Drake Tax &amp; Lacerte" data-method="17 Probes + AI Brain v2" data-moves="Prior-year tax directories, client return DBs, preparer INI &amp; print macros" data-skips="Temp print spools, update cab staging &amp; webview cache"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg></span><span class="marquee-app-text"><strong>Drake Tax &amp; Lacerte</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Sage 50 Accounting" data-method="17 Probes + AI Brain v2" data-moves="Company data folders, custom invoice forms, Peachw\ INI &amp; report layouts" data-skips="Tempinstall\, CrashDumps\ &amp; web help cache"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><span class="marquee-app-text"><strong>Sage 50 Accounting</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Zoom Workplace" data-method="WinGet + Media Device Map" data-moves="Custom virtual backgrounds, audio/camera prefs &amp; local recording path" data-skips="cefcache\, logs\, crashpad\ &amp; auto-upgrade packages"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span><span class="marquee-app-text"><strong>Zoom Workplace</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Microsoft Teams" data-method="WinGet + Workspace Map" data-moves="Custom backgrounds, device routing preferences &amp; tenant sign-in list" data-skips="EBWebView\Default\Cache\, GPUCache\ &amp; Service Worker\"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></span><span class="marquee-app-text"><strong>Microsoft Teams</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Zotero" data-method="WinGet + SQLite Snapshot" data-moves="zotero.sqlite citation database, storage\ PDFs, translators &amp; Word plug-in" data-skips="cache2\, pipes\ &amp; full-text rebuild temp"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="marquee-app-text"><strong>Zotero</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Calibre" data-method="WinGet + Library Map" data-moves="metadata.db e-book libraries, conversion presets &amp; DeDRM/custom plugins" data-skips="calibre_cache\ &amp; viewer render temp"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span class="marquee-app-text"><strong>Calibre</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Desktop &amp; Work Folders" data-method="Direct Stream + Path Rewrite" data-moves="Desktop, Documents, Pictures, Downloads &amp; custom C:\Work root folders" data-skips="Thumbs.db, ~$ lock stubs, Recycle Bin &amp; Windows temp"><img src="./assets/icons/user-folders.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Desktop &amp; Work Roots</strong></span></button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Row 2: Web Browsers, Video, Streaming, Audio, Design & CAD (Counter-Scrolling Right) -->
-        <div class="marquee-viewport">
-          <div class="marquee-track marquee-right" style="--marquee-duration: 60s;">
-            <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-app-name="Google Chrome" data-method="Verified Rule + Multi-Profile" data-moves="Default &amp; Profile *\, Bookmarks, Extensions\, Preferences &amp; tab groups" data-skips="Cache\, Code Cache\, GPUCache\, Service Worker\ &amp; DPAPI Cookies"><img src="./assets/icons/chrome.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Google Chrome</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Microsoft Edge" data-method="Native OS + Profile Map" data-moves="Named profiles, Edge Workspaces, Collections, Extensions &amp; Favorites" data-skips="Cache_Data\, GrShaderCache\, DawnCache\ &amp; hardware-bound tokens"><img src="./assets/icons/microsoft-edge.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Microsoft Edge</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Mozilla Firefox" data-method="WinGet + Live SQLite Snapshot" data-moves="profiles.ini, places.sqlite, prefs.js, containers.json &amp; extensions\" data-skips="cache2\, startupCache\, shader-cache\ &amp; jumpListCache\"><img src="./assets/icons/firefox.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Mozilla Firefox</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Brave Browser" data-method="WinGet + Multi-Profile" data-moves="User Data\ profiles, Brave Shields rules, Bookmarks &amp; Extensions" data-skips="Cache\, Code Cache\, GPUCache\ &amp; component_crx_cache\"><img src="./assets/icons/brave.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Brave Browser</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Vivaldi, Arc &amp; Opera" data-method="17 Probes + Semantic 1:1 Map" data-moves="Isolated studio profile trees, workspaces, speed dials &amp; extension state" data-skips="Media Cache\, GPUCache\, ShaderCache\ &amp; crash reports"><img src="./assets/icons/multi-browser.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Vivaldi, Arc &amp; Opera</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="OBS Studio" data-method="WinGet + Scene Path Rewrite" data-moves="basic\scenes\*.json, profiles\, plugin_config\ &amp; audio filter chains" data-skips="obs-browser\Cache\, GrShaderCache\, logs\ &amp; profiler_data\"><img class="app-ink" src="./assets/icons/obsstudio.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>OBS Studio</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Adobe Premiere Pro" data-method="Verified Rule + Preset Map" data-moves="Effect Presets, Workspaces, Lumetri LUTs &amp; keyboard shortcuts (.kys)" data-skips="Common\Media Cache Files\, Media Cache\, Peak Files\ &amp; PTX cache"><img class="app-dark-badge" src="./assets/icons/adobe-premiere.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Adobe Premiere Pro</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Adobe After Effects" data-method="17 Probes + AI Brain v2" data-moves="User Presets (.ffx), ScriptUI Panels, Workspaces &amp; render templates" data-skips="Disk Cache (10–80&nbsp;GB), Conformed Media Cache &amp; temp logs"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><span class="marquee-app-text"><strong>After Effects</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Photoshop &amp; Lightroom" data-method="17 Probes + AI Brain v2" data-moves=".abr brushes, actions (.atn), color swatches &amp; .lrcat Lightroom catalogs" data-skips="CameraRaw\Cache\, Smart Previews temp &amp; scratch disks"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span><span class="marquee-app-text"><strong>Photoshop &amp; Lightroom</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="DaVinci Resolve" data-method="WinGet + Project DB Snapshot" data-moves="Resolve Disk Database, PowerGrades, LUTs, Fusion macros &amp; keymaps" data-skips="CacheClip\, .gallery\ stills cache &amp; RenderCache\"><img class="app-ink" src="./assets/icons/davinciresolve.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>DaVinci Resolve</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Blender" data-method="WinGet + Add-on Map" data-moves="startup.blend, userpref.blend, scripts\addons\ &amp; asset library paths" data-skips="Blender\cache\, Cycles/EEVEE shader kernels &amp; crash temp"><img src="./assets/icons/blender.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Blender</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="AutoCAD" data-method="17 Probes + AI Brain v2" data-moves="Custom .cuix ribbons, acad.pgp aliases, .ctb/.stb plot styles &amp; .dwt templates" data-skips="GraphicsCache\, WebServicesCache\ &amp; .bak/ac$ autosave temp"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 20 3 20"/><path d="M7.5 15h9"/></svg></span><span class="marquee-app-text"><strong>AutoCAD</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="SolidWorks" data-method="17 Probes + AI Brain v2" data-moves="Copy Settings Wizard (.sldreg), part/assembly templates &amp; Toolbox paths" data-skips="CEF temp cache, GraphicsCache\ &amp; swxJRNL crash journals"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span><span class="marquee-app-text"><strong>SolidWorks</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Ableton Live &amp; FL Studio" data-method="17 Probes + AI Brain v2" data-moves="User Library racks, Preferences.cfg, VST3 scan paths &amp; MIDI mappings" data-skips="Ableton Cache\ decoding temp, Peak files &amp; crash packs"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="marquee-app-text"><strong>Ableton &amp; FL Studio</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Elgato Stream Deck" data-method="WinGet + Hardware Rebind" data-moves="StreamDeck\ProfilesV2, custom icon packs &amp; Wave Link audio mixes" data-skips="QtWebEngine\Cache\, Updater packages &amp; diagnostic logs"><img class="app-ink" src="./assets/icons/elgato.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Stream Deck &amp; Wave</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Figma &amp; Commercial Fonts" data-method="Font Registry + WinGet" data-moves="User &amp; commercial .otf/.ttf font families, HKCU Fonts &amp; Figma prefs" data-skips="Figma DesktopProfile\Cache\, GPUCache\ &amp; FontCache dat"><img src="./assets/icons/figma.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Figma &amp; Pro Fonts</strong></span></button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Row 3: Developer, Databases, Ops, Comms, Gaming & System -->
-        <div class="marquee-viewport">
-          <div class="marquee-track marquee-left" style="--marquee-duration: 50s;">
-            <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-app-name="Cursor" data-method="WinGet + Semantic 1:1 Map" data-moves="User\settings.json, keybindings.json, MCP config, rules &amp; extensions list" data-skips="CachedData\, CachedExtensionVSIXs\, GPUCache\ &amp; workspaceStorage temp"><img class="app-ink" src="./assets/icons/cursor.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Cursor</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Visual Studio Code" data-method="WinGet + Semantic 1:1 Map" data-moves="User\settings.json, snippets\, tasks.json, profiles &amp; extension manifest" data-skips="CachedData\, GPUCache\, logs\ &amp; DawnCache\"><img src="./assets/icons/visual-studio-code.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Visual Studio Code</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="JetBrains IDEs" data-method="WinGet + Config Directory Map" data-moves="IntelliJ, PyCharm &amp; WebStorm keymaps, codestyles, options\ &amp; plugins" data-skips="Local\JetBrains\*\caches\, index\ &amp; JVM heap dumps"><img class="app-dark-badge" src="./assets/icons/jetbrains.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>JetBrains IDEs</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Docker Desktop" data-method="WinGet + Daemon Config" data-moves="settings-store.json, daemon.json mirrors, resource limits &amp; CLI contexts" data-skips="Multi-GB WSL2 ext4.vhdx layer cache &amp; buildx temp"><img src="./assets/icons/docker.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Docker Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Git &amp; OpenSSH" data-method="WinGet + ACL-Preserving Map" data-moves=".gitconfig, .ssh\ keys (strict NTFS ACLs preserved) &amp; known_hosts" data-skips="Scalar background cache &amp; temporary credential sockets"><img src="./assets/icons/git.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Git &amp; OpenSSH</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Windows Terminal &amp; WSL" data-method="Native OS + Dotfile Map" data-moves="Terminal settings.json, PowerShell $PROFILE, .wslconfig &amp; starship.toml" data-skips="Command history temp, package download caches &amp; crash dumps"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span><span class="marquee-app-text"><strong>Terminal &amp; WSL</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Postman &amp; Bruno" data-method="17 Probes + AI Brain v2" data-moves="Local API collections, environment variables, scratchpads &amp; client certs" data-skips="IndexedDB cache, GPUCache\ &amp; proxy response logs"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span><span class="marquee-app-text"><strong>Postman &amp; Bruno</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="DBeaver &amp; TablePlus" data-method="WinGet + Connection Map" data-moves="data-sources.json, SSH tunnel configs, saved SQL scripts &amp; JDBC XML" data-skips="Driver jar download temp, query result logs &amp; JVM cache"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><span class="marquee-app-text"><strong>DBeaver &amp; TablePlus</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Python, Conda &amp; Node" data-method="17 Probes + Toolchain Map" data-moves=".npmrc, .condarc, pip.ini, Poetry/uv configs &amp; global CLI manifests" data-skips="Multi-GB npm-cache\, pip\cache\, uv\cache\ &amp; pkgs\ tarballs"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="marquee-app-text"><strong>Python, uv &amp; Node</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Slack" data-method="WinGet + Workspace Map" data-moves="Signed-in workspace list, audio/video device prefs &amp; notification rules" data-skips="Cache\, Code Cache\, GPUCache\ &amp; Service Worker\"><img src="./assets/icons/slack.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Slack</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Discord" data-method="WinGet + Audio/Keybind Map" data-moves="Push-to-talk keybinds, Krisp/voice device routing &amp; overlay preferences" data-skips="Cache_Data\, GPUCache\, Code Cache\ &amp; media temp"><img src="./assets/icons/discord.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Discord</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Telegram Desktop" data-method="WinGet + Local tdata Map" data-moves="Roaming\Telegram Desktop\tdata, custom themes &amp; folder filters" data-skips="emoji\ cache, user_data\media_cache\ &amp; temp downloads"><img src="./assets/icons/telegram.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Telegram Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="WeChat Desktop" data-method="17 Probes + Path Rewrite" data-moves="WeChat Files\ local chat archives, received work attachments &amp; storage pointer" data-skips="radium\web\ cache, mini-program temp &amp; xweb crash logs"><span class="app-glyph-tile" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span class="marquee-app-text"><strong>WeChat Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Steam &amp; Local Saves" data-method="WinGet + Savegame Probe" data-moves="userdata\ local configs, AppData\Saved\ game saves &amp; libraryfolder pointers" data-skips="steamapps\shadercache\, depotcache\ &amp; 100&nbsp;GB+ redownloadable binaries"><img src="./assets/icons/steam.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Steam &amp; Saves</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Tailscale &amp; WireGuard" data-method="WinGet + Network Config" data-moves="Tailnet preferences, exit-node profiles &amp; WireGuard tunnel definitions" data-skips="Ephemeral adapter logs &amp; stale DNS leases"><img class="app-ink" src="./assets/icons/tailscale.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Tailscale &amp; VPNs</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Wi-Fi, Printers &amp; SMB" data-method="Native Helper + Registry Map" data-moves="WLAN XML profiles, mapped SMB drive letters, TCP/IP printer ports &amp; hosts" data-skips="Stale DHCP leases, ARP cache &amp; orphaned print spool files"><img src="./assets/icons/wifi-network.svg" alt="" width="20" height="20"><span class="marquee-app-text"><strong>Wi-Fi &amp; Network Drives</strong></span></button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Universal App Lookup + Live Path & AI Brain v2 Inspector -->
-      <div class="wrap">
-        <div class="brain-panel">
-          <div class="brain-search-bar">
-            <label class="module-search brain-search-input" for="module-filter">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input id="module-filter" type="search" placeholder="Type any app, like AutoCAD…" autocomplete="off" spellcheck="false" aria-label="Check how KitFerry maps any desktop application" aria-keyshortcuts="/">
-              <kbd class="search-kbd" aria-hidden="true">/</kbd>
-            </label>
-            <div class="brain-quick-pills" aria-label="Sample applications to inspect">
-              <button class="cat-pill" type="button" data-brain-sample="QuickBooks Desktop">QuickBooks</button>
-              <button class="cat-pill" type="button" data-brain-sample="AutoCAD">AutoCAD</button>
-              <button class="cat-pill" type="button" data-brain-sample="Drake Tax & Lacerte">Drake Tax</button>
-              <button class="cat-pill" type="button" data-brain-sample="WeChat Desktop">WeChat</button>
-              <button class="cat-pill" type="button" data-brain-sample="Dentrix Clinic ERP">Custom app</button>
-            </div>
-          </div>
-
-          <div class="module-inspector" id="module-inspector" aria-live="polite">
-            <div class="inspector-identity">
-              <span class="inspector-icon-box" id="inspector-icon-box">
-                <img id="inspector-icon" src="./assets/icons/quickbooks.svg" alt="" width="20" height="20">
-              </span>
-              <div class="inspector-title-stack">
-                <strong class="inspector-name" id="inspector-name">QuickBooks Desktop</strong>
-                <span class="inspector-method" id="inspector-method">Verified Rule + WinGet</span>
-              </div>
-            </div>
-            <div class="inspector-col">
-              <span class="inspector-label inspector-label-move">Moves</span>
-              <span class="inspector-path" id="inspector-moves">Company .QBW &amp; .TLG, Attach\, QBWUSER.INI &amp; form templates</span>
-            </div>
-            <div class="inspector-col">
-              <span class="inspector-label">Leaves behind</span>
-              <span class="inspector-path inspector-path-skip" id="inspector-skips">ECache\, WebCache\, installer cab temp &amp; crash logs</span>
-            </div>
-            <div class="inspector-cta-col">
-              <a class="btn btn-secondary inspector-scan-btn" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label" id="inspector-cta-label">Scan free on PC →</span></a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 7: #compare Cobalt Compare Matrix on --bg-band -->
+    <!-- Section 5: #compare. The objection that follows the ledger: why not clone the whole drive. -->
     <section class="section" id="compare" aria-labelledby="compare-title">
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title section-title-quiet" id="compare-title">Why not just clone the drive?</h2>
-          <p class="section-lead">Cloning copies what was broken; copying by hand misses settings.</p>
+          <p class="section-lead">A clone carries the old Windows, its drivers and its clutter onto the new PC. Copying folders by hand misses settings kept in AppData and the registry.</p>
         </header>
         <div class="compare-scroll">
           <table class="compare">
@@ -964,97 +680,266 @@
               <tr><th scope="row">Leaves caches behind</th><td class="is-us" data-label="KitFerry"><span class="yes">Yes</span></td><td class="no" data-label="Disk clone">No</td><td data-label="Manual copy">Partly</td></tr>
               <tr><th scope="row">Fresh app installs</th><td class="is-us" data-label="KitFerry"><span class="yes">Yes, via WinGet</span></td><td class="no" data-label="Disk clone">No</td><td data-label="Manual copy">By hand</td></tr>
               <tr><th scope="row">Maps to a new username</th><td class="is-us" data-label="KitFerry"><span class="yes">Yes</span></td><td class="no" data-label="Disk clone">No</td><td class="no" data-label="Manual copy">No</td></tr>
+              <tr><th scope="row">Old PC won't boot</th><td class="is-us" data-label="KitFerry"><span class="yes">Reads the drive in a USB dock</span></td><td data-label="Disk clone">Only if the drive still reads</td><td data-label="Manual copy">By hand</td></tr>
               <tr><th scope="row">Undo a restore</th><td class="is-us" data-label="KitFerry"><span class="yes">Yes, per app</span></td><td class="no" data-label="Disk clone">No</td><td class="no" data-label="Manual copy">No</td></tr>
-              <tr><th scope="row">Customer handoff report</th><td class="is-us" data-label="KitFerry"><span class="yes">Yes, with your shop name</span></td><td class="no" data-label="Disk clone">No</td><td class="no" data-label="Manual copy">No</td></tr>
+              <tr><th scope="row">Customer handoff report</th><td class="is-us" data-label="KitFerry"><span class="yes">Yes, with your shop's logo</span></td><td class="no" data-label="Disk clone">No</td><td class="no" data-label="Manual copy">No</td></tr>
             </tbody>
           </table>
         </div>
         <div class="compare-links">
-          <a class="compare-deep-link" href="./vs-disk-cloning.html">KitFerry vs disk cloning →</a>
-          <a class="compare-deep-link" href="./vs-pc-transfer-tools.html">KitFerry vs PC transfer tools →</a>
-          <a class="compare-deep-link" href="./dead-drive-bitlocker-recovery.html">Dead-drive &amp; BitLocker guide →</a>
+          <a class="compare-deep-link" href="./vs-disk-cloning.html">KitFerry vs disk cloning</a>
+          <a class="compare-deep-link" href="./vs-pc-transfer-tools.html">KitFerry vs PC transfer tools</a>
+          <a class="compare-deep-link" href="./dead-drive-bitlocker-recovery.html">Dead-drive and BitLocker guide</a>
         </div>
       </div>
     </section>
 
-    <!-- Section 8: #pricing Unified Pricing -->
+    <!-- Section 6: #adapters. "All your apps are on the list." (owner decision): real icons on every card; the inspector says honestly
+         whether an app has a ready rule (src/adapters/registry.mjs, src/server/brain/seedRecipes.json) or is mapped by the scan. -->
+    <section class="section" id="adapters" aria-labelledby="modules-title">
+      <div class="wrap">
+        <header class="section-head section-head-center">
+          <h2 class="section-title section-title-statement" id="modules-title">All your apps are on the list.</h2>
+          <p class="section-lead">About 70 common apps and folders have a ready rule that knows where their settings live. For everything else, the free scan finds its settings on your PC with semantic 1:1 matching and shows you what it found before anything moves.</p>
+        </header>
+      </div>
+
+      <div class="app-wall" id="app-wall" aria-label="Apps KitFerry moves">
+        <!-- Row 1: Office, accounting and everyday apps -->
+        <div class="marquee-viewport">
+          <div class="marquee-track marquee-left" style="--marquee-duration: 54s;">
+            <div class="marquee-group">
+              <button class="marquee-app-card" type="button" data-active="true" data-app-name="QuickBooks Desktop" data-rule="manual" data-status="Ready rule · install the app yourself" data-moves="Company files (.QBW, .TLG) and the Attach folder from Documents and Public Documents, plus the recent-files list." data-skips="Temp, Logs" data-note="QuickBooks asks for its license once on the new PC."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/quickbooks.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>QuickBooks Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Classic Outlook" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves=".pst mail archives, signatures, templates, custom dictionaries and the AutoComplete list." data-skips="Temp, Cache, and .ost files, which rebuild from the mail server" data-note="Sign in to each mail account once on the new PC."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/outlook.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Classic Outlook</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Microsoft 365" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Word and Office templates, custom dictionaries and Excel's personal macro workbook." data-skips="Temp, Cache"><span class="app-icons app-icons-2" aria-hidden="true"><img src="./assets/icons/word.svg" alt="" width="24" height="24"><img src="./assets/icons/excel.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft 365</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="1Password" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="./assets/icons/1password-v2.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="./assets/icons/1password-v2-light.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>1Password</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Bitwarden" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/bitwarden-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Bitwarden</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Notion" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/notion.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Notion</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Obsidian" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/obsidian.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Obsidian</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Adobe Acrobat Pro" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/acrobat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Acrobat Pro</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Thunderbird" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Mail profiles, local folders and filters." data-skips="Its local startup and shader cache" data-note="Sign in to each mail account once on the new PC."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/thunderbird.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Thunderbird</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Drake Tax &amp; Lacerte" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/drake-tax.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Drake Tax &amp; Lacerte</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Sage 50 Accounting" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img class="icon-wide" src="./assets/icons/sage.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Sage 50 Accounting</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Zoom Workplace" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/zoom.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Zoom Workplace</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Microsoft Teams" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/teams.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft Teams</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Zotero" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/zotero.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Zotero</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Calibre" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/calibre.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Calibre</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Desktop &amp; Work Folders" data-rule="files" data-status="Ready rule · nothing to install" data-moves="Desktop and Documents, plus Downloads, Pictures and any folder you add." data-skips="node_modules, .venv, venv, __pycache__, thumbs.db, desktop.ini"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/user-folders.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Desktop &amp; Work Folders</strong></span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Browsers, video, design and CAD -->
+        <div class="marquee-viewport">
+          <div class="marquee-track marquee-right" style="--marquee-duration: 60s;">
+            <div class="marquee-group">
+              <button class="marquee-app-card" type="button" data-app-name="Google Chrome" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Every profile: bookmarks, extensions, history and settings." data-skips="Cache, Code Cache, GPUCache, Service Worker and 36 more cache folders, plus saved passwords and cookies" data-note="Sign in again on the new PC."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/chrome.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Google Chrome</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Microsoft Edge" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Workspaces, favorites, extensions and every browsing profile." data-skips="Cache, Code Cache, GPUCache and 47 more cache folders, plus saved passwords and cookies" data-note="Sign in again on the new PC."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/microsoft-edge.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft Edge</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Mozilla Firefox" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Bookmarks, history, add-ons and profiles." data-skips="cache2, startupCache, shader-cache, Crash Reports, minidumps, plus saved logins and cookies" data-note="Sign in again on the new PC."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/firefox.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Mozilla Firefox</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Brave Browser" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Every profile: bookmarks, extensions, history and settings." data-skips="Cache, Code Cache, GPUCache, GrShaderCache, ShaderCache, Snapshots, plus saved passwords and cookies" data-note="Sign in again on the new PC."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/brave.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Brave Browser</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Vivaldi, Arc &amp; Opera" data-rule="mixed" data-status="Vivaldi and Arc: ready rules · Opera: mapped by the scan" data-moves="Vivaldi profiles with notes and workspaces; Arc's Spaces, sidebar and profiles." data-skips="Cache, Code Cache, GPUCache, Snapshots, plus saved passwords and cookies" data-note="Opera has no ready rule yet, so the scan maps it."><span class="app-icons app-icons-3" aria-hidden="true"><img src="./assets/icons/vivaldi.svg" alt="" width="24" height="24"><img src="./assets/icons/arc.svg" alt="" width="24" height="24"><img src="./assets/icons/opera.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Vivaldi, Arc &amp; Opera</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="OBS Studio" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Scenes, profiles, plugins and the overlay files they use, with their paths updated." data-skips="logs, crashes, plugin_config_cache, Cache"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/obs-app.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>OBS Studio</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Adobe Premiere Pro" data-rule="manual" data-status="Ready rule · install the app yourself" data-moves="Profiles, presets, keyboard layouts, LUTs and motion graphics templates." data-skips="Media Cache, Media Cache Files, Peak Files" data-note="Sign in to Creative Cloud once on the new PC."><span class="app-icons" aria-hidden="true"><img class="app-dark-badge" src="./assets/icons/adobe-premiere.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Premiere Pro</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="After Effects" data-rule="manual" data-status="Ready rule · install the app yourself" data-moves="Preferences, workspaces, output templates, shortcuts, presets and scripts." data-skips="The disk and media cache" data-note="Install your third-party plugins before opening projects."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/after-effects.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>After Effects</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Photoshop &amp; Lightroom" data-rule="mixed" data-status="Photoshop: ready rule, install it yourself · Lightroom: mapped by the scan" data-moves="Photoshop actions, brushes, gradients, workspaces and shortcuts." data-skips="AutoRecover" data-note="Lightroom has no ready rule yet, so the scan maps it."><span class="app-icons app-icons-2" aria-hidden="true"><img src="./assets/icons/photoshop.svg" alt="" width="24" height="24"><img src="./assets/icons/lightroom-classic.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Photoshop &amp; Lightroom</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="DaVinci Resolve" data-rule="manual" data-status="Ready rule · install the app yourself" data-moves="Project library, LUTs, Fusion templates, shortcuts and preferences." data-skips="CacheClip, .gallery, logs; render caches rebuild on the new PC"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/davinci-resolve-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>DaVinci Resolve</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Blender" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Startup file, preferences and add-ons."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/blender.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Blender</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="AutoCAD" data-rule="manual" data-status="Ready rule · install the app yourself" data-moves="Workspaces (CUIx), plot styles (.ctb, .stb) and user profiles." data-note="Sign out of AutoCAD on the old PC before you retire it."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/autocad.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>AutoCAD</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="SolidWorks" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/solidworks.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>SolidWorks</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Ableton &amp; FL Studio" data-rule="manual" data-status="Ready rule · install the app yourself" data-moves="Ableton's User Library and preferences; FL Studio presets and settings." data-skips="Ableton's decoding cache, FL Studio's autosave backups" data-note="Install your plugins and audio drivers before opening a set."><span class="app-icons app-icons-2" aria-hidden="true"><img src="./assets/icons/ableton.svg" alt="" width="24" height="24"><img src="./assets/icons/fl-studio.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Ableton &amp; FL Studio</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Stream Deck &amp; Wave" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Button profiles, icon packs, plugins and Wave Link mixer settings." data-skips="logs, Cache, Temp"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="./assets/icons/elgato.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Stream Deck &amp; Wave</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Figma &amp; Pro Fonts" data-rule="auto" data-status="Ready rule · Figma reinstalls automatically" data-moves="Figma desktop settings, and your installed fonts, registered for your account." data-skips="Cache, Code Cache, GPUCache, plus Figma's sign-in cookies" data-note="Sign in to Figma again on the new PC."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/figma.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Figma &amp; Pro Fonts</strong></span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Developer tools, chat and network -->
+        <div class="marquee-viewport">
+          <div class="marquee-track marquee-left" style="--marquee-duration: 50s;">
+            <div class="marquee-group">
+              <button class="marquee-app-card" type="button" data-app-name="Cursor" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Settings, keybindings, snippets and extensions." data-skips="Cache, CachedData, CachedExtensionVSIXs, Code Cache, GPUCache, logs, workspaceStorage"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="./assets/icons/cursor.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Cursor</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Visual Studio Code" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Settings, keybindings, snippets and extensions." data-skips="Cache, CachedData, CachedExtensionVSIXs, Code Cache, GPUCache, logs, workspaceStorage"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/visual-studio-code.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Visual Studio Code</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="JetBrains IDEs" data-rule="manual" data-status="Ready rule · install the app yourself" data-moves="Settings, keymaps, code styles, live templates and color schemes. Plugins reinstall from the Marketplace." data-skips="Indexes, caches and logs" data-note="Install the same IDE versions first, then launch once."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/jetbrains.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>JetBrains IDEs</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Docker Desktop" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Docker Desktop settings: resources, WSL integration and engine options." data-skips="Logs. Images and volumes live in a WSL disk that is never copied, so save them first."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/docker.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Docker Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Git &amp; OpenSSH" data-rule="manual" data-status="Ready rule · install the app yourself" data-moves="Git identity, SSH keys and host aliases, and PowerShell profiles." data-skips="cache, logs, known_hosts.old"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/git.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Git &amp; OpenSSH</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Terminal &amp; WSL" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Windows Terminal profiles, color schemes and keybindings." data-skips="TempState. WSL disks aren't copied while they run; KitFerry gives you the export and import commands."><span class="app-icons app-icons-2" aria-hidden="true"><img src="./assets/icons/windows-terminal.svg" alt="" width="24" height="24"><img src="./assets/icons/wsl.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Terminal &amp; WSL</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Postman &amp; Bruno" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons app-icons-2" aria-hidden="true"><img src="./assets/icons/postman.svg" alt="" width="24" height="24"><img src="./assets/icons/bruno.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Postman &amp; Bruno</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="DBeaver &amp; TablePlus" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons app-icons-2" aria-hidden="true"><img src="./assets/icons/dbeaver.svg" alt="" width="24" height="24"><img src="./assets/icons/tableplus.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>DBeaver &amp; TablePlus</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Python, uv &amp; Node" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons app-icons-3" aria-hidden="true"><img src="./assets/icons/python.svg" alt="" width="24" height="24"><img src="./assets/icons/uv.svg" alt="" width="24" height="24"><img src="./assets/icons/nodejs.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Python, uv &amp; Node</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Slack" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/slack.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Slack</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Discord" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/discord.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Discord</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Telegram Desktop" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Your signed-in session and app settings." data-skips="Downloaded media, emoji cache, temp files and logs"><span class="app-icons" aria-hidden="true"><img src="./assets/icons/telegram.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Telegram Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="WeChat Desktop" data-rule="auto" data-status="Ready rule · reinstalls automatically" data-moves="Chat history and received files for each signed-in account." data-skips="cache, temp" data-note="Sign in with the same account; history opens only for the account that made it."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/wechat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>WeChat Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Steam &amp; Saves" data-rule="mixed" data-status="Saved Games: ready rule · Steam: mapped by the scan" data-moves="Your Saved Games folder." data-skips="Cache, Temp, Logs, CrashDumps, ShaderCache" data-note="Steam itself has no ready rule yet, so the scan maps it."><span class="app-icons" aria-hidden="true"><img class="app-ink" src="./assets/icons/steam.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Steam &amp; Saves</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Tailscale &amp; VPNs" data-rule="scan" data-status="Not on the list · mapped by the scan"><span class="app-icons app-icons-2" aria-hidden="true"><img class="app-ink" src="./assets/icons/tailscale.svg" alt="" width="24" height="24"><img class="app-ink" src="./assets/icons/wireguard.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Tailscale &amp; VPNs</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Wi-Fi &amp; Network Drives" data-rule="files" data-status="Ready rule · nothing to install" data-moves="Saved Wi-Fi networks and mapped network drive letters." data-note="Wi-Fi passwords move only if you tick them."><span class="app-icons" aria-hidden="true"><img src="./assets/icons/wifi-network.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Wi-Fi &amp; Network Drives</strong></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="lookup-panel">
+          <div class="lookup-bar">
+            <label class="module-search lookup-input" for="module-filter">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="module-filter" type="search" placeholder="Type any app, like AutoCAD…" autocomplete="off" spellcheck="false" aria-label="Check whether KitFerry has a ready rule for an app" aria-describedby="module-inspector" aria-keyshortcuts="/">
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            </label>
+            <div class="lookup-samples" aria-label="Try an app">
+              <button class="lookup-sample" type="button" data-lookup-sample="QuickBooks">QuickBooks</button>
+              <button class="lookup-sample" type="button" data-lookup-sample="AutoCAD">AutoCAD</button>
+              <button class="lookup-sample" type="button" data-lookup-sample="Drake Tax">Drake Tax</button>
+              <button class="lookup-sample" type="button" data-lookup-sample="Dentrix">Dentrix</button>
+            </div>
+          </div>
+
+          <div class="module-inspector" id="module-inspector" data-rule="manual" aria-live="polite">
+            <div class="inspector-identity">
+              <span class="inspector-icon-box" id="inspector-icon-box"><img src="./assets/icons/quickbooks.svg" alt="" width="24" height="24"></span>
+              <div class="inspector-title-stack">
+                <strong class="inspector-name" id="inspector-name">QuickBooks Desktop</strong>
+                <span class="inspector-status" id="inspector-status">Ready rule · install the app yourself</span>
+              </div>
+            </div>
+            <div class="inspector-col inspector-col-moves">
+              <span class="inspector-label inspector-label-move" id="inspector-moves-label">Moves</span>
+              <span class="inspector-path" id="inspector-moves">Company files (.QBW, .TLG) and the Attach folder from Documents and Public Documents, plus the recent-files list.</span>
+              <span class="inspector-note" id="inspector-note">QuickBooks asks for its license once on the new PC.</span>
+            </div>
+            <div class="inspector-col inspector-col-skips" id="inspector-skips-col">
+              <span class="inspector-label">Leaves behind</span>
+              <span class="inspector-path inspector-path-skip" id="inspector-skips">Temp, Logs</span>
+            </div>
+            <div class="inspector-cta-col">
+              <a class="btn btn-secondary inspector-scan-btn" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Scan my PC free</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: #after. What happens once the files land: undo one app, the sign-in list, the report. Real stills only. -->
+    <section class="section" id="after" aria-labelledby="after-title">
+      <div class="wrap after-layout">
+        <div class="after-copy">
+          <h2 class="section-title section-title-quiet" id="after-title">If an app comes over wrong, undo just that app.</h2>
+          <p class="section-lead">Every restore keeps a restore point for each app. The finish screen lists what moved, which sites to sign in to again, and anything still to do.</p>
+          <div class="after-list" role="tablist" aria-label="After the move" aria-orientation="vertical">
+            <button class="after-item" type="button" role="tab" id="after-tab-undo" aria-selected="true" aria-controls="after-figure" data-after-shot="undo"><strong>Undo one app.</strong> Restore history lists every move. Undo the whole restore or a single app; if you edited a file since, KitFerry asks before it touches it.</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>Sign in again.</strong> Saved passwords and cookies stay on the old PC, so the list names each app to sign in to: for Arthur, Chrome, Edge, Outlook and Slack.</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>The report.</strong> Print it or save a PDF. Repair shops add their logo, the ticket number and a support link with a QR code, and the customer signs at the bottom.</button>
+          </div>
+        </div>
+        <figure class="after-shot" id="after-figure" role="tabpanel" aria-labelledby="after-tab-undo" data-shot="undo">
+          <div class="after-window">
+            <div class="after-bar"><img src="./assets/icons/kitferry.svg" alt="" width="14" height="14"><span data-after-caption>KitFerry · Restore complete</span></div>
+            <div class="after-view">
+              <img class="after-img" data-after-img="undo" src="./assets/screens/app-complete-light.webp" data-screen-base="app-complete" alt="KitFerry's Restore complete screen on Arthur's new PC: Microsoft Office &amp; Outlook, QuickBooks Desktop, Google Chrome, Microsoft Edge and OBS Studio each listed with its own Undo, and Undo this restore below the list" width="1800" height="1200" loading="lazy" decoding="async">
+              <img class="after-img" data-after-img="report" src="./assets/screens/report-handoff-light.webp" data-screen-base="report-handoff" alt="Arthur's handoff report from Northside PC Repair, ticket 4819: 10 items now on this PC, 5.3 GB, and a Still to do list: install QuickBooks Desktop yourself, sign in to Chrome, Edge, Office and Outlook, and Slack" width="2150" height="1550" loading="lazy" decoding="async">
+              <span class="after-mark" aria-hidden="true"></span>
+            </div>
+          </div>
+          <figcaption class="after-caption">Real screens from KitFerry, on the example PC.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 8: #pricing. Two audiences (id="who"): a one-off pass for your own PCs, monthly plans for shops. -->
     <section class="section section-band" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
-        <header class="section-head section-head-split">
-          <h2 class="section-title" id="pricing-title">Pricing in USD. <span class="title-quiet">Cancel anytime.</span></h2>
-          <div class="segmented segmented-sm" role="tablist" aria-label="Billing interval">
-            <button class="segment" type="button" role="tab" aria-selected="true" tabindex="0" data-billing-cycle="monthly"><span>Monthly</span></button>
-            <button class="segment" type="button" role="tab" aria-selected="false" tabindex="-1" data-billing-cycle="annual"><span>Annual · 2 months free</span></button>
-          </div>
+        <header class="section-head">
+          <h2 class="section-title" id="pricing-title">Pay once for your own PCs, or monthly for a shop.</h2>
         </header>
 
-        <div class="plans">
-          <article class="plan" data-plan-card="solo">
-            <div class="plan-head">
-              <h3 class="plan-name">Solo Tech</h3>
-
-              <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="39" data-price-annual="390" data-price-annual-monthly-equiv="32.50">39</span></span><span class="plan-period">/ month</span></p>
-              <p class="plan-billed-note" data-billing-note data-annual-display="$390/yr">Billed monthly · or $390/yr</p>
+        <div class="audiences" id="who">
+          <article class="audience-home" id="personal-pass-card" data-plan-card="personal_30d" aria-labelledby="home-plan-title">
+            <div class="audience-home-head">
+              <h3 class="plan-name" id="home-plan-title">For your own PCs</h3>
+              <p class="plan-price-line"><span class="plan-price">$39</span><span class="plan-period">once</span></p>
             </div>
             <ul class="plan-features">
-              <li>1 USB bench seat</li>
-              <li>Unlimited client PCs</li>
-              <li>Old-drive recovery &amp; app install</li>
-              <li>Standard handoff report</li>
-              <li>5&nbsp;GB encrypted vault</li>
+              <li>30 days to move everything</li>
+              <li>Up to 3 PCs</li>
+              <li>Every app and folder</li>
+              <li>No subscription</li>
             </ul>
-            <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="solo" data-plan-label="KitFerry Solo Tech"><span class="btn-label">Start Solo Tech</span></a>
-          </article>
-
-          <article class="plan" data-featured="true" data-plan-card="shop_pro">
-            <div class="plan-head">
-              <h3 class="plan-name">Shop Pro <span class="plan-flag">Recommended</span></h3>
-
-              <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="59" data-price-annual="590" data-price-annual-monthly-equiv="49.17">59</span></span><span class="plan-period">/ month</span></p>
-              <p class="plan-billed-note" data-billing-note data-annual-display="$590/yr">Billed monthly · or $590/yr</p>
+            <div class="audience-home-cta">
+              <a class="btn btn-primary" href="#download" data-checkout-plan="personal_30d" data-plan-label="KitFerry 30-day pass ($39 USD)"><span class="btn-label">Buy the 30-day pass</span></a>
+              <p class="audience-note">Or start free: scan everything and move one app.</p>
             </div>
-            <ul class="plan-features">
-              <li>3 concurrent USB bench seats</li>
-              <li>Unlimited LAN, USB &amp; old-drive jobs</li>
-              <li>Logo, QR &amp; ticket on reports</li>
-              <li>Team templates &amp; LAN peer relay</li>
-              <li>50&nbsp;GB encrypted vault</li>
-            </ul>
-            <a class="btn btn-primary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro" data-plan-label="KitFerry Shop Pro"><span class="btn-label">Start Shop Pro</span></a>
           </article>
 
-          <article class="plan" data-plan-card="multi_store">
-            <div class="plan-head">
-              <h3 class="plan-name"><span class="nowrap">Multi-Store</span></h3>
-
-              <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="129" data-price-annual="1290" data-price-annual-monthly-equiv="107.50">129</span></span><span class="plan-period">/ month</span></p>
-              <p class="plan-billed-note" data-billing-note data-annual-display="$1,290/yr">Billed monthly · or $1,290/yr</p>
+          <div class="audience-shop">
+            <div class="audience-shop-head">
+              <h3 class="audience-title">For a repair shop</h3>
+              <div class="segmented segmented-sm" role="tablist" aria-label="Billing interval">
+                <button class="segment" type="button" role="tab" aria-selected="true" tabindex="0" data-billing-cycle="monthly"><span>Monthly</span></button>
+                <button class="segment" type="button" role="tab" aria-selected="false" tabindex="-1" data-billing-cycle="annual"><span>Annual · 2 months free</span></button>
+              </div>
             </div>
-            <ul class="plan-features">
-              <li>10 bench seats across stores</li>
-              <li>Unlimited fleet &amp; bay rollouts</li>
-              <li>Per-branch white-label reports</li>
-              <li>Headless CLI</li>
-              <li>250&nbsp;GB encrypted vault</li>
-            </ul>
-            <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="multi_store" data-plan-label="KitFerry Multi-Store"><span class="btn-label">Start Multi-Store</span></a>
-          </article>
+
+            <div class="plans">
+              <article class="plan" data-plan-card="solo">
+                <div class="plan-head">
+                  <h4 class="plan-name">Solo Tech</h4>
+                  <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="39" data-price-annual="390" data-price-annual-monthly-equiv="32.50">39</span></span><span class="plan-period">/ month</span></p>
+                  <p class="plan-billed-note" data-billing-note data-annual-display="$390/yr">Billed monthly · or $390/yr</p>
+                </div>
+                <ul class="plan-features">
+                  <li>1 technician at a time</li>
+                  <li>Unlimited customer PCs</li>
+                  <li>Reports with your logo, ticket number and QR code</li>
+                  <li>App presets saved for your bench</li>
+                  <li>5&nbsp;GB encrypted storage for customer backups</li>
+                </ul>
+                <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="solo" data-plan-label="KitFerry Solo Tech"><span class="btn-label">Start Solo Tech</span></a>
+              </article>
+
+              <article class="plan" data-featured="true" data-plan-card="shop_pro">
+                <div class="plan-head">
+                  <h4 class="plan-name">Shop Pro <span class="plan-flag">Recommended</span></h4>
+                  <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="59" data-price-annual="590" data-price-annual-monthly-equiv="49.17">59</span></span><span class="plan-period">/ month</span></p>
+                  <p class="plan-billed-note" data-billing-note data-annual-display="$590/yr">Billed monthly · or $590/yr</p>
+                </div>
+                <ul class="plan-features">
+                  <li>3 technicians at a time</li>
+                  <li>Unlimited customer PCs</li>
+                  <li>Reports with your logo, ticket number and QR code</li>
+                  <li>Shared app presets for your techs</li>
+                  <li>50&nbsp;GB encrypted storage for customer backups</li>
+                </ul>
+                <a class="btn btn-primary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro" data-plan-label="KitFerry Shop Pro"><span class="btn-label">Start Shop Pro</span></a>
+              </article>
+
+              <article class="plan" data-plan-card="multi_store">
+                <div class="plan-head">
+                  <h4 class="plan-name"><span class="nowrap">Multi-Store</span></h4>
+                  <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="129" data-price-annual="1290" data-price-annual-monthly-equiv="107.50">129</span></span><span class="plan-period">/ month</span></p>
+                  <p class="plan-billed-note" data-billing-note data-annual-display="$1,290/yr">Billed monthly · or $1,290/yr</p>
+                </div>
+                <ul class="plan-features">
+                  <li>10 technicians across stores</li>
+                  <li>Unlimited customer PCs</li>
+                  <li>Each store's own logo on reports</li>
+                  <li>Command-line tool for imaging bays</li>
+                  <li>250&nbsp;GB encrypted storage for customer backups</li>
+                </ul>
+                <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="multi_store" data-plan-label="KitFerry Multi-Store"><span class="btn-label">Start Multi-Store</span></a>
+              </article>
+            </div>
+          </div>
         </div>
-
-        <div class="pass-row" id="personal-pass-card" data-plan-card="personal_30d">
-          <p class="pass-copy"><strong>Personal 30-Day Pass · $39 one-time.</strong> Up to 3 home PCs, no subscription.</p>
-          <a class="btn btn-secondary" href="#download" data-checkout-plan="personal_30d" data-plan-label="KitFerry Personal 30-Day Pass ($39 USD)"><span class="btn-label">Buy 30-Day Pass</span></a>
-        </div>
-        <p class="pricing-footnote"><a class="inline-link" href="./refunds.html">14-day refund on first orders</a></p>
+        <p class="pricing-footnote">Prices in USD. Shop plans cancel anytime. <a class="inline-link" href="./refunds.html"><span class="nowrap">14-day</span> refund on first orders</a></p>
       </div>
     </section>
 
-    <!-- Section 9: #bench-trial White Chocolate Bench Trial Form on --bg-band -->
+    <!-- Section 9: #bench-trial. The free shop key: who qualifies and how it is checked. -->
     <section class="section section-band" id="bench-trial" aria-labelledby="trial-title">
       <div class="wrap trial-layout">
         <div class="trial-copy">
           <h2 class="section-title section-title-quiet" id="trial-title">A free <span class="nowrap">30-day</span> key for your bench.</h2>
-          <p class="section-lead">Verified repair shops and MSPs get Shop Pro free for 30 days, no card needed.</p>
+          <p class="section-lead">Verified repair shops and MSPs get Shop Pro free for 30&nbsp;days, no card needed. We check your website or Maps listing to confirm you run a shop, then email a key within one business day.</p>
         </div>
 
         <div class="form-card">
@@ -1086,7 +971,7 @@
       </div>
     </section>
 
-    <!-- Section 10: #faq Questions -->
+    <!-- Section 10: #faq. The visible questions and the FAQPage JSON-LD in <head> carry the same text. -->
     <section class="section section-faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap-text faq-layout">
         <div class="faq-head">
@@ -1099,69 +984,69 @@
               <span>Can I try it before paying?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
-            <p>
-              Yes. The free trial scans any PC, runs an isolated preview of up to 3 apps, and moves one complete app live with no card required. Verified repair shops can request a 30-day Shop Pro key.
-            </p>
+            <p>Yes. Scan and test-run as many apps as you like into a temporary folder. One app moves for real at no cost, with no card needed. Moving folders or more apps takes a license, and repair shops can request a <span class="nowrap">30-day</span> Shop Pro key.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>What doesn't move?</span>
+              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </summary>
+            <p>Saved browser passwords and cookies, licenses tied to the old PC (QuickBooks asks for its license again), drivers, and Windows itself. The report lists each app to sign in to again and anything else still to do.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Do both PCs need to be on?</span>
+              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </summary>
+            <p>Only for a network transfer. Otherwise save a backup file on the old PC and open it on the new one, or read the old PC's drive in a USB enclosure.</p>
           </details>
           <details class="faq-item">
             <summary>
               <span>What if a restore goes wrong?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
-            <p>
-              Every restore keeps a local receipt. Undo restore removes what was added and puts back what was replaced, newest change first, down to individual applications.
-            </p>
+            <p>Every restore keeps a restore point. Undo restore removes what it added and puts back what it replaced, for the whole restore or a single app. If you have edited a file since, KitFerry asks before it touches it.</p>
           </details>
           <details class="faq-item">
             <summary>
               <span>Are programs copied or reinstalled?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
-            <p>
-              Apps with a WinGet package are reinstalled fresh during restore, then their settings and profiles move over with semantic 1:1 matching. If an install fails, KitFerry lists the exact command to run it by hand.
-            </p>
+            <p>Reinstalled. Apps with a WinGet package install fresh on the new PC, then their settings and profiles move over with semantic 1:1 matching. Apps without one, such as QuickBooks Desktop, are listed for you to install, with their files already in place. If an install fails, KitFerry shows the exact command to run it by hand.</p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Do license keys stay on client PCs?</span>
+              <span>Do license keys stay on customer PCs?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
-            <p>
-              Never. Your license stays on your technician USB stick (<code class="mono-inline">kitferry-license.json</code>) and issues a single-run session grant during paired transfers without saving license tokens on the client PC.
-            </p>
+            <p>No. The license file stays on your USB stick. During a paired transfer the customer's PC gets a one-time permission that ends with the job. Nothing is saved on it.</p>
           </details>
           <details class="faq-item">
             <summary>
               <span>Do browser logins move over?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
-            <p>
-              Chromium binds live cookies to the old PC's hardware security chip. KitFerry moves all named profiles, bookmarks, extensions, and tab groups intact, then lists accounts needing a fresh sign-in on the handoff report.
-            </p>
+            <p>Chrome and Edge lock saved passwords and cookies to the old PC's Windows account, so they can't be copied. KitFerry moves profiles, bookmarks, extensions and tab groups, and lists each account to sign in to again.</p>
           </details>
           <details class="faq-item">
             <summary>
               <span>What about niche accounting or CAD software?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
-            <p>
-              All your apps are on the list. Popular office, browser, studio and developer apps have ready rules. For anything else, 17 local probes read <code class="mono-inline">AppData</code>, <code class="mono-inline">ProgramData</code>, registry and <code class="mono-inline">SQLite</code> settings, and multi-model AI maps them with semantic 1:1 matching while stripping caches.
-            </p>
+            <p>About 70 common apps and folders have a ready rule. For anything else, the free scan looks for its settings in <code class="mono-inline">AppData</code>, <code class="mono-inline">ProgramData</code> and the registry, maps them with semantic 1:1 matching, and shows what it found, with sizes, before anything moves.</p>
           </details>
           <details class="faq-item">
             <summary>
               <span>How do cancellations and refunds work?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
-            <p>
-              KitFerry is self-serve downloadable desktop software published by Afterglow Interactive &amp; Technology Limited. Cancel subscriptions anytime in one click, and first-time orders are covered by a 14-day refund guarantee on our <a class="inline-link" href="./refunds.html">Refund &amp; Cancellation Policy</a> page.
-            </p>
+            <p>KitFerry is self-serve desktop software published by Afterglow Interactive &amp; Technology Limited. Cancel a shop plan anytime, and first orders are covered by a <span class="nowrap">14-day</span> refund. The details are on our <a class="inline-link" href="./refunds.html">Refund &amp; Cancellation Policy</a> page.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Section 11: #start Closing Continuity Bridge Stage -->
+    <!-- Section 11: #start. One line, one button; shops get a text link. -->
     <section class="section closing" id="start" aria-labelledby="closing-title">
       <div class="wrap">
         <div class="closing-stage">
@@ -1196,12 +1081,12 @@
           </div>
 
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">Your next migration fits on a USB stick.</h2>
-
+            <h2 class="closing-title" id="closing-title">Start with a free scan of your old PC.</h2>
+            <p class="closing-desc">See every app it finds and what would move. Then move one for free.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
-              <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
             </div>
+            <p class="closing-shop"><a class="inline-link" href="#bench-trial">Run a repair shop? Get a 30-day shop key</a></p>
           </div>
         </div>
       </div>
@@ -1268,6 +1153,7 @@
           </ul>
         </div>
       </div>
+      <p class="footer-marks">App names and icons are trademarks of their owners. Windows Terminal icon © Microsoft, CC BY-ND 4.0.</p>
       <div class="footer-legal-bar">
         <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
         <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · D-U-N-S 374225078</span>

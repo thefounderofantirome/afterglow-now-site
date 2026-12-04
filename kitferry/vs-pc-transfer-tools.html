@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KitFerry vs Legacy PC Transfer Wizards &amp; Manual Copy on Windows 11</title>
-  <meta name="description" content="Why copying C:\Program Files binaries breaks modern Windows 11 apps. Compare KitFerry's fresh WinGet installs, semantic 1:1 matching, live SQLite snapshots, 6-digit LAN pairing, and per-app LIFO undo against legacy transfer tools.">
+  <title>KitFerry vs PC Transfer Tools and Manual Copy on Windows 11</title>
+  <meta name="description" content="Older transfer tools copy Program Files and registry keys from the old PC. KitFerry installs current versions of your apps, then copies their settings into the new user folder. Scan free, move one app free.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
@@ -12,15 +12,15 @@
   <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="KitFerry Full Technical &amp; Commercial Specification (llms-full.txt)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KitFerry">
-  <meta property="og:title" content="KitFerry vs Legacy PC Transfer Wizards &amp; Manual Copy on Windows 11">
-  <meta property="og:description" content="Fresh WinGet binary installs, semantic 1:1 matching across OS accounts, live SQLite snapshots, 6-digit SRP-6a LAN pairing, and per-app LIFO rollback.">
+  <meta property="og:title" content="KitFerry vs PC Transfer Tools and Manual Copy on Windows 11">
+  <meta property="og:description" content="Fresh app installs from WinGet, settings moved with semantic 1:1 matching, safe copies of open databases, 6-digit pairing on your own network, and undo for each app.">
   <meta property="og:url" content="https://afterglow.now/kitferry/vs-pc-transfer-tools.html">
   <meta property="og:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KitFerry vs Legacy PC Transfer Wizards &amp; Manual Copy on Windows 11">
-  <meta name="twitter:description" content="Move apps, browser profiles, QuickBooks, and creative setups to Windows 11 without OneDrive 5 GB walls or broken Program Files copies.">
+  <meta name="twitter:title" content="KitFerry vs PC Transfer Tools and Manual Copy on Windows 11">
+  <meta name="twitter:description" content="Reinstall apps fresh, then bring their settings: browser profiles, QuickBooks, Outlook and creative setups moved to Windows 11.">
   <meta name="twitter:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
   <link rel="icon" href="./assets/icons/kitferry.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/kitferry.svg">
@@ -33,8 +33,8 @@
         {
           "@type": "WebPage",
           "@id": "https://afterglow.now/kitferry/vs-pc-transfer-tools.html",
-          "name": "KitFerry vs Legacy PC Transfer Wizards & Manual Copy on Windows 11",
-          "description": "Architectural comparison of KitFerry's WinGet reinstallation, semantic 1:1 matching, live SQLite online snapshots, SRP-6a LAN pairing, and per-app LIFO rollback against legacy binary/registry movers and manual USB copying.",
+          "name": "KitFerry vs PC Transfer Tools and Manual Copy on Windows 11",
+          "description": "How KitFerry compares with older PC transfer tools and manual copying: fresh app installs from WinGet, settings moved with semantic 1:1 matching, safe copies of open databases, 6-digit pairing on the local network, and undo for each app.",
           "url": "https://afterglow.now/kitferry/vs-pc-transfer-tools.html",
           "datePublished": "2026-11-30",
           "dateModified": "2026-12-04",
@@ -69,34 +69,34 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Why does copying C:\\Program Files break modern Windows 11 applications?",
+              "name": "Why not copy C:\\Program Files to the new PC?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Modern desktop apps register Windows App SDK packages, WinRT background tasks, Visual C++ runtimes, and per-machine services during installation. Copying raw Program Files folders misses MSIX package registrations and drags legacy DLLs onto fresh Windows 11 builds. Reinstalling clean binaries via WinGet and restoring user AppData profiles avoids installer corruption completely."
+                "text": "Installers register services, runtimes and app packages with Windows. A copied Program Files folder has none of those registrations and brings old DLLs along. Installing a fresh copy and then restoring the user's settings avoids that."
               }
             },
             {
               "@type": "Question",
-              "name": "What happens if my Windows username is different on the new PC?",
+              "name": "What if my Windows username is different on the new PC?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Local accounts and Microsoft-linked Windows 11 accounts frequently create different folder names under C:\\Users (for example, C:\\Users\\david vs C:\\Users\\dave_). KitFerry uses semantic 1:1 matching to map source and target user directories and rewrite path references inside supported app configs, OBS scene collections, and workspace files."
+                "text": "Windows often names the user folder differently on a new PC, for example C:\\Users\\david and C:\\Users\\dave_. KitFerry matches the old and new user folders with semantic 1:1 matching and updates the paths inside app settings, OBS scene collections and workspace files."
               }
             },
             {
               "@type": "Question",
-              "name": "What happens if Wi-Fi drops or a laptop sleeps mid-transfer?",
+              "name": "What if Wi-Fi drops or a laptop sleeps mid-transfer?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry's LAN v1 stream transfers content in verified chunks over AES-256-GCM. If a network cable is unplugged or Wi-Fi drops, reconnecting resumes from the last verified chunk without restarting from zero or locking your license key."
+                "text": "The transfer picks up from the last piece that arrived intact. You don't start over, and your license isn't affected."
               }
             },
             {
               "@type": "Question",
-              "name": "Does the Personal 30-Day Pass auto-renew as a subscription?",
+              "name": "Does the $39 personal pass renew?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Never. The Personal 30-Day Pass is a one-time $39 USD payment covering unlimited migrations across up to 3 personal computers for 30 days, with zero recurring charges. You can also test KitFerry on 1 complete live application free before buying."
+                "text": "No. It's one payment of $39 for 30 days on up to 3 of your own PCs, with no subscription. Before buying, scan and test-run as much as you like and move one app for real at no cost."
               }
             }
           ]
@@ -124,11 +124,11 @@
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; printed PDF reports</span></a>
-            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Move .QBW company files, .TLG &amp; locked .pst archives</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Pull profiles &amp; apps from non-booting NVMe/SATA SSDs</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>Why clean Windows 11 beats Macrium &amp; Clonezilla</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html" aria-current="page"><strong>vs PC Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>Run from a USB stick, print reports with your logo</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Company files, attachments and .pst mail</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Read the drive of a PC that won't start</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>When to clone and when to use KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html" aria-current="page"><strong>vs PC Transfer Wizards</strong><span>Fresh app installs, then your settings</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">Pricing</a>
@@ -184,48 +184,44 @@
           <span aria-hidden="true">/</span>
           <span>vs PC Transfer Tools</span>
         </nav>
-        <p class="eyebrow">Comparison · Windows 10 to Windows 11 Migration</p>
-        <h1 class="guide-title">Clean WinGet installs beat copying old Program Files binaries.</h1>
-        <p class="guide-lead">Legacy PC transfer wizards transplant <code class="mono-inline">C:\Program Files</code> folders and COM registry trees across OS generations, leaving broken updaters, orphaned DLLs, and gigabytes of AppData junk. Cloud backup hits a 5&nbsp;GB OneDrive wall before your desktop finishes syncing. KitFerry installs clean binaries and maps your profiles directly over LAN or USB.</p>
+        <h1 class="guide-title">Reinstall apps fresh, then bring their settings.</h1>
+        <p class="guide-lead">Older transfer tools copy <code class="mono-inline">C:\Program Files</code> and registry keys from the old PC. KitFerry installs the current version of each app (from WinGet where a package exists), then copies its settings into the new user folder.</p>
         <div class="hero-actions" id="download">
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
           <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
         </div>
-        <aside class="geo-summary" aria-label="Technical summary">
-          <div class="geo-summary-title">At-a-Glance Technical Verdict</div>
-          <p class="geo-summary-verdict">Instead of copying aging <code class="mono-inline">C:\Program Files</code> binaries and raw COM registry trees across OS generations, KitFerry installs clean architecture-native binaries via WinGet, snapshots live SQLite &amp; VSS-locked databases, and maps user profiles across accounts via semantic 1:1 matching.</p>
+        <div class="guide-screen-frame">
+          <img data-screen-base="app-selection" data-screen-key="app-selection" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" alt="KitFerry's Choose what to move screen: Google Chrome and Microsoft Edge ticked, Firefox left unticked, OBS Studio in the Creative &amp; Streaming group, and Microsoft Office &amp; Outlook and QuickBooks Desktop ticked, 10 selected, 5.3 GB." loading="eager" fetchpriority="high">
+        </div>
+        <aside class="geo-summary" aria-label="Key facts">
           <dl class="geo-spec-grid">
-            <div><dt>Binary strategy</dt><dd>Clean WinGet Windows 11 install + verified user state</dd></div>
-            <div><dt>Account mapping</dt><dd>Semantic 1:1 matching across changed OS usernames</dd></div>
-            <div><dt>Transport &amp; resume</dt><dd>6-digit SRP-6a Gigabit LAN + chunk-level resume</dd></div>
-            <div><dt>Try before paying</dt><dd>Free scan, 3-app preview &amp; 1 complete live app move</dd></div>
+            <div><dt>Apps</dt><dd>Fresh, then settings</dd></div>
+            <div><dt>New username</dt><dd>Paths updated</dd></div>
+            <div><dt>Dropped connection</dt><dd>Picks up again</dd></div>
+            <div><dt>Free to try</dt><dd>Scan, test, move 1&nbsp;app</dd></div>
           </dl>
         </aside>
-        <div class="guide-screen-frame">
-          <img data-screen-base="app-selection" data-screen-key="app-selection" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" alt="KitFerry module selection interface with QuickBooks Desktop 2026, Classic Outlook, Google Chrome, and OBS Studio ticked and 15.2&nbsp;GB of cache excluded." loading="eager" fetchpriority="high">
-        </div>
       </div>
     </section>
 
     <section class="section section-band" aria-labelledby="arch-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <p class="eyebrow">Engine Architecture</p>
-          <h2 class="section-title" id="arch-title">Designed for how modern Windows 11 apps actually store state.</h2>
-          <p class="section-desc">KitFerry separates binary installation from user state migration, backing every write with live database checks and per-app rollback.</p>
+          <h2 class="section-title" id="arch-title">Apps and settings, moved separately</h2>
+          <p class="section-desc">KitFerry installs each app, restores its settings, copies open databases safely and keeps a way to undo.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <h3>Fresh WinGet installs + semantic 1:1 profile matching</h3>
-            <p>Applications with a WinGet package install fresh, architecture-native Windows 11 binaries first. KitFerry then restores AppData, ProgramData, and HKCU settings using semantic 1:1 matching so path changes across usernames resolve automatically.</p>
+            <h3>Fresh install, then settings</h3>
+            <p>Apps with a WinGet package install fresh on the new PC first. Then KitFerry restores their AppData folders and registry settings, with semantic 1:1 matching so paths follow a changed username.</p>
           </article>
           <article class="guide-card">
-            <h3>Live SQLite &amp; VSS <span class="nowrap">locked-file</span> staging</h3>
-            <p>Copying open SQLite files mid-write corrupts browser history, Notion vaults, and local app databases. KitFerry takes consistent online SQLite snapshots, stages locked files via Volume Shadow Copy (VSS), and re-verifies integrity after restore.</p>
+            <h3>Open databases copied safely</h3>
+            <p>Copying a SQLite file while an app writes to it can corrupt browser history or app data. KitFerry takes a consistent snapshot of each database and copies files an app holds open from a Windows shadow copy.</p>
           </article>
           <article class="guide-card">
-            <h3><span class="nowrap">Per-app</span> LIFO rollback &amp; isolated <span class="nowrap">3-app</span> preview</h3>
-            <p>Run an isolated test-folder preview of up to 3 applications before touching your live user profile. Every restore records a LIFO undo journal so you can revert a single app or undo the entire migration newest-change-first.</p>
+            <h3>Test first, undo any app</h3>
+            <p>Run a test into a temporary folder before anything touches the real user profile; test runs are free and unlimited. After a real move, undo one app or the whole restore.</p>
           </article>
         </div>
       </div>
@@ -234,13 +230,12 @@
     <section class="section" aria-labelledby="mover-matrix-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <p class="eyebrow">Technical Comparison</p>
-          <h2 class="section-title" id="mover-matrix-title">KitFerry vs Legacy Registry/Binary Mover vs Manual USB Copy</h2>
-          <p class="section-desc">How package-plus-profile migration compares against traditional binary transfer wizards and manual AppData folder copying.</p>
+          <h2 class="section-title" id="mover-matrix-title">KitFerry, a transfer wizard or a USB copy</h2>
+          <p class="section-desc">How each approach moves apps and settings to Windows 11.</p>
         </header>
         <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="mover-matrix-title" data-reveal>
           <table class="compare-table">
-            <caption class="visually-hidden">Architectural comparison of KitFerry WinGet-plus-profile migration vs legacy registry/binary movers and manual USB folder copying</caption>
+            <caption class="visually-hidden">Moving apps and settings with KitFerry, an older PC transfer wizard or a manual USB copy</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -249,60 +244,60 @@
             </colgroup>
             <thead>
               <tr>
-                <th scope="col">Capability</th>
+                <th scope="col">What moves</th>
                 <th scope="col" class="cell-kf">KitFerry</th>
-                <th scope="col">Legacy Registry/Binary Mover</th>
-                <th scope="col">Manual USB Copy</th>
+                <th scope="col">Older transfer wizard</th>
+                <th scope="col">Manual USB copy</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Application binary setup</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Fresh WinGet install + verified profile</td>
-                <td>Copies old C:\Program Files &amp; COM keys</td>
-                <td>Manual download &amp; setup per app</td>
+                <th scope="row">Apps on the new PC</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Fresh install, then settings</td>
+                <td>Copies old Program Files and registry keys</td>
+                <td>Download and set up each app</td>
               </tr>
               <tr>
-                <th scope="row">Changed Windows username on target PC</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Semantic 1:1 matching rewrites paths</td>
-                <td>Frequently leaves broken user paths</td>
-                <td>Breaks scenes, vaults &amp; recent files</td>
+                <th scope="row">Different Windows username</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Paths updated with semantic 1:1 matching</td>
+                <td>Paths may still point to the old name</td>
+                <td>Scenes, vaults and recent files break</td>
               </tr>
               <tr>
-                <th scope="row">Temporary &amp; shader cache handling</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>40+ cache directories skipped pre-read</td>
-                <td>Transfers gigabytes of AppData bloat</td>
-                <td>Copies full AppData cache trees</td>
+                <th scope="row">Cache folders</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>More than 40 known cache folders left out</td>
+                <td>Copied with AppData</td>
+                <td>Copied with AppData</td>
               </tr>
               <tr>
-                <th scope="row">LAN pairing &amp; transport security</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>6-digit SRP-6a PAKE + AES-256-GCM</td>
-                <td>Proprietary cable or static password</td>
-                <td>External drive formatting &amp; staging</td>
+                <th scope="row">Pairing the two PCs</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>6-digit code, encrypted transfer</td>
+                <td>Cable or product key, depending on the tool</td>
+                <td>External drive</td>
               </tr>
               <tr>
-                <th scope="row">Network drop &amp; resume resilience</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Chunk-level resume, zero key lockouts</td>
-                <td>Restart from zero or request reset</td>
-                <td>Manual folder comparison</td>
+                <th scope="row">Dropped connection</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Picks up where it stopped</td>
+                <td>Depends on the tool</td>
+                <td>Compare folders by hand</td>
               </tr>
               <tr>
-                <th scope="row">Browser DPAPI credential boundary</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Moves profiles/tabs + sign-in checklist</td>
-                <td>Copies hardware-bound blobs that fail</td>
-                <td>Manual bookmark HTML export</td>
+                <th scope="row">Browser passwords and cookies</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Profiles move; the report lists each browser to sign in to again</td>
+                <td>Copies encrypted files the new PC can't read</td>
+                <td>Export bookmarks by hand</td>
               </tr>
               <tr>
-                <th scope="row">Pre-purchase verification</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Free scan, preview &amp; 1 live app migration</td>
-                <td>Scan-only paywall before moving an app</td>
-                <td>Free, hours of manual reconfiguration</td>
+                <th scope="row">Before you pay</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Free scan, free test runs, one app moved free</td>
+                <td>Depends on the tool</td>
+                <td>Free, plus hours of setup</td>
               </tr>
               <tr>
-                <th scope="row">Granular undo capability</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Per-app LIFO rollback + restore receipt</td>
-                <td>All-or-nothing revert</td>
-                <td>Manual file deletion</td>
+                <th scope="row">Undo</th>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Per app or the whole restore</td>
+                <td>Whole transfer, where offered</td>
+                <td>Delete files by hand</td>
               </tr>
             </tbody>
           </table>
@@ -314,15 +309,13 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <p class="eyebrow">Local-First Transport &amp; Privacy</p>
-            <h2 class="section-title" id="protocol-title">Full Gigabit LAN speed. Transparent browser security boundaries.</h2>
-            <p class="section-desc">Pair your old and new PCs over local Ethernet or Wi-Fi with a 6-digit SRP-6a PAKE code, or pack an encrypted <code class="mono-inline">.kitferry</code> v3 capsule onto a USB SSD. Every byte moves directly between your local machines without touching cloud storage quotas.</p>
-            <p class="section-desc">Chromium browsers bind live cookies to the source PC's hardware security module. KitFerry moves all named profiles, extensions, bookmarks, workspaces, and tab groups intact while excluding <code class="mono-inline">Cookies</code>, <code class="mono-inline">Login Data</code>, and <code class="mono-inline">Web Data</code>, then lists which accounts need a fresh sign-in. Weighing an image backup tool too? Read <a class="inline-link" href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a>, explore <a class="inline-link" href="./for-repair-shops.html">KitFerry for Repair Shops &amp; MSPs</a>, or view <a class="inline-link" href="./index.html#pricing">USD Pricing</a>.</p>
+            <h2 class="section-title" id="protocol-title">Straight from PC to PC</h2>
+            <p class="section-desc">Pair the old and new PC on the same network with a 6-digit code, or save an encrypted <code class="mono-inline">.kitferry</code> backup file to a USB drive. Files go directly between your machines and never pass through cloud storage.</p>
+            <p class="section-desc">Chrome and Edge lock saved passwords and cookies to the old PC's Windows account, so they can't be copied. KitFerry moves profiles, bookmarks, extensions and tab groups, leaves <code class="mono-inline">Cookies</code>, <code class="mono-inline">Login Data</code> and <code class="mono-inline">Web Data</code> behind, and the report lists each browser to sign in to again. Compare <a class="inline-link" href="./vs-disk-cloning.html">disk cloning</a>, or see <a class="inline-link" href="./for-repair-shops.html">KitFerry for repair shops</a>.</p>
           </div>
           <article class="guide-card">
-            <span class="guide-card-num">Proof First</span>
-            <h3>Move 1 complete app free before paying $39</h3>
-            <p>Download KitFerry with no card, scan your PC to inspect every detected app, custom work folder, and excluded cache total, run an isolated 3-app preview, and transfer 1 full application live at zero cost. Unlock unlimited migrations across up to 3 personal PCs with the one-time <strong>$39 USD Personal 30-Day Pass</strong>—zero recurring billing.</p>
+            <h3>Move one app free before you pay</h3>
+            <p>Download KitFerry, no card needed. Scan the PC to see every app, work folder and the cache that would stay behind; run as many test moves into a temporary folder as you like; then move one app for real at no cost. Moving more, including folders such as Desktop and Documents, takes the personal pass: <strong>$39 once</strong> for 30&nbsp;days on up to 3&nbsp;of your own PCs, with no subscription.</p>
           </article>
         </div>
       </div>
@@ -331,45 +324,44 @@
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-layout">
         <div class="faq-head" data-reveal>
-          <p class="eyebrow">FAQ</p>
-          <h2 class="section-title" id="faq-title">PC transfer &amp; compatibility questions</h2>
-          <p class="section-desc">Have a specific app question? Reach us at <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
+          <h2 class="section-title" id="faq-title">Transfer questions</h2>
+          <p class="section-desc">A question about a specific app? Reach us at <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>
-              <span>Why does copying C:\Program Files break modern Windows 11 applications?</span>
+              <span>Why not copy C:\Program Files to the new PC?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Modern desktop apps register Windows App SDK packages, WinRT background tasks, Visual C++ runtimes, and per-machine services during installation. Copying raw Program Files folders misses MSIX package registrations and drags legacy DLLs onto fresh Windows 11 builds. Reinstalling clean binaries via WinGet and restoring user AppData profiles avoids installer corruption completely.
+              Installers register services, runtimes and app packages with Windows. A copied Program Files folder has none of those registrations and brings old DLLs along. Installing a fresh copy and then restoring the user's settings avoids that.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>What happens if my Windows username is different on the new PC?</span>
+              <span>What if my Windows username is different on the new PC?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Local accounts and Microsoft-linked Windows 11 accounts frequently create different folder names under <code class="mono-inline">C:\Users</code> (for example, <code class="mono-inline">C:\Users\david</code> vs <code class="mono-inline">C:\Users\dave_</code>). KitFerry uses semantic 1:1 matching to map source and target user directories and rewrite path references inside supported app configs, OBS scene collections, and workspace files.
+              Windows often names the user folder differently on a new PC, for example <code class="mono-inline">C:\Users\david</code> and <code class="mono-inline">C:\Users\dave_</code>. KitFerry matches the old and new user folders with semantic 1:1 matching and updates the paths inside app settings, OBS scene collections and workspace files.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>What happens if Wi-Fi drops or a laptop sleeps mid-transfer?</span>
+              <span>What if Wi-Fi drops or a laptop sleeps mid-transfer?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              KitFerry's LAN v1 stream transfers content in verified chunks over <code class="mono-inline">AES-256-GCM</code>. If a network cable is unplugged or Wi-Fi drops, reconnecting resumes from the last verified chunk without restarting from zero or locking your license key.
+              The transfer picks up from the last piece that arrived intact. You don't start over, and your license isn't affected.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Does the Personal 30-Day Pass auto-renew as a subscription?</span>
+              <span>Does the $39 personal pass renew?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Never. The Personal 30-Day Pass is a one-time $39 USD payment covering unlimited migrations across up to 3 personal computers for 30 days, with zero recurring charges. You can also test KitFerry on 1 complete live application free before buying.
+              No. It's one payment of $39 for 30&nbsp;days on up to 3 of your own PCs, with no subscription. Before buying, scan and test-run as much as you like and move one app for real at no cost.
             </p>
           </details>
         </div>
@@ -396,13 +388,13 @@
                 <span class="bridge-tile bridge-tile-target">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                 </span>
-                <span class="bridge-label">Fresh Windows 11</span>
+                <span class="bridge-label">Windows 11 PC</span>
               </div>
             </div>
           </div>
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">Test one live application free on your new Windows 11 PC.</h2>
-            <p class="closing-desc">Verify Chrome profiles, OBS scenes, VS Code settings, or QuickBooks files on your own hardware before unlocking full workstation migration.</p>
+            <h2 class="closing-title" id="closing-title">Move one app free on your new PC.</h2>
+            <p class="closing-desc">Check a Chrome profile, OBS scenes, VS Code settings or a QuickBooks company file on your own hardware before you buy.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>

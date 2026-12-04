@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Recover Apps, Profiles &amp; Data from a Dead PC or BitLocker SSD to Windows 11 · KitFerry</title>
-  <meta name="description" content="Pull user profiles, QuickBooks, Classic Outlook, browser workspaces, and app settings from a non-booting PC or BitLocker-encrypted NVMe/SATA SSD over USB onto fresh Windows 11—leaving the source drive untouched.">
+  <title>Recover Apps and Files from a Dead PC or BitLocker Drive · KitFerry</title>
+  <meta name="description" content="Put the old drive in a USB dock, unlock BitLocker with the 48-digit recovery key, and copy apps, settings, QuickBooks and Outlook to the new Windows 11 PC. KitFerry only reads from the old drive.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
@@ -12,15 +12,15 @@
   <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="KitFerry Full Technical &amp; Commercial Specification (llms-full.txt)">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="KitFerry">
-  <meta property="og:title" content="Recover Apps, Profiles &amp; Data from a Dead PC or BitLocker SSD to Windows 11">
-  <meta property="og:description" content="Dock a pulled NVMe or SATA drive over USB, unlock single or dual BitLocker volumes, mount offline NTUSER.DAT &amp; SOFTWARE hives read-only, and restore directly onto clean Windows 11.">
+  <meta property="og:title" content="Recover Apps and Files from a Dead PC or BitLocker Drive">
+  <meta property="og:description" content="Dock the drive of a PC that won't start, unlock BitLocker with the recovery key, and copy apps, settings and files to a new Windows 11 PC. Nothing is written to the old drive.">
   <meta property="og:url" content="https://afterglow.now/kitferry/dead-drive-bitlocker-recovery.html">
   <meta property="og:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Recover Apps, Profiles &amp; Data from a Dead PC or BitLocker SSD to Windows 11">
-  <meta name="twitter:description" content="Read-only USB dead-drive extraction with dual BitLocker unlock bay, offline registry mounting, zero temp archive overhead, and semantic 1:1 matching.">
+  <meta name="twitter:title" content="Recover Apps and Files from a Dead PC or BitLocker Drive">
+  <meta name="twitter:description" content="Read the old drive in a USB dock, unlock BitLocker, and restore apps and settings to Windows 11 without an archive in between.">
   <meta name="twitter:image" content="https://afterglow.now/kitferry/assets/og/kitferry-og.png">
   <link rel="icon" href="./assets/icons/kitferry.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/kitferry.svg">
@@ -33,37 +33,36 @@
         {
           "@type": "HowTo",
           "@id": "https://afterglow.now/kitferry/dead-drive-bitlocker-recovery.html#howto",
-          "name": "How to recover applications, profiles, and files from a dead PC or BitLocker SSD to Windows 11",
-          "description": "Step-by-step bench procedure to extract user profiles, offline registry settings, QuickBooks, Outlook, and browser environments from a pulled NVMe M.2 or SATA SSD onto a clean Windows 11 computer.",
-          "totalTime": "PT25M",
+          "name": "How to recover apps and files from a PC that won't start to a new Windows 11 PC",
+          "description": "Read the drive of a PC that won't start in a USB dock, unlock BitLocker, and copy apps, settings, QuickBooks, Outlook and browser profiles to a new Windows 11 PC with KitFerry.",
           "supply": [
             {
               "@type": "HowToSupply",
-              "name": "USB-C NVMe M.2 or SATA drive enclosure / bench dock"
+              "name": "USB enclosure or dock for the old NVMe or SATA drive"
             },
             {
               "@type": "HowToSupply",
-              "name": "48-digit BitLocker recovery key or password (if volume is BitLocker-encrypted)"
+              "name": "The 48-digit BitLocker recovery key, if the drive is encrypted"
             }
           ],
           "step": [
             {
               "@type": "HowToStep",
               "position": 1,
-              "name": "Dock the pulled NVMe or SATA drive over USB",
-              "text": "Remove the M.2 NVMe or 2.5-inch SATA SSD from the non-booting or liquid-damaged laptop and connect it via a USB dock to the replacement Windows 11 PC."
+              "name": "Connect the old drive",
+              "text": "Take the NVMe or SATA drive out of the PC that won't start and connect it to the new Windows 11 PC with a USB enclosure or dock."
             },
             {
               "@type": "HowToStep",
               "position": 2,
-              "name": "Unlock BitLocker volumes and mount offline hives read-only",
-              "text": "Open KitFerry's Receive from Attached Drive mode. Unlock single or dual BitLocker OS/data partitions using the 48-digit recovery key. KitFerry inspects offline NTUSER.DAT and SOFTWARE registry hives without modifying sectors on the source SSD."
+              "name": "Unlock and scan",
+              "text": "In KitFerry, choose Receive, then Old drive. If the drive uses BitLocker, type its 48-digit recovery key. KitFerry reads the user folders and the old Windows registry without writing to the drive."
             },
             {
               "@type": "HowToStep",
               "position": 3,
-              "name": "Restore directly to Windows 11 with semantic 1:1 matching",
-              "text": "Tick the applications and folders to recover. KitFerry skips 40+ GB-heavy cache directories, installs clean Windows 11 packages via WinGet, streams user state directly without needing a giant intermediate archive, and maps paths to the new OS username via semantic 1:1 matching."
+              "name": "Choose and restore",
+              "text": "Tick the apps and folders to bring over and choose Restore from old drive. Temporary files stay behind, apps with a WinGet package install fresh, and paths follow the new Windows username with semantic 1:1 matching."
             }
           ]
         },
@@ -91,34 +90,42 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Does KitFerry write anything to the customer's pulled SSD during recovery?",
+              "name": "Does KitFerry write anything to the old drive?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Source volumes and offline registry hives (NTUSER.DAT and SOFTWARE) are read strictly for extraction so the original SSD remains intact as your untouched fallback backup."
+                "text": "No. KitFerry only reads from it, and copies the registry files before reading them. The drive stays as it was and remains a backup."
               }
             },
             {
               "@type": "Question",
-              "name": "How does KitFerry handle Windows 11 Device Encryption and dual BitLocker partitions?",
+              "name": "What if the drive is encrypted with BitLocker?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Modern OEM laptops enable BitLocker Device Encryption by default on both C: and secondary D: data volumes. KitFerry's dual BitLocker unlock bay accepts 48-digit numerical recovery keys (from aka.ms/myrecoverykey or Entra ID) or passphrases for both OS and data partitions in a single workflow."
+                "text": "Windows 11 turns on device encryption by itself on many laptops. Get the 48-digit recovery key from the owner's Microsoft account at aka.ms/myrecoverykey, or from the organization's IT admin, and type it into KitFerry to unlock the drive. Each encrypted volume asks for its own key."
               }
             },
             {
               "@type": "Question",
-              "name": "Why does File Explorer ask for Administrator permission and freeze on D:\\Users\\<Name>?",
+              "name": "Why not open the old user folder in File Explorer?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Clicking into an attached user folder in Windows Explorer permanently rewrites NTFS ACL ownership onto thousands of files on the old drive and still misses registry-stored app settings. KitFerry reads user profiles, AppData, and offline registry keys cleanly without mutating source NTFS ACLs."
+                "text": "File Explorer asks for permission and, if you click Continue, changes the folder's permissions on the old drive. It also can't show settings kept in the registry. KitFerry reads user folders, AppData and the old registry without changing permissions."
               }
             },
             {
               "@type": "Question",
-              "name": "Do I need double the free disk space for a temporary archive file?",
+              "name": "What if parts of the drive can't be read?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Attached-drive mode streams selected profiles, QuickBooks files, Outlook .pst archives, and user documents directly from the USB-docked drive into their mapped destinations on the new Windows 11 PC with zero intermediate archive overhead."
+                "text": "KitFerry keeps going. Files it can't read are skipped and listed when the copy finishes. After three read errors in one folder, it skips the rest of that folder so a failing area doesn't stall the copy."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need free space for an archive first?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. KitFerry copies straight from the docked drive into place on the new PC, so you only need room for what you choose."
               }
             }
           ]
@@ -146,11 +153,11 @@
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; printed PDF reports</span></a>
-            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Move .QBW company files, .TLG &amp; locked .pst archives</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Pull profiles &amp; apps from non-booting NVMe/SATA SSDs</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>Why clean Windows 11 beats Macrium &amp; Clonezilla</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>Run from a USB stick, print reports with your logo</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Company files, attachments and .pst mail</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Read the drive of a PC that won't start</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>When to clone and when to use KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh app installs, then your settings</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">Pricing</a>
@@ -206,48 +213,44 @@
           <span aria-hidden="true">/</span>
           <span>Dead-Drive &amp; BitLocker Recovery</span>
         </nav>
-        <p class="eyebrow">Pillar Guide · Non-Booting Laptop &amp; SSD Rescue</p>
-        <h1 class="guide-title">Pull apps, profiles &amp; data from a dead PC's SSD straight onto Windows 11.</h1>
-        <p class="guide-lead">When a laptop suffers liquid damage, a shorted power rail, or an unrecoverable boot loop, traditional LAN transfer tools cannot run because the old OS never starts. Pull the NVMe M.2 or SATA SSD into a USB dock, unlock BitLocker, and reconstruct the user's workstation cleanly on new hardware.</p>
+        <h1 class="guide-title">Get apps and files off a PC that won't start.</h1>
+        <p class="guide-lead">Put the old drive in a USB dock on the new PC, unlock BitLocker with the recovery key, and choose what to bring over. KitFerry only reads from the old drive and copies straight to the new PC, so you don't need space for an archive.</p>
         <div class="hero-actions" id="download">
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
           <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
         </div>
-        <aside class="geo-summary" aria-label="Technical summary">
-          <div class="geo-summary-title">At-a-Glance Technical Verdict</div>
-          <p class="geo-summary-verdict">KitFerry recovers applications, multi-profile browsers, QuickBooks, Classic Outlook, and offline registry state directly from a USB-docked NVMe or SATA SSD—including single or dual 48-digit BitLocker volumes—onto fresh Windows 11 with zero source-sector writes, zero intermediate archive overhead, and semantic 1:1 matching across OS accounts.</p>
+        <div class="guide-screen-frame">
+          <img data-screen-base="app-drive" data-screen-key="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1550" alt="KitFerry on the new PC reading Arthur's old drive at D:\Users\Arthur, with a note that the original drive stays untouched: Google Chrome, Microsoft Edge and OBS Studio ticked, Firefox left unticked, 8.3 GB of temporary files left out, and 10 selected, 5.3 GB, ready to restore." decoding="async" fetchpriority="high">
+        </div>
+        <aside class="geo-summary" aria-label="Key facts">
           <dl class="geo-spec-grid">
-            <div><dt>Best for</dt><dd>Motherboard-dead laptops, BSOD boot loops &amp; BitLocker SSD rescues</dd></div>
-            <div><dt>Transfer method</dt><dd>Direct USB NVMe/SATA dock read + offline NTUSER.DAT hive mount</dd></div>
-            <div><dt>Cache &amp; bloat</dt><dd>Skips 40+ cache directories &amp; pagefile/hiberfil automatically</dd></div>
-            <div><dt>Safety &amp; rollback</dt><dd>Source SSD untouched + per-app LIFO undo on the target PC</dd></div>
+            <div><dt>Drives</dt><dd>NVMe or SATA in a dock</dd></div>
+            <div><dt>Encryption</dt><dd>BitLocker recovery key</dd></div>
+            <div><dt>The old drive</dt><dd>Read only</dd></div>
+            <div><dt>Free to try</dt><dd>Scan, test, move 1&nbsp;app</dd></div>
           </dl>
         </aside>
-        <div class="guide-screen-frame">
-          <img data-screen-base="app-drive" data-screen-key="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1550" alt="KitFerry attached-drive workflow scanning the ArthurDent profile directly from an external NVMe drive while leaving the source volume untouched." decoding="async" fetchpriority="high">
-        </div>
       </div>
     </section>
 
     <section class="section section-band" aria-labelledby="forensics-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <p class="eyebrow">Non-Destructive Bench Architecture</p>
-          <h2 class="section-title" id="forensics-title"><span class="nowrap">Read-only</span> on the dead drive. Native on the new PC.</h2>
-          <p class="section-lead section-desc">Dragging <code class="mono-inline">D:\Users</code> in File Explorer alters source NTFS ACL ownership, stalls on junction loops, and misses every <span class="nowrap">registry-backed</span> application setting.</p>
+          <h2 class="section-title" id="forensics-title"><span class="nowrap">Read-only</span> on the old drive</h2>
+          <p class="section-lead section-desc">Dragging <code class="mono-inline">D:\Users</code> across in File Explorer changes the old folder's permissions and misses every setting kept in the registry.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <h3>Dual BitLocker <span class="nowrap">48-digit</span> unlock bay</h3>
-            <p>Consumer Windows 11 Home and Pro laptops routinely encrypt both OS and secondary data partitions under Microsoft Account Device Encryption. Unlock single or dual BitLocker volumes directly inside KitFerry's intake bay using 48-digit recovery keys or passwords.</p>
+            <h3>BitLocker unlock</h3>
+            <p>Windows 11 turns on device encryption by itself on many laptops, so the owner may not know the drive is locked. Type the 48-digit recovery key into KitFerry; each encrypted volume asks for its own key.</p>
           </article>
           <article class="guide-card">
-            <h3>Offline NTUSER.DAT &amp; SOFTWARE hive mounting</h3>
-            <p>KitFerry inspects offline <code class="mono-inline">NTUSER.DAT</code> and <code class="mono-inline">Windows\System32\config\SOFTWARE</code> hives without writing to the pulled SSD—discovering installed package lists, HKCU preferences, QuickBooks paths, and custom shell folders.</p>
+            <h3>The old registry, read from a copy</h3>
+            <p>KitFerry copies <code class="mono-inline">NTUSER.DAT</code> and the <code class="mono-inline">SOFTWARE</code> hive before reading them, so it learns which apps were installed, where their settings live and which network drives were mapped, without writing to the old drive.</p>
           </article>
           <article class="guide-card">
-            <h3><span class="nowrap">Zero-archive</span> streaming + semantic 1:1 matching</h3>
-            <p>Stream selected modules straight from the USB dock into fresh WinGet-installed apps on the new PC without needing 500&nbsp;GB of scratch disk space. Semantic 1:1 matching rewrites embedded user paths onto the target Windows 11 account.</p>
+            <h3>No archive in between</h3>
+            <p>Files go straight from the dock to their place on the new PC, so you only need room for what you choose. Paths follow the new Windows username with semantic 1:1 matching.</p>
           </article>
         </div>
       </div>
@@ -256,13 +259,12 @@
     <section class="section" aria-labelledby="rescue-matrix-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <p class="eyebrow">Dead-Drive Recovery Matrix</p>
-          <h2 class="section-title" id="rescue-matrix-title">KitFerry vs Windows Explorer ACL Takeover vs Sector Disk Clone</h2>
-          <p class="section-lead section-desc">What happens on the bench when a customer brings in a dead laptop and buys a <span class="nowrap">brand-new</span> Windows 11 replacement.</p>
+          <h2 class="section-title" id="rescue-matrix-title">KitFerry, File Explorer or a disk clone</h2>
+          <p class="section-lead section-desc">What each method does with the drive of a PC that won't start, when its owner has a new Windows 11 PC.</p>
         </header>
         <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="rescue-matrix-title" data-reveal>
           <table class="compare compare-table">
-            <caption class="visually-hidden">Comparison of dead-drive SSD migration methods: KitFerry Attached-Drive Mode, Windows File Explorer ACL Takeover, and Sector Disk Clone</caption>
+            <caption class="visually-hidden">KitFerry's old-drive mode, a File Explorer copy and a disk clone, for the drive of a PC that won't start</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -271,58 +273,58 @@
             </colgroup>
             <thead>
               <tr>
-                <th scope="col">Bench recovery requirement</th>
+                <th scope="col">On the bench</th>
                 <th scope="col" class="is-us cell-kf">KitFerry</th>
-                <th scope="col">File Explorer Copy</th>
-                <th scope="col">Sector Disk Clone</th>
+                <th scope="col">File Explorer copy</th>
+                <th scope="col">Disk clone</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Preserves original SSD untouched (zero ACL mutation)</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Strict read-only extraction</span></td>
-                <td class="no">Mutates NTFS ownership across D:\Users</td>
-                <td>Read-only source, overwrites target OS</td>
+                <th scope="row">The old drive</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Read only</span></td>
+                <td class="no">Permissions change when you click Continue</td>
+                <td>Read; the new PC's Windows is overwritten</td>
               </tr>
               <tr>
-                <th scope="row">Single &amp; dual BitLocker volume workflow</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Guided dual 48-digit unlock bay</span></td>
-                <td>Manual drive-by-drive prompts</td>
-                <td class="no">BitLocker blocks raw partition resize</td>
+                <th scope="row">BitLocker</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Unlocked with the recovery key in KitFerry</span></td>
+                <td>Windows asks for the key per drive</td>
+                <td class="no">Unlock it in Windows first</td>
               </tr>
               <tr>
-                <th scope="row">Offline registry settings (NTUSER.DAT &amp; SOFTWARE)</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Mounted &amp; mapped automatically</span></td>
-                <td class="no">Inaccessible from File Explorer</td>
-                <td>Cloned together with corrupted OS hives</td>
+                <th scope="row">Settings in the registry</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Read from the old registry</span></td>
+                <td class="no">Not visible in File Explorer</td>
+                <td>Copied with the old Windows</td>
               </tr>
               <tr>
-                <th scope="row">Boot-looping or BSOD source Windows partition</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Extracts apps/data onto clean Win11</span></td>
-                <td>Files only, all apps lost</td>
-                <td class="no">Clones the exact BSOD onto the new PC</td>
+                <th scope="row">Old Windows won't boot</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Apps and files move to the new PC's own Windows</span></td>
+                <td>Files only; apps set up again by hand</td>
+                <td class="no">The new PC gets the same broken Windows</td>
               </tr>
               <tr>
-                <th scope="row">NTFS junction loops (Application Data / My Music)</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Resolved safely without recursion</span></td>
-                <td class="no">Path-too-long errors &amp; stalled copies</td>
-                <td>Cloned verbatim</td>
+                <th scope="row">Folder loops such as Application Data</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Skipped safely</span></td>
+                <td class="no">Access-denied and path-too-long errors</td>
+                <td>Copied as is</td>
               </tr>
               <tr>
-                <th scope="row">40+ temporary &amp; shader cache directories</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Deflected before read (15–80&nbsp;GB saved)</span></td>
-                <td>Drags gigabytes of AppData junk</td>
-                <td class="no">Copies pagefile, hiberfil &amp; caches</td>
+                <th scope="row">Cache and temporary files</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Left out; size shown before you copy</span></td>
+                <td>Copied with everything else</td>
+                <td class="no">Copied with everything else</td>
               </tr>
               <tr>
-                <th scope="row">Program reinstallation on new CPU/GPU</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Fresh WinGet packages + profile restore</span></td>
-                <td class="no">Every app reinstalled &amp; configured manually</td>
-                <td>Brings mismatched OEM chipset drivers</td>
+                <th scope="row">Apps on the new PC</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Fresh install from WinGet where a package exists, then settings</span></td>
+                <td class="no">Each app installed and set up by hand</td>
+                <td>Old drivers and app files come along</td>
               </tr>
               <tr>
-                <th scope="row">Per-application undo &amp; signed client receipt</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">LIFO undo + white-label PDF report</span></td>
+                <th scope="row">Undo and a record</th>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Undo per app, printable report</span></td>
                 <td class="no">None</td>
                 <td class="no">None</td>
               </tr>
@@ -336,18 +338,16 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <p class="eyebrow">Bench Intake Checklist</p>
-            <h2 class="section-title" id="bitlocker-split-title">From dead motherboard to customer <span class="nowrap">sign-off</span> in one bay.</h2>
-            <p class="section-lead section-desc">Over 70% of modern Windows 11 laptops arriving at repair counters have BitLocker Device Encryption active even when the owner never set a password. Have the customer open <code class="mono-inline">aka.ms/myrecoverykey</code> on their phone at intake, paste the <span class="nowrap">48-digit</span> key into KitFerry, and preview every recoverable profile in under two minutes.</p>
-            <p class="section-lead section-desc">Recovering accounting or MAPI mail archives from that drive? Read <a class="inline-link" href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook Migration</a>, compare <a class="inline-link" href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a> and <a class="inline-link" href="./vs-pc-transfer-tools.html">vs Legacy Transfer Wizards</a>, or see <span class="nowrap">multi-seat</span> USB licensing on <a class="inline-link" href="./for-repair-shops.html">KitFerry for Repair Shops &amp; MSPs</a>.</p>
+            <h2 class="section-title" id="bitlocker-split-title">What to have ready</h2>
+            <p class="section-lead section-desc">Ask the owner to sign in at <code class="mono-inline">aka.ms/myrecoverykey</code> on their phone and read out the <span class="nowrap">48-digit</span> key while they're still at the counter. Then put the drive in the dock and run the free scan, so you see what can be recovered before you quote the job.</p>
+            <p class="section-lead section-desc">Moving accounting or mail from that drive? Read <a class="inline-link" href="./quickbooks-outlook-migration.html">QuickBooks and Outlook migration</a>, compare <a class="inline-link" href="./vs-disk-cloning.html">KitFerry vs disk cloning</a> and <a class="inline-link" href="./vs-pc-transfer-tools.html">vs older transfer tools</a>, or see shop plans on <a class="inline-link" href="./for-repair-shops.html">KitFerry for repair shops</a>.</p>
           </div>
           <article class="guide-card">
-            <span class="guide-card-num">Hardware &amp; Media</span>
-            <h3>Supported drive &amp; partition layouts</h3>
+            <h3>Drives and layouts it reads</h3>
             <ul class="guide-checklist">
-              <li><strong>NVMe M.2 &amp; 2.5" SATA SSDs/HDDs:</strong> Works with any standard USB 3.2 / USB4 enclosure or dual-bay bench dock.</li>
-              <li><strong>Multi-user &amp; split D: data layouts:</strong> Detects multiple <code class="mono-inline">C:\Users</code> accounts plus external or secondary data partitions holding OBS scenes, Premiere assets, or Steam/Resolve libraries.</li>
-              <li><strong>PUP quarantine shield:</strong> Flags adware and browser hijackers sitting on the dead drive so they never enter the clean Windows 11 machine.</li>
+              <li><strong>Drives:</strong> M.2 NVMe and 2.5" SATA SSDs or hard drives, in any USB enclosure or dock. Disk images in <code class="mono-inline">.vhdx</code> or <code class="mono-inline">.vhd</code> open too.</li>
+              <li><strong>Several Windows users:</strong> pick which user to restore from a list. Files on a second partition can be added as folders.</li>
+              <li><strong>Bloatware:</strong> bundled adware found on the old drive is left out and listed on the report.</li>
             </ul>
           </article>
         </div>
@@ -357,45 +357,53 @@
     <section class="section section-faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-layout">
         <div class="faq-head" data-reveal>
-          <p class="eyebrow">FAQ</p>
-          <h2 class="section-title" id="faq-title"><span class="nowrap">Dead-drive</span> &amp; BitLocker questions</h2>
-          <p class="section-lead section-desc">Questions about encrypted drives or offline registry recovery? Write to <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
+          <h2 class="section-title" id="faq-title"><span class="nowrap">Old-drive</span> and BitLocker questions</h2>
+          <p class="section-lead section-desc">Questions about an encrypted or damaged drive? Write to <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>
-              <span>Does KitFerry write anything to the customer's pulled SSD during recovery?</span>
+              <span>Does KitFerry write anything to the old drive?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              No. Source volumes and offline registry hives (<code class="mono-inline">NTUSER.DAT</code> and <code class="mono-inline">SOFTWARE</code>) are read strictly for extraction so the original SSD remains intact as your untouched fallback backup.
+              No. KitFerry only reads from it, and copies the registry files before reading them. The drive stays as it was and remains a backup.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>How does KitFerry handle Windows 11 Device Encryption and dual BitLocker partitions?</span>
+              <span>What if the drive is encrypted with BitLocker?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Modern OEM laptops enable BitLocker Device Encryption by default on both <code class="mono-inline">C:</code> and secondary <code class="mono-inline">D:</code> data volumes. KitFerry's dual BitLocker unlock bay accepts 48-digit numerical recovery keys (from <code class="mono-inline">aka.ms/myrecoverykey</code> or Entra ID) or passphrases for both OS and data partitions in a single workflow.
+              Windows 11 turns on device encryption by itself on many laptops. Get the 48-digit recovery key from the owner's Microsoft account at <code class="mono-inline">aka.ms/myrecoverykey</code>, or from the organization's IT admin, and type it into KitFerry to unlock the drive. Each encrypted volume asks for its own key.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Why does File Explorer ask for Administrator permission and freeze on D:\Users\&lt;Name&gt;?</span>
+              <span>Why not open the old user folder in File Explorer?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              Clicking into an attached user folder in Windows Explorer permanently rewrites NTFS ACL ownership onto thousands of files on the old drive and still misses registry-stored app settings. KitFerry reads user profiles, AppData, and offline registry keys cleanly without mutating source NTFS ACLs.
+              File Explorer asks for permission and, if you click Continue, changes the folder's permissions on the old drive. It also can't show settings kept in the registry. KitFerry reads user folders, AppData and the old registry without changing permissions.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Do I need double the free disk space for a temporary archive file?</span>
+              <span>What if parts of the drive can't be read?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
             <p>
-              No. Attached-drive mode streams selected profiles, QuickBooks files, Outlook <code class="mono-inline">.pst</code> archives, and user documents directly from the USB-docked drive into their mapped destinations on the new Windows 11 PC with zero intermediate archive overhead.
+              KitFerry keeps going. Files it can't read are skipped and listed when the copy finishes. After three read errors in one folder, it skips the rest of that folder so a failing area doesn't stall the copy.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Do I need free space for an archive first?</span>
+              <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </summary>
+            <p>
+              No. KitFerry copies straight from the docked drive into place on the new PC, so you only need room for what you choose.
             </p>
           </details>
         </div>
@@ -411,33 +419,28 @@
                 <span class="bridge-tile">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 12h.01M10 12h.01M15 12h3"></path></svg>
                 </span>
-                <span class="bridge-label">Pulled SSD</span>
+                <span class="bridge-label">Old drive</span>
               </div>
-
               <span class="bridge-track">
                 <span class="bridge-pulse"></span>
               </span>
-
               <div class="bridge-hub bridge-vessel">
                 <img src="./assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
               </div>
-
               <span class="bridge-track">
                 <span class="bridge-pulse bridge-pulse-delay"></span>
               </span>
-
               <div class="bridge-node">
                 <span class="bridge-tile bridge-tile-target">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                 </span>
-                <span class="bridge-label">Fresh Windows 11</span>
+                <span class="bridge-label">New PC</span>
               </div>
             </div>
           </div>
-
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">Plug in the drive and scan what survived—free.</h2>
-            <p class="closing-desc">Inspect every recoverable profile, preview up to 3 apps in isolation, and move 1 complete app live before paying. Repair shops get a 30-day Shop Pro bench key.</p>
+            <h2 class="closing-title" id="closing-title">Scan the old drive free.</h2>
+            <p class="closing-desc">See every app and folder KitFerry can recover, with sizes, before you pay. Test runs are free, and one app moves for real at no cost. Repair shops can get a 30-day Shop Pro key.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>

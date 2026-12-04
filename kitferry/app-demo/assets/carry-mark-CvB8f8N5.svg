@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="carryChassis" x1="32" y1="3" x2="32" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#252A36"/>
+      <stop offset="0.55" stop-color="#191D25"/>
+      <stop offset="1" stop-color="#12141A"/>
+    </linearGradient>
+    <linearGradient id="carryBevel" x1="32" y1="3" x2="32" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4B5568"/>
+      <stop offset="0.5" stop-color="#2B313D"/>
+      <stop offset="1" stop-color="#1C2029"/>
+    </linearGradient>
+    <linearGradient id="originPrism" x1="24" y1="21" x2="24" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8F9FB"/>
+      <stop offset="1" stop-color="#C8CFD9"/>
+    </linearGradient>
+    <linearGradient id="destPrism" x1="40" y1="21" x2="40" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="0.55" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="prismTopRim" x1="40" y1="21" x2="40" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#carryChassis)"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="14.5" stroke="url(#carryBevel)" stroke-width="1"/>
+  <path d="M14 25.5C14 23.0147 16.0147 21 18.5 21H26.5L34.5 32L26.5 43H18.5C16.0147 43 14 40.9853 14 38.5V25.5Z" fill="url(#originPrism)"/>
+  <path d="M31.5 21H45.5C47.9853 21 50 23.0147 50 25.5V38.5C50 40.9853 47.9853 43 45.5 43H31.5L39.5 32L31.5 21Z" fill="url(#destPrism)"/>
+  <path d="M32.48 21.5H45.5C47.7091 21.5 49.5 23.2909 49.5 25.5V38.5C49.5 40.7091 47.7091 42.5 45.5 42.5H32.48L39.96 32.22L40.12 32L39.96 31.78L32.48 21.5Z" stroke="url(#prismTopRim)" stroke-width="0.9"/>
+</svg>
