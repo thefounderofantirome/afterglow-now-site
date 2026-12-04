@@ -40,9 +40,11 @@ Instead of overwriting the target PC's factory Windows 11 partition (sector clon
 
 ---
 
-## 3. Complete 20-Module Artifact & Cache-Deflection Specification
+## 3. Universal Application Coverage (17 Local Probes + AI Brain v2 + Flagship Schemas)
 
-Beyond automatic `AppData`, `ProgramData`, and `HKCU` discovery with semantic 1:1 matching, KitFerry ships 20 verified application modules with explicit inclusion and cache-exclusion boundaries:
+KitFerry supports virtually every desktop application on Windows 10, Windows 11, and macOS through a two-tier architecture:
+1. **17 Local Desensitized Probes + Multi-Model AI Brain v2 (`planCompiler`)**: Locally inspects `AppData\Roaming`, `AppData\Local`, `ProgramData`, `HKCU` registry trees, `SQLite` WAL databases, custom root work folders, commercial fonts, and `WinGet` package manifests without uploading personal files. When encountering unfamiliar, niche, or industry-vertical software (e.g. `Drake Tax`, `Sage 50`, `AutoCAD`, `SolidWorks`, `Dentrix`, `WeChat`), multi-model LLM synthesis (`OpenRouter` + deterministic `planCompiler` sandbox + continuous background research loop) separates real user configs/databases from disposable caches, applies semantic 1:1 matching across OS accounts, and persists verified schemas into the knowledge base.
+2. **Representative Flagship Artifact & Cache-Deflection Schemas**:
 
 | Category | Module | Migrated Artifacts (`Moves`) | Excluded Cache & Hardware-Bound Bloat (`Leaves Behind`) | Target Install & Path Mapping |
 | --- | --- | --- | --- | --- |

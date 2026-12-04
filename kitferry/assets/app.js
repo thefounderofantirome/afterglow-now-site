@@ -260,13 +260,51 @@ themeObserver.observe(document.documentElement, {
   attributeFilter: ["data-theme"]
 });
 
-// Section 2: #kf-demo Live Interactive KitFerry Desktop Application
+// Commercial Upgrade & Trial Router (Routes paid/commercial triggers to real pricing or shop trial)
+let planHighlightTimer = 0;
+function routeToUpgrade(targetKey) {
+  const scrollBehavior = reducedMotionQuery.matches ? "auto" : "smooth";
+
+  if (targetKey === "bench_trial") {
+    const trialSection = document.getElementById("bench-trial");
+    if (trialSection) {
+      trialSection.scrollIntoView({ behavior: scrollBehavior, block: "start" });
+      const shopInput = document.getElementById("shop-name");
+      if (shopInput) window.setTimeout(() => shopInput.focus({ preventScroll: true }), 320);
+    }
+    return;
+  }
+
+  const cardKey = targetKey || "personal_30d";
+  const targetCard = document.querySelector(`[data-plan-card="${cardKey}"]`);
+  const pricingSection = document.getElementById("pricing");
+  const scrollTarget = targetCard || pricingSection;
+
+  if (scrollTarget) {
+    scrollTarget.scrollIntoView({ behavior: scrollBehavior, block: "center" });
+  }
+
+  if (targetCard) {
+    document.querySelectorAll("[data-plan-highlighted]").forEach((el) => {
+      delete el.dataset.planHighlighted;
+    });
+    targetCard.dataset.planHighlighted = "true";
+    window.clearTimeout(planHighlightTimer);
+    planHighlightTimer = window.setTimeout(() => {
+      delete targetCard.dataset.planHighlighted;
+    }, 2800);
+
+    const cta = targetCard.querySelector("[data-checkout-plan]");
+    if (cta) {
+      window.setTimeout(() => cta.focus({ preventScroll: true }), 340);
+    }
+  }
+}
+
+// Section 2: #kf-demo Conversion-Engineered Interactive KitFerry Workbench
 const kfApp = document.getElementById("kf-demo");
 if (kfApp) {
-  const brandSlot = document.getElementById("kf-brand-slot");
-  const backBtn = document.getElementById("kf-back-btn");
-  const trailSlot = document.getElementById("kf-trail-slot");
-  const homeShortcut = document.getElementById("kf-home-shortcut");
+  const sceneTabs = Array.from(kfApp.querySelectorAll("[data-kf-scene]"));
   const panels = Array.from(kfApp.querySelectorAll("[data-kf-panel]"));
 
   const modeSelect = document.getElementById("kf-transfer-mode");
@@ -276,37 +314,26 @@ if (kfApp) {
   const appChecks = Array.from(kfApp.querySelectorAll("input[data-kf-mb]"));
   const selTotalEl = document.getElementById("kf-sel-total");
   const continueBtn = document.getElementById("kf-continue-btn");
-  const sendSummaryEl = document.getElementById("kf-send-summary");
   const selectAllBtn = document.getElementById("kf-select-all");
   const selectClearBtn = document.getElementById("kf-select-clear");
-  const copyCodeBtn = document.getElementById("kf-copy-code");
 
-  const rxTabs = Array.from(kfApp.querySelectorAll("[data-kf-rx-tab]"));
-  const rxPanes = Array.from(kfApp.querySelectorAll("[data-kf-rx-pane]"));
   const blToggle = document.getElementById("kf-bitlocker-toggle");
   const driveRestoreBtn = document.getElementById("kf-drive-restore-btn");
 
-  const flightTitle = document.getElementById("kf-flight-title");
-  const progLabel = document.getElementById("kf-prog-label");
-  const progPct = document.getElementById("kf-prog-pct");
-  const progFill = document.getElementById("kf-prog-fill");
-  const progBytes = document.getElementById("kf-prog-bytes");
-  const completeHeading = document.getElementById("kf-complete-heading");
-  const completeNote = document.getElementById("kf-complete-note");
+  const askForm = document.getElementById("kf-ask-form");
+  const askInput = document.getElementById("kf-ask-input");
+  const askReply = document.getElementById("kf-ask-reply");
+  const askUserText = document.getElementById("kf-ask-user-text");
+  const askAgentText = document.getElementById("kf-ask-agent-text");
+  const askAppInline = document.getElementById("kf-ask-app-inline");
+  const promptChips = Array.from(kfApp.querySelectorAll("[data-kf-prompt]"));
 
-  const cloudBtns = Array.from(kfApp.querySelectorAll("[data-kf-profile]"));
-  const cloudTitle = document.getElementById("kf-cloud-title");
-  const cloudMeta = document.getElementById("kf-cloud-meta");
-  const cloudItems = document.getElementById("kf-cloud-items");
+  const gateOverlay = document.getElementById("kf-conversion-overlay");
+  const gateTitle = document.getElementById("kf-gate-title");
+  const gateDesc = document.getElementById("kf-gate-desc");
+  const gateCloseBtn = document.getElementById("kf-gate-close");
 
-  const undoToggle = document.getElementById("kf-undo-toggle");
-  const historyTitle = document.getElementById("kf-history-title");
-  const historyDesc = document.getElementById("kf-history-desc");
-
-  let currentView = "home";
-  let flowOrigin = "outbound";
-  let transferTimer = 0;
-  const viewStack = [];
+  let activeScene = "send";
 
   const fmtSize = (mb) => {
     if (mb <= 0) return "0 MB";
@@ -322,149 +349,87 @@ if (kfApp) {
         totalMb += Number(cb.getAttribute("data-kf-mb")) || 0;
       }
     });
-    const mode = modeSelect ? modeSelect.value : "Personal";
-    return { count, totalMb, sizeStr: fmtSize(totalMb), mode };
+    return { count, totalMb, sizeStr: fmtSize(totalMb) };
   };
 
   const syncAppSelection = () => {
-    const { count, sizeStr, mode } = getSelectionStats();
+    const { count, sizeStr } = getSelectionStats();
     if (selTotalEl) {
       selTotalEl.textContent = `${count} selected · ${sizeStr}`;
     }
     if (continueBtn) {
       continueBtn.disabled = count === 0;
-    }
-    if (sendSummaryEl) {
-      const wingetCount = Math.max(0, count - 1);
-      sendSummaryEl.textContent = `${count} selected · ${sizeStr} · ${wingetCount} install automatically via WinGet · ${mode}`;
+      setButtonLabel(
+        continueBtn,
+        count === 0
+          ? "Select an app to continue"
+          : `Continue with ${count} ${count === 1 ? "app" : "apps"} →`
+      );
     }
     if (benchStrip && modeSelect) {
       benchStrip.hidden = !modeSelect.value.includes("Bench");
     }
   };
 
-  const renderChromeTrail = (view) => {
-    if (!trailSlot) return;
-    trailSlot.innerHTML = "";
-
-    if (view === "home") {
-      const span = document.createElement("span");
-      span.className = "kf-live-hint";
-      span.innerHTML =
-        '<span class="kf-live-dot" aria-hidden="true"></span><span>Interactive preview · Click Send or Receive to try it</span>';
-      trailSlot.append(span);
-      return;
-    }
-
-    const trail = document.createElement("div");
-    trail.className = "kf-trail";
-
-    const makeStep = ({ badge, label, current, done, target }) => {
-      const el = document.createElement(target ? "button" : "span");
-      if (target) el.type = "button";
-      el.className = "kf-trail-step";
-      if (current) el.dataset.current = "true";
-      if (done) el.dataset.done = "true";
-      const b = document.createElement("span");
-      b.className = "kf-trail-badge";
-      b.textContent = done ? "✓" : String(badge);
-      const t = document.createElement("span");
-      t.textContent = label;
-      el.append(b, t);
-      if (target) {
-        el.addEventListener("click", () => navigateKf(target, false));
-      }
-      return el;
-    };
-
-    const makeSep = () => {
-      const s = document.createElement("span");
-      s.setAttribute("aria-hidden", "true");
-      s.textContent = "›";
-      return s;
-    };
-
-    if (view === "select" || view === "send" || ( (view === "transferring" || view === "complete") && flowOrigin === "outbound")) {
-      const stepIdx = view === "select" ? 0 : view === "send" ? 1 : 2;
-      trail.append(
-        makeStep({ badge: 1, label: "Select", current: stepIdx === 0, done: stepIdx > 0, target: stepIdx > 0 ? "select" : "" }),
-        makeSep(),
-        makeStep({ badge: 2, label: "Send", current: stepIdx === 1, done: stepIdx > 1, target: stepIdx === 2 ? "send" : stepIdx === 0 && getSelectionStats().count > 0 ? "send" : "" }),
-        makeSep(),
-        makeStep({ badge: 3, label: "Complete", current: stepIdx === 2, done: false, target: "" })
-      );
-      trailSlot.append(trail);
-      return;
-    }
-
-    if (view === "receive" || ((view === "transferring" || view === "complete") && flowOrigin === "inbound")) {
-      const stepIdx = view === "receive" ? 0 : 1;
-      trail.append(
-        makeStep({ badge: 1, label: "Receive", current: stepIdx === 0, done: stepIdx > 0, target: stepIdx > 0 ? "receive" : "" }),
-        makeSep(),
-        makeStep({ badge: 2, label: "Complete", current: stepIdx === 1, done: false, target: "" })
-      );
-      trailSlot.append(trail);
-      return;
-    }
-
-    const titles = {
-      cloud: "Cloud profiles",
-      report: "Migration handoff report",
-      history: "Restore history"
-    };
-    const homeBtn = document.createElement("button");
-    homeBtn.type = "button";
-    homeBtn.className = "kf-trail-step";
-    homeBtn.textContent = "Workspace";
-    homeBtn.addEventListener("click", () => navigateKf("home", false));
-    const currentLabel = document.createElement("span");
-    currentLabel.className = "kf-trail-step";
-    currentLabel.dataset.current = "true";
-    currentLabel.textContent = titles[view] || "KitFerry";
-    trail.append(homeBtn, makeSep(), currentLabel);
-    trailSlot.append(trail);
-  };
-
-  const navigateKf = (nextView, pushHistory = true) => {
-    window.clearInterval(transferTimer);
-    if (nextView === "home") {
-      viewStack.length = 0;
-    } else if (pushHistory && currentView !== nextView && currentView !== "transferring") {
-      viewStack.push(currentView);
-    }
-
-    if (nextView === "select" || nextView === "send") flowOrigin = "outbound";
-    if (nextView === "receive") flowOrigin = "inbound";
-
-    currentView = nextView;
-    kfApp.dataset.view = nextView;
-
+  const closeConversionGate = () => {
+    if (!gateOverlay) return;
+    gateOverlay.hidden = true;
     panels.forEach((p) => {
-      p.hidden = p.getAttribute("data-kf-panel") !== nextView;
+      p.hidden = p.getAttribute("data-kf-panel") !== activeScene;
     });
-
-    const isHome = nextView === "home";
-    if (brandSlot) brandSlot.hidden = !isHome;
-    if (backBtn) backBtn.hidden = isHome;
-    if (homeShortcut) homeShortcut.hidden = isHome;
-
-    renderChromeTrail(nextView);
   };
 
-  if (backBtn) {
-    backBtn.addEventListener("click", () => {
-      const prev = viewStack.pop() || "home";
-      navigateKf(prev, false);
-    });
-  }
+  const openConversionGate = (kind) => {
+    if (!gateOverlay) return;
+    const { count, sizeStr } = getSelectionStats();
+    if (gateTitle && gateDesc) {
+      if (kind === "drive") {
+        gateTitle.textContent = "Ready to rescue D:\\Users\\ArthurDent (4.0 GB) from an attached SSD?";
+        gateDesc.textContent =
+          "Run KitFerry locally to unlock BitLocker, mount offline NTUSER.DAT read-only, preview up to 3 apps in an isolated folder, and rescue 1 complete app free.";
+      } else if (kind === "folder") {
+        gateTitle.textContent = "Add any custom root or project folder in KitFerry Desktop";
+        gateDesc.textContent =
+          "Pick C:\\Work, tax directories, CAD libraries, or external drives locally, then preview and rewrite account paths with semantic 1:1 matching.";
+      } else {
+        const n = Math.max(1, count);
+        gateTitle.textContent = `Ready to move ${n} ${n === 1 ? "app" : "apps"} (${sizeStr}) onto fresh Windows 11?`;
+        gateDesc.textContent =
+          "Run KitFerry on your PC to scan every installed app, test up to 3 apps inside an isolated preview folder, and transfer 1 complete app live at $0 — no card needed.";
+      }
+    }
 
-  kfApp.querySelectorAll("[data-kf-go]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const dest = btn.getAttribute("data-kf-go") || "home";
-      navigateKf(dest, true);
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      panels.forEach((p) => {
+        p.hidden = true;
+      });
+    }
+    gateOverlay.hidden = false;
+    gateCloseBtn?.focus({ preventScroll: true });
+  };
+
+  const activateScene = (tab) => {
+    if (!tab) return;
+    const target = tab.getAttribute("data-kf-scene") || "send";
+    activeScene = target;
+    kfApp.dataset.view = target;
+    if (gateOverlay) gateOverlay.hidden = true;
+    sceneTabs.forEach((t) => {
+      const selected = t === tab;
+      t.setAttribute("aria-selected", String(selected));
+      t.setAttribute("tabindex", selected ? "0" : "-1");
     });
-  });
+    panels.forEach((p) => {
+      p.hidden = p.getAttribute("data-kf-panel") !== target;
+    });
+  };
+
+  if (sceneTabs.length) {
+    sceneTabs.forEach((tab) => {
+      tab.addEventListener("click", () => activateScene(tab));
+    });
+    bindTablistKeyboard(sceneTabs, activateScene);
+  }
 
   appChecks.forEach((cb) => cb.addEventListener("change", syncAppSelection));
   if (modeSelect) modeSelect.addEventListener("change", syncAppSelection);
@@ -497,26 +462,6 @@ if (kfApp) {
     });
   });
 
-  if (copyCodeBtn) {
-    copyCodeBtn.addEventListener("click", () => {
-      navigator.clipboard?.writeText("482915").catch(() => {});
-      copyCodeBtn.textContent = "Copied";
-      window.setTimeout(() => {
-        copyCodeBtn.textContent = "Copy";
-      }, 1500);
-    });
-  }
-
-  rxTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.getAttribute("data-kf-rx-tab") || "drive";
-      rxTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-      rxPanes.forEach((p) => {
-        p.hidden = p.getAttribute("data-kf-rx-pane") !== target;
-      });
-    });
-  });
-
   if (blToggle) {
     blToggle.addEventListener("click", () => {
       const unlocked = blToggle.getAttribute("data-unlocked") === "true";
@@ -527,132 +472,86 @@ if (kfApp) {
     });
   }
 
-  const CLOUD_PROFILES = {
-    shop: {
-      title: "Windows 11 Shop Standard",
-      meta: "Shareable bench template · Browsers, Office & standard tools every new build leaves with",
-      items: [
-        ["Microsoft Office & Classic Outlook", "525 MB"],
-        ["Google Chrome & Mozilla Firefox", "122 MB"],
-        ["Elgato Stream Deck & VS Code", "127 MB"]
-      ]
-    },
-    ticket: {
-      title: "Ticket #4819 · Pre-Reinstall",
-      meta: "Encrypted client snapshot · Saved before Dell XPS 8960 motherboard swap",
-      items: [
-        ["QuickBooks Desktop 2026 (.QBW & Attach\\)", "1.5 GB"],
-        ["Classic Outlook (.pst & HTML signatures)", "1.9 GB"],
-        ["Chrome (4 profiles), OBS & Desktop", "1.1 GB"]
-      ]
-    },
-    desk: {
-      title: "Front Desk Accounting PC",
-      meta: "Auto-sync enabled · Follows daily QuickBooks & Outlook profile updates",
-      items: [
-        ["QuickBooks Desktop 2026", "1.5 GB"],
-        ["Classic Outlook (.pst)", "1.8 GB"],
-        ["Saved Wi-Fi & SMB network drives", "94 MB"]
-      ]
+  const renderAppPromptReply = (rawQuery) => {
+    const clean = String(rawQuery || "").trim().replace(/\s+/g, " ").slice(0, 64);
+    if (!clean || !askReply) return;
+
+    const lower = clean.toLowerCase();
+    const matchedCard = Array.from(document.querySelectorAll(".marquee-app-card[data-app-name]")).find((card) =>
+      (card.getAttribute("data-app-name") || "").toLowerCase().includes(lower)
+    );
+
+    const displayApp = matchedCard ? matchedCard.getAttribute("data-app-name") || clean : clean;
+    const movesDetail = matchedCard
+      ? matchedCard.getAttribute("data-moves")
+      : "AppData\\, ProgramData\\, HKCU registry keys & local workspaces";
+    const skipsDetail = matchedCard
+      ? matchedCard.getAttribute("data-skips")
+      : "Cache\\, GPUCache\\, Temp\\ & hardware-bound session tokens";
+
+    if (askUserText) {
+      askUserText.textContent = `Map "${displayApp}" for fresh Windows 11`;
     }
+    if (askAgentText) {
+      askAgentText.textContent = "";
+      const strong = document.createElement("strong");
+      strong.textContent = displayApp;
+      const body = document.createTextNode(
+        ` is supported via 17 local probes + AI Brain v2: moves ${movesDetail} with semantic 1:1 matching while leaving ${skipsDetail} behind.`
+      );
+      askAgentText.append(strong, body);
+    }
+    if (askAppInline) {
+      askAppInline.textContent = displayApp;
+    }
+    askReply.hidden = false;
   };
 
-  cloudBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const key = btn.getAttribute("data-kf-profile") || "shop";
-      const data = CLOUD_PROFILES[key] || CLOUD_PROFILES.shop;
-      cloudBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-      if (cloudTitle) cloudTitle.textContent = data.title;
-      if (cloudMeta) cloudMeta.textContent = data.meta;
-      if (cloudItems) {
-        cloudItems.innerHTML = data.items
-          .map(([name, sz]) => `<li><span>${name}</span><span>${sz}</span></li>`)
-          .join("");
-      }
-    });
-  });
-
-  if (undoToggle) {
-    let undone = false;
-    undoToggle.addEventListener("click", () => {
-      undone = !undone;
-      if (undone) {
-        if (historyTitle) historyTitle.textContent = "Undone cleanly · 6 items reverted, Windows 11 untouched";
-        if (historyDesc) historyDesc.textContent = "All newly placed files removed and original user paths restored newest-change-first.";
-        undoToggle.textContent = "Restore again";
-      } else {
-        if (historyTitle) historyTitle.textContent = "Latest restore · 6 items from DELL-OPTIPLEX-7090 (4.5 GB)";
-        if (historyDesc) historyDesc.textContent = "QuickBooks (.QBW), Classic Outlook (.pst), Chrome, OBS Studio, VS Code & Desktop folders · Cryptographic receipt verified";
-        undoToggle.textContent = "Undo restore";
-      }
+  if (askForm && askInput) {
+    askForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = askInput.value.trim() || "Drake Tax";
+      renderAppPromptReply(val);
     });
   }
 
-  const runKfTransfer = (kind) => {
-    const stats = getSelectionStats();
-    const itemCount = kind === "drive" ? 4 : kind === "cloud" ? 5 : Math.max(1, stats.count);
-    const totalGb = kind === "drive" ? 4.0 : kind === "cloud" ? 0.8 : Math.max(0.3, stats.totalMb / 1000);
+  promptChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const sample = chip.getAttribute("data-kf-prompt") || "Drake Tax";
+      if (askInput) askInput.value = sample;
+      renderAppPromptReply(sample);
+    });
+  });
 
-    if (kind === "drive" || kind === "preview") flowOrigin = "inbound";
-    if (flightTitle) {
-      flightTitle.textContent =
-        kind === "preview"
-          ? "Running isolated 3-app preview"
-          : kind === "capsule"
-            ? "Packing encrypted .kitferry backup"
-            : "Restoring to DELL-OPTIPLEX-7090";
-    }
-
-    if (completeHeading) {
-      completeHeading.textContent =
-        kind === "preview"
-          ? "3-app isolated preview verified"
-          : `${itemCount} items are now on this PC`;
-    }
-    if (completeNote) {
-      completeNote.innerHTML =
-        kind === "drive"
-          ? "Pulled read-only from <strong>D:\\Users\\ArthurDent</strong> to <strong>C:\\Users\\Arthur</strong> · 10.8 GB temp cache skipped."
-          : kind === "preview"
-            ? "Staged inside an isolated test folder with zero changes to your live Windows 11 profile."
-            : `Moved cleanly to <strong>C:\\Users\\Arthur</strong> (${totalGb.toFixed(1)} GB) · 15.2 GB of temp cache left behind.`;
-    }
-
-    if (reducedMotionQuery.matches) {
-      navigateKf("complete", true);
-      return;
-    }
-
-    viewStack.push(currentView);
-    navigateKf("transferring", false);
-    let pct = 0;
-    const steps = [
-      "Installing fresh binaries via WinGet…",
-      "Rewriting account paths via semantic 1:1 matching…",
-      "Verifying SQLite & .QBW database snapshots…"
-    ];
-
-    const updateFrame = () => {
-      if (progPct) progPct.textContent = `${pct}%`;
-      if (progFill) progFill.style.width = `${pct}%`;
-      if (progBytes) progBytes.textContent = `${((totalGb * pct) / 100).toFixed(1)} GB of ${totalGb.toFixed(1)} GB verified`;
-      if (progLabel) progLabel.textContent = steps[Math.min(2, Math.floor(pct / 36))];
-    };
-
-    updateFrame();
-    transferTimer = window.setInterval(() => {
-      pct = Math.min(100, pct + 25);
-      updateFrame();
-      if (pct >= 100) {
-        window.clearInterval(transferTimer);
-        window.setTimeout(() => navigateKf("complete", false), 180);
-      }
-    }, 170);
-  };
-
-  kfApp.querySelectorAll("[data-kf-run-transfer]").forEach((btn) => {
+  kfApp.querySelectorAll("[data-kf-gate]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      runKfTransfer(btn.getAttribute("data-kf-run-transfer") || "lan");
+      openConversionGate(btn.getAttribute("data-kf-gate") || "send");
+    });
+  });
+
+  if (gateCloseBtn) {
+    gateCloseBtn.addEventListener("click", closeConversionGate);
+  }
+
+  if (gateOverlay) {
+    gateOverlay.addEventListener("click", (e) => {
+      if (e.target === gateOverlay) closeConversionGate();
+    });
+    gateOverlay.querySelectorAll("[data-download-kind]").forEach((dlBtn) => {
+      dlBtn.addEventListener("click", () => closeConversionGate());
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && gateOverlay && !gateOverlay.hidden) {
+      closeConversionGate();
+    }
+  });
+
+  kfApp.querySelectorAll("[data-kf-upgrade]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      closeConversionGate();
+      routeToUpgrade(btn.getAttribute("data-kf-upgrade") || "personal_30d");
     });
   });
 
@@ -758,136 +657,142 @@ if (roleTabs.length && rolePanels.length) {
   bindTablistKeyboard(roleTabs, activateRoleTab);
 }
 
-// Section 6: #adapters Category Pills + Instant Filter + Live 20-Module Manifest Inspector
+// Section 6: #adapters "All your apps are on the list." 3-Row Infinite App Marquee + AI Brain v2 Universal Inspector
+const appWall = document.getElementById("app-wall");
 const moduleFilterInput = document.getElementById("module-filter");
-const moduleDirectory = document.getElementById("module-directory");
-const categoryPills = Array.from(document.querySelectorAll("[data-module-cat]"));
-const inspectorIcon = document.getElementById("inspector-icon");
+const inspectorIconBox = document.getElementById("inspector-icon-box");
 const inspectorName = document.getElementById("inspector-name");
 const inspectorMethod = document.getElementById("inspector-method");
 const inspectorMoves = document.getElementById("inspector-moves");
 const inspectorSkips = document.getElementById("inspector-skips");
+const inspectorCtaLabel = document.getElementById("inspector-cta-label");
+const brainSamplePills = Array.from(document.querySelectorAll("[data-brain-sample]"));
 
-if (moduleDirectory) {
-  const moduleGroups = Array.from(moduleDirectory.querySelectorAll(".module-group"));
-  const moduleItems = Array.from(moduleDirectory.querySelectorAll(".module-list li"));
-  let activeCategory = "all";
+if (appWall) {
+  // Clone each marquee-group once for a seamless infinite 50% loop while keeping screen-reader & tab trees clean
+  appWall.querySelectorAll(".marquee-track").forEach((track) => {
+    const group = track.querySelector(".marquee-group");
+    if (!group) return;
+    const clone = group.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    clone.querySelectorAll("button").forEach((b) => {
+      b.tabIndex = -1;
+      delete b.dataset.active;
+    });
+    track.append(clone);
+  });
 
-  const selectModuleForInspector = (item) => {
-    if (!item) return;
-    moduleItems.forEach((li) => {
-      if (li === item) {
-        li.dataset.active = "true";
+  const allCards = Array.from(appWall.querySelectorAll(".marquee-app-card"));
+  const primaryCards = Array.from(
+    appWall.querySelectorAll('.marquee-group:not([aria-hidden="true"]) .marquee-app-card')
+  );
+
+  const renderGenericBrainIcon = () => {
+    if (!inspectorIconBox) return;
+    inspectorIconBox.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg>';
+  };
+
+  const selectAppCard = (card) => {
+    if (!card) return;
+    const name = card.getAttribute("data-app-name") || "Application";
+    allCards.forEach((c) => {
+      if (c.getAttribute("data-app-name") === name) {
+        c.dataset.active = "true";
       } else {
-        delete li.dataset.active;
+        delete c.dataset.active;
       }
     });
 
-    const img = item.querySelector("img");
-    const nameEl = item.querySelector(".module-name");
-    if (inspectorIcon && img) {
-      inspectorIcon.src = img.getAttribute("src") || "";
-      inspectorIcon.classList.toggle("app-ink", img.classList.contains("app-ink"));
-      inspectorIcon.classList.toggle("app-dark-badge", img.classList.contains("app-dark-badge"));
+    if (inspectorIconBox) {
+      inspectorIconBox.innerHTML = "";
+      const img = card.querySelector("img");
+      const glyphSvg = card.querySelector(".app-glyph-tile svg");
+      if (img) {
+        const cloneImg = img.cloneNode(true);
+        cloneImg.width = 20;
+        cloneImg.height = 20;
+        inspectorIconBox.append(cloneImg);
+      } else if (glyphSvg) {
+        inspectorIconBox.append(glyphSvg.cloneNode(true));
+      } else {
+        renderGenericBrainIcon();
+      }
     }
-    if (inspectorName && nameEl) {
-      inspectorName.textContent = nameEl.textContent || "";
-    }
-    if (inspectorMethod) {
-      inspectorMethod.textContent = item.getAttribute("data-method") || "WinGet + Semantic 1:1 Map";
-    }
-    if (inspectorMoves) {
-      inspectorMoves.textContent = item.getAttribute("data-moves") || "";
-    }
-    if (inspectorSkips) {
-      inspectorSkips.textContent = item.getAttribute("data-skips") || "";
+
+    if (inspectorName) inspectorName.textContent = name;
+    if (inspectorMethod) inspectorMethod.textContent = card.getAttribute("data-method") || "17 Probes + Semantic 1:1 Map";
+    if (inspectorMoves) inspectorMoves.textContent = card.getAttribute("data-moves") || "";
+    if (inspectorSkips) inspectorSkips.textContent = card.getAttribute("data-skips") || "";
+    if (inspectorCtaLabel) {
+      const short = name.length > 20 ? "this app" : name;
+      inspectorCtaLabel.textContent = `Scan ${short} free →`;
     }
   };
 
-  moduleItems.forEach((item) => {
-    item.addEventListener("click", () => selectModuleForInspector(item));
-    item.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        selectModuleForInspector(item);
-      } else if (e.key === " ") {
-        e.preventDefault();
-      }
-    });
-    item.addEventListener("keyup", (e) => {
-      if (e.key === " ") {
-        selectModuleForInspector(item);
-      }
-    });
-  });
-
-  const applyModuleFilter = () => {
-    const raw = moduleFilterInput ? moduleFilterInput.value.trim().toLowerCase() : "";
-    const tokens = raw ? raw.split(/\s+/).filter(Boolean) : [];
-    const hasFilter = activeCategory !== "all" || tokens.length > 0;
-
-    if (!hasFilter) {
-      moduleItems.forEach((item) => {
-        delete item.dataset.dimmed;
-        delete item.dataset.matched;
-      });
-      moduleGroups.forEach((group) => {
-        delete group.dataset.groupDimmed;
-      });
+  const synthesizeUniversalApp = (rawInput) => {
+    const clean = String(rawInput || "").trim().replace(/\s+/g, " ").slice(0, 56);
+    if (!clean) {
+      if (primaryCards[0]) selectAppCard(primaryCards[0]);
       return;
     }
 
-    let firstMatchingItem = null;
-    moduleGroups.forEach((group) => {
-      const items = Array.from(group.querySelectorAll(".module-list li"));
-      let groupHits = 0;
-      items.forEach((item) => {
-        const catMatch = activeCategory === "all" || item.getAttribute("data-cat") === activeCategory;
-        const hay = `${item.getAttribute("data-search") || ""} ${item.textContent || ""}`.toLowerCase();
-        const textMatch = !tokens.length || tokens.every((tok) => hay.includes(tok));
-        const hit = catMatch && textMatch;
-        if (hit) {
-          if (!firstMatchingItem) firstMatchingItem = item;
-          groupHits += 1;
-          delete item.dataset.dimmed;
-          if (tokens.length > 0) {
-            item.dataset.matched = "true";
-          } else {
-            delete item.dataset.matched;
-          }
-        } else {
-          item.dataset.dimmed = "true";
-          delete item.dataset.matched;
-        }
-      });
-      if (groupHits === 0) {
-        group.dataset.groupDimmed = "true";
-      } else {
-        delete group.dataset.groupDimmed;
-      }
+    const tokens = clean.toLowerCase().split(" ").filter(Boolean);
+    const matched = primaryCards.find((card) => {
+      const hay = `${card.getAttribute("data-app-name") || ""} ${card.getAttribute("data-moves") || ""} ${card.textContent || ""}`.toLowerCase();
+      return tokens.every((tok) => hay.includes(tok));
     });
 
-    const currentActive = moduleItems.find((li) => li.dataset.active === "true");
-    if (firstMatchingItem && (!currentActive || currentActive.dataset.dimmed === "true")) {
-      selectModuleForInspector(firstMatchingItem);
+    if (matched) {
+      selectAppCard(matched);
+      return;
+    }
+
+    // Dynamic universal AI Brain v2 + 17-probe synthesis for ANY custom, niche, or unlisted desktop software
+    allCards.forEach((c) => {
+      delete c.dataset.active;
+    });
+    renderGenericBrainIcon();
+    const slug = clean.replace(/[^a-zA-Z0-9_-]/g, "") || "App";
+
+    if (inspectorName) inspectorName.textContent = clean;
+    if (inspectorMethod) inspectorMethod.textContent = "17 Probes + AI Brain v2 Synthesis";
+    if (inspectorMoves) {
+      inspectorMoves.textContent = `AppData\\Roaming\\${slug}, ProgramData\\${slug}, HKCU\\Software\\${slug} & local workspaces (semantic 1:1 matching)`;
+    }
+    if (inspectorSkips) {
+      inspectorSkips.textContent = "Cache\\, Temp\\, GPUCache\\, CrashDumps\\ & hardware-bound DPAPI session tokens via planCompiler";
+    }
+    if (inspectorCtaLabel) {
+      const short = clean.length > 20 ? "this app" : clean;
+      inspectorCtaLabel.textContent = `Scan ${short} free →`;
     }
   };
 
-  categoryPills.forEach((pill) => {
+  allCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      if (moduleFilterInput) moduleFilterInput.value = "";
+      selectAppCard(card);
+    });
+  });
+
+  brainSamplePills.forEach((pill) => {
     pill.addEventListener("click", () => {
-      activeCategory = pill.getAttribute("data-module-cat") || "all";
-      categoryPills.forEach((p) => p.setAttribute("aria-pressed", String(p === pill)));
-      applyModuleFilter();
+      const sample = pill.getAttribute("data-brain-sample") || "";
+      if (moduleFilterInput) moduleFilterInput.value = sample;
+      synthesizeUniversalApp(sample);
     });
   });
 
   if (moduleFilterInput) {
-    moduleFilterInput.addEventListener("input", applyModuleFilter);
+    moduleFilterInput.addEventListener("input", () => {
+      synthesizeUniversalApp(moduleFilterInput.value);
+    });
     moduleFilterInput.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && moduleFilterInput.value) {
         e.preventDefault();
         moduleFilterInput.value = "";
-        applyModuleFilter();
+        synthesizeUniversalApp("");
       }
     });
 
@@ -897,7 +802,9 @@ if (moduleDirectory) {
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) {
         return;
       }
-      const rect = moduleDirectory.getBoundingClientRect();
+      const section = document.getElementById("adapters");
+      if (!section) return;
+      const rect = section.getBoundingClientRect();
       if (rect.bottom > 0 && rect.top < window.innerHeight * 1.15) {
         e.preventDefault();
         moduleFilterInput.focus();
