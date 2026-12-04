@@ -126,20 +126,20 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="./index.html#how">How it works</a>
         <a href="./index.html#adapters">Apps</a>
+        <a href="./index.html#compare">Compare</a>
         <div class="nav-dropdown">
           <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
             <span>Guides</span>
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html" aria-current="page"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; signed PDF reports</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html" aria-current="page"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; printed PDF reports</span></a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Move .QBW company files, .TLG &amp; locked .pst archives</span></a>
             <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Pull profiles &amp; apps from non-booting NVMe/SATA SSDs</span></a>
             <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>Why clean Windows 11 beats Macrium &amp; Clonezilla</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs Legacy Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
           </div>
         </div>
-        <a href="./index.html#compare">Compare</a>
         <a href="./index.html#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -157,7 +157,7 @@
         <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download</span></a>
         <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-panel">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
           </svg>
         </button>
       </div>
@@ -167,13 +167,16 @@
         <nav class="mobile-nav-links" aria-label="Mobile navigation">
           <a href="./index.html#how">How it works</a>
           <a href="./index.html#adapters">Apps</a>
+          <a href="./index.html#compare">Compare</a>
+          <a href="./index.html#pricing">Pricing</a>
+          <a href="./index.html#bench-trial">Shop trial</a>
+          <a href="#faq">FAQ</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">Guides &amp; Comparisons</span>
           <a href="./for-repair-shops.html" aria-current="page">For Repair Shops &amp; MSPs</a>
           <a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a>
           <a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue</a>
           <a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a>
-          <a href="./vs-pc-transfer-tools.html">vs Legacy Transfer Wizards</a>
-          <a href="./index.html#pricing">Pricing</a>
-          <a href="./index.html#bench-trial">Shop trial</a>
+          <a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a>
         </nav>
         <div class="mobile-nav-cta">
           <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
@@ -191,8 +194,8 @@
           <span>For Repair Shops &amp; MSPs</span>
         </nav>
         <p class="eyebrow">Technician Bench · System Builders · MSPs</p>
-        <h1 class="guide-title">Turn every new PC build or dead-drive rescue into a signed bench handoff.</h1>
-        <p class="guide-lead">Run KitFerry from your technician USB drive across unlimited client PCs with zero license residue left behind. Recover QuickBooks, Classic Outlook, and multi-profile browsers from live workstations or BitLocker-locked SSDs, then print a branded PDF handoff report your customer signs at pickup.</p>
+        <h1 class="guide-title">Turn every new PC build or <span class="nowrap">dead-drive</span> rescue into a signed bench handoff.</h1>
+        <p class="guide-lead">Run KitFerry from your technician USB drive across unlimited client PCs with zero license residue left behind. Recover QuickBooks, Classic Outlook, and <span class="nowrap">multi-profile</span> browsers from live workstations or <span class="nowrap">BitLocker-locked</span> SSDs, then print a branded PDF handoff report your customer signs at pickup.</p>
         <div class="hero-actions" id="download">
           <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
           <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
@@ -208,7 +211,7 @@
           </dl>
         </aside>
         <div class="guide-screen-frame">
-          <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="./assets/screens/report-handoff-light.webp" width="2150" height="1550" alt="Printable Northside PC Repair Migration Handoff Report with shop logo, ticket reference, verified QuickBooks and Outlook items, 18.4 GB cache cleaned summary, ISO QR support badge, and customer signature line." loading="eager" fetchpriority="high">
+          <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="./assets/screens/report-handoff-light.webp" width="2150" height="1550" alt="Printable Northside PC Repair Migration Handoff Report with shop logo, ticket reference, verified QuickBooks and Outlook items, 18.4&nbsp;GB cache cleaned summary, ISO QR support badge, and customer signature line." loading="eager" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -222,18 +225,15 @@
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <span class="guide-card-num">01</span>
             <h3>Zero license residue on customer PCs</h3>
             <p>Your offline-verifiable Ed25519 license lives on your technician USB stick (<code class="mono-inline">kitferry-license.json</code>). Paired transfers issue an ephemeral in-RAM session grant to the client PC and write zero license tokens or shop credentials onto customer storage.</p>
           </article>
           <article class="guide-card">
-            <span class="guide-card-num">02</span>
-            <h3>Dead-drive &amp; BitLocker bench recovery</h3>
+            <h3><span class="nowrap">Dead-drive</span> &amp; BitLocker bench recovery</h3>
             <p>Dock NVMe or SATA drives pulled from non-booting laptops, unlock single or dual BitLocker volumes in one bay, mount offline Windows registry hives read-only, and map accounts onto fresh Windows 11 installs via semantic 1:1 matching.</p>
           </article>
           <article class="guide-card">
-            <span class="guide-card-num">03</span>
-            <h3>Signed white-label PDF handoff report</h3>
+            <h3>Signed <span class="nowrap">white-label</span> PDF handoff report</h3>
             <p>Close every ticket with printed proof: your shop logo, ticket number, support QR code, itemized sizes for QuickBooks, Outlook, browsers, and folders, total cache gigabytes excluded, and a customer sign-off line.</p>
           </article>
         </div>
@@ -245,7 +245,7 @@
         <div class="guide-split" data-reveal>
           <div>
             <p class="eyebrow">Gigabit LAN · Team Templates · Vault</p>
-            <h2 class="section-title" id="lan-vault-title">Pair bays with a 6-digit code. Standardize presets across technicians.</h2>
+            <h2 class="section-title" id="lan-vault-title">Pair bays with a <span class="nowrap">6-digit</span> code. Standardize presets across technicians.</h2>
             <p class="section-desc">Connect source and target workstations over bench Ethernet with a 6-digit SRP-6a PAKE code or offline ISO 18004 QR code. Streams run encrypted under <code class="mono-inline">AES-256-GCM</code> with chunk-level resume, bandwidth throttling, and PUP quarantine shielding so adware stays on the old machine.</p>
             <p class="section-desc">Save standard Windows 11 shop loadouts as Team Templates, automate multi-bay deployments on Multi-Store plans with the headless <code class="mono-inline">kitferry-bench</code> CLI, and keep optional client snapshots in a locally keyed <code class="mono-inline">AES-256-GCM</code> Cloud Vault. Compare bench migration against <a class="inline-link" href="./vs-disk-cloning.html">sector disk cloning</a> and <a class="inline-link" href="./vs-pc-transfer-tools.html">legacy transfer wizards</a>.</p>
           </div>
@@ -354,9 +354,9 @@
               </tr>
               <tr>
                 <th scope="row">Locally encrypted Cloud Vault</th>
-                <td>5 GB Preset Vault</td>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>50 GB Client Environment Vault</td>
-                <td>250 GB Multi-Branch Vault</td>
+                <td>5&nbsp;GB Preset Vault</td>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>50&nbsp;GB Client Environment Vault</td>
+                <td>250&nbsp;GB Multi-Branch Vault</td>
               </tr>
               <tr>
                 <th scope="row">Evaluation &amp; refund policy</th>
@@ -374,7 +374,7 @@
       <div class="wrap faq-layout">
         <div class="faq-head" data-reveal>
           <p class="eyebrow">Shop &amp; MSP FAQ</p>
-          <h2 class="section-title" id="faq-title">Licensing, white-label reports &amp; vault security</h2>
+          <h2 class="section-title" id="faq-title">Licensing, <span class="nowrap">white-label</span> reports &amp; vault security</h2>
           <p class="section-desc">Questions about multi-store seats or builder bundles? Write to <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
@@ -444,7 +444,7 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Put Shop Pro on three bench USB sticks free for 30 days.</h2>
-            <p class="closing-desc">Verified PC repair shops, custom builders, and MSPs get 3 concurrent USB seats, white-label PDF handoff reports, and 50 GB encrypted vault storage with no card required.</p>
+            <p class="closing-desc">Verified PC repair shops, custom builders, and MSPs get 3 concurrent USB seats, white-label PDF handoff reports, and 50&nbsp;GB encrypted vault storage with no card required.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#pricing"><span class="btn-label">View all plans</span></a>
@@ -496,16 +496,16 @@
             <li><a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue</a></li>
             <li><a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a></li>
             <li><a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a></li>
-            <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
-            <li><a href="./llms-full.txt">Full Spec (llms-full.txt)</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">Support</h3>
+          <h3 class="footer-col-title">Support &amp; Specs</h3>
           <ul class="footer-col-links">
             <li><a href="mailto:support@afterglow.now">support@afterglow.now</a></li>
             <li><a href="./index.html#bench-trial">Shop trial</a></li>
             <li><a href="./index.html#faq">FAQ</a></li>
+            <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
+            <li><a href="./llms-full.txt">Full Spec (llms-full.txt)</a></li>
           </ul>
         </div>
         <div class="footer-col">

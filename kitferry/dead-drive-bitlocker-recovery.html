@@ -139,20 +139,20 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="./index.html#how">How it works</a>
         <a href="./index.html#adapters">Apps</a>
+        <a href="./index.html#compare">Compare</a>
         <div class="nav-dropdown">
           <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
             <span>Guides</span>
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; signed PDF reports</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; printed PDF reports</span></a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Move .QBW company files, .TLG &amp; locked .pst archives</span></a>
             <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Pull profiles &amp; apps from non-booting NVMe/SATA SSDs</span></a>
             <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>Why clean Windows 11 beats Macrium &amp; Clonezilla</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs Legacy Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
           </div>
         </div>
-        <a href="./index.html#compare">Compare</a>
         <a href="./index.html#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -170,7 +170,7 @@
         <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download</span></a>
         <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-panel">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
           </svg>
         </button>
       </div>
@@ -180,13 +180,16 @@
         <nav class="mobile-nav-links" aria-label="Mobile navigation">
           <a href="./index.html#how">How it works</a>
           <a href="./index.html#adapters">Apps</a>
+          <a href="./index.html#compare">Compare</a>
+          <a href="./index.html#pricing">Pricing</a>
+          <a href="./index.html#bench-trial">Shop trial</a>
+          <a href="#faq">FAQ</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">Guides &amp; Comparisons</span>
           <a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a>
           <a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a>
           <a href="./dead-drive-bitlocker-recovery.html" aria-current="page">Dead-Drive &amp; BitLocker Rescue</a>
           <a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a>
-          <a href="./vs-pc-transfer-tools.html">vs Legacy Transfer Wizards</a>
-          <a href="./index.html#pricing">Pricing</a>
-          <a href="./index.html#bench-trial">Shop trial</a>
+          <a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a>
         </nav>
         <div class="mobile-nav-cta">
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
@@ -230,24 +233,21 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <p class="eyebrow">Non-Destructive Bench Architecture</p>
-          <h2 class="section-title" id="forensics-title">Read-only on the dead drive. Native on the new PC.</h2>
-          <p class="section-lead section-desc">Dragging <code class="mono-inline">D:\Users</code> in File Explorer alters source NTFS ACL ownership, stalls on junction loops, and misses every registry-backed application setting.</p>
+          <h2 class="section-title" id="forensics-title"><span class="nowrap">Read-only</span> on the dead drive. Native on the new PC.</h2>
+          <p class="section-lead section-desc">Dragging <code class="mono-inline">D:\Users</code> in File Explorer alters source NTFS ACL ownership, stalls on junction loops, and misses every <span class="nowrap">registry-backed</span> application setting.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <span class="guide-card-num">01</span>
-            <h3>Dual BitLocker 48-digit unlock bay</h3>
+            <h3>Dual BitLocker <span class="nowrap">48-digit</span> unlock bay</h3>
             <p>Consumer Windows 11 Home and Pro laptops routinely encrypt both OS and secondary data partitions under Microsoft Account Device Encryption. Unlock single or dual BitLocker volumes directly inside KitFerry's intake bay using 48-digit recovery keys or passwords.</p>
           </article>
           <article class="guide-card">
-            <span class="guide-card-num">02</span>
             <h3>Offline NTUSER.DAT &amp; SOFTWARE hive mounting</h3>
             <p>KitFerry inspects offline <code class="mono-inline">NTUSER.DAT</code> and <code class="mono-inline">Windows\System32\config\SOFTWARE</code> hives without writing to the pulled SSD—discovering installed package lists, HKCU preferences, QuickBooks paths, and custom shell folders.</p>
           </article>
           <article class="guide-card">
-            <span class="guide-card-num">03</span>
-            <h3>Zero-archive streaming + semantic 1:1 matching</h3>
-            <p>Stream selected modules straight from the USB dock into fresh WinGet-installed apps on the new PC without needing 500 GB of scratch disk space. Semantic 1:1 matching rewrites embedded user paths onto the target Windows 11 account.</p>
+            <h3><span class="nowrap">Zero-archive</span> streaming + semantic 1:1 matching</h3>
+            <p>Stream selected modules straight from the USB dock into fresh WinGet-installed apps on the new PC without needing 500&nbsp;GB of scratch disk space. Semantic 1:1 matching rewrites embedded user paths onto the target Windows 11 account.</p>
           </article>
         </div>
       </div>
@@ -258,7 +258,7 @@
         <header class="section-head" data-reveal>
           <p class="eyebrow">Dead-Drive Recovery Matrix</p>
           <h2 class="section-title" id="rescue-matrix-title">KitFerry vs Windows Explorer ACL Takeover vs Sector Disk Clone</h2>
-          <p class="section-lead section-desc">What happens on the bench when a customer brings in a dead laptop and buys a brand-new Windows 11 replacement.</p>
+          <p class="section-lead section-desc">What happens on the bench when a customer brings in a dead laptop and buys a <span class="nowrap">brand-new</span> Windows 11 replacement.</p>
         </header>
         <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="rescue-matrix-title" data-reveal>
           <table class="compare compare-table">
@@ -310,7 +310,7 @@
               </tr>
               <tr>
                 <th scope="row">40+ temporary &amp; shader cache directories</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Deflected before read (15–80 GB saved)</span></td>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Deflected before read (15–80&nbsp;GB saved)</span></td>
                 <td>Drags gigabytes of AppData junk</td>
                 <td class="no">Copies pagefile, hiberfil &amp; caches</td>
               </tr>
@@ -337,9 +337,9 @@
         <div class="guide-split" data-reveal>
           <div>
             <p class="eyebrow">Bench Intake Checklist</p>
-            <h2 class="section-title" id="bitlocker-split-title">From dead motherboard to customer sign-off in one bay.</h2>
-            <p class="section-lead section-desc">Over 70% of modern Windows 11 laptops arriving at repair counters have BitLocker Device Encryption active even when the owner never set a password. Have the customer open <code class="mono-inline">aka.ms/myrecoverykey</code> on their phone at intake, paste the 48-digit key into KitFerry, and preview every recoverable profile in under two minutes.</p>
-            <p class="section-lead section-desc">Recovering accounting or MAPI mail archives from that drive? Read <a class="inline-link" href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook Migration</a>, compare <a class="inline-link" href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a> and <a class="inline-link" href="./vs-pc-transfer-tools.html">vs Legacy Transfer Wizards</a>, or see multi-seat USB licensing on <a class="inline-link" href="./for-repair-shops.html">KitFerry for Repair Shops &amp; MSPs</a>.</p>
+            <h2 class="section-title" id="bitlocker-split-title">From dead motherboard to customer <span class="nowrap">sign-off</span> in one bay.</h2>
+            <p class="section-lead section-desc">Over 70% of modern Windows 11 laptops arriving at repair counters have BitLocker Device Encryption active even when the owner never set a password. Have the customer open <code class="mono-inline">aka.ms/myrecoverykey</code> on their phone at intake, paste the <span class="nowrap">48-digit</span> key into KitFerry, and preview every recoverable profile in under two minutes.</p>
+            <p class="section-lead section-desc">Recovering accounting or MAPI mail archives from that drive? Read <a class="inline-link" href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook Migration</a>, compare <a class="inline-link" href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a> and <a class="inline-link" href="./vs-pc-transfer-tools.html">vs Legacy Transfer Wizards</a>, or see <span class="nowrap">multi-seat</span> USB licensing on <a class="inline-link" href="./for-repair-shops.html">KitFerry for Repair Shops &amp; MSPs</a>.</p>
           </div>
           <article class="guide-card">
             <span class="guide-card-num">Hardware &amp; Media</span>
@@ -358,7 +358,7 @@
       <div class="wrap faq-layout">
         <div class="faq-head" data-reveal>
           <p class="eyebrow">FAQ</p>
-          <h2 class="section-title" id="faq-title">Dead-drive &amp; BitLocker questions</h2>
+          <h2 class="section-title" id="faq-title"><span class="nowrap">Dead-drive</span> &amp; BitLocker questions</h2>
           <p class="section-lead section-desc">Questions about encrypted drives or offline registry recovery? Write to <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
@@ -490,10 +490,11 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">Support</h3>
+          <h3 class="footer-col-title">Support &amp; Specs</h3>
           <ul class="footer-col-links">
             <li><a href="mailto:support@afterglow.now">support@afterglow.now</a></li>
             <li><a href="./index.html#bench-trial">Shop trial</a></li>
+            <li><a href="./index.html#faq">FAQ</a></li>
             <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
             <li><a href="./llms-full.txt">Full Spec (llms-full.txt)</a></li>
           </ul>

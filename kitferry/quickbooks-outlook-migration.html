@@ -129,20 +129,20 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="./index.html#how">How it works</a>
         <a href="./index.html#adapters">Apps</a>
+        <a href="./index.html#compare">Compare</a>
         <div class="nav-dropdown">
           <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
             <span>Guides</span>
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; signed PDF reports</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; printed PDF reports</span></a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html" aria-current="page"><strong>QuickBooks &amp; Classic Outlook</strong><span>Move .QBW company files, .TLG &amp; locked .pst archives</span></a>
             <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Pull profiles &amp; apps from non-booting NVMe/SATA SSDs</span></a>
             <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>Why clean Windows 11 beats Macrium &amp; Clonezilla</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs Legacy Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
           </div>
         </div>
-        <a href="./index.html#compare">Compare</a>
         <a href="./index.html#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -160,7 +160,7 @@
         <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download</span></a>
         <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-panel">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
           </svg>
         </button>
       </div>
@@ -170,13 +170,16 @@
         <nav class="mobile-nav-links" aria-label="Mobile navigation">
           <a href="./index.html#how">How it works</a>
           <a href="./index.html#adapters">Apps</a>
+          <a href="./index.html#compare">Compare</a>
+          <a href="./index.html#pricing">Pricing</a>
+          <a href="./index.html#bench-trial">Shop trial</a>
+          <a href="#faq">FAQ</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">Guides &amp; Comparisons</span>
           <a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a>
           <a href="./quickbooks-outlook-migration.html" aria-current="page">QuickBooks &amp; Classic Outlook</a>
           <a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue</a>
           <a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a>
-          <a href="./vs-pc-transfer-tools.html">vs Legacy Transfer Wizards</a>
-          <a href="./index.html#pricing">Pricing</a>
-          <a href="./index.html#bench-trial">Shop trial</a>
+          <a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a>
         </nav>
         <div class="mobile-nav-cta">
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
@@ -211,7 +214,7 @@
           </dl>
         </aside>
         <div class="guide-screen-frame">
-          <img data-screen-base="app-selection" data-screen-key="app-selection" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" alt="KitFerry desktop inventory showing QuickBooks Desktop 2026 (1.5 GB) and Classic Outlook .pst (1.9 GB) ticked for Windows 11 migration with 15.2 GB of cache excluded." decoding="async" fetchpriority="high">
+          <img data-screen-base="app-selection" data-screen-key="app-selection" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" alt="KitFerry desktop inventory showing QuickBooks Desktop 2026 (1.5&nbsp;GB) and Classic Outlook .pst (1.9&nbsp;GB) ticked for Windows 11 migration with 15.2&nbsp;GB of cache excluded." decoding="async" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -225,17 +228,14 @@
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <span class="guide-card-num">01</span>
             <h3>QuickBooks .QBW, .TLG &amp; Attach graphs</h3>
             <p>KitFerry parses <code class="mono-inline">QBW.INI</code> and Intuit <code class="mono-inline">ProgramData</code> pointers to gather active <code class="mono-inline">.QBW</code> company files, <code class="mono-inline">.TLG</code> transaction logs, <code class="mono-inline">.ND</code> descriptors, custom templates, and linked <code class="mono-inline">Attach</code> receipt directories—even when stored outside standard user folders.</p>
           </article>
           <article class="guide-card">
-            <span class="guide-card-num">02</span>
             <h3>Classic Outlook .pst, signatures &amp; autocomplete</h3>
             <p>Moves local <code class="mono-inline">.pst</code> archives across custom drives, <code class="mono-inline">AppData\Roaming\Microsoft\Signatures</code> HTML/image assets, stationery, and <code class="mono-inline">Stream_Autocomplete</code> caches while skipping bloated Exchange <code class="mono-inline">.ost</code> files that Office rebuilds cleanly.</p>
           </article>
           <article class="guide-card">
-            <span class="guide-card-num">03</span>
             <h3>VSS staging &amp; x64 New Outlook guard</h3>
             <p>Exclusively locked <code class="mono-inline">.QBW</code> and <code class="mono-inline">.pst</code> files are staged via Windows Volume Shadow Copy (VSS). On the new PC, KitFerry's x64 New Outlook guard flags pre-installed web-stub conflicts so Classic Outlook opens your <code class="mono-inline">.pst</code> archives on first launch.</p>
           </article>
@@ -308,7 +308,7 @@
                 <th scope="row">Storage ceiling &amp; transfer speed</th>
                 <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Full Gigabit LAN / USB · no GB cap</span></td>
                 <td>USB copy speed, manual sorting</td>
-                <td class="no">Hits 5 GB free OneDrive paywall</td>
+                <td class="no">Hits 5&nbsp;GB free OneDrive paywall</td>
               </tr>
               <tr>
                 <th scope="row">Accountant / client sign-off proof</th>
@@ -328,7 +328,7 @@
           <div>
             <p class="eyebrow">Live PC or Pulled SSD</p>
             <h2 class="section-title" id="workflow-split-title">Works whether the old office PC boots or died overnight.</h2>
-            <p class="section-lead section-desc">If the old Windows 10 desktop still boots, pair over Gigabit LAN with a 6-digit SRP-6a code and stream directly onto the replacement Windows 11 PC. If the power supply or motherboard failed before tax deadline, pull the SSD into a USB dock and use <a class="inline-link" href="./dead-drive-bitlocker-recovery.html">KitFerry's dead-drive &amp; BitLocker recovery bay</a> to extract QuickBooks and Outlook read-only.</p>
+            <p class="section-lead section-desc">If the old Windows 10 desktop still boots, pair over Gigabit LAN with a <span class="nowrap">6-digit</span> <span class="nowrap">SRP-6a</span> code and stream directly onto the replacement Windows 11 PC. If the power supply or motherboard failed before tax deadline, pull the SSD into a USB dock and use <a class="inline-link" href="./dead-drive-bitlocker-recovery.html">KitFerry's <span class="nowrap">dead-drive</span> &amp; BitLocker recovery bay</a> to extract QuickBooks and Outlook <span class="nowrap">read-only</span>.</p>
             <p class="section-lead section-desc">Managing office rollouts for paying clients? See <a class="inline-link" href="./for-repair-shops.html">KitFerry for Repair Shops &amp; MSPs</a>, compare against <a class="inline-link" href="./vs-disk-cloning.html">sector disk cloning</a> and <a class="inline-link" href="./vs-pc-transfer-tools.html">legacy transfer wizards</a>, or check <a class="inline-link" href="./index.html#pricing">USD Pricing</a>.</p>
           </div>
           <article class="guide-card">
@@ -349,7 +349,7 @@
         <div class="faq-head" data-reveal>
           <p class="eyebrow">FAQ</p>
           <h2 class="section-title" id="faq-title">QuickBooks &amp; Outlook questions</h2>
-          <p class="section-lead section-desc">Need help planning a multi-seat office cutover? Email <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
+          <p class="section-lead section-desc">Need help planning a <span class="nowrap">multi-seat</span> office cutover? Email <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
@@ -480,10 +480,11 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">Support</h3>
+          <h3 class="footer-col-title">Support &amp; Specs</h3>
           <ul class="footer-col-links">
             <li><a href="mailto:support@afterglow.now">support@afterglow.now</a></li>
             <li><a href="./index.html#bench-trial">Shop trial</a></li>
+            <li><a href="./index.html#faq">FAQ</a></li>
             <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
             <li><a href="./llms-full.txt">Full Spec (llms-full.txt)</a></li>
           </ul>

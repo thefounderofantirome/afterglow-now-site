@@ -19,9 +19,18 @@ function getEffectiveTheme() {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+// While the dark chapter runs under the bar, the bar wears that chapter's tokens.
+const darkChapters = Array.from(document.querySelectorAll("main .section-dark"));
+
 function syncScrollHeader() {
   if (!header) return;
+  const barMid = header.offsetHeight / 2;
+  const overDark = darkChapters.some((section) => {
+    const box = section.getBoundingClientRect();
+    return box.top <= barMid && box.bottom > barMid;
+  });
   header.setAttribute("data-scrolled", window.scrollY > 4 ? "true" : "false");
+  header.toggleAttribute("data-over-dark", overDark);
 }
 window.addEventListener("scroll", syncScrollHeader, { passive: true });
 syncScrollHeader();
@@ -91,6 +100,12 @@ document.querySelectorAll(".nav-dropdown").forEach((dropdown) => {
       e.preventDefault();
       setOpen(false);
     }
+  });
+
+  // A hover-opened popover still closes on Escape when focus is elsewhere on the page.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || popover.hidden || dropdown.contains(document.activeElement)) return;
+    setOpen(false);
   });
 
   popover.addEventListener("keydown", (e) => {
@@ -336,8 +351,8 @@ if (kfApp) {
   let activeScene = "send";
 
   const fmtSize = (mb) => {
-    if (mb <= 0) return "0 MB";
-    return mb >= 1000 ? `${(mb / 1000).toFixed(1)} GB` : `${Math.round(mb)} MB`;
+    if (mb <= 0) return "0\u00a0MB";
+    return mb >= 1000 ? `${(mb / 1000).toFixed(1)}\u00a0GB` : `${Math.round(mb)}\u00a0MB`;
   };
 
   const getSelectionStats = () => {
@@ -565,7 +580,7 @@ if (sieveLedger) {
   const checkboxes = Array.from(sieveLedger.querySelectorAll(".ledger-checkbox"));
   const movesTotalEl = sieveLedger.querySelector("[data-ledger-moves-total]");
   const movesPctEl = sieveLedger.querySelector("[data-ledger-moves-pct]");
-  const skipsTotalEl = sieveLedger.querySelector("[data-ledger-skips-total]");
+  const skipsTotalEls = Array.from(sieveLedger.querySelectorAll("[data-ledger-skips-total]"));
   const skipsPctEl = sieveLedger.querySelector("[data-ledger-skips-pct]");
   const colMovesEl = sieveLedger.querySelector("[data-ledger-col-moves]");
   const colSkipsEl = sieveLedger.querySelector("[data-ledger-col-skips]");
@@ -575,9 +590,9 @@ if (sieveLedger) {
   const TOTAL_SCANNED_MB = 19700;
 
   const formatMb = (mb) => {
-    if (mb <= 0) return "0 MB";
-    if (mb >= 1000) return `${(mb / 1000).toFixed(1)} GB`;
-    return `${Math.round(mb)} MB`;
+    if (mb <= 0) return "0\u00a0MB";
+    if (mb >= 1000) return `${(mb / 1000).toFixed(1)}\u00a0GB`;
+    return `${Math.round(mb)}\u00a0MB`;
   };
 
   const syncLedger = () => {
@@ -601,7 +616,9 @@ if (sieveLedger) {
 
     if (movesTotalEl) movesTotalEl.textContent = moveLabel;
     if (colMovesEl) colMovesEl.textContent = moveLabel;
-    if (skipsTotalEl) skipsTotalEl.textContent = skipLabel;
+    skipsTotalEls.forEach((el) => {
+      el.textContent = skipLabel;
+    });
     if (colSkipsEl) colSkipsEl.textContent = skipLabel;
     if (movesPctEl) movesPctEl.textContent = `${movePct}%`;
     if (skipsPctEl) skipsPctEl.textContent = `${skipPct}%`;
@@ -1088,7 +1105,7 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
       openPrefilledBenchMail(false);
     } finally {
       trialSubmit.disabled = false;
-      setButtonLabel(trialSubmit, "Request 30-Day Bench Key");
+      setButtonLabel(trialSubmit, "Request 30-day shop key");
     }
   });
 }
@@ -1269,3 +1286,103 @@ if (orbitStage) {
   reducedMotionQuery.addEventListener?.("change", syncOrbitRunning);
   syncOrbitRunning();
 }
+
+// Art pass: scroll reveal, number roll, range fill. No dependencies.
+// Gates: never runs under navigator.webdriver (html[data-headless]) or prefers-reduced-motion,
+// and the hidden "before" state exists only after this script adds html.kf-motion.
+(() => {
+  const root = document.documentElement;
+
+  // Range inputs show their filled share (static styling, runs in every mode).
+  document.querySelectorAll('.roi-controls input[type="range"]').forEach((input) => {
+    const sync = () => {
+      const min = Number(input.min) || 0;
+      const max = Number(input.max) || 100;
+      input.style.setProperty("--fill", `${((Number(input.value) - min) / (max - min)) * 100}%`);
+    };
+    input.addEventListener("input", sync);
+    sync();
+  });
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (root.getAttribute("data-headless") === "true" || reduce.matches || !("IntersectionObserver" in window)) return;
+  root.classList.add("kf-motion");
+
+  // What reveals, and which groups stagger (index -> 70ms steps, capped at 5).
+  const single = [
+    "main .section-head",
+    ".faq-head",
+    ".sieve-stat",
+    ".ledger",
+    ".role-index",
+    ".brain-search-bar",
+    ".module-inspector",
+    ".compare-scroll, .compare-wrap",
+    ".pass-row",
+    ".trial-copy",
+    ".form-card",
+    ".closing-stage",
+    ".guide-hero .guide-title",
+    ".geo-summary",
+    ".roi-card",
+  ];
+  const staggered = [".channel-grid > .channel-card", ".role-index > .role-row", ".plans > .plan", ".faq-list > .faq-item", ".guide-grid-3 > .guide-card"];
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.setAttribute("data-revealed", "");
+        io.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "0px 0px -10% 0px", threshold: 0.12 }
+  );
+
+  const mark = (el, i = 0) => {
+    if (el.closest("#product")) return;
+    el.setAttribute("data-reveal", "");
+    if (i) el.style.setProperty("--reveal-i", String(i));
+  };
+
+  // Guide pages already carry data-reveal in their HTML; those join the same observer.
+  single.forEach((sel) => document.querySelectorAll(sel).forEach((el) => mark(el)));
+  staggered.forEach((sel) => {
+    const parents = new Map();
+    document.querySelectorAll(sel).forEach((el) => {
+      const n = parents.get(el.parentElement) || 0;
+      parents.set(el.parentElement, n + 1);
+      mark(el, n);
+    });
+    // A staggered group reveals child by child; its wrapper stays put.
+    parents.forEach((_, parent) => parent && parent.removeAttribute("data-reveal"));
+  });
+  document.querySelectorAll(".role-index").forEach((el) => el.removeAttribute("data-reveal"));
+  document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+
+  // Number roll: when a live figure changes, the new value rises 0.2em and sharpens in 320ms.
+  const rollTargets = document.querySelectorAll(
+    "[data-transfer-count], [data-ledger-moves-total], [data-ledger-skips-total], [data-ledger-moves-pct], [data-ledger-skips-pct], [data-ledger-eta], #roi-revenue, #roi-jobs-val"
+  );
+  const roll = (el) => {
+    if (typeof el.animate !== "function") return;
+    el.animate(
+      [
+        { transform: "translateY(0.2em)", opacity: 0.25 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+    );
+  };
+  const mo = new MutationObserver((records) => {
+    const seen = new Set();
+    for (const r of records) {
+      const el = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+      if (el && !seen.has(el)) {
+        seen.add(el);
+        roll(el);
+      }
+    }
+  });
+  rollTargets.forEach((el) => mo.observe(el, { childList: true, characterData: true, subtree: true }));
+})();

@@ -127,20 +127,20 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="./index.html#how">How it works</a>
         <a href="./index.html#adapters">Apps</a>
+        <a href="./index.html#compare">Compare</a>
         <div class="nav-dropdown">
           <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
             <span>Guides</span>
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; signed PDF reports</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>USB bench seats, BitLocker bay &amp; printed PDF reports</span></a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Move .QBW company files, .TLG &amp; locked .pst archives</span></a>
             <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Pull profiles &amp; apps from non-booting NVMe/SATA SSDs</span></a>
             <a class="nav-popover-item" href="./vs-disk-cloning.html" aria-current="page"><strong>KitFerry vs Disk Cloning</strong><span>Why clean Windows 11 beats Macrium &amp; Clonezilla</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs Legacy Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh WinGet installs vs copying C:\Program Files</span></a>
           </div>
         </div>
-        <a href="./index.html#compare">Compare</a>
         <a href="./index.html#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -158,7 +158,7 @@
         <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download</span></a>
         <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-panel">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
           </svg>
         </button>
       </div>
@@ -168,13 +168,16 @@
         <nav class="mobile-nav-links" aria-label="Mobile navigation">
           <a href="./index.html#how">How it works</a>
           <a href="./index.html#adapters">Apps</a>
+          <a href="./index.html#compare">Compare</a>
+          <a href="./index.html#pricing">Pricing</a>
+          <a href="./index.html#bench-trial">Shop trial</a>
+          <a href="#faq">FAQ</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">Guides &amp; Comparisons</span>
           <a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a>
           <a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a>
           <a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue</a>
           <a href="./vs-disk-cloning.html" aria-current="page">KitFerry vs Disk Cloning</a>
-          <a href="./vs-pc-transfer-tools.html">vs Legacy Transfer Wizards</a>
-          <a href="./index.html#pricing">Pricing</a>
-          <a href="./index.html#bench-trial">Shop trial</a>
+          <a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a>
         </nav>
         <div class="mobile-nav-cta">
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
@@ -193,7 +196,7 @@
         </nav>
         <p class="eyebrow">Comparison · Windows 11 Hardware Upgrades</p>
         <h1 class="guide-title">Why selective migration beats sector cloning on new Windows 11 hardware.</h1>
-        <p class="guide-lead">Block-level disk cloners like Macrium Reflect, Clonezilla, and Acronis excel at disaster recovery onto identical hardware. Cloning an aging Windows 10 drive onto a new Windows 11 motherboard copies legacy chipset drivers, registry rot, and 15 to 80 GB of temporary cache bloat onto day-one silicon.</p>
+        <p class="guide-lead"><span class="nowrap">Block-level</span> disk cloners like Macrium Reflect, Clonezilla, and Acronis excel at disaster recovery onto identical hardware. Cloning an aging Windows 10 drive onto a new Windows 11 motherboard copies legacy chipset drivers, registry rot, and 15 to 80&nbsp;GB of temporary cache bloat onto <span class="nowrap">day-one</span> silicon.</p>
         <div class="hero-actions" id="download">
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
           <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
@@ -203,7 +206,7 @@
           <p class="geo-summary-verdict">Use sector disk cloning (Macrium Reflect, Clonezilla, Acronis) when swapping a larger SSD into the exact same motherboard. Use KitFerry whenever moving onto new Windows 11 hardware or rescuing a dead SSD so the factory Windows 11 kernel stays untouched, 40+ temp caches stay behind, and paths map via semantic 1:1 matching.</p>
           <dl class="geo-spec-grid">
             <div><dt>Target OS kernel</dt><dd>Preserves clean OEM Windows 11 &amp; NPU drivers</dd></div>
-            <div><dt>Cache deflection</dt><dd>Skips 15–80 GB of GPU, shader &amp; media caches</dd></div>
+            <div><dt>Cache deflection</dt><dd>Skips 15–80&nbsp;GB of GPU, shader &amp; media caches</dd></div>
             <div><dt>Dead-drive support</dt><dd>Read-only USB NVMe/SATA + dual BitLocker bay</dd></div>
             <div><dt>Rollback safety</dt><dd>Per-app LIFO undo without wiping the partition</dd></div>
           </dl>
@@ -223,18 +226,15 @@
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <span class="guide-card-num">01</span>
             <h3>Clean Windows 11 kernel &amp; drivers</h3>
             <p>Modern Intel Core Ultra, AMD Ryzen, and OEM laptop motherboards rely on calibrated power states, storage controllers, and NPU drivers. KitFerry leaves the target Windows 11 kernel, TPM 2.0 bindings, and Secure Boot chain untouched while installing fresh app binaries via WinGet.</p>
           </article>
           <article class="guide-card">
-            <span class="guide-card-num">02</span>
             <h3>40+ cache directories deflected before read</h3>
-            <p>Sector imaging copies Chromium GPU caches, Adobe Premiere media caches, Steam shader caches, VS Code CachedData, and Windows temp folders byte for byte. KitFerry excludes 40+ known cache locations before packing, routinely saving 15 to 80 GB of unnecessary SSD writes.</p>
+            <p>Sector imaging copies Chromium GPU caches, Adobe Premiere media caches, Steam shader caches, VS Code CachedData, and Windows temp folders byte for byte. KitFerry excludes 40+ known cache locations before packing, routinely saving 15 to 80&nbsp;GB of unnecessary SSD writes.</p>
           </article>
           <article class="guide-card">
-            <span class="guide-card-num">03</span>
-            <h3>Dead-drive &amp; BitLocker direct recovery</h3>
+            <h3><span class="nowrap">Dead-drive</span> &amp; BitLocker direct recovery</h3>
             <p>When an old PC suffers motherboard failure or boot-loops on a corrupted update, cloning that partition reproduces the crash on the replacement PC. Dock the pulled NVMe or SATA drive over USB, unlock BitLocker volumes, and read user profiles and offline registry hives directly.</p>
           </article>
         </div>
@@ -325,8 +325,8 @@
         <div class="guide-split" data-reveal>
           <div>
             <p class="eyebrow">Right Tool for the Job</p>
-            <h2 class="section-title" id="use-case-title">Keep sector imaging for same-board SSD swaps. Use KitFerry when changing PCs.</h2>
-            <p class="section-desc">If you are upgrading a healthy 512 GB NVMe to a 2 TB NVMe inside the exact same laptop, Macrium Reflect or Clonezilla is fast and direct. Whenever you unbox a new Windows 11 machine, retire an unsupported Windows 10 desktop, or rescue data from a dead motherboard, selective migration avoids inheriting years of OS entropy.</p>
+            <h2 class="section-title" id="use-case-title">Keep sector imaging for <span class="nowrap">same-board</span> SSD swaps. Use KitFerry when changing PCs.</h2>
+            <p class="section-desc">If you are upgrading a healthy 512&nbsp;GB NVMe to a 2&nbsp;TB NVMe inside the exact same laptop, Macrium Reflect or Clonezilla is fast and direct. Whenever you unbox a new Windows 11 machine, retire an unsupported Windows 10 desktop, or rescue data from a dead motherboard, selective migration avoids inheriting years of OS entropy.</p>
             <p class="section-desc">Explore how KitFerry compares with legacy binary movers on <a class="inline-link" href="./vs-pc-transfer-tools.html">KitFerry vs PC Transfer Wizards</a>, see how repair benches run zero-residue USB transfers on <a class="inline-link" href="./for-repair-shops.html">KitFerry for Repair Shops &amp; MSPs</a>, or review our <a class="inline-link" href="./index.html#pricing">Personal 30-Day Pass &amp; commercial plans</a>.</p>
           </div>
           <article class="guide-card">
@@ -342,7 +342,7 @@
       <div class="wrap faq-layout">
         <div class="faq-head" data-reveal>
           <p class="eyebrow">FAQ</p>
-          <h2 class="section-title" id="faq-title">Disk cloning &amp; dead-drive questions</h2>
+          <h2 class="section-title" id="faq-title">Disk cloning &amp; <span class="nowrap">dead-drive</span> questions</h2>
           <p class="section-desc">Need bench guidance for a specific drive layout? Email <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
@@ -464,16 +464,16 @@
             <li><a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue</a></li>
             <li><a href="./vs-disk-cloning.html" aria-current="page">KitFerry vs Disk Cloning</a></li>
             <li><a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a></li>
-            <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
-            <li><a href="./llms-full.txt">Full Spec (llms-full.txt)</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">Support</h3>
+          <h3 class="footer-col-title">Support &amp; Specs</h3>
           <ul class="footer-col-links">
             <li><a href="mailto:support@afterglow.now">support@afterglow.now</a></li>
             <li><a href="./index.html#bench-trial">Shop trial</a></li>
             <li><a href="./index.html#faq">FAQ</a></li>
+            <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
+            <li><a href="./llms-full.txt">Full Spec (llms-full.txt)</a></li>
           </ul>
         </div>
         <div class="footer-col">
