@@ -3,8 +3,8 @@
   "short_name": "Afterglow",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f7f8fa",
-  "theme_color": "#121826",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "assets/favicon.svg",
