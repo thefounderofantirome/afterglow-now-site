@@ -81,8 +81,8 @@
   --sky-soft: rgba(21, 112, 173, 0.08);
   --danger: #bd2d24;
 
-  --btn-primary-bg: #14171c;
-  --btn-primary-hover: #242933;
+  --btn-primary-bg: #282c34;
+  --btn-primary-hover: #30353e;
   --btn-primary-ink: #ffffff;
 
   --shadow-raised:
@@ -136,8 +136,8 @@
   --sky-soft: rgba(107, 184, 232, 0.12);
   --danger: #f08076;
 
-  --btn-primary-bg: #eceef2;
-  --btn-primary-hover: #ffffff;
+  --btn-primary-bg: #dde1e8;
+  --btn-primary-hover: #e8ebf0;
   --btn-primary-ink: #0b0d11;
 
   --shadow-raised:
@@ -344,82 +344,167 @@ ul, ol {
   margin-bottom: 14px;
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Buttons ----------
+   The app's button language (button spec v2): Geist 500, one material per role. Marketing buttons are capsules;
+   the primary is graphite satin (a 5.5% white fade, never a top line), the secondary a frost key with a real
+   1px border (it snaps to whole device pixels, a box-shadow ring does not), depth is a contact shade under 2px. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 36px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: var(--r-control);
-  font-family: var(--font-sans);
+  height: 40px;
+  min-width: 7rem;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-display);
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: -0.008em;
+  letter-spacing: -0.006em;
+  line-height: 1;
+  font-synthesis-weight: none;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color 160ms var(--ease-out),
-    color 160ms var(--ease-out),
-    box-shadow 160ms var(--ease-out),
-    transform 160ms var(--ease-out);
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    transform 220ms var(--ease-out);
 }
 
 .btn:hover:not([disabled]) {
-  transform: translateY(-1px);
+  transition-duration: 80ms, 80ms, 80ms, 220ms;
 }
 
 .btn:active:not([disabled]) {
-  transform: translateY(0.5px) scale(0.985);
+  transform: scale(0.98);
+  transition-duration: 40ms, 40ms, 40ms, 70ms;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px rgba(50, 88, 184, 0.72);
+}
+
+/* Header: the small size. */
+.topbar-actions .btn,
+.btn-nav-cta {
+  height: 32px;
+  min-width: 0;
+  padding: 0 14px;
+  font-size: 13px;
 }
 
 .btn-lg {
-  min-height: 44px;
-  padding: 0 20px;
+  height: 44px;
+  padding: 0 22px;
   font-size: 15px;
-  border-radius: 9px;
+  letter-spacing: -0.01em;
 }
 
 .btn-primary {
-  background: var(--btn-primary-bg);
+  background-color: var(--btn-primary-bg);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0));
   color: var(--btn-primary-ink);
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.16),
-    0 4px 10px -3px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 1px 1px -0.5px rgba(15, 23, 42, 0.3), 0 2px 2px -1px rgba(15, 23, 42, 0.12);
 }
 
 .btn-primary:hover:not([disabled]) {
-  background: var(--btn-primary-hover);
+  background-color: var(--btn-primary-hover);
+}
+
+.btn-primary:active:not([disabled]) {
+  background-color: #1f2329;
+  box-shadow: 0 0.5px 1px rgba(15, 23, 42, 0.22);
 }
 
 .btn-secondary {
-  background: var(--surface);
+  background-color: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.075);
   color: var(--ink);
-  box-shadow: var(--shadow-control);
+  box-shadow: 0 1px 1px -0.5px rgba(15, 23, 42, 0.08);
 }
 
 .btn-secondary:hover:not([disabled]) {
-  background: color-mix(in srgb, var(--surface) 93%, var(--ink));
+  background-color: rgba(15, 23, 42, 0.075);
+  border-color: rgba(15, 23, 42, 0.11);
 }
 
 .btn-quiet,
 .btn-ghost {
+  min-width: 0;
+  padding: 0 12px;
   background: transparent;
   color: var(--ink-2);
-  padding: 0 11px;
 }
 
 .btn-quiet:hover:not([disabled]),
 .btn-ghost:hover:not([disabled]) {
-  background: var(--well);
+  background: rgba(15, 23, 42, 0.05);
   color: var(--ink);
 }
 
 .btn[disabled] {
-  opacity: 0.55;
+  background: rgba(15, 23, 42, 0.045);
+  color: #868c97;
+  border-color: transparent;
+  box-shadow: none;
   cursor: default;
+}
+
+.btn-primary:focus-visible {
+  box-shadow: 0 1px 1px -0.5px rgba(15, 23, 42, 0.3), 0 0 0 2px var(--bg), 0 0 0 4px rgba(50, 88, 184, 0.72);
+}
+
+:root[data-theme="dark"] .btn-primary {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
+  box-shadow: 0 1px 1px -0.5px rgba(0, 0, 0, 0.55), 0 2px 2px -1px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="dark"] .btn-primary:active:not([disabled]) {
+  background-color: #cdd2db;
+  box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] .btn-secondary {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 1px -0.5px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] .btn-secondary:hover:not([disabled]) {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="dark"] .btn-quiet:hover:not([disabled]),
+:root[data-theme="dark"] .btn-ghost:hover:not([disabled]) {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="dark"] .btn[disabled] {
+  background: rgba(255, 255, 255, 0.045);
+  color: #6f7684;
+}
+
+:root[data-theme="dark"] .btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px rgba(125, 164, 235, 0.65);
+}
+
+/* CJK faces on Windows only have Regular, Medium and Bold: 400 for the label, 500 on the filled primary. */
+:root:where(:lang(zh-CN), :lang(zh-TW), :lang(zh-Hant), :lang(ja), :lang(ko)) .btn {
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+:root:where(:lang(zh-CN), :lang(zh-TW), :lang(zh-Hant), :lang(ja), :lang(ko)) .btn-primary {
+  font-weight: 500;
+}
+
+:root:lang(ko) .btn {
+  letter-spacing: 0;
 }
 
 /* ---------- Sticky Glass Header + Guides Dropdown Popover ---------- */
@@ -1348,10 +1433,11 @@ button.kf-trail-step:hover {
 }
 
 .kf-get-btn {
+  min-width: 0;
   min-height: 30px;
   height: 30px;
   padding: 0 11px;
-  border-radius: 7px;
+  border-radius: 6px;
   font-size: 12.5px;
   white-space: nowrap;
 }
