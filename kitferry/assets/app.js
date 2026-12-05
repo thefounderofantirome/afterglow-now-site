@@ -289,8 +289,9 @@ themeObserver.observe(document.documentElement, {
 });
 
 // Section 2: #product. The real KitFerry app runs in two same-origin iframes (site/app-demo; the message protocol is
-// documented at the top of src/renderer/demo/demoDesktop.ts): side by side with zero overlap. Under 900px or
-// with reduced motion the same five steps show as real stills of the app instead.
+// documented at the top of src/renderer/demo/demoDesktop.ts): stacked in depth (old PC in front, new PC behind),
+// opening into a diagonal stacked cascade for pairing and transfer. Under 900px or with reduced motion the same
+// five steps show as real stills of the app instead.
 const demoRoot = document.querySelector("[data-demo]");
 let openDemoDownloadGate = null;
 if (demoRoot) {
@@ -379,8 +380,9 @@ if (demoRoot) {
   }
 
   function resetFrontForStep(index) {
-    if (index < 2 && sender) {
-      wins.forEach((w) => w.el.toggleAttribute("data-front", w === sender));
+    const preferred = index >= 2 ? receiver : sender;
+    if (preferred) {
+      wins.forEach((w) => w.el.toggleAttribute("data-front", w === preferred));
     }
   }
 
@@ -405,13 +407,21 @@ if (demoRoot) {
 
   function syncLayout() {
     if (!demoStage || mode !== "live") return;
+    const prevLayout = demoStage.dataset.layout;
     const isHandoff = !manualFocus && railIndex >= 2;
+    if (!manualFocus && !anyVisitor()) {
+      if (prevLayout !== "handoff" && isHandoff && receiver) {
+        wins.forEach((w) => w.el.toggleAttribute("data-front", w === receiver));
+      } else if (prevLayout === "handoff" && !isHandoff && sender) {
+        wins.forEach((w) => w.el.toggleAttribute("data-front", w === sender));
+      }
+    }
     const nextLayout = isHandoff
       ? "handoff"
       : receiver?.el.hasAttribute("data-front")
         ? "focus-receiver"
         : "focus-sender";
-    if (demoStage.dataset.layout !== nextLayout) {
+    if (prevLayout !== nextLayout) {
       demoStage.dataset.layout = nextLayout;
       if (gateWin) window.requestAnimationFrame(placeGate);
     }
@@ -466,6 +476,10 @@ if (demoRoot) {
   }
 
   function setRail(index) {
+    const prevRail = railIndex;
+    if (!anyVisitor() && prevRail < 2 && index >= 2) {
+      manualFocus = false;
+    }
     railIndex = index;
     lastPaintedP = "";
     railButtons.forEach((btn, i) => {
@@ -541,8 +555,9 @@ if (demoRoot) {
   }
 
   function raise(win, byUser = false) {
-    if (byUser) manualFocus = true;
     const changed = !win.el.hasAttribute("data-front");
+    const leavingHandoff = demoStage?.dataset.layout === "handoff";
+    if (byUser && (changed || leavingHandoff)) manualFocus = true;
     if (changed) {
       wins.forEach((w) => w.el.toggleAttribute("data-front", w === win));
       if (gateWin && gateWin !== win) closeGate(false, false);
@@ -741,21 +756,44 @@ if (demoRoot) {
     setButtonLabel(dl, onMac ? "Download for macOS" : "Download for Windows");
   }
 
+  let gateTrackRaf = 0;
+  function followGateDuringTransition(durationMs = 460) {
+    window.cancelAnimationFrame(gateTrackRaf);
+    const start = performance.now();
+    const step = () => {
+      gateTrackRaf = 0;
+      if (!gateWin || gate.hidden) return;
+      placeGate();
+      if (performance.now() - start < durationMs) {
+        gateTrackRaf = window.requestAnimationFrame(step);
+      }
+    };
+    gateTrackRaf = window.requestAnimationFrame(step);
+  }
+
   function placeGate() {
     if (!gateWin || !demoBox) return;
     const box = demoBox.getBoundingClientRect();
     const view = gateWin.view.getBoundingClientRect();
-    const width = Math.min(500, Math.max(280, view.width - 24));
+    const width = Math.min(500, Math.max(280, view.width - 16));
     gate.style.width = `${Math.round(width)}px`;
     const alignRight = gateWin === receiver && gate.getAttribute("data-intent") === "receiveFromPC";
-    const rightInset = Math.max(12, Math.round(view.width * 0.06));
+    const viewLeft = view.left - box.left;
+    const viewRight = view.right - box.left;
+    const maxRightInset = Math.max(8, view.width - width - 8);
+    const rightInset = Math.min(maxRightInset, Math.max(10, Math.round(view.width * 0.06)));
     const rawLeft = alignRight
-      ? view.right - box.left - width - rightInset
-      : view.left - box.left + (view.width - width) / 2;
-    const clampedLeft = Math.max(8, Math.min(box.width - width - 8, rawLeft));
+      ? viewRight - width - rightInset
+      : viewLeft + (view.width - width) / 2;
+    const minLeft = Math.max(8, viewLeft + 8);
+    const maxLeft = Math.min(box.width - width - 8, viewRight - width - 8);
+    const clampedLeft = maxLeft >= minLeft
+      ? Math.max(minLeft, Math.min(maxLeft, rawLeft))
+      : Math.max(8, Math.min(box.width - width - 8, rawLeft));
     gate.style.left = `${Math.round(clampedLeft)}px`;
     // Anchor inside the bottom edge of the active window so partial scroll never pushes the gate over TransferOrbit.
-    gate.style.bottom = `${Math.max(6, Math.round(box.bottom - (view.bottom - 6)))}px`;
+    const bottomPad = window.innerHeight <= 760 || window.innerWidth <= 1120 ? 0 : 6;
+    gate.style.bottom = `${Math.max(0, Math.round(box.bottom - (view.bottom - bottomPad)))}px`;
   }
 
   function broadcastGateState(open) {
@@ -787,7 +825,9 @@ if (demoRoot) {
       if (gateBody) gateBody.textContent = copy.body;
       resetGateDownloadButton();
     }
-    if (demoStage?.dataset.layout !== "handoff") {
+    const prevLayout = demoStage?.dataset.layout;
+    // In handoff, the sender sits behind the receiver: raise it to 1:1 focus-sender so its gate stays inside its own frame.
+    if (prevLayout !== "handoff" || win === sender) {
       raise(win, true);
     }
     gateWin = win;
@@ -795,6 +835,9 @@ if (demoRoot) {
     gate.hidden = false;
     broadcastGateState(true);
     placeGate();
+    if (demoStage?.dataset.layout !== prevLayout) {
+      followGateDuringTransition();
+    }
     gate.focus({ preventScroll: true });
     const g = gate.getBoundingClientRect();
     if (g.bottom > window.innerHeight - 12 || g.top < 72) {
@@ -815,6 +858,8 @@ if (demoRoot) {
   // Esc closes the gate while keeping visitor ticks/filter/mode intact; "Keep watching" resumes both windows.
   function closeGate(resume = false, returnFocus = true, resumeGateAutoplay = true) {
     if (!gateWin) return;
+    window.cancelAnimationFrame(gateTrackRaf);
+    gateTrackRaf = 0;
     const win = gateWin;
     const shouldRestartAutoplay = gatePausedAutoplay && resumeGateAutoplay && !anyVisitor() && active() && clockNow() < storyLength;
     gatePausedAutoplay = false;
@@ -886,7 +931,24 @@ if (demoRoot) {
         win.timelapse = data.timelapse;
         syncTimelapse();
       }
-      if (win === leader() && mode === "live") setRail(RAIL_OF[data.step]);
+      const nextRail = RAIL_OF[data.step];
+      if (win === sender && nextRail < 2 && demoStage?.dataset.layout === "handoff") {
+        wins.forEach((w) => w.el.toggleAttribute("data-front", w === sender));
+        if (mode === "live") setRail(nextRail);
+      } else if (win === leader() && mode === "live") {
+        setRail(nextRail);
+      }
+    } else if (data.type === "active") {
+      if (demoStage?.dataset.layout === "handoff") {
+        wins.forEach((w) => w.el.toggleAttribute("data-front", w === win));
+        if (win === sender && win.step && RAIL_OF[win.step] < 2) {
+          setRail(RAIL_OF[win.step]);
+        } else {
+          post(win, { type: "sync-step" });
+        }
+      } else if (!win.el.hasAttribute("data-front")) {
+        raise(win, true);
+      }
     } else if (data.type === "timelapse") {
       win.timelapse = Number(data.timelapse) || 1;
       syncTimelapse();
@@ -918,12 +980,22 @@ if (demoRoot) {
   });
 
   wins.forEach((win) => {
+    win.el.addEventListener("transitionend", (e) => {
+      if (e.target === win.el && e.propertyName === "transform" && gateWin) placeGate();
+    });
     win.el.querySelector("[data-demo-raise]")?.addEventListener("click", () => {
       raise(win, true);
       win.frame?.focus({ preventScroll: true });
     });
     win.el.querySelector(".demo-bar")?.addEventListener("pointerdown", (e) => {
-      if (!e.target.closest("a, button")) raise(win, true);
+      if (e.target.closest("a, button")) return;
+      if (demoStage?.dataset.layout === "handoff" && railIndex >= 3) {
+        wins.forEach((w) => w.el.toggleAttribute("data-front", w === win));
+        if (gateWin && gateWin !== win) closeGate(false, false);
+        if (anyVisitor()) post(win, { type: "sync-step" });
+      } else {
+        raise(win, true);
+      }
     });
   });
 

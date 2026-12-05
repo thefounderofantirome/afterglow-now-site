@@ -304,7 +304,7 @@
       </div>
     </section>
 
-    <!-- Section 2: #product The real app on an example PC: both windows side by side. Protocol: src/renderer/demo/demoDesktop.ts -->
+    <!-- Section 2: #product The real app on an example PC: two windows stacked in depth, opening into a layered cascade for pairing and transfer. Protocol: src/renderer/demo/demoDesktop.ts -->
     <section class="product" id="product" aria-labelledby="product-title">
       <div class="wrap">
         <header class="section-head">
@@ -320,7 +320,7 @@
           <div class="demo-stage" data-layout="focus-sender">
             <div class="demo-win" data-demo-win="sender" data-front role="group" aria-label="Old PC, ARTHUR-OLD">
               <div class="demo-bar">
-                <span class="demo-bar-label"><img src="./assets/icons/kitferry.svg" alt="" width="14" height="14">Old PC · ARTHUR-OLD</span>
+                <span class="demo-bar-label"><img src="./assets/icons/kitferry.svg" alt="" width="14" height="14"><span class="demo-bar-text">Old PC · ARTHUR-OLD</span></span>
                 <a class="demo-get" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download>Get KitFerry</a>
                 <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
                 <span class="demo-flip">
@@ -328,7 +328,7 @@
                   <button type="button" data-demo-next aria-label="Next step"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
                 </span>
               </div>
-              <button class="demo-raise" type="button" data-demo-raise aria-label="Focus the old PC window"></button>
+              <button class="demo-raise" type="button" data-demo-raise aria-label="Bring the old PC window to the front"></button>
               <div class="demo-view" data-demo-src="./app-demo/index.html?role=sender">
                 <img class="demo-poster" src="./assets/screens/demo-sender-choose-light.webp" data-screen-base="demo-sender-choose" alt="KitFerry on Arthur's old PC with 10 apps and folders chosen, 5.3 GB to move" width="960" height="624" loading="lazy" decoding="async" draggable="false">
               </div>
@@ -336,11 +336,11 @@
 
             <div class="demo-win" data-demo-win="receiver" role="group" aria-label="New PC, ARTHUR-NEW">
               <div class="demo-bar">
-                <span class="demo-bar-label"><img src="./assets/icons/kitferry.svg" alt="" width="14" height="14">New PC · ARTHUR-NEW</span>
+                <span class="demo-bar-label"><img src="./assets/icons/kitferry.svg" alt="" width="14" height="14"><span class="demo-bar-text">New PC · ARTHUR-NEW</span></span>
                 <a class="demo-get" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download>Get KitFerry</a>
                 <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
               </div>
-              <button class="demo-raise" type="button" data-demo-raise aria-label="Focus the new PC window"></button>
+              <button class="demo-raise" type="button" data-demo-raise aria-label="Bring the new PC window to the front"></button>
               <div class="demo-view" data-demo-src="./app-demo/index.html?role=receiver">
                 <img class="demo-poster" src="./assets/screens/demo-receiver-scan-light.webp" data-screen-base="demo-receiver-scan" alt="KitFerry on Arthur's new PC, listening on the local network" width="960" height="624" loading="lazy" decoding="async" draggable="false">
               </div>

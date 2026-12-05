@@ -1320,10 +1320,10 @@ ul, ol {
 
 /* Inside the windows everything is the shipping app, so the frame, the gate and the stills note wear the app's locked
    palette (src/renderer/design-system/tokens.css) whatever the site wears. */
-/* Cap stage height so both windows + step rail sit together cleanly inside one laptop viewport (1366x657 and up). */
+/* Cap stage height so both stacked windows + step rail sit together cleanly inside one laptop viewport (1366x657 and up). */
 .demo {
-  --stage-max-h: clamp(380px, calc(100dvh - 216px), 584px);
-  --demo-w: min(100%, calc(var(--stage-max-h) * 1520 / 680));
+  --stage-max-h: clamp(380px, calc(100dvh - 208px), 620px);
+  --demo-w: min(100%, calc(var(--stage-max-h) * 1440 / 712));
   margin-top: var(--sp-head);
   --app-canvas: #f5f6f8;
   --app-sheet: #ffffff;
@@ -1402,8 +1402,8 @@ ul, ol {
 
 .demo-timelapse {
   position: absolute;
-  right: 12px;
-  bottom: 10px;
+  top: 14px;
+  right: 0;
   z-index: 4;
   padding: 3px 9px 4px;
   border-radius: 6px;
@@ -1415,17 +1415,20 @@ ul, ol {
   pointer-events: none;
 }
 
+.demo-box:has(.demo-stage[data-layout="focus-sender"]) .demo-timelapse {
+  top: auto;
+  bottom: 12px;
+  right: 12px;
+}
+
+.demo-box:has(.demo-stage[data-layout="focus-receiver"]) .demo-timelapse {
+  top: auto;
+  right: auto;
+  bottom: 12px;
+  left: 12px;
+}
+
 .demo-timelapse[hidden] {
-  display: none;
-}
-
-.demo-done-hint {
-  color: var(--ink-3);
-  font-size: var(--fs-small);
-  margin-right: 8px;
-}
-
-.demo-done-hint[hidden] {
   display: none;
 }
 
@@ -1433,6 +1436,7 @@ ul, ol {
 .demo-box {
   position: relative;
   width: min(100%, 1100px);
+  scroll-margin-top: 84px;
 }
 
 .demo-win {
@@ -1441,6 +1445,7 @@ ul, ol {
   border-radius: 10px;
   background: var(--app-canvas);
   box-shadow: var(--shadow-window);
+  scroll-margin-top: 84px;
 }
 
 .demo-win[data-demo-win="receiver"] {
@@ -1472,7 +1477,13 @@ ul, ol {
   margin-right: auto;
   overflow: hidden;
   white-space: nowrap;
+}
+
+.demo-bar-text {
+  min-width: 0;
+  overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .demo-bar-label img {
@@ -1481,8 +1492,8 @@ ul, ol {
 
 /* Only the window in front offers the download, the way a focused window owns the title bar. */
 .demo-get {
+  display: none;
   visibility: hidden;
-  display: inline-flex;
   align-items: center;
   min-height: 24px;
   padding: 0 4px;
@@ -1759,6 +1770,33 @@ ul, ol {
   font-size: var(--fs-label);
 }
 
+@media (max-height: 760px), (max-width: 1120px) {
+  .demo-gate {
+    padding: 5px 12px 6px;
+  }
+
+  .demo-gate-title {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .demo-gate-body {
+    margin-top: 2px;
+    font-size: 11.5px;
+    line-height: 1.28;
+  }
+
+  .demo-gate-actions {
+    margin-top: 4px;
+  }
+
+  .demo-gate .btn {
+    height: 26px;
+    padding: 0 11px;
+    font-size: 11.5px;
+  }
+}
+
 @media (min-width: 480px) {
   .demo-gate-actions {
     flex-wrap: nowrap;
@@ -1828,8 +1866,8 @@ ul, ol {
   to { opacity: 1; transform: none; }
 }
 
-/* Live (900px and up, motion allowed): both windows at 960x624 native side by side with zero overlap inside a
-   height-capped 1520x680 stage. tan(atan2(a, b)) is a / b as a plain number, so CSS alone sizes it: no shift on load. */
+/* Live (900px and up, motion allowed): two real 960x624 app windows stacked in depth inside a height-capped
+   1440x712 stage. tan(atan2(a, b)) is a / b as a plain number, so CSS alone sizes it: no shift on load. */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .wrap.demo {
     width: min(1320px, 100% - 2 * clamp(16px, 3vw, 48px));
@@ -1838,7 +1876,7 @@ ul, ol {
   .demo-box {
     width: var(--demo-w);
     margin-inline: auto;
-    aspect-ratio: 1520 / 680;
+    aspect-ratio: 1440 / 712;
     container-type: inline-size;
   }
 
@@ -1846,13 +1884,13 @@ ul, ol {
     position: absolute;
     top: 0;
     left: 0;
-    width: 1520px;
-    height: 680px;
+    width: 1440px;
+    height: 712px;
     transform-origin: 0 0;
-    scale: min(1, tan(atan2(100cqw, 1520px)));
+    scale: min(1, tan(atan2(100cqw, 1440px)));
   }
 
-  /* Each window is its own stacking context; side-by-side transforms keep both machines readable with 0% overlap. */
+  /* Each window is its own stacking context; the front window casts elevated White Chocolate depth over the window behind. */
   .demo-win {
     position: absolute;
     left: 0;
@@ -1862,52 +1900,98 @@ ul, ol {
     transform-origin: 0 0;
     box-shadow:
       0 0 0 1px var(--hairline-strong),
-      0 2px 4px rgba(15, 23, 42, 0.04),
-      0 12px 28px -14px rgba(15, 23, 42, 0.14);
-    transition: transform 340ms var(--ease-out), box-shadow var(--dur-hover) var(--ease-out);
+      0 2px 6px rgba(15, 23, 42, 0.05),
+      0 14px 30px -14px rgba(15, 23, 42, 0.14);
+    transition: transform 420ms var(--ease-spring), box-shadow 260ms var(--ease-out);
   }
 
   .demo-win[data-front] {
     z-index: 2;
-    box-shadow: var(--shadow-window);
+    box-shadow:
+      0 0 0 1px rgba(15, 23, 42, 0.095),
+      0 4px 10px -2px rgba(15, 23, 42, 0.08),
+      0 22px 44px -14px rgba(15, 23, 42, 0.18),
+      0 42px 84px -26px rgba(15, 23, 42, 0.22);
   }
 
   :root[data-theme="dark"] .demo-win:not([data-front]) {
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.085),
-      0 12px 28px -14px rgba(0, 0, 0, 0.6);
+      0 14px 30px -14px rgba(0, 0, 0, 0.65);
   }
 
-  /* Focus sender (default): old PC 0.95x on left (0..912), new PC 0.60x on right (936..1512), 24px gap. */
+  :root[data-theme="dark"] .demo-win[data-front] {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 0 0 1px rgba(255, 255, 255, 0.125),
+      0 6px 14px rgba(0, 0, 0, 0.48),
+      0 32px 72px -18px rgba(0, 0, 0, 0.86);
+  }
+
+  /* Focus sender (default): old PC in front at full 1:1 (44..1004, 52..712), new PC stacked behind up-right (474..1396, 0..634). */
   .demo-win[data-demo-win="sender"] {
-    transform: translate3d(0, 26px, 0) scale(0.95);
+    transform: translate3d(44px, 52px, 0) scale(1);
   }
 
   .demo-win[data-demo-win="receiver"] {
     display: block;
-    transform: translate3d(936px, 142px, 0) scale(0.6);
+    transform: translate3d(474px, 0, 0) scale(0.96);
   }
 
-  /* Focus receiver (when clicked): old PC 0.60x on left (8..584), new PC 0.95x on right (608..1520), 24px gap. */
+  /* Focus receiver: new PC glides forward to full 1:1 (436..1396, 52..712), old PC recedes behind up-left (44..966, 0..634). */
   .demo-stage[data-layout="focus-receiver"] .demo-win[data-demo-win="sender"] {
-    transform: translate3d(8px, 142px, 0) scale(0.6);
+    transform: translate3d(44px, 0, 0) scale(0.96);
   }
 
   .demo-stage[data-layout="focus-receiver"] .demo-win[data-demo-win="receiver"] {
-    transform: translate3d(608px, 26px, 0) scale(0.95);
+    transform: translate3d(436px, 52px, 0) scale(1);
   }
 
-  /* Handoff (Pair / Send / Done autoplay): 50/50 side by side at 0.775x (0..744 and 776..1520), 32px gap. */
+  /* Quiet tactile nudge when hovering the stacked background window so it clearly invites being brought forward. */
+  @media (hover: hover) and (pointer: fine) {
+    .demo-stage[data-layout="focus-sender"] .demo-win[data-demo-win="receiver"]:hover {
+      transform: translate3d(480px, -4px, 0) scale(0.964);
+    }
+
+    .demo-stage[data-layout="focus-receiver"] .demo-win[data-demo-win="sender"]:hover {
+      transform: translate3d(38px, -4px, 0) scale(0.964);
+    }
+  }
+
+  /* Handoff (Pair / Send / Done): diagonal stacked cascade at 0.82x (old PC 0..787, 20..561; new PC 653..1440, 148..689).
+     Overlaps 134x413 in Z-depth; new PC always anchors the lower-right foreground layer so both title bars and
+     both inner stage cards stay 100% unoccluded even when a visitor clicks Pause or Stop pairing on the old PC. */
   .demo-stage[data-layout="handoff"] .demo-win[data-demo-win="sender"] {
-    transform: translate3d(0, 84px, 0) scale(0.775);
+    z-index: 1;
+    transform: translate3d(0, 20px, 0) scale(0.82);
+    box-shadow:
+      0 0 0 1px var(--hairline-strong),
+      0 2px 6px rgba(15, 23, 42, 0.05),
+      0 18px 38px -14px rgba(15, 23, 42, 0.14);
   }
 
   .demo-stage[data-layout="handoff"] .demo-win[data-demo-win="receiver"] {
-    transform: translate3d(776px, 84px, 0) scale(0.775);
+    z-index: 2;
+    transform: translate3d(653px, 148px, 0) scale(0.82);
+    box-shadow:
+      0 0 0 1px rgba(15, 23, 42, 0.095),
+      0 4px 10px -2px rgba(15, 23, 42, 0.08),
+      0 22px 44px -14px rgba(15, 23, 42, 0.18),
+      0 42px 84px -26px rgba(15, 23, 42, 0.22);
   }
 
-  .demo-stage[data-layout="handoff"] .demo-win {
-    box-shadow: var(--shadow-window);
+  :root[data-theme="dark"] .demo-stage[data-layout="handoff"] .demo-win[data-demo-win="sender"] {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.09),
+      0 18px 40px -16px rgba(0, 0, 0, 0.7);
+  }
+
+  :root[data-theme="dark"] .demo-stage[data-layout="handoff"] .demo-win[data-demo-win="receiver"] {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 0 0 1px rgba(255, 255, 255, 0.125),
+      0 6px 14px rgba(0, 0, 0, 0.48),
+      0 32px 72px -18px rgba(0, 0, 0, 0.86);
   }
 
   .demo-stage[data-layout="handoff"] .demo-win .demo-raise {
@@ -1917,6 +2001,10 @@ ul, ol {
   .demo-win:not([data-front]) .demo-bar {
     color: var(--app-ink-3);
     cursor: pointer;
+  }
+
+  .demo-get {
+    display: inline-flex;
   }
 
   .demo-win[data-front] .demo-get {
@@ -1961,13 +2049,22 @@ ul, ol {
     display: block;
     width: 100%;
     border: 0;
-    background: transparent;
+    background: color-mix(in srgb, var(--bg-band) 16%, transparent);
     cursor: pointer;
-    transition: background-color var(--dur-hover) var(--ease-out);
+    scroll-margin-top: 84px;
+    transition: background-color 180ms var(--ease-out);
+  }
+
+  :root[data-theme="dark"] .demo-win:not([data-front]) .demo-raise {
+    background: rgba(6, 9, 14, 0.24);
   }
 
   .demo-win:not([data-front]) .demo-raise:hover {
-    background: color-mix(in srgb, var(--app-ink) 3%, transparent);
+    background: color-mix(in srgb, var(--bg-band) 4%, transparent);
+  }
+
+  :root[data-theme="dark"] .demo-win:not([data-front]) .demo-raise:hover {
+    background: rgba(6, 9, 14, 0.08);
   }
 
   .demo-raise:focus-visible {
