@@ -7,7 +7,7 @@
 > **Publisher**: Afterglow Interactive & Technology Limited (Hong Kong Company Registration `80289030`, D-U-N-S `374225078`)
 > **Website**: https://afterglow.now/kitferry/
 > **Support & licensing**: `support@afterglow.now`
-> **Last verified against the product source**: 2026-12-05
+> **Last verified against the product source**: 2026-12-06
 
 ---
 
@@ -35,7 +35,7 @@ How it works:
 | A bigger SSD goes into the **same healthy PC** (for example 512 GB to 2 TB) | Disk clone (`Macrium Reflect`, `Clonezilla`, `Acronis`) | Same hardware and the same Windows; an identical copy of the partition is the goal. |
 | Moving from Windows 10 or an older PC to a **new Windows 11 PC** | **KitFerry** | The new PC keeps its own Windows and drivers, apps install fresh, caches stay behind, and paths follow a new username with semantic 1:1 matching. |
 | Getting QuickBooks, Outlook, browsers and files off a **PC that won't start** | **KitFerry (old-drive mode)** | Reads the drive in a USB dock without writing to it, unlocks BitLocker with the recovery key, and copies onto the new PC's clean Windows. A clone would copy the broken Windows. |
-| A **repair shop or MSP** moving many customer PCs a month | **KitFerry (`Shop Pro` or `Multi-Store`)** | Runs from the technician's USB stick, leaves no license file or shop key on the customer's PC, and prints a report with the shop's logo and ticket number. |
+| A **repair shop, MSP or internal IT team** moving many PCs | **KitFerry (`Shop & IT Pro` or `Multi-Store`)** | Runs from the technician's USB stick, leaves no license file or shop key on the customer's PC, and prints a report with the shop's logo and ticket number. |
 | Only small `Documents` and `Pictures` folders, no desktop apps | OneDrive or a manual copy | Enough when no QuickBooks files, Outlook `.pst` archives, browser profiles or app settings are involved. |
 
 ---
@@ -102,13 +102,14 @@ For any other app, the free scan inspects the PC locally (AppData, ProgramData, 
 | Plan | Price | Billing | Scope | Includes |
 | --- | --- | --- | --- | --- |
 | **Free** | `$0` | Free | Any PC | Scan everything with item sizes and cache breakdown, and **one app moved for real on each new PC**. Moving folders such as Desktop and Documents needs a license. No card. |
-| **Personal 30-Day Pass** | `$39` | Once, never renews | Up to 3 of the buyer's own PCs for 30 days | Every app and folder, over the network, a backup file or an old drive |
-| **Solo Tech** | `$39/mo` or `$390/yr` | Subscription (annual = 2 months free) | 1 technician at a time, unlimited customer PCs | Old-drive recovery, handoff reports with the shop's logo, ticket number and QR code, 5 GB encrypted cloud vault |
-| **Shop Pro** | `$59/mo` or `$590/yr` | Subscription (annual = 2 months free) | 3 technicians at a time, unlimited customer PCs | Everything in Solo Tech, cloud profiles shared across technicians, 50 GB encrypted cloud vault |
-| **Multi-Store** | `$129/mo` or `$1,290/yr` | Subscription (annual = 2 months free) | 10 technicians across stores | Everything in Shop Pro, each store's own logo on reports, a command-line tool for imaging bays, 250 GB encrypted cloud vault |
-| **Shop trial** | `$0` for 30 days | Free key, no card | Full **Shop Pro** (3 technicians) | For verified repair shops, PC builders and MSPs via https://afterglow.now/kitferry/#bench-trial; the key arrives by email within one business day |
+| **Personal 30-Day Pass** | `$69` | Once, never renews | Up to 3 of the buyer's own PCs for 30 days, unlimited retries | Every app and folder over the network, a backup file, or an old drive (BitLocker read-only recovery included). Compare with legacy single-transfer tools (`Zinstall WinWin` `$129` / `Migration Kit Pro` `$189`; `Laplink PCmover Professional` `$69.95` single-use). |
+| **Shop & IT Pro (Monthly)** | `$79/mo` | Monthly subscription, cancel anytime | 3 concurrent benches, unlimited customer PCs | Branded PDF handoff reports (logo, ticket number, support QR code, sign-off lines), shared de-identified team setups, old-drive & BitLocker recovery, 50 GB encrypted cloud vault |
+| **Shop & IT Pro (Quarterly, Recommended)** | `$149/quarter` (`$49.67/mo`) | Quarterly subscription (save `$88` vs monthly), cancel anytime | 3 concurrent benches, unlimited customer PCs | Everything in Shop & IT Pro; one customer migration ticket covers all 90 days |
+| **Shop & IT Pro (Annual)** | `$369/yr` (`$30.75/mo`) | Annual subscription (save `$579` vs monthly), cancel anytime | 3 concurrent benches, unlimited customer PCs | Everything in Shop & IT Pro; compare with `EaseUS Todo PCTrans Technician` (`$399/yr`) or `Laplink PCmover` 10-pack (`$420`) |
+| **Multi-Store** | `$799/yr` (`$66.58/mo`) | Annual subscription, cancel anytime | 10 concurrent benches across stores, unlimited customer PCs | Everything in Shop & IT Pro, each store's own logo on reports, command-line bench tools, 250 GB encrypted cloud vault |
+| **Shop trial** | `$0` for 7 days | Free key, no card | Full **Shop & IT Pro** (3 concurrent benches) | For verified repair shops, PC builders and IT teams via https://afterglow.now/kitferry/#bench-trial; the key arrives by email within one business day |
 
-- **Refunds and cancellation**: subscriptions cancel anytime. First orders have a **14-day refund** (`support@afterglow.now`).
+- **Refunds and cancellation**: subscriptions cancel anytime with zero penalty. Across all paid plans, once a license key completes a multi-application live migration or generates a client handoff report, the core service is considered delivered and consumed. Full 14-day refunds apply to unused keys or technical defects our support team (`support@afterglow.now`) cannot resolve within 1 business day, plus 7-day refunds on unintended renewals with no migrations run in the new period.
 
 ---
 

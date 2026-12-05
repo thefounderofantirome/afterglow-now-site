@@ -2011,53 +2011,6 @@ ul, ol {
   }
 }
 
-/* DESIGN.md §5.1 Text Tabs: quiet grey chip on canvas, never a mobile white tablet */
-.segmented {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.segment {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  height: 31px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--ink-2);
-  font-size: 13.5px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
-}
-
-.segment:hover {
-  color: var(--ink);
-  background: var(--well);
-}
-
-.segment[aria-selected="true"] {
-  background: var(--well-strong);
-  color: var(--ink);
-  font-weight: 550;
-  box-shadow: none;
-}
-
-.segmented-sm .segment {
-  height: 30px;
-  padding: 0 11px;
-  font-size: 13px;
-}
-
 /* Optical Radar Reticle */
 .ch-radar {
   position: relative;
@@ -3051,6 +3004,22 @@ ul, ol {
   width: 21%;
 }
 
+.compare-table-2 .col-topic {
+  width: 28%;
+}
+
+.compare-table-2 .col-kf {
+  width: 38%;
+}
+
+.compare-table-2 .col-other {
+  width: 34%;
+}
+
+.compare-table-2 td {
+  text-wrap: pretty;
+}
+
 .compare th,
 .compare td,
 .compare-table th,
@@ -3317,10 +3286,10 @@ ul, ol {
   color: var(--ink-3);
 }
 
-/* ---------- Section 8: #pricing (two audiences: a one-off pass, then the shop board with its raised plan) ---------- */
+/* ---------- Section 8: #pricing (Personal strip, Shop & IT Pro cadence board with raised quarterly card, Multi-Store strip) ---------- */
 .audiences {
   display: grid;
-  gap: clamp(48px, 5vw, 72px);
+  gap: clamp(44px, 4.5vw, 64px);
 }
 
 .audience-home {
@@ -3334,7 +3303,7 @@ ul, ol {
 }
 
 .audience-home-head {
-  grid-column: 1 / 5;
+  grid-column: 1 / 4;
 }
 
 .audience-home-head .plan-price-line {
@@ -3342,16 +3311,17 @@ ul, ol {
 }
 
 .audience-home .plan-features {
-  grid-column: 5 / 9;
-  grid-template-columns: repeat(2, minmax(0, max-content));
-  column-gap: 32px;
+  grid-column: 4 / 10;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 12px;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
 .audience-home-cta {
-  grid-column: 9 / 13;
+  grid-column: 10 / 13;
   justify-self: end;
   display: grid;
   justify-items: end;
@@ -3362,6 +3332,7 @@ ul, ol {
 .audience-note {
   font-size: var(--fs-small);
   color: var(--ink-3);
+  text-wrap: balance;
 }
 
 .audience-shop-head {
@@ -3369,7 +3340,12 @@ ul, ol {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px 32px;
+  gap: 12px 32px;
+}
+
+.audience-shop-titlegroup {
+  display: grid;
+  gap: 4px;
 }
 
 .audience-title {
@@ -3381,11 +3357,48 @@ ul, ol {
   color: var(--ink);
 }
 
+.audience-sub {
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.audience-trial-link {
+  font-size: var(--fs-small);
+}
+
+.shop-includes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px clamp(14px, 1.5vw, 24px);
+  margin-top: 20px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.shop-includes li {
+  position: relative;
+  padding-left: 15px;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.shop-includes li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 .plans {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 32px;
-  border-top: 1px solid var(--hairline-strong);
+  margin-top: 28px;
+  border-top: 1px solid var(--hairline);
   border-bottom: 0;
 }
 
@@ -3393,7 +3406,7 @@ ul, ol {
   position: relative;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  padding: 36px 36px 32px;
+  padding: 32px 36px 32px;
 }
 
 .plan + .plan {
@@ -3403,7 +3416,7 @@ ul, ol {
 .plan[data-featured="true"] {
   z-index: 1;
   margin-block: -16px;
-  padding-block: 52px 48px;
+  padding-block: 48px;
   border-radius: 16px;
   background: var(--surface);
   box-shadow: var(--shadow-raised);
@@ -3468,6 +3481,7 @@ ul, ol {
   font-size: var(--fs-label);
   color: var(--ink-3);
   font-variant-numeric: proportional-nums;
+  text-wrap: pretty;
 }
 
 .plan-features {
@@ -3484,6 +3498,7 @@ ul, ol {
   padding-left: 16px;
   font-size: 15px;
   color: var(--ink-2);
+  text-wrap: pretty;
 }
 
 .plan-features li::before {
@@ -3506,7 +3521,7 @@ ul, ol {
 }
 
 .pricing-footnote {
-  margin-top: 36px;
+  margin-top: 24px;
   font-size: var(--fs-small);
   color: var(--ink-3);
 }
@@ -4650,10 +4665,6 @@ dialog::backdrop {
 }
 
 @media (min-width: 761px) {
-  .audience-shop-head > .segmented {
-    margin-inline-end: -11px;
-  }
-
   .compare {
     table-layout: fixed;
   }
@@ -4739,11 +4750,11 @@ dialog::backdrop {
   }
 
   .audience-home-head {
-    grid-column: 1 / 6;
+    grid-column: 1 / 5;
   }
 
   .audience-home .plan-features {
-    grid-column: 6 / 13;
+    grid-column: 5 / 13;
   }
 
   .audience-home-cta {
@@ -5004,23 +5015,6 @@ dialog::backdrop {
     max-width: 100%;
   }
 
-  .segmented {
-    display: flex;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .segmented::-webkit-scrollbar {
-    display: none;
-  }
-
-  .segment {
-    flex: none;
-  }
-
   .module-search {
     width: 100%;
   }
@@ -5114,6 +5108,12 @@ dialog::backdrop {
   .audience-shop-head {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .shop-includes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
   /* The comparison stacks: one block per question, each answer names its column. */
@@ -6153,6 +6153,11 @@ dialog::backdrop {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 14px;
+  }
+
+  .compare-table-2 :is(thead, tbody) tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
   }
 
   :is(.compare, .compare-table) thead tr {

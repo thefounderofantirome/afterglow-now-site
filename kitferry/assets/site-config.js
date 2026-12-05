@@ -9,12 +9,10 @@ window.KITFERRY_SITE_CONFIG = {
     macUniversalUrl: ""
   },
   checkoutUrls: {
-    solo_monthly: "",
-    solo_annual: "",
+    personal_30d: "",
     shop_pro_monthly: "",
+    shop_pro_quarterly: "",
     shop_pro_annual: "",
-    multi_store_monthly: "",
-    multi_store_annual: "",
-    personal_30d: ""
+    multi_store_annual: ""
   }
 };

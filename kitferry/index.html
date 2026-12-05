@@ -60,10 +60,10 @@
       ],
       "offers": {
         "@type": "AggregateOffer",
-        "lowPrice": "39",
-        "highPrice": "129",
+        "lowPrice": "69",
+        "highPrice": "799",
         "priceCurrency": "USD",
-        "offerCount": "4"
+        "offerCount": "5"
       },
       "publisher": {
         "@type": "Organization",
@@ -81,7 +81,7 @@
           "@type": "WebSite",
           "name": "KitFerry",
           "url": "https://afterglow.now/kitferry/",
-          "dateModified": "2026-12-04",
+          "dateModified": "2026-12-06",
           "publisher": {
             "@type": "Organization",
             "name": "Afterglow Interactive & Technology Limited",
@@ -96,7 +96,7 @@
               "name": "Can I try it before paying?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Scan your PC and inspect every app, folder and size for free. One app moves for real at no cost, with no card needed. Moving folders or more apps takes a license, and repair shops can request a 30-day Shop Pro key."
+                "text": "Yes. Scan your PC and inspect every app, folder and size for free. One app moves for real at no cost, with no card needed. Moving folders or more apps takes a license, and verified repair shops and IT teams can request a 7-day Shop & IT Pro key."
               }
             },
             {
@@ -160,7 +160,7 @@
               "name": "How do cancellations and refunds work?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry is self-serve desktop software published by Afterglow Interactive & Technology Limited. Cancel a shop plan anytime, and first orders are covered by a 14-day refund. The details are on our Refund & Cancellation Policy page."
+                "text": "KitFerry is self-serve desktop software published by Afterglow Interactive & Technology Limited. Cancel any shop subscription anytime. Unused keys (before a multi-app migration or client handoff report) and unresolved technical defects are eligible for a full refund within 14 days. The details are on our Refund & Cancellation Policy page."
               }
             }
           ]
@@ -169,7 +169,7 @@
     }
   </script>
 </head>
-<body data-billing="monthly">
+<body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header" data-scrolled="false">
@@ -265,7 +265,7 @@
           <p class="hero-lead">QuickBooks files, Outlook mail, browser profiles and app settings, from a PC that still runs or a drive that won't boot. <span class="hero-lead-quiet">Apps reinstall clean, and their caches and temp files stay behind.</span></p>
           <div class="hero-actions" id="download">
             <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
-            <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
+            <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label">Get a 7-day shop key</span></a>
           </div>
           <p class="hero-meta"><span class="hero-meta-item">Free scan of everything, one app moved free, no card</span><span class="hero-meta-item">Windows 10 &amp; 11 · macOS</span></p>
         </div>
@@ -844,101 +844,119 @@
       </div>
     </section>
 
-    <!-- Section 8: #pricing. Two audiences (id="who"): a one-off pass for your own PCs, monthly plans for shops. -->
+    <!-- Section 8: #pricing. Two audiences (id="who"): Personal 30-Day Pass, Shop & IT Pro cadences (Quarterly recommended), and Multi-Store. -->
     <section class="section section-band" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title" id="pricing-title">Pay once for your own PCs, or monthly for a shop.</h2>
+          <h2 class="section-title" id="pricing-title">Pay once for your own PCs, or by the quarter for a shop.</h2>
         </header>
 
         <div class="audiences" id="who">
           <article class="audience-home" id="personal-pass-card" data-plan-card="personal_30d" aria-labelledby="home-plan-title">
             <div class="audience-home-head">
               <h3 class="plan-name" id="home-plan-title">For your own PCs</h3>
-              <p class="plan-price-line"><span class="plan-price">$39</span><span class="plan-period">once</span></p>
+              <p class="plan-price-line"><span class="plan-price">$69</span><span class="plan-period">once</span></p>
+              <p class="plan-billed-note">Personal 30-Day Pass · Never&nbsp;renews</p>
             </div>
             <ul class="plan-features">
-              <li>30 days to move everything</li>
-              <li>Up to 3 PCs</li>
-              <li>Every app and folder</li>
-              <li>No subscription</li>
+              <li>30&nbsp;days, unlimited retries</li>
+              <li>Up to 3 of your own PCs</li>
+              <li>Old-drive &amp; BitLocker recovery</li>
+              <li>Every app and user folder</li>
             </ul>
             <div class="audience-home-cta">
-              <a class="btn btn-primary" href="#download" data-checkout-plan="personal_30d" data-plan-label="KitFerry 30-day pass ($39 USD)"><span class="btn-label">Buy the 30-day pass</span></a>
+              <a class="btn btn-primary" href="#download" data-checkout-plan="personal_30d" data-plan-label="Personal 30-Day Pass ($69 USD)"><span class="btn-label">Buy the 30-day pass</span></a>
               <p class="audience-note">Or start free: scan everything and move one app.</p>
             </div>
           </article>
 
           <div class="audience-shop">
             <div class="audience-shop-head">
-              <h3 class="audience-title">For a repair shop</h3>
-              <div class="segmented segmented-sm" role="tablist" aria-label="Billing interval">
-                <button class="segment" type="button" role="tab" aria-selected="true" tabindex="0" data-billing-cycle="monthly"><span>Monthly</span></button>
-                <button class="segment" type="button" role="tab" aria-selected="false" tabindex="-1" data-billing-cycle="annual"><span>Annual · 2 months free</span></button>
+              <div class="audience-shop-titlegroup">
+                <h3 class="audience-title">Shop &amp; IT Pro</h3>
+                <p class="audience-sub">For repair shops, in-house IT desks and multi-PC studios.</p>
               </div>
+              <a class="inline-link audience-trial-link" href="#bench-trial">Test on your bench: 7-day free key</a>
             </div>
 
+            <ul class="shop-includes" aria-label="Included in every Shop and IT Pro billing plan">
+              <li>3 concurrent benches</li>
+              <li>Unlimited customer PCs</li>
+              <li>Logo, ticket &amp; QR reports</li>
+              <li>Shared de-identified setups</li>
+              <li>50&nbsp;GB encrypted vault</li>
+            </ul>
+
             <div class="plans">
-              <article class="plan" data-plan-card="solo">
+              <article class="plan" data-plan-card="shop_pro_monthly">
                 <div class="plan-head">
-                  <h4 class="plan-name">Solo Tech</h4>
-                  <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="39" data-price-annual="390" data-price-annual-monthly-equiv="32.50">39</span></span><span class="plan-period">/ month</span></p>
-                  <p class="plan-billed-note" data-billing-note data-annual-display="$390/yr">Billed monthly, or $390/yr</p>
+                  <h4 class="plan-name">Monthly</h4>
+                  <p class="plan-price-line"><span class="plan-price">$79</span><span class="plan-period">/ month</span></p>
+                  <p class="plan-billed-note">Billed monthly · Cancel anytime</p>
                 </div>
                 <ul class="plan-features">
-                  <li>1 technician at a time</li>
-                  <li>Unlimited customer PCs</li>
-                  <li>Reports with your logo, ticket number and QR&nbsp;code</li>
-                  <li>Cloud profiles for your own bench</li>
-                  <li>5&nbsp;GB encrypted cloud vault for customer&nbsp;backups</li>
+                  <li>Full Shop &amp; IT Pro bench license</li>
+                  <li>Fits seasonal spikes or a single office refresh</li>
                 </ul>
-                <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="solo" data-plan-label="KitFerry Solo Tech"><span class="btn-label">Start Solo Tech</span></a>
+                <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_monthly" data-plan-label="KitFerry Shop &amp; IT Pro (Monthly, $79/mo)"><span class="btn-label">Start monthly</span></a>
               </article>
 
-              <article class="plan" data-featured="true" data-plan-card="shop_pro">
+              <article class="plan" data-featured="true" data-plan-card="shop_pro_quarterly">
                 <div class="plan-head">
-                  <h4 class="plan-name">Shop Pro <span class="plan-flag">Recommended</span></h4>
-                  <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="59" data-price-annual="590" data-price-annual-monthly-equiv="49.17">59</span></span><span class="plan-period">/ month</span></p>
-                  <p class="plan-billed-note" data-billing-note data-annual-display="$590/yr">Billed monthly, or $590/yr</p>
+                  <h4 class="plan-name">Quarterly <span class="plan-flag">Recommended</span></h4>
+                  <p class="plan-price-line"><span class="plan-price">$149</span><span class="plan-period">/ quarter</span></p>
+                  <p class="plan-billed-note">$49.67/mo · Save $88 vs monthly</p>
                 </div>
                 <ul class="plan-features">
-                  <li>3 technicians at a time</li>
-                  <li>Unlimited customer PCs</li>
-                  <li>Reports with your logo, ticket number and QR&nbsp;code</li>
-                  <li>Shared cloud profiles for your techs</li>
-                  <li>50&nbsp;GB encrypted cloud vault for customer&nbsp;backups</li>
+                  <li>One customer ticket covers all 90&nbsp;days</li>
+                  <li>Built for repair shop busy and quiet stretches</li>
                 </ul>
-                <a class="btn btn-primary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro" data-plan-label="KitFerry Shop Pro"><span class="btn-label">Start Shop Pro</span></a>
+                <a class="btn btn-primary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_quarterly" data-plan-label="KitFerry Shop &amp; IT Pro (Quarterly, $149/quarter)"><span class="btn-label">Start quarterly</span></a>
               </article>
 
-              <article class="plan" data-plan-card="multi_store">
+              <article class="plan" data-plan-card="shop_pro_annual">
                 <div class="plan-head">
-                  <h4 class="plan-name"><span class="nowrap">Multi-Store</span></h4>
-                  <p class="plan-price-line"><span class="plan-price">$<span data-price-monthly="129" data-price-annual="1290" data-price-annual-monthly-equiv="107.50">129</span></span><span class="plan-period">/ month</span></p>
-                  <p class="plan-billed-note" data-billing-note data-annual-display="$1,290/yr">Billed monthly, or $1,290/yr</p>
+                  <h4 class="plan-name">Annual</h4>
+                  <p class="plan-price-line"><span class="plan-price">$369</span><span class="plan-period">/ year</span></p>
+                  <p class="plan-billed-note">$30.75/mo · Save $579 vs monthly</p>
                 </div>
                 <ul class="plan-features">
-                  <li>10 technicians across stores</li>
-                  <li>Unlimited customer PCs</li>
-                  <li>Each store's own logo on reports</li>
-                  <li>Command-line tool for imaging bays</li>
-                  <li>250&nbsp;GB encrypted cloud vault for customer&nbsp;backups</li>
+                  <li>Lowest monthly cost for year-round benches</li>
+                  <li>Single annual invoice for internal IT &amp; MSPs</li>
                 </ul>
-                <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="multi_store" data-plan-label="KitFerry Multi-Store"><span class="btn-label">Start Multi-Store</span></a>
+                <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_annual" data-plan-label="KitFerry Shop &amp; IT Pro (Annual, $369/yr)"><span class="btn-label">Start annual</span></a>
               </article>
             </div>
           </div>
+
+          <article class="audience-home audience-multistore" id="multi-store-card" data-plan-card="multi_store_annual" aria-labelledby="multistore-plan-title">
+            <div class="audience-home-head">
+              <h3 class="plan-name" id="multistore-plan-title"><span class="nowrap">Multi-Store</span></h3>
+              <p class="plan-price-line"><span class="plan-price">$799</span><span class="plan-period">/ year</span></p>
+              <p class="plan-billed-note">$66.58/mo · Billed annually</p>
+            </div>
+            <ul class="plan-features">
+              <li>10 concurrent benches across stores</li>
+              <li>Separate store logos on reports</li>
+              <li>Command-line bench tools</li>
+              <li>250&nbsp;GB encrypted cloud vault</li>
+            </ul>
+            <div class="audience-home-cta">
+              <a class="btn btn-secondary" href="#bench-trial" data-checkout-plan="multi_store_annual" data-plan-label="KitFerry Multi-Store ($799/yr)"><span class="btn-label">Start Multi-Store</span></a>
+              <p class="audience-note">Unlimited customer PCs at every store.</p>
+            </div>
+          </article>
         </div>
-        <p class="pricing-footnote">Prices in USD. Shop plans cancel anytime. <a class="inline-link" href="./refunds.html"><span class="nowrap">14-day</span> refund on first orders</a></p>
+        <p class="pricing-footnote">Prices in USD. Shop plans cancel anytime. <a class="inline-link" href="./refunds.html"><span class="nowrap">14-day</span> refund before multi-app use</a></p>
       </div>
     </section>
 
-    <!-- Section 9: #bench-trial. The free shop key: who qualifies and how it is checked. -->
+    <!-- Section 9: #bench-trial. The free 7-day bench key: who qualifies and how it is checked. -->
     <section class="section section-band" id="bench-trial" aria-labelledby="trial-title">
       <div class="wrap trial-layout">
         <div class="trial-copy">
-          <h2 class="section-title section-title-quiet" id="trial-title">A free <span class="nowrap">30-day</span> key for your bench.</h2>
-          <p class="section-lead">Verified repair shops and MSPs get Shop Pro free for 30&nbsp;days, no card needed. We check your website or Maps listing to confirm you run a shop, then email a key within one business day.</p>
+          <h2 class="section-title section-title-quiet" id="trial-title">A free <span class="nowrap">7-day</span> key for your bench.</h2>
+          <p class="section-lead">Verified repair shops and IT teams get Shop &amp; IT Pro free for 7&nbsp;days, no card needed. We check your website or Maps listing to confirm you run a shop or IT desk, then email a key within one business day.</p>
         </div>
 
         <div class="form-card">
@@ -947,7 +965,7 @@
           </div>
           <form id="bench-trial-form">
             <div class="form-group">
-              <label class="form-row" for="shop-name"><span>Shop or MSP name</span><input id="shop-name" name="shopName" type="text" autocomplete="organization" required minlength="2" maxlength="120" placeholder="Northside PC Repair LLC"></label>
+              <label class="form-row" for="shop-name"><span>Shop or IT team name</span><input id="shop-name" name="shopName" type="text" autocomplete="organization" required minlength="2" maxlength="120" placeholder="Northside PC Repair LLC"></label>
               <label class="form-row" for="shop-email"><span>Work email</span><input id="shop-email" name="contactEmail" type="email" autocomplete="email" required maxlength="160" placeholder="bench@northsidepcrepair.com"></label>
               <label class="form-row" for="shop-url"><span>Website or Maps link</span><input id="shop-url" name="websiteOrMapsUrl" type="url" autocomplete="url" required maxlength="300" placeholder="https://maps.google.com/?cid=…"></label>
               <label class="form-row" for="shop-volume"><span>Monthly volume</span>
@@ -962,8 +980,8 @@
               </label>
             </div>
             <div class="form-actions">
-              <span class="form-note">3 technician seats. Nothing bills on day 30.</span>
-              <button class="btn btn-primary" id="bench-trial-submit" type="submit"><span class="btn-label">Request 30-day shop key</span></button>
+              <span class="form-note">3 technician benches. Nothing bills on day 7.</span>
+              <button class="btn btn-primary" id="bench-trial-submit" type="submit"><span class="btn-label">Request 7-day shop key</span></button>
             </div>
           </form>
         </div>
@@ -983,7 +1001,7 @@
               <span>Can I try it before paying?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
-            <p>Yes. Scan your PC and inspect every app, folder and size for free. One app moves for real at no cost, with no card needed. Moving folders or more apps takes a license, and repair shops can request a <span class="nowrap">30-day</span> Shop Pro key.</p>
+            <p>Yes. Scan your PC and inspect every app, folder and size for free. One app moves for real at no cost, with no card needed. Moving folders or more apps takes a license, and verified repair shops and IT teams can request a <span class="nowrap">7-day</span> Shop &amp; IT Pro key.</p>
           </details>
           <details class="faq-item">
             <summary>
@@ -1039,7 +1057,7 @@
               <span>How do cancellations and refunds work?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
-            <p>KitFerry is self-serve desktop software published by Afterglow Interactive &amp; Technology Limited. Cancel a shop plan anytime, and first orders are covered by a <span class="nowrap">14-day</span> refund. The details are on our <a class="inline-link" href="./refunds.html">Refund &amp; Cancellation Policy</a> page.</p>
+            <p>KitFerry is self-serve desktop software published by Afterglow Interactive &amp; Technology Limited. Cancel any shop subscription anytime. Unused keys (before a multi-app migration or client handoff report) and unresolved technical defects are eligible for a full refund within <span class="nowrap">14&nbsp;days</span>. The details are on our <a class="inline-link" href="./refunds.html">Refund &amp; Cancellation Policy</a> page.</p>
           </details>
         </div>
       </div>
@@ -1085,7 +1103,7 @@
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
             </div>
-            <p class="closing-shop"><a class="inline-link" href="#bench-trial">Run a repair shop? Get a 30-day shop key</a></p>
+            <p class="closing-shop"><a class="inline-link" href="#bench-trial">Run a repair shop or IT desk? Get a 7-day bench key</a></p>
           </div>
         </div>
       </div>

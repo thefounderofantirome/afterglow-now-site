@@ -1535,7 +1535,7 @@ if (roiJobsInput) {
     const activeBtn = roiRateBtns.find(
       (b) => b.getAttribute("aria-selected") === "true" || b.getAttribute("aria-pressed") === "true"
     );
-    return Number(activeBtn?.getAttribute("data-roi-rate")) || 129;
+    return Number(activeBtn?.getAttribute("data-roi-rate")) || 199;
   };
 
   const syncRoiCalculator = () => {
@@ -1543,15 +1543,16 @@ if (roiJobsInput) {
     const max = Number(roiJobsInput.max) || 80;
     const jobs = Math.max(1, Number(roiJobsInput.value) || 18);
     const rate = getActiveRate();
+    const monthlyCost = 149 / 3;
     const revenue = jobs * rate;
-    const pct = `${((59 / revenue) * 100).toFixed(1)}%`;
-    const perPc = `$${(59 / jobs).toFixed(2)} / PC`;
+    const pct = `${((monthlyCost / revenue) * 100).toFixed(1)}%`;
+    const perPc = `$${(monthlyCost / jobs).toFixed(2)} / PC`;
     const fillPct = `${Math.max(0, Math.min(100, ((jobs - min) / Math.max(1, max - min)) * 100)).toFixed(1)}%`;
     roiJobsInput.style.setProperty("--fill", fillPct);
 
     if (roiJobsVal) roiJobsVal.textContent = `${jobs} PCs / month`;
     if (roiCostPerPc) roiCostPerPc.textContent = perPc;
-    if (roiMetricCaption) roiMetricCaption.textContent = `Shop Pro ($59 / mo) across ${jobs} jobs`;
+    if (roiMetricCaption) roiMetricCaption.textContent = `Shop & IT Pro ($149 / qtr) across ${jobs} jobs/mo`;
     if (roiRevenue) roiRevenue.textContent = `$${revenue.toLocaleString("en-US")} / mo`;
     if (roiCostPct) roiCostPct.textContent = pct;
   };
@@ -1578,47 +1579,6 @@ if (roiJobsInput) {
   }
 
   syncRoiCalculator();
-}
-
-// Section 8: Billing cadence toggle (Monthly vs Annual, 2 months free, 0px layout shift)
-const billingTabs = Array.from(document.querySelectorAll("[data-billing-cycle]"));
-const priceNodes = document.querySelectorAll("[data-price-monthly]");
-
-function activateBillingTab(tab) {
-  if (!tab) return;
-  const cycle = tab.getAttribute("data-billing-cycle") || "monthly";
-  billingTabs.forEach((t) => {
-    const selected = t === tab;
-    t.setAttribute("aria-selected", String(selected));
-    t.setAttribute("tabindex", selected ? "0" : "-1");
-  });
-  document.body.setAttribute("data-billing", cycle);
-  priceNodes.forEach((node) => {
-    const monthly = node.getAttribute("data-price-monthly");
-    const annual = node.getAttribute("data-price-annual");
-    const noteEl = node.closest(".plan-head")?.querySelector("[data-billing-note]");
-    const formattedAnnual =
-      noteEl?.getAttribute("data-annual-display") ||
-      `$${Number(annual || 0).toLocaleString("en-US")}/yr`;
-    if (cycle === "annual") {
-      node.textContent = node.getAttribute("data-price-annual-monthly-equiv") || monthly;
-      if (noteEl) {
-        noteEl.textContent = `Billed ${formattedAnnual} USD · 2 months free`;
-      }
-    } else {
-      node.textContent = monthly;
-      if (noteEl) {
-        noteEl.textContent = `Billed monthly, or ${formattedAnnual}`;
-      }
-    }
-  });
-}
-
-if (billingTabs.length) {
-  billingTabs.forEach((tab) => {
-    tab.addEventListener("click", () => activateBillingTab(tab));
-  });
-  bindTablistKeyboard(billingTabs, activateBillingTab);
 }
 
 // Modal helper supporting native <dialog> and legacy .modal-backdrop overlays
@@ -1683,9 +1643,8 @@ if (isNativeDialog && !("closedBy" in HTMLDialogElement.prototype)) {
 document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
   btn.addEventListener("click", (e) => {
     const basePlan = btn.getAttribute("data-checkout-plan");
-    const cycle = document.body.getAttribute("data-billing") || "monthly";
-    const key = basePlan === "personal_30d" ? "personal_30d" : `${basePlan}_${cycle}`;
-    const liveUrl = cfg.checkoutUrls && cfg.checkoutUrls[key];
+    const urls = cfg.checkoutUrls || {};
+    const liveUrl = basePlan && urls[basePlan];
     if (liveUrl) {
       window.location.href = liveUrl;
       return;
@@ -1782,7 +1741,7 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
   });
 });
 
-// Section 9: Repair Shop 30-Day Free NFR Bench Trial form -> POST /v1/trial/bench-request
+// Section 9: Repair Shop & IT Desk 7-Day Free Bench Trial form -> POST /v1/trial/bench-request
 const trialForm = document.getElementById("bench-trial-form");
 const trialNotice = document.getElementById("bench-trial-notice");
 const trialNoticeText = document.getElementById("bench-trial-notice-text");
@@ -1800,9 +1759,9 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
     };
 
     const openPrefilledBenchMail = (autoLaunch) => {
-      const subject = encodeURIComponent(`30-day shop key request: ${payload.shopName}`);
+      const subject = encodeURIComponent(`7-day shop key request: ${payload.shopName}`);
       const body = encodeURIComponent(
-        `Shop Name: ${payload.shopName}\nWork Email: ${payload.contactEmail}\nShop Website / Google Maps: ${payload.websiteOrMapsUrl}\nMonthly Migrations: ${payload.monthlyMigrations}`
+        `Shop or IT Team Name: ${payload.shopName}\nWork Email: ${payload.contactEmail}\nWebsite / Google Maps: ${payload.websiteOrMapsUrl}\nMonthly Migrations: ${payload.monthlyMigrations}`
       );
       const mailtoHref = `mailto:${cfg.salesEmail || "support@afterglow.now"}?subject=${subject}&body=${body}`;
       trialNoticeText.innerHTML = "";
@@ -1841,14 +1800,14 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
         throw new Error(data.error || "Please check your shop name, email, and website or Google Maps URL.");
       }
       trialNoticeText.textContent =
-        `Request received (${data.requestId || "logged"}). Once we confirm your shop listing, we will email your 30-day Shop Pro key to ${payload.contactEmail}.`;
+        `Request received (${data.requestId || "logged"}). Once we confirm your listing, we will email your 7-day Shop & IT Pro key to ${payload.contactEmail}.`;
       trialNotice.hidden = false;
       trialForm.reset();
     } catch {
       openPrefilledBenchMail(false);
     } finally {
       trialSubmit.disabled = false;
-      setButtonLabel(trialSubmit, "Request 30-day shop key");
+      setButtonLabel(trialSubmit, "Request 7-day shop key");
     }
   });
 }
@@ -2065,6 +2024,7 @@ if (orbitStage) {
     ".compare-scroll, .compare-wrap",
     ".audience-home",
     ".audience-shop-head",
+    ".shop-includes",
     ".after-copy",
     ".after-shot",
     ".trial-copy",

@@ -35,17 +35,16 @@ For the full single-file reference (what each app rule moves and leaves behind, 
 ## Pricing (USD)
 
 - **Free**: scan every app and folder with sizes before committing. One app moves for real at no cost on each new PC. Moving folders such as Desktop and Documents needs a license. No card required.
-- **Personal 30-Day Pass**: `$39` once. 30 days on up to 3 of the buyer's own PCs, every app and folder. Never renews.
-- **Solo Tech**: `$39/month` or `$390/year`. 1 technician at a time, unlimited customer PCs, handoff reports with the shop's logo, 5 GB encrypted cloud vault.
-- **Shop Pro**: `$59/month` or `$590/year`. 3 technicians at a time, unlimited customer PCs, logo reports, cloud profiles shared across technicians, 50 GB encrypted cloud vault.
-- **Multi-Store**: `$129/month` or `$1,290/year`. 10 technicians across stores, each store's own logo on reports, a command-line tool for imaging bays, 250 GB encrypted cloud vault.
-- **Shop trial**: Shop Pro free for 30 days for verified repair shops, PC builders and MSPs. No card required.
-- **Refunds**: 14-day refund on first orders; subscriptions cancel anytime.
+- **Personal 30-Day Pass**: `$69` once. 30 days on up to 3 of the buyer's own PCs, unlimited retries, every app and folder, old-drive and BitLocker read-only recovery included. Never renews.
+- **Shop & IT Pro**: `$79/month`, `$149/quarter` (`$49.67/month`, recommended), or `$369/year` (`$30.75/month`). 3 concurrent technician benches, unlimited customer PCs, branded PDF handoff reports (logo, ticket number, support QR code, sign-off lines), shared de-identified team setups, 50 GB encrypted cloud vault.
+- **Multi-Store**: `$799/year` (`$66.58/month`). 10 concurrent benches across stores, unlimited customer PCs, each store's own logo on reports, command-line bench tools, 250 GB encrypted cloud vault.
+- **Shop trial**: Shop & IT Pro free for 7 days for verified repair shops, PC builders and IT teams. No card required.
+- **Refunds**: subscriptions cancel anytime. Full 14-day refund for unused keys (before a multi-app live migration or client handoff report) or unresolved technical defects; once a key completes a multi-app migration or generates a client handoff report, the service is delivered and consumed.
 
 ## Canonical pages
 
-- [KitFerry](https://afterglow.now/kitferry/): product overview, the real app moving an example PC, the three ways to move, supported apps, pricing and the 30-day shop trial form.
-- [KitFerry for Repair Shops & MSPs](https://afterglow.now/kitferry/for-repair-shops.html): running KitFerry from a technician's USB stick, the handoff report, and Solo Tech vs Shop Pro vs Multi-Store.
+- [KitFerry](https://afterglow.now/kitferry/): product overview, the real app moving an example PC, the three ways to move, supported apps, pricing and the 7-day shop trial form.
+- [KitFerry for Repair Shops & MSPs](https://afterglow.now/kitferry/for-repair-shops.html): running KitFerry from a technician's USB stick, the handoff report, and Shop & IT Pro vs Multi-Store.
 - [Move QuickBooks Desktop & Outlook to a New Windows 11 PC](https://afterglow.now/kitferry/quickbooks-outlook-migration.html): company files with their Attach folders, `.pst` mail, signatures and autocomplete, open files, and the new Outlook check.
 - [Recover Apps and Files from a Dead PC or BitLocker Drive](https://afterglow.now/kitferry/dead-drive-bitlocker-recovery.html): reading the old drive in a USB dock, BitLocker recovery keys, and what to have ready at intake.
 - [Disk Clone or KitFerry](https://afterglow.now/kitferry/vs-disk-cloning.html): when to clone a drive and when to move apps and settings to a new PC.
