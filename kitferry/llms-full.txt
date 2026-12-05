@@ -7,7 +7,7 @@
 > **Publisher**: Afterglow Interactive & Technology Limited (Hong Kong Company Registration `80289030`, D-U-N-S `374225078`)
 > **Website**: https://afterglow.now/kitferry/
 > **Support & licensing**: `support@afterglow.now`
-> **Last verified against the product source**: 2026-12-04
+> **Last verified against the product source**: 2026-12-05
 
 ---
 
@@ -54,19 +54,19 @@ For any other app, the free scan inspects the PC locally (AppData, ProgramData, 
 | Office & accounting | **Microsoft Office & classic Outlook** | `.pst` archives in `Documents\Outlook Files`, signatures, templates, custom dictionaries (`UProof`), Excel `XLSTART`, the autocomplete list (`RoamCache`) and the classic Outlook profile | The offline `.ost` cache (Outlook downloads it again from the mail server), temp and cache folders | Installs through WinGet; mail account passwords are entered again. KitFerry warns before the move if the new PC only has the new Outlook app, which ignores classic profiles and `RoamCache` |
 | Office & accounting | **Desktop & Documents** | Desktop and Documents, plus any folder added with Add folder | `node_modules`, `.venv`, `venv`, `__pycache__`, `desktop.ini`, `thumbs.db` | Folder moves need a license |
 | Browsers | **Google Chrome** | `User Data` with every profile: bookmarks, extensions, preferences, history, open tabs | 40 cache folder names (`Cache`, `Code Cache`, `GPUCache`, `ShaderCache`, `Service Worker` and others) and the machine-bound files `Cookies`, `Login Data`, `Web Data`, `Secure Preferences` | Installs through WinGet; extensions from the Web Store download again on first launch; the report lists Chrome to sign in to again |
-| Browsers | **Microsoft Edge** | Profiles, workspaces, favorites, extensions, preferences | The same Chromium cache list plus Edge's own (50 names), `Cookies`, `Login Data`, `Web Data` | Installs through WinGet; sign in again |
+| Browsers | **Microsoft Edge** | Profiles, workspaces, favorites, extensions, preferences | The same Chromium cache list plus Edge's own (49 names), `Cookies`, `Login Data`, `Web Data` | Installs through WinGet; sign in again |
 | Browsers | **Mozilla Firefox** | Profile folders, bookmarks and history (`places.sqlite`, copied as a snapshot), add-ons, preferences | `cache2`, `startupCache`, `shader-cache`, crash reports; `cookies.sqlite`, `logins.json` and `key4.db` | Installs through WinGet; sign in again |
 | Browsers | **Brave** | `User Data` with every profile | Cache folders; `Cookies`, `Login Data`, `Web Data`, `Secure Preferences` | Installs through WinGet; sign in again |
-| Browsers | **Multi-profile browsers** (AdsPower, DICloak, Dolphin) | Local workspace profiles, proxy settings, extension packs | Chromium cache folders | Install the app yourself |
-| Creative | **OBS Studio** | Scene collections, profiles, `Documents\StreamAssets`; media paths updated | `logs`, `crashes`, `plugin_config_cache`, `Cache` | Installs through WinGet; audio devices matched on the new PC |
-| Creative | **Elgato Stream Deck & Wave Link** | Button profiles, icon packs, plugins; Wave Link settings and VST3 presets | `logs`, `Cache`, `Temp`, Wave Link `TempState` | Installs through WinGet |
+| Browsers | **Multi-profile browsers** (AdsPower, DICloak, Dolphin) | Local workspace profiles, proxy settings, extension packs | Chromium cache folders | AdsPower installs through WinGet; install DICloak and Dolphin yourself |
+| Creative | **OBS Studio** | Scene collections, profiles, `Documents\StreamAssets`; media paths updated | `logs`, `crashes`, `plugin_config_cache`, `Cache`, binary plugins | Installs through WinGet; reinstall third-party plugins before opening scenes; audio devices matched on the new PC |
+| Creative | **Elgato Stream Deck & Wave Link** | Button profiles, icon packs, plugins; Wave Link settings and VST3 presets | `logs`, `Cache`, `Temp`, Wave Link `TempState` | Stream Deck installs through WinGet; Wave Link reinstalls when WinGet matches it |
 | Creative | **Adobe Premiere Pro** | Premiere settings in Documents (paths updated), LUTs, Motion Graphics templates | `Media Cache`, `Media Cache Files`, `Peak Files` | Install through Creative Cloud |
-| Creative | **DaVinci Resolve & Blender** | Resolve project library and disk database, LUTs, Fusion templates, preferences (database list paths updated); Blender config | `CacheClip`, `.gallery`, Resolve disk cache and plug-in caches (rebuilt on launch) | Install the current version |
-| Creative | **Fonts & Figma** | Fonts installed for the Windows user; Figma Desktop settings | Figma `Cache`, `Code Cache`, `GPUCache`, cookies | Fonts registered automatically; install the current Figma |
-| Developer | **Cursor & VS Code** | `settings.json`, `keybindings.json`, snippets, installed extensions | `Cache`, `CachedData`, `CachedExtensionVSIXs`, `Code Cache`, `GPUCache`, `logs`, `workspaceStorage` | VS Code installs through WinGet |
-| Developer | **JetBrains IDEs & Docker Desktop** | IDE options (paths updated), keymaps, code styles, templates, color schemes; Docker Desktop settings | IDE caches and indexes in `AppData\Local\JetBrains`; Docker's WSL disk images and logs | Install the current versions; plugins download again |
+| Creative | **DaVinci Resolve & Blender** | Resolve project library and disk database, LUTs, Fusion templates, preferences (database list paths updated); Blender config | `CacheClip`, `.gallery`, Resolve disk cache and plug-in caches (rebuilt on launch) | Blender reinstalls when WinGet matches it; install DaVinci Resolve yourself |
+| Creative | **Fonts & Figma** | Fonts installed for the Windows user; Figma Desktop settings | Figma `Cache`, `Code Cache`, `GPUCache`, cookies | Fonts register automatically; Figma installs through WinGet; sign in again |
+| Developer | **Cursor & VS Code** | `settings.json`, `keybindings.json`, snippets, installed extensions | `Cache`, `CachedData`, `CachedExtensionVSIXs`, `Code Cache`, `GPUCache`, `logs`, `workspaceStorage` | VS Code and Cursor install through WinGet |
+| Developer | **JetBrains IDEs & Docker Desktop** | IDE options (paths updated), keymaps, code styles, templates, color schemes; Docker Desktop settings | IDE caches and indexes in `AppData\Local\JetBrains`; Docker's WSL disk images and logs | Docker Desktop installs through WinGet; install the same JetBrains IDE versions yourself, and plugins download again |
 | Developer | **SSH, Git & CLI configs, Windows Terminal** | `.gitconfig`, `.ssh`, `.aws\config`, `.kube\config`, PowerShell profiles, `.wslconfig`; Windows Terminal settings | CLI caches, logs and telemetry | In Shareable mode, private keys and tokens are stripped |
-| Messaging | **Telegram & WhatsApp** | Telegram account session and preferences (Personal mode) | Telegram media caches; WhatsApp caches and media | WhatsApp is linked again on the new PC |
+| Messaging | **Telegram & WhatsApp** | Telegram account session and preferences (Personal mode); WhatsApp app settings | Telegram media caches; WhatsApp caches and media | Telegram installs through WinGet; install and link WhatsApp again on the new PC |
 | System | **Wi-Fi & mapped network drives** | Saved Wi-Fi networks (opt-in), mapped drive letters (`HKCU\Network`) | | Existing drive letters on the new PC are kept; Wi-Fi is skipped in Shareable mode |
 
 ---
@@ -101,10 +101,10 @@ For any other app, the free scan inspects the PC locally (AppData, ProgramData, 
 
 | Plan | Price | Billing | Scope | Includes |
 | --- | --- | --- | --- | --- |
-| **Free** | `$0` | Free | Any PC | Scan everything, unlimited test runs into a temporary folder, and **one app moved for real on each new PC**. Moving folders such as Desktop and Documents needs a license. No card. |
+| **Free** | `$0` | Free | Any PC | Scan everything with item sizes and cache breakdown, and **one app moved for real on each new PC**. Moving folders such as Desktop and Documents needs a license. No card. |
 | **Personal 30-Day Pass** | `$39` | Once, never renews | Up to 3 of the buyer's own PCs for 30 days | Every app and folder, over the network, a backup file or an old drive |
 | **Solo Tech** | `$39/mo` or `$390/yr` | Subscription (annual = 2 months free) | 1 technician at a time, unlimited customer PCs | Old-drive recovery, handoff reports with the shop's logo, ticket number and QR code, 5 GB encrypted cloud vault |
-| **Shop Pro** | `$59/mo` or `$590/yr` | Subscription (annual = 2 months free) | 3 technicians at a time, unlimited customer PCs | Everything in Solo Tech, cloud profiles shared across technicians, relay through another bench PC, 50 GB encrypted cloud vault |
+| **Shop Pro** | `$59/mo` or `$590/yr` | Subscription (annual = 2 months free) | 3 technicians at a time, unlimited customer PCs | Everything in Solo Tech, cloud profiles shared across technicians, 50 GB encrypted cloud vault |
 | **Multi-Store** | `$129/mo` or `$1,290/yr` | Subscription (annual = 2 months free) | 10 technicians across stores | Everything in Shop Pro, each store's own logo on reports, a command-line tool for imaging bays, 250 GB encrypted cloud vault |
 | **Shop trial** | `$0` for 30 days | Free key, no card | Full **Shop Pro** (3 technicians) | For verified repair shops, PC builders and MSPs via https://afterglow.now/kitferry/#bench-trial; the key arrives by email within one business day |
 

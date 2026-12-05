@@ -28,16 +28,16 @@ For the full single-file reference (what each app rule moves and leaves behind, 
 - **Caches stay behind**: more than 40 Chromium cache folder names plus per-app exclusions (VS Code `CachedData`, Premiere's media cache, OBS logs) are left on the old drive. The scan shows how much that is before anything moves.
 - **Open files and databases**: files an app holds open are copied from a Windows shadow copy, and SQLite databases are copied as consistent snapshots. Anything still locked is listed so the user can close the app and copy it again.
 - **Browser sign-ins**: Chrome, Edge and Brave tie saved passwords and cookies to the old PC's Windows account, so `Cookies`, `Login Data` and `Web Data` are left behind. Profiles, bookmarks, extensions and tabs move, and the report lists each browser to sign in to again.
-- **Test and undo**: test runs into a temporary folder are free and unlimited. After a real move, the user can undo one app or the whole restore; apps KitFerry installed stay installed.
+- **Per-app undo**: every restore keeps a restore point before replacing files. After a move, the user can undo one app or the whole restore; apps KitFerry installed stay installed.
 - **Handoff report**: a printable report of what moved, the temporary files left out and what still needs the user (sign-ins, licenses). Shop plans add the shop's logo, ticket number, a support QR code and signature lines.
 - **Optional cloud vault**: shared app setups and customer backups, encrypted on the user's PC with their vault passphrase before upload.
 
 ## Pricing (USD)
 
-- **Free**: scan every app and run unlimited test runs. One app moves for real at no cost on each new PC. Moving folders such as Desktop and Documents needs a license. No card required.
+- **Free**: scan every app and folder with sizes before committing. One app moves for real at no cost on each new PC. Moving folders such as Desktop and Documents needs a license. No card required.
 - **Personal 30-Day Pass**: `$39` once. 30 days on up to 3 of the buyer's own PCs, every app and folder. Never renews.
 - **Solo Tech**: `$39/month` or `$390/year`. 1 technician at a time, unlimited customer PCs, handoff reports with the shop's logo, 5 GB encrypted cloud vault.
-- **Shop Pro**: `$59/month` or `$590/year`. 3 technicians at a time, unlimited customer PCs, logo reports, cloud profiles shared across technicians, relay through another bench PC, 50 GB encrypted cloud vault.
+- **Shop Pro**: `$59/month` or `$590/year`. 3 technicians at a time, unlimited customer PCs, logo reports, cloud profiles shared across technicians, 50 GB encrypted cloud vault.
 - **Multi-Store**: `$129/month` or `$1,290/year`. 10 technicians across stores, each store's own logo on reports, a command-line tool for imaging bays, 250 GB encrypted cloud vault.
 - **Shop trial**: Shop Pro free for 30 days for verified repair shops, PC builders and MSPs. No card required.
 - **Refunds**: 14-day refund on first orders; subscriptions cancel anytime.

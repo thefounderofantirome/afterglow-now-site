@@ -32,6 +32,14 @@
     "notes": "MIT; keep this notice: Copyright (c) 2022 tandpfun. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Light tile variant."
   },
   {
+    "file": "ableton-dark.svg",
+    "brand": "Ableton Live (dark theme variant)",
+    "source_url": "https://cdn.jsdelivr.net/gh/tandpfun/skill-icons@main/icons/Ableton-Light.svg",
+    "licence": "MIT (skill-icons)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2022 tandpfun. Derived from ableton.svg with transparent background and #ECEEF2 bars for dark tiles; nominative use only."
+  },
+  {
     "file": "acrobat.svg",
     "brand": "Adobe Acrobat",
     "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/acrobat-reader/default.svg",
@@ -128,6 +136,14 @@
     "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/chrome.svg (see icons-credits.json there)."
   },
   {
+    "file": "claude.svg",
+    "brand": "Claude",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/claude/default.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
     "file": "cursor.svg",
     "brand": "Cursor",
     "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/cursor-icon.svg",
@@ -216,6 +232,14 @@
     "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Same file as src/ui/assets/icons/figma.svg (see icons-credits.json there)."
   },
   {
+    "file": "filezilla.svg",
+    "brand": "FileZilla",
+    "source_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/filezilla/filezilla-original.svg",
+    "licence": "MIT (devicon)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2015 konpa. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
     "file": "firefox.svg",
     "brand": "Firefox",
     "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/firefox.svg",
@@ -232,6 +256,14 @@
     "notes": "No open licence: vendor-hosted asset used as is to name the app (nominative use). Transparent padding and drop shadow trimmed. The URL carries a build hash and may change."
   },
   {
+    "file": "gimp.svg",
+    "brand": "GIMP",
+    "source_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/gimp/gimp-original.svg",
+    "licence": "MIT (devicon)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2015 konpa. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
+  },
+  {
     "file": "git.svg",
     "brand": "Git",
     "source_url": "https://raw.githubusercontent.com/gilbarbara/logos/d6960edc1b7309d392c76e40d3a320df7f9ff85c/logos/git-icon.svg",
@@ -246,6 +278,14 @@
     "licence": "Vendor asset, no open licence",
     "attribution_required": false,
     "notes": "No open licence: vendor-hosted asset used as is to name the app (nominative use). Replaces the older gilbarbara/logos jetbrains-icon black block."
+  },
+  {
+    "file": "keepassxc.svg",
+    "brand": "KeePassXC",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/keepassxc/default.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
   },
   {
     "file": "lightroom-classic.svg",
@@ -342,6 +382,14 @@
     "licence": "CC0-1.0 (gilbarbara/logos)",
     "attribution_required": false,
     "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Coordinates rounded (visually identical)."
+  },
+  {
+    "file": "putty.svg",
+    "brand": "PuTTY",
+    "source_url": "https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/putty/putty-original.svg",
+    "licence": "MIT (devicon)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2015 konpa. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence."
   },
   {
     "file": "python.svg",
@@ -456,6 +504,14 @@
     "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Coordinates rounded (visually identical)."
   },
   {
+    "file": "vlcmediaplayer.svg",
+    "brand": "VLC media player",
+    "source_url": "https://cdn.jsdelivr.net/npm/simple-icons@16.30.0/icons/vlcmediaplayer.svg",
+    "licence": "CC0-1.0 (Simple Icons)",
+    "attribution_required": false,
+    "notes": "Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Brand orange (#FF8800). Same file as src/ui/assets/icons/vlcmediaplayer.svg."
+  },
+  {
     "file": "wechat.svg",
     "brand": "WeChat",
     "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/wechat/default.svg",
@@ -470,6 +526,22 @@
     "licence": "CC BY-ND 4.0 (microsoft/terminal res/LICENSE)",
     "attribution_required": true,
     "notes": "Attribution required and no derivatives: credit \"Windows Terminal icon by Microsoft, CC BY-ND 4.0 (https://creativecommons.org/licenses/by-nd/4.0/)\". Used unmodified apart from the sanitizer's technical clean-up (fixed width/height removed). Do not recolour, crop or minify. No open-licence full-colour alternative exists (thesvg, gilbarbara/logos and devicon have none; Simple Icons has a one-colour glyph only). Microsoft trademark."
+  },
+  {
+    "file": "windsurf-dark.svg",
+    "brand": "Windsurf (dark theme variant)",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/windsurf/dark.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. White variant for dark backgrounds."
+  },
+  {
+    "file": "windsurf.svg",
+    "brand": "Windsurf",
+    "source_url": "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/windsurf/light.svg",
+    "licence": "MIT (thesvg)",
+    "attribution_required": false,
+    "notes": "MIT; keep this notice: Copyright (c) 2025 thesvg.org. Brand mark of its owner, shown to name software KitFerry works with (nominative use); no trademark licence. Dark variant for light backgrounds."
   },
   {
     "file": "wireguard.svg",

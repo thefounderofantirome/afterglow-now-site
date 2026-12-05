@@ -225,7 +225,7 @@
     {
       "id": "mapped-network-drives",
       "name": "Mapped Network Drives",
-      "subtitle": "Shared NAS & office server drive letters (HKCU\\Network)",
+      "subtitle": "Shared NAS & office server drive letters",
       "group": "Office & Accounting",
       "icon": "work-folder.svg",
       "rule": "registry",

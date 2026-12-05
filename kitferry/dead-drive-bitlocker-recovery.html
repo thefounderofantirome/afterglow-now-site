@@ -62,7 +62,7 @@
               "@type": "HowToStep",
               "position": 3,
               "name": "Choose and restore",
-              "text": "Tick the apps and folders to bring over and choose Restore from old drive. Temporary files stay behind, apps with a WinGet package install fresh, and paths follow the new Windows username with semantic 1:1 matching."
+              "text": "Tick the apps and folders to bring over and choose Restore from old drive. Temporary files stay behind, supported apps install fresh automatically where a Windows package exists, and paths follow the new Windows username with semantic 1:1 matching."
             }
           ]
         },
@@ -155,9 +155,9 @@
           <div class="nav-popover" id="guides-menu" hidden>
             <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>Run from a USB stick, print reports with your logo</span></a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Company files, attachments and .pst mail</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Read the drive of a PC that won't start</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>Dead-Drive &amp; BitLocker Recovery</strong><span>Read the drive of a PC that won't start</span></a>
             <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>When to clone and when to use KitFerry</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh app installs, then your settings</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs PC Transfer Tools</strong><span>Fresh app installs, then your settings</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">Pricing</a>
@@ -194,9 +194,9 @@
           <span class="mobile-nav-group-label" aria-hidden="true">Guides &amp; Comparisons</span>
           <a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a>
           <a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a>
-          <a href="./dead-drive-bitlocker-recovery.html" aria-current="page">Dead-Drive &amp; BitLocker Rescue</a>
+          <a href="./dead-drive-bitlocker-recovery.html" aria-current="page">Dead-Drive &amp; BitLocker Recovery</a>
           <a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a>
-          <a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry vs PC Transfer Tools</a>
         </nav>
         <div class="mobile-nav-cta">
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
@@ -208,26 +208,30 @@
   <main id="main">
     <section class="guide-hero">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="./index.html">KitFerry</a>
-          <span aria-hidden="true">/</span>
-          <span>Dead-Drive &amp; BitLocker Recovery</span>
-        </nav>
-        <h1 class="guide-title">Get apps and files off a PC that won't start.</h1>
-        <p class="guide-lead">Put the old drive in a USB dock on the new PC, unlock BitLocker with the recovery key, and choose what to bring over. KitFerry only reads from the old drive and copies straight to the new PC, so you don't need space for an archive.</p>
-        <div class="hero-actions" id="download">
-          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
-          <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
-        </div>
-        <div class="guide-screen-frame">
-          <img data-screen-base="app-drive" data-screen-key="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1550" alt="KitFerry on the new PC reading Arthur's old drive at D:\Users\Arthur, with a note that the original drive stays untouched: Google Chrome, Microsoft Edge and OBS Studio ticked, Firefox left unticked, 8.3 GB of temporary files left out, and 10 selected, 5.3 GB, ready to restore." decoding="async" fetchpriority="high">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>Dead-Drive &amp; BitLocker Recovery</span>
+            </nav>
+            <h1 class="guide-title">Get apps and files off a PC that won't start.</h1>
+            <p class="guide-lead">Put the old drive in a USB dock on the new PC, unlock BitLocker with the recovery key, and choose what to bring over. KitFerry only reads from the old drive and copies straight to the new PC, so you don't need space for an archive.</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-bitlocker" data-screen-key="app-bitlocker" src="./assets/screens/app-bitlocker-light.webp" width="2400" height="1550" alt="KitFerry's Receive from old drive screen showing the 48-digit BitLocker recovery key unlock bay for drive D:, with Unlock read-only as the primary action." decoding="async" fetchpriority="high">
+          </div>
         </div>
         <aside class="geo-summary" aria-label="Key facts">
           <dl class="geo-spec-grid">
             <div><dt>Drives</dt><dd>NVMe or SATA in a dock</dd></div>
             <div><dt>Encryption</dt><dd>BitLocker recovery key</dd></div>
             <div><dt>The old drive</dt><dd>Read only</dd></div>
-            <div><dt>Free to try</dt><dd>Scan, test, move 1&nbsp;app</dd></div>
+            <div><dt>Free to try</dt><dd>Free scan, move 1&nbsp;app</dd></div>
           </dl>
         </aside>
       </div>
@@ -318,7 +322,7 @@
               </tr>
               <tr>
                 <th scope="row">Apps on the new PC</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Fresh install from WinGet where a package exists, then settings</span></td>
+                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Fresh automatic install where a Windows package exists, then settings</span></td>
                 <td class="no">Each app installed and set up by hand</td>
                 <td>Old drivers and app files come along</td>
               </tr>
@@ -342,22 +346,17 @@
             <p class="section-lead section-desc">Ask the owner to sign in at <code class="mono-inline">aka.ms/myrecoverykey</code> on their phone and read out the <span class="nowrap">48-digit</span> key while they're still at the counter. Then put the drive in the dock and run the free scan, so you see what can be recovered before you quote the job.</p>
             <p class="section-lead section-desc">Moving accounting or mail from that drive? Read <a class="inline-link" href="./quickbooks-outlook-migration.html">QuickBooks and Outlook migration</a>, compare <a class="inline-link" href="./vs-disk-cloning.html">KitFerry vs disk cloning</a> and <a class="inline-link" href="./vs-pc-transfer-tools.html">vs older transfer tools</a>, or see shop plans on <a class="inline-link" href="./for-repair-shops.html">KitFerry for repair shops</a>.</p>
           </div>
-          <article class="guide-card">
-            <h3>Drives and layouts it reads</h3>
-            <ul class="guide-checklist">
-              <li><strong>Drives:</strong> M.2 NVMe and 2.5" SATA SSDs or hard drives, in any USB enclosure or dock. Disk images in <code class="mono-inline">.vhdx</code> or <code class="mono-inline">.vhd</code> open too.</li>
-              <li><strong>Several Windows users:</strong> pick which user to restore from a list. Files on a second partition can be added as folders.</li>
-              <li><strong>Bloatware:</strong> bundled adware found on the old drive is left out and listed on the report.</li>
-            </ul>
-          </article>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-drive" data-screen-key="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1590" alt="KitFerry on the new PC reading Arthur's unlocked drive at D:\Users\Arthur with read-only access: Google Chrome, Microsoft Edge and OBS Studio ticked, 8.3 GB of temporary files left out, and 10 selected, 5.3 GB ready to restore." decoding="async">
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section section-faq" id="faq" aria-labelledby="faq-title">
-      <div class="wrap faq-layout">
+      <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
-          <h2 class="section-title" id="faq-title"><span class="nowrap">Old-drive</span> and BitLocker questions</h2>
+          <h2 class="section-title section-title-quiet" id="faq-title"><span class="nowrap">Old-drive</span> and BitLocker questions</h2>
           <p class="section-lead section-desc">Questions about an encrypted or damaged drive? Write to <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
@@ -440,7 +439,7 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Scan the old drive free.</h2>
-            <p class="closing-desc">See every app and folder KitFerry can recover, with sizes, before you pay. Test runs are free, and one app moves for real at no cost. Repair shops can get a 30-day Shop Pro key.</p>
+            <p class="closing-desc">See every app and folder KitFerry can recover, with sizes, before you pay. Scanning is free, and one app moves for real at no cost. Repair shops can get a 30-day Shop Pro key.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
@@ -471,7 +470,7 @@
             <img src="./assets/icons/kitferry.svg" alt="" width="20" height="20" decoding="async">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">Workstation migration &amp; repair bench software for Windows 10, Windows 11, and macOS.</p>
+          <p class="footer-tagline">Move apps, settings and files to a fresh PC.</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">Product</h3>
@@ -487,19 +486,17 @@
           <ul class="footer-col-links">
             <li><a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a></li>
             <li><a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a></li>
-            <li><a href="./dead-drive-bitlocker-recovery.html" aria-current="page">Dead-Drive &amp; BitLocker Rescue</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html" aria-current="page">Dead-Drive &amp; BitLocker Recovery</a></li>
             <li><a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a></li>
-            <li><a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry vs PC Transfer Tools</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">Support &amp; Specs</h3>
+          <h3 class="footer-col-title">Support</h3>
           <ul class="footer-col-links">
             <li><a href="mailto:support@afterglow.now">support@afterglow.now</a></li>
             <li><a href="./index.html#bench-trial">Shop trial</a></li>
             <li><a href="./index.html#faq">FAQ</a></li>
-            <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
-            <li><a href="./llms-full.txt">Full Spec (llms-full.txt)</a></li>
           </ul>
         </div>
         <div class="footer-col">

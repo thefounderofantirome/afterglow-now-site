@@ -52,7 +52,7 @@
               "@type": "HowToStep",
               "position": 3,
               "name": "Move it to the new PC",
-              "text": "Pair the two PCs with a 6-digit code, or carry a .kitferry backup file on a USB drive. Office installs automatically; install QuickBooks yourself and enter its license when it asks. Paths follow the new Windows username with semantic 1:1 matching, and the report lists what still needs you."
+              "text": "Pair the two PCs with a 6-digit code, or carry a .kitferry backup file on a USB drive. Microsoft 365 reinstalls automatically where available (sign in to activate); install QuickBooks yourself and enter its license when it asks. Paths follow the new Windows username with semantic 1:1 matching, and the report lists what still needs you."
             }
           ]
         },
@@ -137,9 +137,9 @@
           <div class="nav-popover" id="guides-menu" hidden>
             <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>Run from a USB stick, print reports with your logo</span></a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html" aria-current="page"><strong>QuickBooks &amp; Classic Outlook</strong><span>Company files, attachments and .pst mail</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Read the drive of a PC that won't start</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Recovery</strong><span>Read the drive of a PC that won't start</span></a>
             <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs Disk Cloning</strong><span>When to clone and when to use KitFerry</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh app installs, then your settings</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs PC Transfer Tools</strong><span>Fresh app installs, then your settings</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">Pricing</a>
@@ -176,9 +176,9 @@
           <span class="mobile-nav-group-label" aria-hidden="true">Guides &amp; Comparisons</span>
           <a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a>
           <a href="./quickbooks-outlook-migration.html" aria-current="page">QuickBooks &amp; Classic Outlook</a>
-          <a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue</a>
+          <a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Recovery</a>
           <a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a>
-          <a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry vs PC Transfer Tools</a>
         </nav>
         <div class="mobile-nav-cta">
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
@@ -190,55 +190,36 @@
   <main id="main">
     <section class="guide-hero">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="./index.html">KitFerry</a>
-          <span aria-hidden="true">/</span>
-          <span>QuickBooks &amp; Classic Outlook Migration</span>
-        </nav>
-        <h1 class="guide-title">Move QuickBooks and Outlook to Windows 11.</h1>
-        <p class="guide-lead">KitFerry copies QuickBooks company files with their attachments, and Outlook <code class="mono-inline">.pst</code> archives, signatures, templates and autocomplete, even while the apps are open. Anything still locked is listed so you can close the app and copy it again.</p>
-        <div class="hero-actions" id="download">
-          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
-          <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
-        </div>
-        <div class="guide-screen-frame">
-          <img data-screen-base="app-selection" data-screen-key="app-selection" src="./assets/screens/app-selection-light.webp" width="2400" height="1550" alt="KitFerry's Choose what to move screen for Arthur: Desktop &amp; Documents, Microsoft Office &amp; Outlook and QuickBooks Desktop ticked under Office &amp; Accounting, each with its size, and 10 selected, 5.3 GB, with 8.3 GB of temporary files left out under the total." decoding="async" fetchpriority="high">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>QuickBooks &amp; Classic Outlook Migration</span>
+            </nav>
+            <h1 class="guide-title">Move QuickBooks and Outlook to Windows 11.</h1>
+            <p class="guide-lead">KitFerry copies QuickBooks company files with their attachments, and Outlook <code class="mono-inline">.pst</code> archives, signatures, templates and autocomplete, even while the apps are open. Anything still locked is listed so you can close the app and copy it again.</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-selection-office" data-screen-key="app-selection-office" src="./assets/screens/app-selection-office-light.webp" width="2400" height="1550" alt="KitFerry's Choose what to move screen focused on Office &amp; Accounting: Desktop &amp; Documents, Microsoft Office &amp; Outlook (1.2 GB), and QuickBooks Desktop (968 MB) ticked with temporary files left out." decoding="async" fetchpriority="high">
+          </div>
         </div>
         <aside class="geo-summary" aria-label="Key facts">
           <dl class="geo-spec-grid">
             <div><dt>Moves</dt><dd>Company files and mail</dd></div>
             <div><dt>Stays behind</dt><dd>Outlook's .ost cache</dd></div>
             <div><dt>Asks again on the new PC</dt><dd>License and passwords</dd></div>
-            <div><dt>Free to try</dt><dd>Scan, test, move 1&nbsp;app</dd></div>
+            <div><dt>Free to try</dt><dd>Free scan, move 1&nbsp;app</dd></div>
           </dl>
         </aside>
       </div>
     </section>
 
-    <section class="section section-band" aria-labelledby="artifacts-title">
-      <div class="wrap">
-        <header class="section-head" data-reveal>
-          <h2 class="section-title" id="artifacts-title">Files a folder copy misses</h2>
-          <p class="section-lead section-desc">Copying Documents leaves out the shared QuickBooks folder in Public Documents, Outlook's signatures and autocomplete in AppData, and any file an app is holding open.</p>
-        </header>
-        <div class="guide-grid-3" data-reveal>
-          <article class="guide-card">
-            <h3>QuickBooks company files</h3>
-            <p>KitFerry copies the QuickBooks folders in Documents and Public Documents whole: company files (<code class="mono-inline">.QBW</code>), transaction logs (<code class="mono-inline">.TLG</code>) and the <code class="mono-inline">Attach</code> folder beside them. The recent-company list follows the new Windows username. Install QuickBooks on the new PC yourself, and deactivate the license on the old PC before you retire it.</p>
-          </article>
-          <article class="guide-card">
-            <h3>Outlook mail, signatures and autocomplete</h3>
-            <p>Local <code class="mono-inline">.pst</code> archives, HTML signatures, templates, custom dictionaries and the autocomplete list move with the classic Outlook profile. The offline <code class="mono-inline">.ost</code> cache stays behind; Outlook downloads it again from the mail server.</p>
-          </article>
-          <article class="guide-card">
-            <h3>Open files and the new Outlook</h3>
-            <p>Files QuickBooks or Outlook hold open are copied from a Windows shadow copy. Before the move, KitFerry checks the new PC; if it only has the new Outlook app, it tells you to install classic Outlook so your <code class="mono-inline">.pst</code> files and autocomplete open.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="qb-matrix-title">
+    <section class="section section-band" aria-labelledby="qb-matrix-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="qb-matrix-title">KitFerry, a manual copy or OneDrive</h2>
@@ -316,6 +297,29 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="artifacts-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="artifacts-title">Files a folder copy misses</h2>
+          <p class="section-lead section-desc">Copying Documents leaves out the shared QuickBooks folder in Public Documents, Outlook's signatures and autocomplete in AppData, and any file an app is holding open.</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>QuickBooks company files</h3>
+            <p>KitFerry copies the QuickBooks folders in Documents and Public Documents whole: company files (<code class="mono-inline">.QBW</code>), transaction logs (<code class="mono-inline">.TLG</code>) and the <code class="mono-inline">Attach</code> folder beside them. The recent-company list follows the new Windows username. Install QuickBooks on the new PC yourself, and deactivate the license on the old PC before you retire it.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Outlook mail, signatures and autocomplete</h3>
+            <p>Local <code class="mono-inline">.pst</code> archives, HTML signatures, templates, custom dictionaries and the autocomplete list move with the classic Outlook profile. The offline <code class="mono-inline">.ost</code> cache stays behind; Outlook downloads it again from the mail server.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Open files and the new Outlook</h3>
+            <p>Files QuickBooks or Outlook hold open are copied from a Windows shadow copy. Before the move, KitFerry checks the new PC; if it only has the new Outlook app, it tells you to install classic Outlook so your <code class="mono-inline">.pst</code> files and autocomplete open.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-band" aria-labelledby="workflow-split-title">
       <div class="wrap">
         <div class="guide-split" data-reveal>
@@ -327,8 +331,8 @@
           <article class="guide-card">
             <h3>Three steps on cutover day</h3>
             <ul class="guide-checklist">
-              <li><strong>Scan first.</strong> See every company file and <code class="mono-inline">.pst</code> archive with its size before you touch the new PC. Test runs are free.</li>
-              <li><strong>Move.</strong> Office installs automatically; install QuickBooks yourself. Paths follow the new Windows username.</li>
+              <li><strong>Scan first.</strong> See every company file and <code class="mono-inline">.pst</code> archive with its size before you touch the new PC. Scanning is free.</li>
+              <li><strong>Move.</strong> Microsoft 365 reinstalls automatically where available (sign in to activate); install QuickBooks yourself. Paths follow the new Windows username.</li>
               <li><strong>Hand over.</strong> Print the report: what moved, what was left out, and which licenses and passwords to enter again.</li>
             </ul>
           </article>
@@ -337,9 +341,9 @@
     </section>
 
     <section class="section section-faq" id="faq" aria-labelledby="faq-title">
-      <div class="wrap faq-layout">
+      <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
-          <h2 class="section-title" id="faq-title">QuickBooks &amp; Outlook questions</h2>
+          <h2 class="section-title section-title-quiet" id="faq-title">QuickBooks &amp; Outlook questions</h2>
           <p class="section-lead section-desc">Planning a cutover for several desks? Email <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
@@ -413,7 +417,7 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Scan your QuickBooks and Outlook files free.</h2>
-            <p class="closing-desc">See every company file and .pst archive the scan finds, with sizes. Test runs are free, and one app moves for real at no cost.</p>
+            <p class="closing-desc">See every company file and .pst archive the scan finds, with sizes. Scanning is free, and one app moves for real at no cost.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
@@ -444,7 +448,7 @@
             <img src="./assets/icons/kitferry.svg" alt="" width="20" height="20" decoding="async">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">Workstation migration &amp; repair bench software for Windows 10, Windows 11, and macOS.</p>
+          <p class="footer-tagline">Move apps, settings and files to a fresh PC.</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">Product</h3>
@@ -460,19 +464,17 @@
           <ul class="footer-col-links">
             <li><a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a></li>
             <li><a href="./quickbooks-outlook-migration.html" aria-current="page">QuickBooks &amp; Classic Outlook</a></li>
-            <li><a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Recovery</a></li>
             <li><a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a></li>
-            <li><a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry vs PC Transfer Tools</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">Support &amp; Specs</h3>
+          <h3 class="footer-col-title">Support</h3>
           <ul class="footer-col-links">
             <li><a href="mailto:support@afterglow.now">support@afterglow.now</a></li>
             <li><a href="./index.html#bench-trial">Shop trial</a></li>
             <li><a href="./index.html#faq">FAQ</a></li>
-            <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
-            <li><a href="./llms-full.txt">Full Spec (llms-full.txt)</a></li>
           </ul>
         </div>
         <div class="footer-col">

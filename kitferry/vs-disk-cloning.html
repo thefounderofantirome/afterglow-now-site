@@ -68,7 +68,7 @@
             {
               "@type": "ListItem",
               "position": 2,
-              "name": "KitFerry vs Disk Cloning",
+              "name": "vs Disk Cloning",
               "item": "https://afterglow.now/kitferry/vs-disk-cloning.html"
             }
           ]
@@ -136,9 +136,9 @@
           <div class="nav-popover" id="guides-menu" hidden>
             <a class="nav-popover-item" href="./for-repair-shops.html"><strong>For Repair Shops &amp; MSPs</strong><span>Run from a USB stick, print reports with your logo</span></a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; Classic Outlook</strong><span>Company files, attachments and .pst mail</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Rescue</strong><span>Read the drive of a PC that won't start</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Dead-Drive &amp; BitLocker Recovery</strong><span>Read the drive of a PC that won't start</span></a>
             <a class="nav-popover-item" href="./vs-disk-cloning.html" aria-current="page"><strong>KitFerry vs Disk Cloning</strong><span>When to clone and when to use KitFerry</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>vs PC Transfer Wizards</strong><span>Fresh app installs, then your settings</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs PC Transfer Tools</strong><span>Fresh app installs, then your settings</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">Pricing</a>
@@ -175,9 +175,9 @@
           <span class="mobile-nav-group-label" aria-hidden="true">Guides &amp; Comparisons</span>
           <a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a>
           <a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a>
-          <a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue</a>
+          <a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Recovery</a>
           <a href="./vs-disk-cloning.html" aria-current="page">KitFerry vs Disk Cloning</a>
-          <a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry vs PC Transfer Tools</a>
         </nav>
         <div class="mobile-nav-cta">
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
@@ -189,19 +189,23 @@
   <main id="main">
     <section class="guide-hero">
       <div class="wrap">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="./index.html">KitFerry</a>
-          <span aria-hidden="true">/</span>
-          <span>vs Disk Cloning</span>
-        </nav>
-        <h1 class="guide-title">Clone or KitFerry: which to use when.</h1>
-        <p class="guide-lead">Clone when you put a bigger SSD in the same PC. Use KitFerry when the PC itself is new, or the old one won't start.</p>
-        <div class="hero-actions" id="download">
-          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
-          <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
-        </div>
-        <div class="guide-screen-frame">
-          <img data-screen-base="app-drive" data-screen-key="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1550" alt="KitFerry reading the old drive of a PC that won't start, Arthur at D:\Users\Arthur, with a note that the original drive stays untouched: Google Chrome, Microsoft Edge and OBS Studio ticked, Firefox left unticked, and 10 selected, 5.3 GB." loading="eager" fetchpriority="high">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>vs Disk Cloning</span>
+            </nav>
+            <h1 class="guide-title">Clone or KitFerry: which to use when.</h1>
+            <p class="guide-lead">Clone when you put a bigger SSD in the same PC. Use KitFerry when the PC itself is new, or the old one won't start.</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a 30-day shop key</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-drive" data-screen-key="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1590" alt="KitFerry reading the old drive of a PC that won't start, Arthur at D:\Users\Arthur, with a note that the original drive stays untouched: Google Chrome, Microsoft Edge and OBS Studio ticked, Firefox left unticked, and 10 selected, 5.3 GB." loading="eager" fetchpriority="high">
+          </div>
         </div>
         <aside class="geo-summary" aria-label="Key facts">
           <dl class="geo-spec-grid">
@@ -214,30 +218,7 @@
       </div>
     </section>
 
-    <section class="section section-band" aria-labelledby="breakdown-title">
-      <div class="wrap">
-        <header class="section-head" data-reveal>
-          <h2 class="section-title" id="breakdown-title">The new PC keeps its own Windows</h2>
-          <p class="section-desc">Start from the Windows that came on the new PC, then bring over apps, settings and files.</p>
-        </header>
-        <div class="guide-grid-3" data-reveal>
-          <article class="guide-card">
-            <h3>Drivers made for the new hardware</h3>
-            <p>A new PC ships with drivers for its own chipset, storage and power management. KitFerry leaves them alone and installs current versions of your apps from WinGet where a package exists.</p>
-          </article>
-          <article class="guide-card">
-            <h3>Caches stay on the old drive</h3>
-            <p>A clone copies browser and graphics caches, Premiere's media cache and VS Code's <code class="mono-inline">CachedData</code> byte for byte. KitFerry leaves more than 40 known cache folders behind, and the scan shows how much that is on your PC before you copy.</p>
-          </article>
-          <article class="guide-card">
-            <h3>When the old PC won't start</h3>
-            <p>Cloning a drive that won't boot gives the new PC the same problem. KitFerry reads the old drive in a USB dock, unlocks BitLocker with the recovery key, and copies only user folders and app settings.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="clone-matrix-title">
+    <section class="section section-band" aria-labelledby="clone-matrix-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="clone-matrix-title">KitFerry, a disk clone or a folder copy</h2>
@@ -281,7 +262,7 @@
               </tr>
               <tr>
                 <th scope="row">Apps</th>
-                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Fresh install from WinGet, then settings</td>
+                <td class="cell-kf"><span class="kf-dot" aria-hidden="true"></span>Fresh automatic install where a Windows package exists, then settings</td>
                 <td>Copies old Program Files</td>
                 <td>Download and install each app</td>
               </tr>
@@ -315,6 +296,29 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="breakdown-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="breakdown-title">The new PC keeps its own Windows</h2>
+          <p class="section-desc">Start from the Windows that came on the new PC, then bring over apps, settings and files.</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>Drivers made for the new hardware</h3>
+            <p>A new PC ships with drivers for its own chipset, storage and power management. KitFerry leaves them alone and installs current versions of your apps automatically where a Windows package exists.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Caches stay on the old drive</h3>
+            <p>A clone copies browser and graphics caches, Premiere's media cache and VS Code's <code class="mono-inline">CachedData</code> byte for byte. KitFerry leaves more than 40 known cache folders behind, and the scan shows how much that is on your PC before you copy.</p>
+          </article>
+          <article class="guide-card">
+            <h3>When the old PC won't start</h3>
+            <p>Cloning a drive that won't boot gives the new PC the same problem. KitFerry reads the old drive in a USB dock, unlocks BitLocker with the recovery key, and copies only user folders and app settings.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-band" aria-labelledby="use-case-title">
       <div class="wrap">
         <div class="guide-split" data-reveal>
@@ -331,10 +335,10 @@
       </div>
     </section>
 
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="wrap faq-layout">
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
-          <h2 class="section-title" id="faq-title">Cloning and <span class="nowrap">old-drive</span> questions</h2>
+          <h2 class="section-title section-title-quiet" id="faq-title">Cloning and <span class="nowrap">old-drive</span> questions</h2>
           <p class="section-desc">Need advice on a specific drive layout? Email <a class="inline-link" href="mailto:support@afterglow.now">support@afterglow.now</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
@@ -437,7 +441,7 @@
             <img src="./assets/icons/kitferry.svg" alt="" width="20" height="20">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">Workstation migration &amp; repair bench software for Windows 10, Windows 11, and macOS.</p>
+          <p class="footer-tagline">Move apps, settings and files to a fresh PC.</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">Product</h3>
@@ -453,19 +457,17 @@
           <ul class="footer-col-links">
             <li><a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a></li>
             <li><a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a></li>
-            <li><a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Rescue</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Recovery</a></li>
             <li><a href="./vs-disk-cloning.html" aria-current="page">KitFerry vs Disk Cloning</a></li>
-            <li><a href="./vs-pc-transfer-tools.html">vs PC Transfer Wizards</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry vs PC Transfer Tools</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">Support &amp; Specs</h3>
+          <h3 class="footer-col-title">Support</h3>
           <ul class="footer-col-links">
             <li><a href="mailto:support@afterglow.now">support@afterglow.now</a></li>
             <li><a href="./index.html#bench-trial">Shop trial</a></li>
             <li><a href="./index.html#faq">FAQ</a></li>
-            <li><a href="./llms.txt">LLM Summary (llms.txt)</a></li>
-            <li><a href="./llms-full.txt">Full Spec (llms-full.txt)</a></li>
           </ul>
         </div>
         <div class="footer-col">

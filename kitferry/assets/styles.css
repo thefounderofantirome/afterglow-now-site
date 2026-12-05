@@ -999,10 +999,37 @@ ul, ol {
 }
 
 .hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  row-gap: 4px;
   margin-top: 20px;
   font-size: var(--fs-small);
   font-stretch: var(--wd-small);
   color: var(--ink-3);
+}
+
+.hero-meta-item {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.hero-meta-item + .hero-meta-item::before {
+  content: "·";
+  margin-right: 10px;
+  color: var(--ink-3);
+}
+
+@media (max-width: 600px) {
+  .hero-meta {
+    flex-direction: column;
+    row-gap: 3px;
+  }
+
+  .hero-meta-item + .hero-meta-item::before {
+    content: none;
+  }
 }
 
 /* Transfer Orbit Stage: 560x600 with the orbit centred in the upper 500px so .transfer-card keeps its clearance at 0°-360° */
@@ -1293,9 +1320,10 @@ ul, ol {
 
 /* Inside the windows everything is the shipping app, so the frame, the gate and the stills note wear the app's locked
    palette (src/renderer/design-system/tokens.css) whatever the site wears. */
-/* The windows start on the text column and may reach 60px into the right margin: 1260px at 1366px and up. */
+/* Cap stage height so both windows + step rail sit together cleanly inside one laptop viewport (1366x657 and up). */
 .demo {
-  --demo-w: min(1260px, 100% + clamp(0px, (100vw - 100%) / 2 - 20px, 60px));
+  --stage-max-h: clamp(380px, calc(100dvh - 216px), 584px);
+  --demo-w: min(100%, calc(var(--stage-max-h) * 1520 / 680));
   margin-top: var(--sp-head);
   --app-canvas: #f5f6f8;
   --app-sheet: #ffffff;
@@ -1311,19 +1339,94 @@ ul, ol {
     0 18px 40px -14px rgba(15, 23, 42, 0.24);
 }
 
+@media (max-height: 760px) {
+  .product {
+    padding-top: 32px;
+  }
+
+  .demo {
+    margin-top: 18px;
+  }
+}
+
 :root[data-theme="dark"] .demo {
   --app-canvas: #16181d;
-  --app-sheet: #282c35;
+  --app-sheet: #232732;
   --app-ink: #eceff4;
   --app-ink-2: #a4acb9;
   --app-ink-3: #848d9d;
-  --app-line: rgba(255, 255, 255, 0.07);
-  --app-line-strong: rgba(255, 255, 255, 0.12);
+  --app-line: rgba(255, 255, 255, 0.08);
+  --app-line-strong: rgba(255, 255, 255, 0.14);
   --app-accent: #7da4eb;
   --app-sheet-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 2px 6px rgba(0, 0, 0, 0.4),
-    0 22px 48px -16px rgba(0, 0, 0, 0.7);
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 4px 12px rgba(0, 0, 0, 0.55),
+    0 24px 52px -12px rgba(0, 0, 0, 0.85);
+}
+
+.section-lead-stills {
+  display: none;
+}
+
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .section-lead-live {
+    display: none;
+  }
+
+  .section-lead-stills {
+    display: block;
+  }
+}
+
+.demo-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 20;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-raised);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.demo-skip-link:focus-visible {
+  position: static;
+  display: inline-block;
+  margin-bottom: 12px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.demo-timelapse {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 4;
+  padding: 3px 9px 4px;
+  border-radius: 6px;
+  background: var(--app-sheet);
+  box-shadow: 0 0 0 1px var(--app-line-strong), 0 2px 8px rgba(10, 14, 22, 0.1);
+  color: var(--app-ink-2);
+  font: 500 var(--fs-micro) / 1.3 var(--font-sans);
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+.demo-timelapse[hidden] {
+  display: none;
+}
+
+.demo-done-hint {
+  color: var(--ink-3);
+  font-size: var(--fs-small);
+  margin-right: 8px;
+}
+
+.demo-done-hint[hidden] {
+  display: none;
 }
 
 /* Stills (phones, reduced motion, no JS below 900px): one window, the old PC, in normal flow. */
@@ -1450,9 +1553,15 @@ ul, ol {
 
 .demo-view {
   position: relative;
-  aspect-ratio: 1100 / 720;
+  aspect-ratio: 960 / 624;
   background: var(--app-canvas);
   touch-action: pan-y;
+}
+
+@media (max-width: 599px) {
+  .demo-view {
+    aspect-ratio: 620 / 472;
+  }
 }
 
 .demo-poster {
@@ -1461,6 +1570,11 @@ ul, ol {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .demo-frame,
@@ -1472,7 +1586,7 @@ ul, ol {
 /* The rail: one bold word and one sentence per step; the line above the current step fills with the story. */
 .demo-foot {
   width: min(100%, 1100px);
-  margin-top: clamp(24px, 3vw, 40px);
+  margin-top: clamp(14px, 2vh, 24px);
 }
 
 .demo-rail {
@@ -1588,7 +1702,7 @@ ul, ol {
 .demo-gate {
   position: absolute;
   z-index: 5;
-  padding: 20px 22px 18px;
+  padding: 9px 14px;
   outline: none;
 }
 
@@ -1620,7 +1734,35 @@ ul, ol {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-top: 16px;
+  margin-top: 12px;
+}
+
+.demo-gate-title {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.demo-gate-body {
+  margin-top: 4px;
+  font-size: var(--fs-label);
+  line-height: 1.42;
+}
+
+.demo-gate-actions {
+  margin-top: 7px;
+}
+
+.demo-gate .btn {
+  height: 32px;
+  min-width: 0;
+  padding: 0 14px;
+  font-size: var(--fs-label);
+}
+
+@media (min-width: 480px) {
+  .demo-gate-actions {
+    flex-wrap: nowrap;
+  }
 }
 
 .demo-gate .btn-quiet,
@@ -1686,12 +1828,17 @@ ul, ol {
   to { opacity: 1; transform: none; }
 }
 
-/* Live (900px and up, motion allowed): both windows at the app's native 1100x720, the whole stage scaled down to fit
-   between 900 and 1280px. tan(atan2(a, b)) is a / b as a plain number, so CSS alone sizes it: no shift on load. */
+/* Live (900px and up, motion allowed): both windows at 960x624 native side by side with zero overlap inside a
+   height-capped 1520x680 stage. tan(atan2(a, b)) is a / b as a plain number, so CSS alone sizes it: no shift on load. */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .wrap.demo {
+    width: min(1320px, 100% - 2 * clamp(16px, 3vw, 48px));
+  }
+
   .demo-box {
     width: var(--demo-w);
-    aspect-ratio: 1260 / 840;
+    margin-inline: auto;
+    aspect-ratio: 1520 / 680;
     container-type: inline-size;
   }
 
@@ -1699,22 +1846,25 @@ ul, ol {
     position: absolute;
     top: 0;
     left: 0;
-    width: 1260px;
-    height: 840px;
+    width: 1520px;
+    height: 680px;
     transform-origin: 0 0;
-    scale: min(1, tan(atan2(100cqw, 1260px)));
+    scale: min(1, tan(atan2(100cqw, 1520px)));
   }
 
-  /* Each window is its own stacking context, so nothing inside the one behind can rise over the one in front. */
+  /* Each window is its own stacking context; side-by-side transforms keep both machines readable with 0% overlap. */
   .demo-win {
     position: absolute;
+    left: 0;
+    top: 0;
     z-index: 1;
-    width: 1100px;
+    width: 960px;
+    transform-origin: 0 0;
     box-shadow:
       0 0 0 1px var(--hairline-strong),
       0 2px 4px rgba(15, 23, 42, 0.04),
       0 12px 28px -14px rgba(15, 23, 42, 0.14);
-    transition: box-shadow var(--dur-hover) var(--ease-out);
+    transition: transform 340ms var(--ease-out), box-shadow var(--dur-hover) var(--ease-out);
   }
 
   .demo-win[data-front] {
@@ -1728,16 +1878,40 @@ ul, ol {
       0 12px 28px -14px rgba(0, 0, 0, 0.6);
   }
 
-  /* The new PC sits up and to the right by its title bar and the app's own header, so both stay readable behind. */
+  /* Focus sender (default): old PC 0.95x on left (0..912), new PC 0.60x on right (936..1512), 24px gap. */
   .demo-win[data-demo-win="sender"] {
-    left: 0;
-    top: 84px;
+    transform: translate3d(0, 26px, 0) scale(0.95);
   }
 
   .demo-win[data-demo-win="receiver"] {
     display: block;
-    left: 160px;
-    top: 0;
+    transform: translate3d(936px, 142px, 0) scale(0.6);
+  }
+
+  /* Focus receiver (when clicked): old PC 0.60x on left (8..584), new PC 0.95x on right (608..1520), 24px gap. */
+  .demo-stage[data-layout="focus-receiver"] .demo-win[data-demo-win="sender"] {
+    transform: translate3d(8px, 142px, 0) scale(0.6);
+  }
+
+  .demo-stage[data-layout="focus-receiver"] .demo-win[data-demo-win="receiver"] {
+    transform: translate3d(608px, 26px, 0) scale(0.95);
+  }
+
+  /* Handoff (Pair / Send / Done autoplay): 50/50 side by side at 0.775x (0..744 and 776..1520), 32px gap. */
+  .demo-stage[data-layout="handoff"] .demo-win[data-demo-win="sender"] {
+    transform: translate3d(0, 84px, 0) scale(0.775);
+  }
+
+  .demo-stage[data-layout="handoff"] .demo-win[data-demo-win="receiver"] {
+    transform: translate3d(776px, 84px, 0) scale(0.775);
+  }
+
+  .demo-stage[data-layout="handoff"] .demo-win {
+    box-shadow: var(--shadow-window);
+  }
+
+  .demo-stage[data-layout="handoff"] .demo-win .demo-raise {
+    display: none;
   }
 
   .demo-win:not([data-front]) .demo-bar {
@@ -1758,8 +1932,8 @@ ul, ol {
   }
 
   .demo-view {
-    width: 1100px;
-    height: 720px;
+    width: 960px;
+    height: 624px;
     aspect-ratio: auto;
     touch-action: auto;
   }
@@ -1807,17 +1981,18 @@ ul, ol {
   }
 
   .demo-foot {
-    width: var(--demo-w);
+    width: min(100%, max(var(--demo-w), 1160px));
+    margin-inline: auto;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 
   .demo-tools {
     display: flex;
-    gap: 4px;
-    margin: 10px 0 0;
+    justify-content: flex-end;
+    gap: 6px;
+    margin: 8px 0 0;
   }
 
   .demo:not([data-mode]) .demo-tools {
@@ -1829,15 +2004,10 @@ ul, ol {
   }
 }
 
-/* Below 1280px the five columns need the full width; Replay moves under them. */
-@media (min-width: 900px) and (max-width: 1279px) and (prefers-reduced-motion: no-preference) {
-  .demo-foot {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .demo-tools {
-    margin-left: -6px;
+@media (min-width: 900px) and (max-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .demo-rail button {
+    padding: 10px 0 0;
+    line-height: 1.42;
   }
 }
 
@@ -1931,11 +2101,17 @@ ul, ol {
 }
 
 .channel-stage {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   border-radius: 18px;
   background: linear-gradient(180deg, #f7f9fd 0%, #edf1f8 100%);
   box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.channel-stage > * {
+  flex: none;
 }
 
 :root[data-theme="dark"] .channel-stage {
@@ -2059,6 +2235,12 @@ ul, ol {
 
 .sieve-line-stay {
   color: var(--ink-2);
+}
+
+@media (max-width: 440px) {
+  .sieve-title {
+    font-size: clamp(32px, 10.4vw, 44px);
+  }
 }
 
 .sieve-stat .section-lead {
@@ -2522,7 +2704,7 @@ ul, ol {
     var(--shadow-control);
 }
 
-/* Every card shows the app's own icon; a card for two or three apps stacks theirs, each overlap ringed in the surface. */
+/* Every card shows the app's own icon; multi-app cards sit side by side with clean breathing room, never overlapping. */
 .app-icons {
   display: inline-flex;
   align-items: center;
@@ -2541,16 +2723,12 @@ ul, ol {
   height: 20px;
 }
 
-.app-icons-2 img + img {
-  margin-left: -6px;
+.app-icons-2 {
+  gap: 4px;
 }
 
-.app-icons-3 img + img {
-  margin-left: -8px;
-}
-
-:is(.app-icons-2, .app-icons-3) img + img:not(.app-ink) {
-  filter: drop-shadow(-1.5px 0 0 var(--surface));
+.app-icons-3 {
+  gap: 3px;
 }
 
 .app-icons img.icon-wide {
@@ -2639,6 +2817,12 @@ ul, ol {
   color: var(--ink-3);
 }
 
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .search-kbd {
+    display: none;
+  }
+}
+
 /* The lookup: one search field and four names to try, centred under the wall. */
 .lookup-panel {
   display: grid;
@@ -2688,6 +2872,23 @@ ul, ol {
   color: var(--ink);
 }
 
+@media (hover: none), (pointer: coarse) {
+  .search-kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .lookup-samples {
+    gap: 2px 3px;
+  }
+
+  .lookup-sample {
+    padding: 0 7px;
+    font-size: 13px;
+  }
+}
+
 /* The inspector: who the app is, which of the three states it is in, then what its rule moves and leaves. */
 .module-inspector {
   display: grid;
@@ -2706,8 +2907,10 @@ ul, ol {
 }
 
 .inspector-icon-box {
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
   min-width: 44px;
   height: 44px;
   padding-inline: 10px;
@@ -2816,6 +3019,7 @@ ul, ol {
 
 .inspector-scan-btn .btn-label {
   min-width: 0;
+  line-height: 1.35;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -2934,10 +3138,14 @@ ul, ol {
 
 /* One bold word and one sentence each, like the step rail above; the chosen part draws its rule in accent. */
 .after-item {
+  position: relative;
+  isolation: isolate;
   display: block;
   width: 100%;
+  margin-inline: 0;
   padding: 18px 0 20px;
   border: 0;
+  border-radius: 0;
   border-bottom: 1px solid var(--hairline);
   background: none;
   font: inherit;
@@ -2947,6 +3155,17 @@ ul, ol {
   color: var(--ink-3);
   cursor: pointer;
   transition: color 150ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+
+.after-item::before {
+  content: "";
+  position: absolute;
+  inset: 3px -12px;
+  z-index: -1;
+  border-radius: 8px;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 150ms var(--ease-out);
 }
 
 .after-item strong {
@@ -2960,6 +3179,11 @@ ul, ol {
   color: var(--ink-2);
 }
 
+.after-item:hover::before,
+.after-item[aria-selected="true"]::before {
+  background: color-mix(in srgb, var(--surface) 64%, transparent);
+}
+
 .after-item:hover strong,
 .after-item[aria-selected="true"] strong {
   color: var(--ink);
@@ -2970,12 +3194,18 @@ ul, ol {
 }
 
 .after-item:focus-visible {
-  outline-offset: -2px;
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .after-item::before {
+    inset: 3px -8px;
+  }
 }
 
 /* The screen wears the app's locked palette, like the windows in #product. */
 .after-shot {
-  grid-column: 7 / 13;
+  grid-column: 6 / 13;
   margin: 0;
   --app-canvas: #f5f6f8;
   --app-ink-2: #4e5563;
@@ -3043,7 +3273,7 @@ ul, ol {
 .after-mark {
   position: absolute;
   left: 83.07%;
-  top: 26.6%;
+  top: 28.1%;
   width: 6.4%;
   height: 5.2%;
   border: 1.5px solid var(--accent);
@@ -3059,20 +3289,20 @@ ul, ol {
   transition-delay: 280ms;
 }
 
-/* The Sign in line of Still to do, in the 1.28 bottom frame of the report. */
+/* The Sign in line of Still to do, in the 1.3 bottom frame of the report (covers both wrapped lines cleanly). */
 .after-shot[data-shot="signin"] .after-mark {
-  left: 5.9%;
-  top: 51.2%;
-  width: 63.1%;
-  height: 8.5%;
+  left: 5.2%;
+  top: 56.4%;
+  width: 64.8%;
+  height: 10.6%;
   border-radius: 10px;
 }
 
-/* The report page is drawn 16% to 84% across; 1.28 keeps a margin on both sides and the headline whole. */
+/* The report page is drawn 16% to 84% across; 1.3 keeps clean top/bottom margins with zero cropped rows. */
 .after-shot[data-shot="signin"] [data-after-img="report"] {
   opacity: 1;
-  transform: scale(1.28);
-  transform-origin: 50% 100%;
+  transform: scale(1.3);
+  transform-origin: 50% 91%;
 }
 
 .after-shot[data-shot="report"] [data-after-img="report"] {
@@ -3154,8 +3384,9 @@ ul, ol {
 .plans {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 16px;
-  border-block: 1px solid var(--hairline-strong);
+  margin-top: 32px;
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 0;
 }
 
 .plan {
@@ -3275,7 +3506,7 @@ ul, ol {
 }
 
 .pricing-footnote {
-  margin-top: 16px;
+  margin-top: 36px;
   font-size: var(--fs-small);
   color: var(--ink-3);
 }
@@ -3784,6 +4015,16 @@ dialog::backdrop {
   color: var(--ink-3);
 }
 
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.footer-legal-links a:hover {
+  color: var(--ink);
+}
+
 /* ---------- Shared Legal Subpages (.legal-*) ---------- */
 .legal-main {
   padding: 56px 0 96px;
@@ -3877,7 +4118,33 @@ dialog::backdrop {
 
 /* ---------- Shared SEO/GEO Subpage Components (.guide-*, .geo-summary, .roi-card) ---------- */
 .guide-hero {
-  padding: 64px 0 72px;
+  padding: 40px 0 56px;
+}
+
+.guide-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 1060px) {
+  .guide-hero-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 4vw, 56px);
+  }
+
+  .guide-hero-grid .guide-screen-frame {
+    margin-top: 0;
+  }
+
+  .guide-hero-grid .guide-title {
+    font-size: clamp(36px, 3.6vw, 52px);
+  }
+
+  main:has(.guide-hero) .section-title:not(.section-title-quiet) {
+    font-size: clamp(32px, 3.2vw, 46px);
+  }
 }
 
 .breadcrumb {
@@ -3982,6 +4249,13 @@ dialog::backdrop {
 
 .guide-split .guide-screen-frame {
   margin-top: 0;
+}
+
+@media (min-width: 901px) {
+  .guide-split:has(img[data-screen-base="app-lan"]) {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 40px;
+  }
 }
 
 .guide-checklist {
@@ -4243,12 +4517,29 @@ dialog::backdrop {
 }
 
 .roi-breakdown strong,
-#roi-hours,
 #roi-cost-pct,
-#roi-breakeven {
+#roi-revenue {
   font-weight: 560;
   color: var(--ink);
   font-variant-numeric: proportional-nums;
+}
+
+@media (max-width: 480px) {
+  .roi-rates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+
+  .roi-breakdown > * {
+    gap: 8px;
+  }
+
+  .roi-breakdown strong {
+    white-space: nowrap;
+    text-align: right;
+  }
 }
 
 /* ---------- Reduced Motion & Reduced Transparency ---------- */
@@ -4552,6 +4843,10 @@ dialog::backdrop {
     border-block: 0;
   }
 
+  .pricing-footnote {
+    margin-top: 16px;
+  }
+
   .plan,
   .plan + .plan,
   .plan[data-featured="true"] + .plan {
@@ -4584,7 +4879,7 @@ dialog::backdrop {
 
   .after-shot[data-shot="undo"] .after-mark {
     left: 89.13%;
-    top: 31.95%;
+    top: 33.7%;
     width: 7.57%;
     height: 6.15%;
   }
@@ -5200,44 +5495,13 @@ dialog::backdrop {
   white-space: nowrap;
 }
 
-@container (max-width: 370px) {
-  .ch-drive-diagram,
-  .ch-lan-diagram,
-  .ch-backup-diagram {
-    scale: 0.88;
-  }
+.ch-ssd-box {
+  background: var(--well-strong);
+  border: 1px solid var(--hairline-strong);
 }
 
-@container (max-width: 330px) {
-  .ch-drive-diagram,
-  .ch-lan-diagram,
-  .ch-backup-diagram {
-    scale: 0.8;
-  }
-}
-
-@container (max-width: 400px) {
-  .ch-drive-diagram,
-  .ch-backup-diagram {
-    flex-direction: column;
-    gap: 22px;
-    scale: none;
-  }
-
-  /* The stick body, not stick and plug together, sits over the link. */
-  .ch-backup-diagram .ch-usb {
-    translate: -11px 0;
-  }
-
-  :is(.ch-drive-diagram, .ch-backup-diagram) .ch-lock-tag::before {
-    right: auto;
-    left: 50%;
-    top: auto;
-    bottom: 100%;
-    width: 1px;
-    height: 22px;
-    background: repeating-linear-gradient(180deg, var(--accent-line) 0 3px, transparent 3px 7px);
-  }
+:root[data-theme="dark"] .ch-ssd-box {
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .ch-ssd-box::after {
@@ -5269,6 +5533,11 @@ dialog::backdrop {
   height: 1px;
   background: repeating-linear-gradient(90deg, var(--accent-line) 0 3px, transparent 3px 7px);
   opacity: 0.7;
+}
+
+/* Leave a 2px gap past the 5px drive connector pins on .ch-ssd-box::after. */
+.ch-drive-diagram .ch-lock-tag::before {
+  width: 17px;
 }
 
 .ch-lock-tag::after {
@@ -5361,6 +5630,35 @@ dialog::backdrop {
   letter-spacing: 0;
 }
 
+@container (max-width: 400px) {
+  /* Keep distinct horizontal drive vs USB silhouettes on narrow stages rather than collapsing both into vertical pills. */
+  .ch-drive-diagram,
+  .ch-backup-diagram {
+    gap: 18px;
+    scale: 0.86;
+  }
+
+  .ch-drive-diagram .ch-lock-tag::before {
+    width: 11px;
+  }
+
+  .ch-backup-diagram .ch-lock-tag::before {
+    width: 16px;
+  }
+
+  .ch-lan-diagram {
+    scale: 0.92;
+  }
+}
+
+@container (max-width: 330px) {
+  .ch-drive-diagram,
+  .ch-lan-diagram,
+  .ch-backup-diagram {
+    scale: 0.74;
+  }
+}
+
 /* ---------- 3. #features: the one dark chapter gets a light source and a floor ---------- */
 .section-dark {
   position: relative;
@@ -5427,11 +5725,11 @@ dialog::backdrop {
 }
 
 .marquee-app-card:has(.app-icons-2) {
-  --stack-w: 34px;
+  --stack-w: 44px;
 }
 
 .marquee-app-card:has(.app-icons-3) {
-  --stack-w: 44px;
+  --stack-w: 66px;
 }
 
 .marquee-app-card:has(.icon-wide) {
@@ -5647,35 +5945,12 @@ dialog::backdrop {
   padding-bottom: var(--sp-m);
 }
 
-/* ---------- 11. Footer: a signature wordmark, cropped by the page edge ---------- */
+/* ---------- 11. Footer: balanced legal base with no decorative gradient watermark ---------- */
 .site-footer {
   position: relative;
   overflow: clip;
-  padding-bottom: clamp(96px, 13vw, 200px);
+  padding-bottom: clamp(44px, 4.5vw, 60px);
   box-shadow: none;
-}
-
-.site-footer::after {
-  content: "KitFerry" / "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translate(-50%, 34%);
-  font-family: var(--font-display);
-  font-size: clamp(96px, 23.2vw, 334px);
-  font-weight: 640;
-  font-stretch: 112%;
-  line-height: 1;
-  letter-spacing: -0.055em;
-  /* Right side measured: trailing tracking plus the y's open side put the ink 0.026em right of centre. */
-  padding-inline: 0.12em 0.227em;
-  white-space: nowrap;
-  color: transparent;
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--ink) 10%, transparent) 0%, color-mix(in srgb, var(--ink) 2.5%, transparent) 72%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  pointer-events: none;
-  user-select: none;
 }
 
 /* ---------- 12. Landing pages: the spec card and the numbered cards go frameless ---------- */
@@ -5758,6 +6033,68 @@ dialog::backdrop {
   box-shadow: 0 0 0 1px var(--hairline-strong), 0 1px 2px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.18);
 }
 
+.roi-controls input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  background: var(--surface);
+  border: 0;
+  box-shadow: 0 0 0 1px var(--hairline-strong), 0 1px 2px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.18);
+}
+
+:root[data-theme="dark"] .roi-controls input[type="range"]::-webkit-slider-thumb {
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--bg-band), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="dark"] .roi-controls input[type="range"]::-moz-range-thumb {
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--bg-band), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.roi-controls input[type="range"]:focus-visible {
+  outline: none;
+}
+
+.roi-controls input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.roi-controls input[type="range"]:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.geo-spec-grid:has(> div) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .roi-results {
+    padding: 28px 0 0;
+    box-shadow: inset 0 1px 0 var(--hairline);
+  }
+}
+
+@media (max-width: 859px) {
+  .geo-spec-grid:has(> div) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+  }
+
+  .geo-spec-grid > div {
+    padding: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .geo-spec-grid:has(> div) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
 /* ---------- 13. Mobile (<=760px) ---------- */
 /* Scrolling tab strips fade whichever edge still hides tabs; the scroll position drives the fade. */
 @property --fade-start {
@@ -5808,6 +6145,10 @@ dialog::backdrop {
     background: var(--bg);
   }
 
+  .section-band :is(.compare, .compare-table) thead {
+    background: var(--bg-band);
+  }
+
   :is(.compare, .compare-table) :is(thead, tbody) tr {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -5843,7 +6184,7 @@ dialog::backdrop {
     text-wrap: balance;
   }
 
-  :is(.compare, .compare-table) :is(td, .is-us, .is-us + th, .is-us + td) {
+  :is(.compare, .compare-table) :is(td, .is-us, .cell-kf, .is-us + th, .is-us + td, .cell-kf + th, .cell-kf + td) {
     padding: 0;
     background: none;
     border-radius: 0 !important;
@@ -5856,24 +6197,6 @@ dialog::backdrop {
 
   .bridge-label {
     font-size: 12px;
-  }
-
-  .site-footer::after {
-    transform: translate(-50%, 26%);
-  }
-
-  .geo-spec-grid {
-    column-gap: 20px;
-  }
-
-  .geo-spec-grid > div {
-    padding: 14px 0 0;
-    box-shadow: none;
-  }
-
-  .roi-results {
-    padding: 28px 0 0;
-    box-shadow: inset 0 1px 0 var(--hairline);
   }
 }
 
