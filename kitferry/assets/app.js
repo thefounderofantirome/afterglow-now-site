@@ -1329,7 +1329,8 @@ if (appWall) {
   const inspector = document.getElementById("module-inspector");
   const iconBox = document.getElementById("inspector-icon-box");
   const nameEl = document.getElementById("inspector-name");
-  const statusEl = document.getElementById("inspector-status");
+  const stateTextEl = document.getElementById("inspector-state-text");
+  const installEl = document.getElementById("inspector-install");
   const movesLabel = document.getElementById("inspector-moves-label");
   const movesEl = document.getElementById("inspector-moves");
   const noteEl = document.getElementById("inspector-note");
@@ -1449,6 +1450,10 @@ if (appWall) {
     iconBox.append(stack);
   }
 
+  // A status reads "state · how the app gets installed". The state takes the glyph; the rest is its own quiet line.
+  const sentence = (text) => (text ? text.charAt(0).toUpperCase() + text.slice(1) : "");
+  let shownKey = "";
+
   function show(entry, typedName) {
     allCards.forEach((c) => {
       if (entry.card && c.getAttribute("data-app-name") === entry.name) c.dataset.active = "true";
@@ -1458,9 +1463,17 @@ if (appWall) {
     const isCatalog = entry.rule === "catalog";
     const listed = entry.rule !== "scan" && !isCatalog;
     const name = typedName || entry.name;
-    if (inspector) inspector.dataset.rule = entry.rule;
+    const [state, ...rest] = (entry.status || STATUS[entry.rule] || STATUS.scan).split(" · ");
+    if (inspector) {
+      inspector.dataset.rule = entry.rule;
+      inspector.dataset.state = listed || entry.rule === "mixed" ? "ready" : "scan";
+    }
     if (nameEl) nameEl.textContent = name;
-    if (statusEl) statusEl.textContent = entry.status || STATUS[entry.rule] || STATUS.scan;
+    if (stateTextEl) stateTextEl.textContent = state;
+    if (installEl) {
+      installEl.textContent = sentence(rest.join(" · "));
+      installEl.hidden = rest.length === 0;
+    }
     if (movesLabel) movesLabel.textContent = listed ? "Moves" : "How it moves";
     if (movesEl) {
       movesEl.textContent = listed
@@ -1475,6 +1488,18 @@ if (appWall) {
     }
     if (skipsEl) skipsEl.textContent = entry.skips;
     if (skipsCol) skipsCol.hidden = !(listed && entry.skips);
+
+    // The answer settles in when the app changes; typing more letters of the same app leaves it still.
+    const key = `${entry.rule}|${entry.name}`;
+    if (inspector && key !== shownKey && shownKey && !reducedMotionQuery.matches && typeof inspector.animate === "function") {
+      Array.from(inspector.children).forEach((part, i) => {
+        part.animate(
+          [{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }],
+          { duration: 260, delay: i * 35, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" }
+        );
+      });
+    }
+    shownKey = key;
   }
 
   // Whole names first, then a typed word or the start of a name, then a longer known name inside what was typed.
@@ -1517,6 +1542,64 @@ if (appWall) {
       const entry = entries.find((e) => e.card && e.name === card.getAttribute("data-app-name"));
       if (entry) show(entry);
     });
+  });
+
+  // The wall never stops for the pointer. The app under it is picked up off its row and stays under the pointer
+  // while the row keeps flowing beneath; on leave it settles back into its place in the row.
+  // Each frame the held card is shifted by exactly what its track has travelled since pick-up.
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  let held = null;
+
+  const trackX = (track) => new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
+
+  function holdFrame() {
+    if (!held) return;
+    const loop = held.track.scrollWidth / 2;
+    let shift = held.startX - trackX(held.track);
+    if (loop > 0) shift = held.leftward ? ((shift % loop) + loop) % loop : -((((-shift) % loop) + loop) % loop);
+    held.shift = shift;
+    held.card.style.translate = `${shift.toFixed(2)}px 0`;
+    held.frame = requestAnimationFrame(holdFrame);
+  }
+
+  function release() {
+    if (!held) return;
+    const { card, frame, shift } = held;
+    held = null;
+    cancelAnimationFrame(frame);
+    delete card.dataset.held;
+    card.style.translate = "";
+    if (typeof card.animate !== "function") return;
+    // Close by: glide back to its place. Far away (a long hold): step out here and reappear in its place.
+    if (Math.abs(shift) <= 420) {
+      card.animate([{ translate: `${shift.toFixed(2)}px 0` }, { translate: "0px 0" }], { duration: 460, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    } else {
+      card.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+    }
+  }
+
+  function hold(card) {
+    if (held?.card === card) return;
+    release();
+    if (reducedMotionQuery.matches || !finePointer.matches) return;
+    const track = card.closest(".marquee-track");
+    if (!track) return;
+    card.getAnimations().forEach((a) => a.cancel());
+    card.dataset.held = "true";
+    held = { card, track, startX: trackX(track), leftward: track.classList.contains("marquee-left"), shift: 0, frame: 0 };
+    held.frame = requestAnimationFrame(holdFrame);
+  }
+
+  allCards.forEach((card) => {
+    card.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") hold(card);
+    });
+    card.addEventListener("pointerleave", () => {
+      if (held?.card === card) release();
+    });
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) release();
   });
 
   document.querySelectorAll("[data-lookup-sample]").forEach((sample) => {

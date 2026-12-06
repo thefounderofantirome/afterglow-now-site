@@ -1,5 +1,5 @@
 {
-  "about": "The example PC every part of the KitFerry website shows. Generated from src/renderer/demo/examplePc.ts by scripts/build-site-demo.mjs; edit that file, not this one.",
+  "about": "The example PC every part of the KitFerry website shows. Generated from src/renderer/demo/examplePc.ts by scripts/build-site-demo.ts; edit that file, not this one.",
   "units": "Byte counts are exact. Every *Size string is printed by the app's own formatBytes, where 1 GB = 1024 MB = 2^30 bytes. Seconds assume network.bytesPerSecond.",
   "label": "Example PC",
   "user": "Arthur",

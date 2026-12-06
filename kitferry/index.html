@@ -398,9 +398,16 @@
         <div class="channel-grid">
           <article class="channel-card">
             <div class="channel-stage" aria-hidden="true">
-              <div class="ch-lan-diagram">
-                <span class="ch-radar"><span class="ch-radar-beam"></span></span>
-                <span class="ch-code-chip">482 915</span>
+              <div class="route-scene route-lan">
+                <div class="route-row">
+                  <span class="route-radar">
+                    <span class="route-radar-beam"></span>
+                    <span class="route-radar-hub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12.5" rx="2.2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg></span>
+                  </span>
+                  <span class="route-link"></span>
+                  <span class="route-code"><i>4</i><i>8</i><i>2</i><b></b><i>9</i><i>1</i><i>5</i></span>
+                </div>
+                <span class="route-caption">One-time code from the old PC</span>
               </div>
             </div>
             <div class="channel-body">
@@ -411,12 +418,22 @@
 
           <article class="channel-card">
             <div class="channel-stage" aria-hidden="true">
-              <div class="ch-drive-diagram">
-                <span class="ch-ssd-box">
-                  <span class="ch-ssd-led"></span>
-                  <span class="ch-ssd-label">Old drive · read-only</span>
-                </span>
-                <span class="ch-lock-tag">BitLocker key</span>
+              <div class="route-scene route-drive">
+                <div class="route-row">
+                  <span class="route-enclosure">
+                    <svg class="route-enclosure-art" viewBox="0 0 236 96" width="236" height="96" fill="none">
+                      <path class="route-cord" d="M176 48c16 0 18 4 24 15s9 17 24 17"/>
+                      <rect class="route-plug-shell" x="218" y="71" width="15" height="18" rx="4"/>
+                      <rect class="route-body" x="6.5" y="18.5" width="172" height="59" rx="14"/>
+                      <path class="route-cap" d="M52 19H20.5a13.5 13.5 0 0 0-13.5 13.5v31A13.5 13.5 0 0 0 20.5 77H52Z"/>
+                      <path class="route-seam" d="M52.5 19v58"/>
+                      <path class="route-grip" d="M22 38v20M29.5 38v20M37 38v20"/>
+                      <circle class="route-led" cx="159" cy="48" r="3.5"/>
+                    </svg>
+                    <span class="route-lock"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="11" width="15" height="9.5" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>
+                  </span>
+                </div>
+                <span class="route-caption">Read-only, unlocked with the BitLocker key</span>
               </div>
             </div>
             <div class="channel-body">
@@ -427,12 +444,20 @@
 
           <article class="channel-card">
             <div class="channel-stage" aria-hidden="true">
-              <div class="ch-backup-diagram">
-                <span class="ch-usb">
-                  <span class="ch-usb-plug"></span>
-                  <span class="ch-usb-body"><span class="ch-usb-led"></span>USB stick</span>
-                </span>
-                <span class="ch-lock-tag ch-file-tag">Arthur.kitferry</span>
+              <div class="route-scene route-file">
+                <div class="route-row">
+                  <span class="route-sheets">
+                    <svg class="route-sheet route-sheet-back" viewBox="0 0 50 62" fill="none"><path class="route-sheet-body" d="M7 1h26.5L49 16.5V55a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6Z"/></svg>
+                    <svg class="route-sheet route-sheet-front" viewBox="0 0 50 62" fill="none">
+                      <path class="route-sheet-body" d="M7 1h26.5L49 16.5V55a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6Z"/>
+                      <path class="route-sheet-fold" d="M33.5 1 49 16.5H38.5a5 5 0 0 1-5-5Z"/>
+                      <circle class="route-seal-ring" cx="25" cy="37.5" r="9"/>
+                      <circle class="route-seal" cx="25" cy="35.6" r="2.7"/>
+                      <path class="route-seal" d="M23.8 37 23 42h4l-.8-5Z"/>
+                    </svg>
+                  </span>
+                </div>
+                <span class="route-caption route-caption-mono">Arthur.kitferry</span>
               </div>
             </div>
             <div class="channel-body">
@@ -777,15 +802,17 @@
         </div>
       </div>
 
+      <!-- The lookup desk: one sheet. Its bar is the search, its body answers for the app picked on the wall or typed. -->
       <div class="wrap">
-        <div class="lookup-panel">
+        <div class="lookup-desk">
           <div class="lookup-bar">
             <label class="module-search lookup-input" for="module-filter">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
               <input id="module-filter" type="search" placeholder="Type any app, like AutoCAD…" autocomplete="off" spellcheck="false" aria-label="Check whether KitFerry has a ready rule for an app" aria-describedby="module-inspector" aria-keyshortcuts="/">
               <kbd class="search-kbd" aria-hidden="true">/</kbd>
             </label>
-            <div class="lookup-samples" aria-label="Try an app">
+            <div class="lookup-samples" role="group" aria-label="Try an app">
+              <span class="lookup-samples-label" aria-hidden="true">Try</span>
               <button class="lookup-sample" type="button" data-lookup-sample="QuickBooks">QuickBooks</button>
               <button class="lookup-sample" type="button" data-lookup-sample="AutoCAD">AutoCAD</button>
               <button class="lookup-sample" type="button" data-lookup-sample="Drake Tax">Drake Tax</button>
@@ -793,16 +820,22 @@
             </div>
           </div>
 
-          <div class="module-inspector" id="module-inspector" data-rule="manual" aria-live="polite">
+          <div class="module-inspector" id="module-inspector" data-rule="manual" data-state="ready" aria-live="polite">
             <div class="inspector-identity">
               <span class="inspector-icon-box" id="inspector-icon-box"><img src="./assets/icons/quickbooks.svg" alt="" width="24" height="24"></span>
               <div class="inspector-title-stack">
                 <strong class="inspector-name" id="inspector-name">QuickBooks Desktop</strong>
-                <span class="inspector-status" id="inspector-status">Ready rule · install the app yourself</span>
+                <span class="inspector-status" id="inspector-status">
+                  <span class="inspector-state">
+                    <span class="state-dot" aria-hidden="true"></span>
+                    <span id="inspector-state-text">Ready rule</span>
+                  </span>
+                  <span class="inspector-install" id="inspector-install">Install the app yourself</span>
+                </span>
               </div>
             </div>
             <div class="inspector-col inspector-col-moves">
-              <span class="inspector-label inspector-label-move" id="inspector-moves-label">Moves</span>
+              <span class="inspector-label" id="inspector-moves-label">Moves</span>
               <span class="inspector-path" id="inspector-moves">Company files (.QBW, .TLG) and the Attach folder from Documents and Public Documents, plus the recent-files list.</span>
               <span class="inspector-note" id="inspector-note">QuickBooks asks for its license once on the new PC.</span>
             </div>
@@ -1103,6 +1136,7 @@
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
             </div>
+            <p class="closing-meta">Free scan of everything, one app moved free, no card <span aria-hidden="true">·</span> Windows 10 &amp; 11 <span aria-hidden="true">·</span> macOS</p>
             <p class="closing-shop"><a class="inline-link" href="#bench-trial">Run a repair shop or IT desk? Get a 7-day bench key</a></p>
           </div>
         </div>
