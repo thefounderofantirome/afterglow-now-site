@@ -4171,6 +4171,7 @@ dialog::backdrop {
 
 .legal-prose h2 {
   margin: 36px 0 10px;
+  scroll-margin-top: 96px;
   font-family: var(--font-display);
   font-size: 21px;
   font-weight: var(--fw-title);
@@ -5019,6 +5020,14 @@ dialog::backdrop {
 }
 
 @media (max-width: 760px) {
+  html:has(.legal-nav-links) {
+    scroll-padding-top: 124px;
+  }
+
+  .legal-prose h2 {
+    scroll-margin-top: 124px;
+  }
+
   .topbar-actions .btn-quiet,
   .topbar-actions .btn-ghost {
     display: none;
