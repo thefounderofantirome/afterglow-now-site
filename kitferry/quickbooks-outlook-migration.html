@@ -226,7 +226,7 @@
           <p class="section-lead section-desc">What happens to each part of an accounting PC with each method.</p>
         </header>
         <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="qb-matrix-title" data-reveal>
-          <table class="compare compare-table">
+          <table class="compare-table">
             <caption class="visually-hidden">QuickBooks Desktop and Outlook migration with KitFerry, a manual USB copy and OneDrive backup</caption>
             <colgroup>
               <col class="col-topic">
@@ -237,7 +237,7 @@
             <thead>
               <tr>
                 <th scope="col">Accounting and mail data</th>
-                <th scope="col" class="is-us cell-kf">KitFerry</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
                 <th scope="col">Manual USB copy</th>
                 <th scope="col">OneDrive backup</th>
               </tr>
@@ -245,51 +245,51 @@
             <tbody>
               <tr>
                 <th scope="row">QuickBooks files in Public Documents</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Found by the scan</span></td>
-                <td>Easy to miss outside Documents</td>
-                <td class="no">Outside the folders OneDrive backs up</td>
+                <td class="cell-kf" data-label="KitFerry">Found by the scan</td>
+                <td data-label="Manual USB copy">Easy to miss outside Documents</td>
+                <td class="no" data-label="OneDrive backup">Outside the folders OneDrive backs up</td>
               </tr>
               <tr>
                 <th scope="row">Transaction logs and Attach folders</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Move with the company file</span></td>
-                <td>Move only if you copy the whole folder</td>
-                <td class="no">Backed up only inside a synced folder</td>
+                <td class="cell-kf" data-label="KitFerry">Move with the company file</td>
+                <td data-label="Manual USB copy">Move only if you copy the whole folder</td>
+                <td class="no" data-label="OneDrive backup">Backed up only inside a synced folder</td>
               </tr>
               <tr>
                 <th scope="row">Files open in QuickBooks or Outlook</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Copied from a shadow copy</span></td>
-                <td>File Explorer stops: file in use</td>
-                <td class="no">Can't sync while the file is open</td>
+                <td class="cell-kf" data-label="KitFerry">Copied from a shadow copy</td>
+                <td data-label="Manual USB copy">File Explorer stops: file in use</td>
+                <td class="no" data-label="OneDrive backup">Can't sync while the file is open</td>
               </tr>
               <tr>
                 <th scope="row">Outlook signatures and autocomplete</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Restored to the matching AppData folders</span></td>
-                <td>Hidden in AppData</td>
-                <td class="no">AppData isn't backed up</td>
+                <td class="cell-kf" data-label="KitFerry">Restored to the matching AppData folders</td>
+                <td data-label="Manual USB copy">Hidden in AppData</td>
+                <td class="no" data-label="OneDrive backup">AppData isn't backed up</td>
               </tr>
               <tr>
                 <th scope="row">New PC has only the new Outlook</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Warned before the move</span></td>
-                <td>Found when the .pst files don't show</td>
-                <td class="no">No check</td>
+                <td class="cell-kf" data-label="KitFerry">Warned before the move</td>
+                <td data-label="Manual USB copy">Found when the .pst files don't show</td>
+                <td class="no" data-label="OneDrive backup">No check</td>
               </tr>
               <tr>
                 <th scope="row">Different Windows username</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Paths updated with semantic 1:1 matching</span></td>
-                <td>Recent-company and .pst links break</td>
-                <td class="no">Local paths break</td>
+                <td class="cell-kf" data-label="KitFerry">Paths updated with semantic 1:1 matching</td>
+                <td data-label="Manual USB copy">Recent-company and .pst links break</td>
+                <td class="no" data-label="OneDrive backup">Local paths break</td>
               </tr>
               <tr>
                 <th scope="row">Size</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">No cap over the network or a backup file</span></td>
-                <td>Limited by the USB drive</td>
-                <td class="no">Limited by your OneDrive storage</td>
+                <td class="cell-kf" data-label="KitFerry">No cap over the network or a backup file</td>
+                <td data-label="Manual USB copy">Limited by the USB drive</td>
+                <td class="no" data-label="OneDrive backup">Limited by your OneDrive storage</td>
               </tr>
               <tr>
                 <th scope="row">Record of the move</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Printable report</span></td>
-                <td>None</td>
-                <td class="no">None</td>
+                <td class="cell-kf" data-label="KitFerry">Printable report</td>
+                <td data-label="Manual USB copy">None</td>
+                <td class="no" data-label="OneDrive backup">None</td>
               </tr>
             </tbody>
           </table>

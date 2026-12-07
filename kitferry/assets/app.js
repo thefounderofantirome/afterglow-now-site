@@ -41,15 +41,17 @@ const darkChapters = Array.from(document.querySelectorAll("main .section-dark"))
 
 function syncScrollHeader() {
   if (!header) return;
-  const barMid = header.offsetHeight / 2;
+  const barHeight = header.offsetHeight;
+  const barMid = barHeight / 2;
   const overDark = darkChapters.some((section) => {
     const box = section.getBoundingClientRect();
-    return box.top <= barMid && box.bottom > barMid;
+    return box.top <= barMid && box.bottom > barHeight + 2;
   });
   header.setAttribute("data-scrolled", window.scrollY > 4 ? "true" : "false");
   header.toggleAttribute("data-over-dark", overDark);
 }
 window.addEventListener("scroll", syncScrollHeader, { passive: true });
+window.addEventListener("resize", syncScrollHeader, { passive: true });
 syncScrollHeader();
 
 // Mobile navigation drawer
@@ -776,7 +778,8 @@ if (demoRoot) {
     const box = demoBox.getBoundingClientRect();
     const view = gateWin.view.getBoundingClientRect();
     const width = Math.min(500, Math.max(280, view.width - 16));
-    gate.style.width = `${Math.round(width)}px`;
+    const nextWidth = `${Math.round(width)}px`;
+    if (gate.style.width !== nextWidth) gate.style.width = nextWidth;
     const alignRight = gateWin === receiver && gate.getAttribute("data-intent") === "receiveFromPC";
     const viewLeft = view.left - box.left;
     const viewRight = view.right - box.left;
@@ -790,10 +793,11 @@ if (demoRoot) {
     const clampedLeft = maxLeft >= minLeft
       ? Math.max(minLeft, Math.min(maxLeft, rawLeft))
       : Math.max(8, Math.min(box.width - width - 8, rawLeft));
-    gate.style.left = `${Math.round(clampedLeft)}px`;
-    // Anchor inside the bottom edge of the active window so partial scroll never pushes the gate over TransferOrbit.
+    // Anchor at fixed left: 0; bottom: 0 and move on the compositor only so partial scroll never shifts layout.
     const bottomPad = window.innerHeight <= 760 || window.innerWidth <= 1120 ? 0 : 6;
-    gate.style.bottom = `${Math.max(0, Math.round(box.bottom - (view.bottom - bottomPad)))}px`;
+    const x = Math.round(clampedLeft);
+    const y = -Math.max(0, Math.round(box.bottom - (view.bottom - bottomPad)));
+    gate.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   }
 
   function broadcastGateState(open) {
@@ -1267,11 +1271,98 @@ if (sieveLedger) {
     row.querySelector(".ledger-checkbox")?.addEventListener("change", syncLedger);
     const more = row.querySelector(".ledger-more");
     const detail = row.querySelector(".ledger-detail");
+    let detailAnim = null;
+    let detailTextAnims = [];
+    let detailToken = 0;
+
     more?.addEventListener("click", () => {
       const open = more.getAttribute("aria-expanded") !== "true";
       more.setAttribute("aria-expanded", String(open));
-      if (detail) detail.hidden = !open;
       row.toggleAttribute("data-open", open);
+      if (!detail) return;
+
+      const animateDetail =
+        document.documentElement.classList.contains("kf-motion") &&
+        !reducedMotionQuery.matches &&
+        typeof detail.animate === "function";
+
+      if (!animateDetail) {
+        detailAnim?.cancel();
+        detailTextAnims.forEach((a) => a.cancel());
+        detailAnim = null;
+        detailTextAnims = [];
+        detail.style.overflow = "";
+        detail.hidden = !open;
+        return;
+      }
+
+      const token = ++detailToken;
+      const children = Array.from(detail.children);
+      const startHeight = detail.hidden ? 0 : detail.getBoundingClientRect().height;
+      const startPad = detail.hidden ? "0px" : getComputedStyle(detail).paddingBottom;
+      const startOpacity = detail.hidden
+        ? 0
+        : Number.parseFloat(getComputedStyle(children[0] || detail).opacity) || 0;
+
+      detailAnim?.cancel();
+      detailTextAnims.forEach((a) => a.cancel());
+      detailTextAnims = [];
+
+      if (open) {
+        detail.hidden = false;
+        detail.style.overflow = "hidden";
+        const endPad = getComputedStyle(detail).paddingBottom;
+        const endHeight = detail.scrollHeight;
+        detailAnim = detail.animate(
+          [
+            { height: `${startHeight}px`, paddingBottom: startPad },
+            { height: `${endHeight}px`, paddingBottom: endPad }
+          ],
+          { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+        );
+        detailTextAnims = children.map((child) =>
+          child.animate(
+            [
+              { opacity: startOpacity, transform: "translateY(-4px)" },
+              { opacity: 1, transform: "none" }
+            ],
+            { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }
+          )
+        );
+        detailAnim.onfinish = () => {
+          if (detailToken !== token) return;
+          detail.style.overflow = "";
+          detailTextAnims.forEach((a) => a.cancel());
+          detailTextAnims = [];
+          detailAnim = null;
+        };
+      } else {
+        detail.style.overflow = "hidden";
+        detailTextAnims = children.map((child) =>
+          child.animate(
+            [
+              { opacity: startOpacity, transform: "none" },
+              { opacity: 0, transform: "translateY(-3px)" }
+            ],
+            { duration: 110, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "forwards" }
+          )
+        );
+        detailAnim = detail.animate(
+          [
+            { height: `${startHeight}px`, paddingBottom: startPad },
+            { height: "0px", paddingBottom: "0px" }
+          ],
+          { duration: 170, easing: "cubic-bezier(0.2, 0, 0, 1)" }
+        );
+        detailAnim.onfinish = () => {
+          if (detailToken !== token) return;
+          detail.hidden = true;
+          detail.style.overflow = "";
+          detailTextAnims.forEach((a) => a.cancel());
+          detailTextAnims = [];
+          detailAnim = null;
+        };
+      }
     });
   });
   resetBtn?.addEventListener("click", () => {
@@ -1326,8 +1417,25 @@ if (appWall) {
   const allCards = Array.from(appWall.querySelectorAll(".marquee-app-card"));
   const primaryCards = Array.from(appWall.querySelectorAll('.marquee-group:not([aria-hidden="true"]) .marquee-app-card'));
   const filterInput = document.getElementById("module-filter");
+  const lookupDesk = document.getElementById("lookup-desk") || document.querySelector(".lookup-desk");
+  const lookupBar = lookupDesk?.querySelector(".lookup-bar") || null;
   const inspector = document.getElementById("module-inspector");
   const iconBox = document.getElementById("inspector-icon-box");
+
+  function revealLookupDesk(scrollIfClipped = false) {
+    if (lookupBar) lookupBar.setAttribute("data-revealed", "");
+    if (inspector) inspector.setAttribute("data-revealed", "");
+    if (!scrollIfClipped || !lookupDesk) return;
+    const rect = lookupDesk.getBoundingClientRect();
+    const topBound = (header?.offsetHeight || 58) + 12;
+    const bottomBound = window.innerHeight - 12;
+    if (rect.top < topBound || rect.bottom > bottomBound) {
+      lookupDesk.scrollIntoView({
+        block: "nearest",
+        behavior: reducedMotionQuery.matches ? "auto" : "smooth"
+      });
+    }
+  }
   const nameEl = document.getElementById("inspector-name");
   const stateTextEl = document.getElementById("inspector-state-text");
   const installEl = document.getElementById("inspector-install");
@@ -1489,15 +1597,19 @@ if (appWall) {
     if (skipsEl) skipsEl.textContent = entry.skips;
     if (skipsCol) skipsCol.hidden = !(listed && entry.skips);
 
-    // The answer settles in when the app changes; typing more letters of the same app leaves it still.
+    // The data columns settle in when the app changes while the right CTA stays steady.
     const key = `${entry.rule}|${entry.name}`;
     if (inspector && key !== shownKey && shownKey && !reducedMotionQuery.matches && typeof inspector.animate === "function") {
-      Array.from(inspector.children).forEach((part, i) => {
-        part.animate(
-          [{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }],
-          { duration: 260, delay: i * 35, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" }
-        );
-      });
+      const delays = [0, 32, 56];
+      Array.from(inspector.children)
+        .filter((el) => !el.hidden && !el.classList.contains("inspector-cta-col"))
+        .forEach((part, i) => {
+          part.getAnimations().forEach((a) => a.cancel());
+          part.animate(
+            [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }],
+            { duration: 180, delay: delays[i] ?? 56, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" }
+          );
+        });
     }
     shownKey = key;
   }
@@ -1541,65 +1653,90 @@ if (appWall) {
       if (filterInput) filterInput.value = "";
       const entry = entries.find((e) => e.card && e.name === card.getAttribute("data-app-name"));
       if (entry) show(entry);
+      revealLookupDesk(true);
     });
   });
 
-  // The wall never stops for the pointer. The app under it is picked up off its row and stays under the pointer
-  // while the row keeps flowing beneath; on leave it settles back into its place in the row.
-  // Each frame the held card is shifted by exactly what its track has travelled since pick-up.
+  // Same-track physical time dilation: hovering a card eases its row smoothly down to 0.18x so every tile
+  // keeps its 10px spacing without clipping, then eases smoothly back to 1.0x when the pointer leaves the row.
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-  let held = null;
+  const trackTweens = new Map();
+  let heldCard = null;
 
-  const trackX = (track) => new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
-
-  function holdFrame() {
-    if (!held) return;
-    const loop = held.track.scrollWidth / 2;
-    let shift = held.startX - trackX(held.track);
-    if (loop > 0) shift = held.leftward ? ((shift % loop) + loop) % loop : -((((-shift) % loop) + loop) % loop);
-    held.shift = shift;
-    held.card.style.translate = `${shift.toFixed(2)}px 0`;
-    held.frame = requestAnimationFrame(holdFrame);
+  function getTrackAnimation(track) {
+    if (!track || typeof track.getAnimations !== "function") return null;
+    const anims = track.getAnimations();
+    return (
+      anims.find((a) => a.animationName === "kf-marquee-left" || a.animationName === "kf-marquee-right") ||
+      anims[0] ||
+      null
+    );
   }
 
-  function release() {
-    if (!held) return;
-    const { card, frame, shift } = held;
-    held = null;
-    cancelAnimationFrame(frame);
-    delete card.dataset.held;
-    card.style.translate = "";
-    if (typeof card.animate !== "function") return;
-    // Close by: glide back to its place. Far away (a long hold): step out here and reappear in its place.
-    if (Math.abs(shift) <= 420) {
-      card.animate([{ translate: `${shift.toFixed(2)}px 0` }, { translate: "0px 0" }], { duration: 460, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
-    } else {
-      card.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+  function tweenTrackRate(track, targetRate, durationMs) {
+    const anim = getTrackAnimation(track);
+    if (!anim) return;
+    const existing = trackTweens.get(track);
+    if (existing?.raf) window.cancelAnimationFrame(existing.raf);
+    const fromRate = Number.isFinite(anim.playbackRate) ? anim.playbackRate : 1;
+    if (durationMs <= 0 || Math.abs(fromRate - targetRate) < 0.002) {
+      anim.playbackRate = targetRate;
+      trackTweens.delete(track);
+      return;
     }
+    const start = performance.now();
+    const state = { raf: 0, targetRate };
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / durationMs);
+      const eased = 1 - (1 - t) ** 3;
+      anim.playbackRate = fromRate + (targetRate - fromRate) * eased;
+      if (t < 1) {
+        state.raf = window.requestAnimationFrame(step);
+      } else {
+        anim.playbackRate = targetRate;
+        trackTweens.delete(track);
+      }
+    };
+    state.raf = window.requestAnimationFrame(step);
+    trackTweens.set(track, state);
   }
 
-  function hold(card) {
-    if (held?.card === card) return;
-    release();
-    if (reducedMotionQuery.matches || !finePointer.matches) return;
-    const track = card.closest(".marquee-track");
-    if (!track) return;
-    card.getAnimations().forEach((a) => a.cancel());
-    card.dataset.held = "true";
-    held = { card, track, startX: trackX(track), leftward: track.classList.contains("marquee-left"), shift: 0, frame: 0 };
-    held.frame = requestAnimationFrame(holdFrame);
+  function clearHeldCard(scope = null) {
+    if (!heldCard) return;
+    if (scope && !scope.contains(heldCard)) return;
+    delete heldCard.dataset.held;
+    heldCard = null;
   }
 
   allCards.forEach((card) => {
     card.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse") hold(card);
+      if (e.pointerType !== "mouse" || reducedMotionQuery.matches || !finePointer.matches) return;
+      if (heldCard && heldCard !== card) delete heldCard.dataset.held;
+      heldCard = card;
+      card.dataset.held = "true";
+      const track = card.closest(".marquee-track");
+      if (track) tweenTrackRate(track, 0.18, 220);
     });
     card.addEventListener("pointerleave", () => {
-      if (held?.card === card) release();
+      if (heldCard === card) {
+        delete card.dataset.held;
+        heldCard = null;
+      }
     });
   });
+
+  appWall.querySelectorAll(".marquee-viewport").forEach((viewport) => {
+    viewport.addEventListener("pointerleave", () => {
+      clearHeldCard(viewport);
+      const track = viewport.querySelector(".marquee-track");
+      if (track) tweenTrackRate(track, 1, 320);
+    });
+  });
+
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) release();
+    if (!document.hidden) return;
+    clearHeldCard();
+    appWall.querySelectorAll(".marquee-track").forEach((track) => tweenTrackRate(track, 1, 0));
   });
 
   document.querySelectorAll("[data-lookup-sample]").forEach((sample) => {
@@ -1607,16 +1744,22 @@ if (appWall) {
       const text = sample.getAttribute("data-lookup-sample") || "";
       if (filterInput) filterInput.value = text;
       lookUp(text);
+      revealLookupDesk(true);
     });
   });
 
   if (filterInput) {
-    filterInput.addEventListener("input", () => lookUp(filterInput.value));
+    filterInput.addEventListener("focus", () => revealLookupDesk(true));
+    filterInput.addEventListener("input", () => {
+      lookUp(filterInput.value);
+      revealLookupDesk(true);
+    });
     filterInput.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && filterInput.value) {
         e.preventDefault();
         filterInput.value = "";
         lookUp("");
+        revealLookupDesk(false);
       }
     });
 
@@ -1642,12 +1785,17 @@ const afterFigure = document.getElementById("after-figure");
 if (afterFigure) {
   const afterTabs = Array.from(document.querySelectorAll("[data-after-shot]"));
   const afterCaption = afterFigure.querySelector("[data-after-caption]");
+  const afterMark = afterFigure.querySelector(".after-mark");
+  let markSwitchTimer = 0;
+  let markSwitchRaf = 0;
   const CAPTIONS = {
     undo: "KitFerry · Restore complete",
     signin: "Handoff report · Still to do",
     report: "Handoff report · Ticket #4819"
   };
+  if (afterMark) afterMark.dataset.mark = afterFigure.dataset.shot || "undo";
   const selectShot = (tab, focus = false) => {
+    const prevShot = afterFigure.dataset.shot || "undo";
     afterTabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute("aria-selected", String(on));
@@ -1657,6 +1805,22 @@ if (afterFigure) {
     afterFigure.dataset.shot = shot;
     afterFigure.setAttribute("aria-labelledby", tab.id);
     if (afterCaption) afterCaption.textContent = CAPTIONS[shot] || "";
+    if (afterMark && shot !== prevShot) {
+      window.clearTimeout(markSwitchTimer);
+      window.cancelAnimationFrame(markSwitchRaf);
+      if (reducedMotionQuery.matches) {
+        afterMark.dataset.mark = shot;
+        delete afterFigure.dataset.markSwitching;
+      } else {
+        afterFigure.dataset.markSwitching = "true";
+        markSwitchTimer = window.setTimeout(() => {
+          afterMark.dataset.mark = shot;
+          markSwitchRaf = window.requestAnimationFrame(() => {
+            delete afterFigure.dataset.markSwitching;
+          });
+        }, 100);
+      }
+    }
     if (focus) tab.focus();
   };
   afterTabs.forEach((tab, i) => {
@@ -2163,19 +2327,123 @@ if (orbitStage) {
     sync();
   });
 
+  // Shared off-screen pause observer for ambient infinite loops (#how radar and #start bridge).
+  const ambientSections = Array.from(document.querySelectorAll("#how, #start"));
+  if (ambientSections.length && "IntersectionObserver" in window) {
+    const visibleMap = new Map(ambientSections.map((el) => [el, false]));
+    const syncAmbient = () => {
+      ambientSections.forEach((el) => {
+        const paused = !visibleMap.get(el) || document.hidden || reducedMotionQuery.matches;
+        el.dataset.paused = String(paused);
+      });
+    };
+    const ambientIo = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visibleMap.set(entry.target, entry.isIntersecting);
+        }
+        syncAmbient();
+      },
+      { threshold: 0.05 }
+    );
+    ambientSections.forEach((el) => ambientIo.observe(el));
+    document.addEventListener("visibilitychange", syncAmbient);
+    reducedMotionQuery.addEventListener?.("change", syncAmbient);
+    syncAmbient();
+  }
+
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (reduce.matches || !("IntersectionObserver" in window)) return;
   root.classList.add("kf-motion");
 
-  // What reveals, and which groups stagger (index -> 70ms steps, capped at 5).
+  // Progressive-enhancement WAAPI disclosure choreography for #faq .faq-item (reversible mid-flight; native <details> without JS).
+  document.querySelectorAll(".faq-item").forEach((details) => {
+    const summary = details.querySelector("summary");
+    const body = details.querySelector(":scope > p");
+    if (!summary || !body) return;
+    let state = "idle";
+    let boxAnim = null;
+    let bodyAnim = null;
+    let token = 0;
+
+    summary.addEventListener("click", (e) => {
+      if (reduce.matches || typeof details.animate !== "function") return;
+      e.preventDefault();
+
+      const borderBottom = Number.parseFloat(getComputedStyle(details).borderBottomWidth) || 0;
+      const startHeight = details.getBoundingClientRect().height;
+      const currentBodyOpacity = details.open
+        ? Number.parseFloat(getComputedStyle(body).opacity) || 0
+        : 0;
+
+      const myToken = ++token;
+      boxAnim?.cancel();
+      bodyAnim?.cancel();
+
+      const shouldCollapse = details.open && state !== "collapsing";
+
+      if (shouldCollapse) {
+        state = "collapsing";
+        details.dataset.closing = "true";
+        const endHeight = summary.getBoundingClientRect().height + borderBottom;
+        details.style.overflow = "hidden";
+        bodyAnim = body.animate(
+          [
+            { opacity: currentBodyOpacity, transform: "none" },
+            { opacity: 0, transform: "translateY(-3px)" }
+          ],
+          { duration: 110, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "forwards" }
+        );
+        boxAnim = details.animate(
+          [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+          { duration: 170, easing: "cubic-bezier(0.2, 0, 0, 1)" }
+        );
+        boxAnim.onfinish = () => {
+          if (token !== myToken) return;
+          details.open = false;
+          delete details.dataset.closing;
+          details.style.overflow = "";
+          bodyAnim?.cancel();
+          bodyAnim = null;
+          boxAnim = null;
+          state = "idle";
+        };
+      } else {
+        state = "expanding";
+        delete details.dataset.closing;
+        details.open = true;
+        details.style.overflow = "hidden";
+        const endHeight = details.scrollHeight + borderBottom;
+        boxAnim = details.animate(
+          [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+          { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+        );
+        bodyAnim = body.animate(
+          [
+            { opacity: currentBodyOpacity, transform: "translateY(-4px)" },
+            { opacity: 1, transform: "none" }
+          ],
+          { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }
+        );
+        boxAnim.onfinish = () => {
+          if (token !== myToken) return;
+          details.style.overflow = "";
+          bodyAnim?.cancel();
+          bodyAnim = null;
+          boxAnim = null;
+          state = "idle";
+        };
+      }
+    });
+  });
+
+  // What reveals, and which groups stagger (index -> 50ms steps, capped at 5).
   const single = [
     "main .section-head",
     ".faq-head",
     ".sieve-stat",
     ".ledger",
     ".sieve-foot",
-    ".lookup-bar",
-    ".module-inspector",
     ".compare-scroll, .compare-wrap",
     ".audience-home",
     ".audience-shop-head",
@@ -2221,6 +2489,23 @@ if (orbitStage) {
     parents.forEach((_, parent) => parent && parent.removeAttribute("data-reveal"));
   });
   document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+
+  // #adapters lookup bar & inspector reveal with zero bottom cutoff alongside #adapters so they never stall at opacity 0.
+  const lookupRevealEls = Array.from(document.querySelectorAll("#adapters .lookup-bar, #adapters .module-inspector"));
+  if (lookupRevealEls.length) {
+    lookupRevealEls.forEach((el, i) => mark(el, i));
+    const lookupIo = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        lookupRevealEls.forEach((el) => el.setAttribute("data-revealed", ""));
+        lookupIo.disconnect();
+      },
+      { rootMargin: "0px", threshold: 0 }
+    );
+    const adaptersSection = document.getElementById("adapters");
+    if (adaptersSection) lookupIo.observe(adaptersSection);
+    lookupRevealEls.forEach((el) => lookupIo.observe(el));
+  }
 
   // Number roll: when a live figure changes, the new value rises 0.2em and sharpens in 320ms.
   const rollTargets = document.querySelectorAll(

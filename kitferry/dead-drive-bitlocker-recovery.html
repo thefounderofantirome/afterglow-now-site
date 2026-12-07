@@ -267,7 +267,7 @@
           <p class="section-lead section-desc">What each method does with the drive of a PC that won't start, when its owner has a new Windows 11 PC.</p>
         </header>
         <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="rescue-matrix-title" data-reveal>
-          <table class="compare compare-table">
+          <table class="compare-table">
             <caption class="visually-hidden">KitFerry's old-drive mode, a File Explorer copy and a disk clone, for the drive of a PC that won't start</caption>
             <colgroup>
               <col class="col-topic">
@@ -278,7 +278,7 @@
             <thead>
               <tr>
                 <th scope="col">On the bench</th>
-                <th scope="col" class="is-us cell-kf">KitFerry</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
                 <th scope="col">File Explorer copy</th>
                 <th scope="col">Disk clone</th>
               </tr>
@@ -286,51 +286,51 @@
             <tbody>
               <tr>
                 <th scope="row">The old drive</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Read only</span></td>
-                <td class="no">Permissions change when you click Continue</td>
-                <td>Read; the new PC's Windows is overwritten</td>
+                <td class="cell-kf" data-label="KitFerry">Read only</td>
+                <td class="no" data-label="File Explorer copy">Permissions change when you click Continue</td>
+                <td data-label="Disk clone">Read; the new PC's Windows is overwritten</td>
               </tr>
               <tr>
                 <th scope="row">BitLocker</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Unlocked with the recovery key in KitFerry</span></td>
-                <td>Windows asks for the key per drive</td>
-                <td class="no">Unlock it in Windows first</td>
+                <td class="cell-kf" data-label="KitFerry">Unlocked with the recovery key in KitFerry</td>
+                <td data-label="File Explorer copy">Windows asks for the key per drive</td>
+                <td class="no" data-label="Disk clone">Unlock it in Windows first</td>
               </tr>
               <tr>
                 <th scope="row">Settings in the registry</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Read from the old registry</span></td>
-                <td class="no">Not visible in File Explorer</td>
-                <td>Copied with the old Windows</td>
+                <td class="cell-kf" data-label="KitFerry">Read from the old registry</td>
+                <td class="no" data-label="File Explorer copy">Not visible in File Explorer</td>
+                <td data-label="Disk clone">Copied with the old Windows</td>
               </tr>
               <tr>
                 <th scope="row">Old Windows won't boot</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Apps and files move to the new PC's own Windows</span></td>
-                <td>Files only; apps set up again by hand</td>
-                <td class="no">The new PC gets the same broken Windows</td>
+                <td class="cell-kf" data-label="KitFerry">Apps and files move to the new PC's own Windows</td>
+                <td data-label="File Explorer copy">Files only; apps set up again by hand</td>
+                <td class="no" data-label="Disk clone">The new PC gets the same broken Windows</td>
               </tr>
               <tr>
                 <th scope="row">Folder loops such as Application Data</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Skipped safely</span></td>
-                <td class="no">Access-denied and path-too-long errors</td>
-                <td>Copied as is</td>
+                <td class="cell-kf" data-label="KitFerry">Skipped safely</td>
+                <td class="no" data-label="File Explorer copy">Access-denied and path-too-long errors</td>
+                <td data-label="Disk clone">Copied as is</td>
               </tr>
               <tr>
                 <th scope="row">Cache and temporary files</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Left out; size shown before you copy</span></td>
-                <td>Copied with everything else</td>
-                <td class="no">Copied with everything else</td>
+                <td class="cell-kf" data-label="KitFerry">Left out; size shown before you copy</td>
+                <td data-label="File Explorer copy">Copied with everything else</td>
+                <td class="no" data-label="Disk clone">Copied with everything else</td>
               </tr>
               <tr>
                 <th scope="row">Apps on the new PC</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Fresh automatic install where a Windows package exists, then settings</span></td>
-                <td class="no">Each app installed and set up by hand</td>
-                <td>Old drivers and app files come along</td>
+                <td class="cell-kf" data-label="KitFerry">Fresh automatic install where a Windows package exists, then settings</td>
+                <td class="no" data-label="File Explorer copy">Each app installed and set up by hand</td>
+                <td data-label="Disk clone">Old drivers and app files come along</td>
               </tr>
               <tr>
                 <th scope="row">Undo and a record</th>
-                <td class="is-us cell-kf"><span class="kf-dot" aria-hidden="true"></span><span class="yes">Undo per app, printable report</span></td>
-                <td class="no">None</td>
-                <td class="no">None</td>
+                <td class="cell-kf" data-label="KitFerry">Undo per app, printable report</td>
+                <td class="no" data-label="File Explorer copy">None</td>
+                <td class="no" data-label="Disk clone">None</td>
               </tr>
             </tbody>
           </table>
