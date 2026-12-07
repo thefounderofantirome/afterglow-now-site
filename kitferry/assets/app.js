@@ -1588,7 +1588,7 @@ if (appWall) {
         ? entry.moves
         : isCatalog
           ? entry.moves || `KitFerry installs ${name} automatically and finds its settings in your user folders and the registry with semantic 1:1 matching, showing what it found before anything moves.`
-          : `${name} has no preset rule yet. When you scan, KitFerry looks for its settings in your user folders and the registry with semantic 1:1 matching and shows what it found before anything moves.`;
+          : `No ready rule yet. The free scan checks your user folders and the registry for ${name} settings, and you review what it found before anything moves.`;
     }
     if (noteEl) {
       noteEl.textContent = listed ? entry.note : "";
@@ -2052,7 +2052,7 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
     openModal({
       title: `KitFerry v${ver} for ${platformLabel}`,
       copy: hasShopForm
-        ? `The public download link is being published. Email ${email} for the current ${platformLabel} installer link, or use the shop trial form below if you run a repair shop.`
+        ? `The public download link is being published. Email ${email} for the current ${platformLabel} installer link, or use the 7-day shop key form below if you run a repair shop.`
         : `The public download link is being published. Email ${email} for the current ${platformLabel} installer link.`,
       href: mailtoHref,
       ctaLabel: "Email for installer link"

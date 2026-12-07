@@ -223,7 +223,7 @@
             <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
-        <a class="btn btn-quiet" href="#bench-trial"><span class="btn-label">Shop trial</span></a>
+        <a class="btn btn-quiet" href="#bench-trial"><span class="btn-label">Shop key</span></a>
         <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download</span></a>
         <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-panel">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
@@ -239,7 +239,7 @@
           <a href="#adapters">Apps</a>
           <a href="#compare">Compare</a>
           <a href="#pricing">Pricing</a>
-          <a href="#bench-trial">Shop trial</a>
+          <a href="#bench-trial">Shop key</a>
           <a href="#faq">FAQ</a>
           <span class="mobile-nav-group-label" aria-hidden="true">Guides &amp; Comparisons</span>
           <a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a>
@@ -265,9 +265,9 @@
           <p class="hero-lead">QuickBooks files, Outlook mail, browser profiles and app settings, from a PC that still runs or a drive that won't boot. <span class="hero-lead-quiet">Apps reinstall clean, and their caches and temp files stay behind.</span></p>
           <div class="hero-actions" id="download">
             <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
-            <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label">Get a 7-day shop key</span></a>
+            <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label">Get a <span class="nowrap">7-day</span> shop key</span></a>
           </div>
-          <p class="hero-meta"><span class="hero-meta-item">Free scan of everything, one app moved free, no card</span><span class="hero-meta-item">Windows 10 &amp; 11 · macOS</span></p>
+          <p class="hero-meta"><span class="hero-meta-item">Free scan. Move one app free. No card needed.</span><span class="hero-meta-item">Windows 10 &amp; 11 · macOS</span></p>
         </div>
 
         <div class="orbit-stage" id="orbit-stage" aria-hidden="true">
@@ -347,7 +347,6 @@
             </div>
           </div>
 
-          <div class="demo-timelapse" data-demo-timelapse aria-hidden="true" hidden></div>
 
           <div class="demo-gate" id="kf-conversion-overlay" role="dialog" aria-modal="false" aria-labelledby="demo-gate-title" aria-describedby="demo-gate-body" tabindex="-1" hidden>
             <h3 class="demo-gate-title" id="demo-gate-title">Pairing needs KitFerry on both PCs.</h3>
@@ -362,12 +361,13 @@
         <div class="demo-foot">
           <ol class="demo-rail" id="demo-rail" aria-label="What happens in a move">
             <li><button type="button" data-demo-step="scan"><strong>Scan.</strong> KitFerry reads what's installed. Nothing on the old PC changes.</button></li>
-            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>Choose.</strong> Pick apps and folders; transfer sizes and left-out temporary files update as you go.</button></li>
+            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>Choose.</strong> Tick apps and folders; the size and what stays behind update as you go.</button></li>
             <li><button type="button" data-demo-step="pair"><strong>Pair.</strong> A one-time 6-digit code links the two PCs on the same network.</button></li>
             <li><button type="button" data-demo-step="send"><strong>Send.</strong> Files go straight between the PCs, encrypted, and pick up again if the link drops.</button></li>
             <li><button type="button" data-demo-step="done"><strong>Done.</strong> Old PC confirms sent; on your new PC, apps install and settings land in place.</button></li>
           </ol>
           <p class="demo-tools">
+            <span class="demo-timelapse" data-demo-timelapse aria-hidden="true" hidden></span>
             <button class="demo-tool" type="button" data-demo-try-picking hidden>Try picking apps</button>
             <button class="demo-tool" type="button" data-demo-resume-all hidden>Keep watching</button>
             <button class="demo-tool" type="button" data-demo-replay>Replay</button>
@@ -659,6 +659,7 @@
             <span><span data-ledger-count>10</span> of 10 ticked <button class="ledger-reset-btn" id="ledger-reset" type="button" hidden>Tick all</button></span>
             <span class="ledger-nums">moves <b data-ledger-move-total>5.3&nbsp;GB</b> · leaves <b data-ledger-stay-total>8.3&nbsp;GB</b></span>
           </div>
+          <p class="sieve-footnote">Example PC. Your scan shows your own numbers.</p>
 
           <div class="ledger-time" aria-label="Time to send over the network">
             <div class="ledger-time-row">
@@ -678,7 +679,6 @@
         <div class="sieve-foot">
           <p class="sieve-note">Saved browser passwords and cookies stay too. They only work under the old PC's Windows account, so the report lists each browser and app to sign in to again.</p>
           <p class="sieve-cta"><span>The free scan shows this split for every app on your PC.</span> <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a></p>
-          <p class="sieve-footnote">Example PC. Your scan shows your own numbers.</p>
         </div>
       </div>
     </section>
@@ -862,8 +862,8 @@
           <p class="section-lead">Every restore keeps a restore point for each app. The finish screen lists what moved, which apps to sign in to again, and anything still to do.</p>
           <div class="after-list" role="tablist" aria-label="After the move" aria-orientation="vertical">
             <button class="after-item" type="button" role="tab" id="after-tab-undo" aria-selected="true" aria-controls="after-figure" data-after-shot="undo"><strong>Undo one app.</strong> Restore history lists every move. Undo the whole restore or a single app; if you edited a file since, KitFerry asks before it touches it.</button>
-            <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>Sign in again.</strong> Saved passwords and cookies stay on the old PC, so the list names each app to sign in to: for Arthur, Chrome, Edge, Outlook and Slack.</button>
-            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>The report.</strong> Print it or save a PDF. Repair shops add their logo, the ticket number and a support link with a QR code, and the printed or PDF copy includes technician and customer sign-off lines at the bottom.</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>Sign in again.</strong> Saved passwords and cookies stay on the old PC, so the finish screen lists every app to sign in to again. For Arthur: Chrome, Edge, Outlook and Slack.</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>The report.</strong> Print it or save a PDF. Repair shops add their logo, the ticket number and a support link with a QR code, and the printed or PDF copy includes technician and customer <span class="nowrap">sign-off</span> lines at the bottom.</button>
           </div>
         </div>
         <figure class="after-shot" id="after-figure" role="tabpanel" aria-labelledby="after-tab-undo" data-shot="undo">
@@ -884,7 +884,7 @@
     <section class="section section-band" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title" id="pricing-title">Pay once for your own PCs, or by the quarter for a shop.</h2>
+          <h2 class="section-title section-title-quiet pricing-title" id="pricing-title"><span class="title-line">Pay once for your own PCs,</span> <span class="title-line">or by the month, quarter or year for a shop.</span></h2>
         </header>
 
         <div class="audiences" id="who">
@@ -909,10 +909,10 @@
           <div class="audience-shop">
             <div class="audience-shop-head">
               <div class="audience-shop-titlegroup">
-                <h3 class="audience-title">Shop &amp; IT Pro</h3>
-                <p class="audience-sub">For repair shops, in-house IT desks and multi-PC studios.</p>
+                <h3 class="audience-title">Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro</h3>
+                <p class="audience-sub">For repair shops, in-house IT desks and <span class="nowrap">multi-PC</span> studios.</p>
               </div>
-              <a class="inline-link audience-trial-link" href="#bench-trial">Test on your bench: 7-day free key</a>
+              <a class="inline-link audience-trial-link" href="#bench-trial">Try it on your bench with a free <span class="nowrap">7-day</span> shop key</a>
             </div>
 
             <ul class="shop-includes" aria-label="Included in every Shop and IT Pro billing plan">
@@ -931,7 +931,7 @@
                   <p class="plan-billed-note">Billed monthly · Cancel anytime</p>
                 </div>
                 <ul class="plan-features">
-                  <li>Full Shop &amp; IT Pro bench license</li>
+                  <li>Full Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro bench license</li>
                   <li>Fits seasonal spikes or a single office refresh</li>
                 </ul>
                 <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_monthly" data-plan-label="KitFerry Shop &amp; IT Pro (Monthly, $79/mo)"><span class="btn-label">Start monthly</span></a>
@@ -944,8 +944,8 @@
                   <p class="plan-billed-note">$49.67/mo · Save $88 vs monthly</p>
                 </div>
                 <ul class="plan-features">
-                  <li>One customer ticket covers all 90&nbsp;days</li>
-                  <li>Built for repair shop busy and quiet stretches</li>
+                  <li>Every customer PC for 90&nbsp;days</li>
+                  <li>Covers a shop's busy and quiet months</li>
                 </ul>
                 <a class="btn btn-primary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_quarterly" data-plan-label="KitFerry Shop &amp; IT Pro (Quarterly, $149/quarter)"><span class="btn-label">Start quarterly</span></a>
               </article>
@@ -983,7 +983,7 @@
             </div>
           </article>
         </div>
-        <p class="pricing-footnote">Prices in USD. Shop plans cancel anytime. <a class="inline-link" href="./refunds.html"><span class="nowrap">14-day</span> refund before multi-app use</a></p>
+        <p class="pricing-footnote">Prices in USD. Shop plans cancel anytime. <a class="inline-link" href="./refunds.html"><span class="nowrap">14-day</span> refund before <span class="nowrap">multi-app</span> use</a></p>
       </div>
     </section>
 
@@ -992,7 +992,7 @@
       <div class="wrap trial-layout">
         <div class="trial-copy">
           <h2 class="section-title section-title-quiet" id="trial-title">A free <span class="nowrap">7-day</span> key for your bench.</h2>
-          <p class="section-lead">Verified repair shops and IT teams get Shop &amp; IT Pro free for 7&nbsp;days, no card needed. We check your website or Maps listing to confirm you run a shop or IT desk, then email a key within one business day.</p>
+          <p class="section-lead">Verified repair shops and IT teams get Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro free for 7&nbsp;days, no card needed. We check your website or Maps listing to confirm you run a shop or IT desk, then email a key within one business day.</p>
         </div>
 
         <div class="form-card">
@@ -1017,7 +1017,7 @@
             </div>
             <div class="form-actions">
               <span class="form-note">3 technician benches. Nothing bills on day 7.</span>
-              <button class="btn btn-primary" id="bench-trial-submit" type="submit"><span class="btn-label">Request 7-day shop key</span></button>
+              <button class="btn btn-primary" id="bench-trial-submit" type="submit"><span class="btn-label">Request <span class="nowrap">7-day</span> shop key</span></button>
             </div>
           </form>
         </div>
@@ -1037,7 +1037,7 @@
               <span>Can I try it before paying?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
-            <p>Yes. Scan your PC and inspect every app, folder and size for free. One app moves for real at no cost, with no card needed. Moving folders or more apps takes a license, and verified repair shops and IT teams can request a <span class="nowrap">7-day</span> Shop &amp; IT Pro key.</p>
+            <p>Yes. Scan your PC and inspect every app, folder and size for free. One app moves for real at no cost, with no card needed. Moving folders or more apps takes a license, and verified repair shops and IT teams can request a <span class="nowrap">7-day</span> Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro key.</p>
           </details>
           <details class="faq-item">
             <summary>
@@ -1093,7 +1093,7 @@
               <span>How do cancellations and refunds work?</span>
               <svg class="faq-plus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             </summary>
-            <p>KitFerry is self-serve desktop software published by Afterglow Interactive &amp; Technology Limited. Cancel any shop subscription anytime. Unused keys (before a multi-app migration or client handoff report) and unresolved technical defects are eligible for a full refund within <span class="nowrap">14&nbsp;days</span>. The details are on our <a class="inline-link" href="./refunds.html">Refund &amp; Cancellation Policy</a> page.</p>
+            <p>KitFerry is self-serve desktop software published by Afterglow Interactive &amp; Technology Limited. Cancel any shop subscription anytime. Unused keys (before a <span class="nowrap">multi-app</span> migration or client handoff report) and unresolved technical defects are eligible for a full refund within <span class="nowrap">14&nbsp;days</span>. The details are on our <a class="inline-link" href="./refunds.html">Refund &amp; Cancellation Policy</a> page.</p>
           </details>
         </div>
       </div>
@@ -1135,12 +1135,12 @@
 
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Start with a free scan of your old PC.</h2>
-            <p class="closing-desc">See every app it finds and what would move. Then move one for free.</p>
+            <p class="closing-desc">See everything it finds, then move one app free.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
             </div>
-            <p class="closing-meta">Free scan of everything, one app moved free, no card <span aria-hidden="true">·</span> Windows 10 &amp; 11 <span aria-hidden="true">·</span> macOS</p>
-            <p class="closing-shop"><a class="inline-link" href="#bench-trial">Run a repair shop or IT desk? Get a 7-day bench key</a></p>
+            <p class="closing-meta">Free scan. Move one app free. No card needed. <span aria-hidden="true">·</span> Windows 10 &amp; 11 <span aria-hidden="true">·</span> macOS</p>
+            <p class="closing-shop"><a class="inline-link" href="#bench-trial">Run a repair shop or IT desk? Get a <span class="nowrap">7-day</span> shop key</a></p>
           </div>
         </div>
       </div>
@@ -1181,18 +1181,18 @@
         <div class="footer-col">
           <h3 class="footer-col-title">Guides &amp; Comparisons</h3>
           <ul class="footer-col-links">
-            <li><a href="./for-repair-shops.html">For Repair Shops &amp; MSPs</a></li>
-            <li><a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Classic Outlook</a></li>
-            <li><a href="./dead-drive-bitlocker-recovery.html">Dead-Drive &amp; BitLocker Recovery</a></li>
-            <li><a href="./vs-disk-cloning.html">KitFerry vs Disk Cloning</a></li>
-            <li><a href="./vs-pc-transfer-tools.html">KitFerry vs PC Transfer Tools</a></li>
+            <li><a href="./for-repair-shops.html">Repair shops &amp; MSPs</a></li>
+            <li><a href="./quickbooks-outlook-migration.html">QuickBooks &amp; Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">Dead drive &amp; BitLocker</a></li>
+            <li><a href="./vs-disk-cloning.html">vs Disk cloning</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">vs PC transfer tools</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">Support</h3>
           <ul class="footer-col-links">
             <li><a href="mailto:support@afterglow.now">support@afterglow.now</a></li>
-            <li><a href="#bench-trial">Shop trial</a></li>
+            <li><a href="#bench-trial">Shop key</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
@@ -1208,7 +1208,7 @@
       <p class="footer-marks">App names and icons are trademarks of their owners. Windows Terminal icon © Microsoft, CC BY-ND 4.0.</p>
       <div class="footer-legal-bar">
         <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
-        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · D-U-N-S 374225078</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
       </div>
     </div>
   </footer>

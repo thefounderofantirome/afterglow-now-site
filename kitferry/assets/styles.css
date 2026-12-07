@@ -151,7 +151,7 @@
   --danger: #bd2d24;
 
   --btn-primary-bg: #252a34;
-  --btn-primary-hover: #2e3440;
+  --btn-primary-hover: #384050;
   --btn-primary-ink: #ffffff;
 
   --shadow-raised:
@@ -219,7 +219,7 @@
   --danger: #f08076;
 
   --btn-primary-bg: #dde1e8;
-  --btn-primary-hover: #e8ebf0;
+  --btn-primary-hover: #f1f3f6;
   --btn-primary-ink: #0a0d12;
 
   --shadow-raised:
@@ -274,7 +274,7 @@
   --sky-soft: rgba(244, 202, 132, 0.12);
   --danger: #f08076;
   --btn-primary-bg: #dde1e8;
-  --btn-primary-hover: #e8ebf0;
+  --btn-primary-hover: #f1f3f6;
   --btn-primary-ink: #080d1b;
   --shadow-raised:
     inset 0 1px 0 rgba(255, 255, 255, 0.055),
@@ -3380,7 +3380,7 @@ ul, ol {
 .after-mark {
   position: absolute;
   left: 83.07%;
-  top: 28.1%;
+  top: 34.5%;
   width: 6.4%;
   height: 5.2%;
   border: 1.5px solid var(--accent);
@@ -5106,7 +5106,7 @@ dialog::backdrop {
   .after-shot[data-shot="undo"] .after-mark:not([data-mark]),
   .after-shot .after-mark[data-mark="undo"] {
     left: 89.13%;
-    top: 33.7%;
+    top: 40.6%;
     width: 7.57%;
     height: 6.15%;
   }
@@ -6795,4 +6795,407 @@ dialog::backdrop {
 
 .closing-meta + .closing-shop {
   margin-top: 10px;
+}
+
+/* =====================================================================
+   Launch polish (2026-12-07), layered last.
+   ===================================================================== */
+
+/* Hero and closing: the filled button lightens one visible step on hover. */
+.btn-primary:hover:not([disabled]) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+}
+
+/* Dark: a light-filled label reads thinner than a light-on-dark one, so both large buttons carry 600. */
+:root[data-theme="dark"] .btn-lg {
+  font-weight: 600;
+}
+
+/* #product: the step rail shares the page's content edges; the time-lapse note sits with Replay. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .demo-foot {
+    width: min(100%, var(--wrap));
+  }
+
+  :root[data-theme="dark"] .demo-win,
+  :root[data-theme="dark"] .demo-stage[data-layout] .demo-win {
+    outline: 1.25px solid rgba(255, 255, 255, 0.1);
+    outline-offset: 0;
+  }
+
+  .demo-tools {
+    align-items: center;
+    margin-right: -6px;
+  }
+}
+
+.demo-timelapse {
+  position: static;
+  margin-right: 6px;
+  padding: 2px 8px 3px;
+  border-radius: 6px;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+  color: var(--ink-3);
+  font: 500 var(--fs-label) / 1.35 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* #features: the speed bars run in the same columns as the rows above, the times end on the numbers' edge. */
+@media (min-width: 761px) {
+  .ledger-time {
+    max-width: none;
+  }
+
+  .ledger-time-row {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) max-content 32px;
+    column-gap: clamp(16px, 2.2vw, 32px);
+  }
+
+  .ledger-time-row strong {
+    grid-column: 3;
+  }
+
+  .ledger-assume {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1060px) {
+  .ledger-time-row {
+    grid-template-columns: minmax(0, 16.5rem) minmax(0, 1fr) max-content 32px;
+  }
+}
+
+.ledger .sieve-footnote {
+  margin-top: 2px;
+}
+
+.sieve-foot {
+  margin-top: clamp(40px, 4vw, 56px);
+}
+
+/* #adapters: the answer keeps one height across apps, the button holds its place at the top. */
+.module-inspector {
+  min-height: 10.25rem;
+}
+
+.inspector-cta-col {
+  align-self: start;
+  padding-top: 4px;
+}
+
+#adapters {
+  padding-bottom: calc(var(--sp-l) * 0.55);
+}
+
+/* Dark: every real icon sits on a light plate so dark glyphs (OBS, GIMP, Wi-Fi) still read. */
+:root[data-theme="dark"] .marquee-app-card::before,
+:root[data-theme="dark"] .inspector-icon-box {
+  background: #e4e8ee;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 4px 12px -4px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="dark"] .marquee-app-card[data-held="true"]::before {
+  opacity: 1;
+}
+
+:root[data-theme="dark"] .inspector-icon-box {
+  color: #5a6170;
+}
+
+/* #after: the chosen part's accent rule runs the full width of its card. */
+.after-item[aria-selected="true"] {
+  box-shadow: none;
+}
+
+.after-item::before {
+  inset: 0 -12px 3px;
+  border-radius: 0 0 8px 8px;
+}
+
+.after-item[aria-selected="true"]::before {
+  box-shadow: inset 0 1.5px 0 var(--accent);
+}
+
+/* FAQ: an open answer starts close under its question. */
+.faq-item[open] summary {
+  padding-bottom: 12px;
+}
+
+/* #compare, dark: the KitFerry column is a faint wash, not a block. */
+@media (min-width: 761px) {
+  :root[data-theme="dark"] :is(.compare .is-us, .compare-table .cell-kf),
+  :root[data-theme="dark"] .section-band :is(.compare .is-us, .compare-table .cell-kf) {
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
+    box-shadow: none;
+  }
+
+  :root[data-theme="dark"] :is(.compare thead .is-us, .compare-table thead .cell-kf),
+  :root[data-theme="dark"] .section-band :is(.compare thead .is-us, .compare-table thead .cell-kf) {
+    box-shadow: inset 0 -1.5px 0 var(--accent);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  :root[data-theme="dark"] :is(.compare, .compare-table) tbody tr:hover :is(.is-us, .cell-kf) {
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+}
+
+/* Closing: a two-line serif heading needs room for descenders over the next line's caps. */
+.closing-title {
+  line-height: 1.06;
+}
+
+/* #pricing: the headline answers both audiences in two lines. */
+#pricing .section-head {
+  max-width: none;
+}
+
+@media (min-width: 761px) {
+  .pricing-title {
+    max-width: none;
+  }
+
+  .pricing-title .title-line {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+/* Tablet: the three shop plans stay side by side; Quarterly is still the raised one. */
+@media (min-width: 761px) and (max-width: 1060px) {
+  .plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .plan,
+  .plans > .plan:not([data-featured="true"]),
+  .plans > .plan:first-child:not([data-featured="true"]),
+  .plans > .plan:last-child:not([data-featured="true"]),
+  .plan + .plan,
+  .plan[data-featured="true"] + .plan {
+    padding: 28px 20px;
+    border-top: 1px solid var(--hairline);
+    box-shadow: none;
+  }
+
+  .plans > .plan:first-child:not([data-featured="true"]) {
+    padding-left: 0;
+  }
+
+  .plans > .plan:last-child:not([data-featured="true"]) {
+    padding-right: 0;
+  }
+
+  .plan[data-featured="true"] {
+    order: 0;
+    margin-block: -12px;
+    padding: 40px 22px;
+    border-top: 0;
+  }
+
+  .plan .plan-features li {
+    text-wrap: balance;
+  }
+
+  .audience-multistore .plan-features li {
+    white-space: nowrap;
+  }
+
+  /* Footer: brand on its own row, then all four link columns in one. */
+  .footer-grid:where(:has(> :nth-child(5))) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Tablet: the three parts run as wide as the screen they switch. */
+@media (min-width: 761px) and (max-width: 1060px) {
+  .after-list {
+    width: min(100%, 760px);
+    max-width: none;
+  }
+}
+
+/* Narrow tablets: each route is a row, its stage on the left and its words beside it. */
+@media (min-width: 600px) and (max-width: 820px) {
+  .channel-grid {
+    gap: 28px;
+  }
+
+  .channel-card {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: center;
+    column-gap: 28px;
+  }
+
+  .channel-stage {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 820px) {
+  .channel-card .channel-body {
+    padding-top: 0;
+  }
+}
+
+/* Guides: cross-links leave the prose and close the section as one quiet line. */
+.guide-related {
+  margin-top: 22px;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.guide-related a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color 150ms var(--ease-out), text-decoration-color 150ms var(--ease-out);
+}
+
+.guide-related a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.guide-related-next {
+  white-space: nowrap;
+}
+
+.guide-related-next > span {
+  margin-inline: 4px;
+}
+
+/* Guides: steps are numbered, the figures tabular, the wrapped lines hang under the words. */
+.guide-steps {
+  counter-reset: guide-step;
+}
+
+.guide-checklist.guide-steps li {
+  padding-left: 28px;
+  counter-increment: guide-step;
+}
+
+.guide-checklist.guide-steps li::before {
+  content: counter(guide-step) ".";
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-3);
+  font-weight: var(--fw-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Guides: a card beside the text starts level with the heading's capitals. */
+@media (min-width: 901px) {
+  .guide-split:has(> .guide-card) {
+    align-items: start;
+  }
+
+  .guide-split > .guide-card {
+    margin-top: 0.55rem;
+  }
+}
+
+/* Phone: the open menu dims the page behind it. */
+.mobile-nav-panel:not([hidden]) {
+  box-shadow:
+    0 12px 24px -10px rgba(15, 23, 42, 0.14),
+    0 0 0 100vmax rgba(10, 14, 22, 0.32);
+  clip-path: inset(0 -100vmax -100vmax -100vmax);
+}
+
+:root[data-theme="dark"] .mobile-nav-panel:not([hidden]) {
+  box-shadow:
+    0 18px 36px -14px rgba(0, 0, 0, 0.7),
+    0 0 0 100vmax rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 760px) {
+  /* The chosen part's card stays inside the text gutter. */
+  .after-item {
+    padding-inline: 12px;
+  }
+
+  .after-item::before {
+    inset: 0 0 3px;
+  }
+
+  /* Guide tables: the tinted plan row starts on the gutter. */
+  .compare-table tbody .cell-kf {
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The sample apps run as one row that scrolls sideways, no bar. */
+  .lookup-samples {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-self: stretch;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lookup-samples::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lookup-sample,
+  .lookup-samples-label {
+    flex: none;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Compare: every answer starts on the same line as the tinted KitFerry one. */
+  .compare tbody tr > td:not(.is-us) {
+    padding-block: 6px;
+  }
+}
+
+/* vs PC transfer tools: the install screen is a small card in a wide window; the frame moves in on that card. */
+.guide-screen-frame:has(img[data-screen-key="app-receive-install"]) {
+  aspect-ratio: 2400 / 1450;
+}
+
+.guide-screen-frame img[data-screen-key="app-receive-install"] {
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.6);
+  transform-origin: 50% 49%;
+}
+
+/* Legal pages: the policy ends and the footer follows without a blank band. */
+.legal-main {
+  padding-bottom: 40px;
+}
+
+body:has(.legal-main) .site-footer {
+  padding-top: 0;
+}
+
+body:has(.legal-main) .footer-legal-bar {
+  margin-top: 24px;
+}
+
+@media (max-width: 760px) {
+  /* Pricing: Multi-Store's rule sits as far under "Start annual" as each plan's rule sits under the button above it. */
+  .audiences > .audience-multistore {
+    margin-top: -44px;
+  }
 }
