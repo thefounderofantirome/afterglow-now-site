@@ -4723,7 +4723,8 @@ dialog::backdrop {
 .roi-metric-caption {
   font-size: var(--fs-label);
   color: var(--ink-3);
-  margin-top: 4px;
+  /* The figure's box is trimmed to its baseline, so the dollar sign and slash hang below it. */
+  margin-top: 14px;
 }
 
 .roi-breakdown {
@@ -5189,14 +5190,15 @@ dialog::backdrop {
     flex: 1 1 auto;
   }
 
+  /* The outer ring's 44px tiles reach 156px from the centre; the orbit is tall enough to hold them and their shadow. */
   .orbit-stage {
     width: 350px;
-    height: 424px;
+    height: 438px;
     border-radius: 22px;
   }
 
   .orbit {
-    height: 310px;
+    height: 324px;
     --ring-1: 50px;
     --ring-2: 92px;
     --ring-3: 134px;
@@ -5465,11 +5467,11 @@ dialog::backdrop {
 
   .orbit-stage {
     width: 300px;
-    height: 376px;
+    height: 392px;
   }
 
   .orbit {
-    height: 266px;
+    height: 282px;
     --ring-1: 44px;
     --ring-2: 80px;
     --ring-3: 114px;
