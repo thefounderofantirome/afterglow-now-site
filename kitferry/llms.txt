@@ -1,6 +1,6 @@
 # KitFerry
 
-> Desktop software (`v1.1.0`) for Windows 10, Windows 11 and macOS that moves apps, settings and files from an old PC to a new one. Apps install fresh on the new PC, then their settings and data follow: QuickBooks Desktop company files, Outlook `.pst` mail, browser profiles, creative and developer setups. The source can be a PC that still runs or the drive of a PC that won't start. Caches stay on the old drive, and paths follow a changed Windows username with semantic 1:1 matching.
+> Desktop software (`v1.1.0`) for Windows 10 and Windows 11 that moves apps, settings and files from an old PC to a new one. Apps install fresh on the new PC, then their settings and data follow: QuickBooks Desktop company files, Outlook `.pst` mail, browser profiles, creative and developer setups. The source can be a PC that still runs or the drive of a PC that won't start. Caches stay on the old drive, and paths follow a changed Windows username with semantic 1:1 matching.
 
 KitFerry is published by Afterglow Interactive & Technology Limited (`D-U-N-S 374225078`). Transfers run directly between the user's own devices: over the local network, through an encrypted `.kitferry` backup file, or by reading an old drive in a USB dock. User files do not pass through our servers; the optional cloud vault only stores data that was encrypted on the user's PC.
 

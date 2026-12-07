@@ -3,13 +3,17 @@ const header = document.querySelector(".site-header");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointerQuery = window.matchMedia("(pointer: fine)");
 
-// Detect macOS once across the entire site so every generic download CTA matches the visitor's OS.
+// Detect macOS once across the entire site, and only route generic download CTAs to macOS when a Mac build URL is published.
 const onMac = (() => {
   const uad = navigator.userAgentData?.platform || "";
   if (uad) return /mac/i.test(uad);
   const platform = navigator.platform || navigator.userAgent || "";
   return /mac/i.test(platform) && !(navigator.maxTouchPoints > 1);
 })();
+const hasMacDownload = Boolean(
+  cfg.downloads && typeof cfg.downloads.macUniversalUrl === "string" && cfg.downloads.macUniversalUrl.trim()
+);
+const useMacDownload = onMac && hasMacDownload;
 
 function setButtonLabel(el, text) {
   if (!el) return;
@@ -21,7 +25,7 @@ function setButtonLabel(el, text) {
   }
 }
 
-if (onMac) {
+if (useMacDownload) {
   document.querySelectorAll('[data-download-kind="windowsInstallerUrl"]').forEach((link) => {
     link.setAttribute("data-download-kind", "macUniversalUrl");
     if (link.hasAttribute("data-demo-download") && link.querySelector(".btn-label")) {
@@ -753,9 +757,9 @@ if (demoRoot) {
     const dl = gate?.querySelector("[data-demo-download]");
     if (!dl) return;
     dl.setAttribute("href", "#download");
-    dl.setAttribute("data-download-kind", onMac ? "macUniversalUrl" : "windowsInstallerUrl");
+    dl.setAttribute("data-download-kind", useMacDownload ? "macUniversalUrl" : "windowsInstallerUrl");
     dl.removeAttribute("data-demo-mailto-ready");
-    setButtonLabel(dl, onMac ? "Download for macOS" : "Download for Windows");
+    setButtonLabel(dl, useMacDownload ? "Download for macOS" : "Download for Windows");
   }
 
   let gateTrackRaf = 0;
@@ -1992,7 +1996,8 @@ document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
 // Download triggers
 document.querySelectorAll("[data-download-kind]").forEach((btn) => {
   btn.addEventListener("click", (e) => {
-    const kind = btn.getAttribute("data-download-kind");
+    const rawKind = btn.getAttribute("data-download-kind");
+    const kind = rawKind === "macUniversalUrl" && !hasMacDownload ? "windowsInstallerUrl" : rawKind;
     const url = cfg.downloads && cfg.downloads[kind];
     if (url) {
       window.location.href = url;

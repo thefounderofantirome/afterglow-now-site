@@ -2,7 +2,7 @@
 
 > **Product**: KitFerry (`v1.1.0`)
 > **Category**: Desktop software that moves apps, settings and files to a new PC, including from the drive of a PC that won't start, with a printable handoff report for repair shops
-> **Platforms**: Windows 10 and Windows 11 (x64; ARM64 target PCs get compatibility checks), and macOS
+> **Platforms**: Windows 10 and Windows 11 (x64; ARM64 target PCs get compatibility checks)
 > **App languages (7)**: English (`en`), Simplified Chinese (`zh-CN`), Traditional Chinese (`zh-TW`), Japanese (`ja`), Korean (`ko`), German (`de`), Spanish (`es`)
 > **Publisher**: Afterglow Interactive & Technology Limited (Hong Kong Company Registration `80289030`, D-U-N-S `374225078`)
 > **Website**: https://afterglow.now/kitferry/
