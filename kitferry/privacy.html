@@ -87,7 +87,7 @@
       </div>
 
       <p>
-        <strong>Afterglow Interactive &amp; Technology Limited</strong> ("KitFerry", "we", or "us") makes desktop migration software that is local-first by design. This Privacy Policy explains what limited information we process when you visit our official website, purchase or activate a license, use the optional Cloud Vault, or keep optional technical compatibility and reliability diagnostics enabled.
+        <strong>Afterglow Interactive &amp; Technology Limited</strong> ("KitFerry", "we", or "us") makes desktop migration software that is local-first by design. This Privacy Policy explains what limited information we process when you visit our official website, claim the free single-application restore, purchase or activate a license, use the optional Cloud Vault, or keep optional technical compatibility and reliability diagnostics enabled.
       </p>
 
       <h2>1. Local transfers never touch our servers</h2>
@@ -104,6 +104,7 @@
       <ul>
         <li><strong>Order &amp; Billing Records:</strong> When you purchase a plan or pass, our payment processor (such as Airwallex) collects your payment card details, billing name, and email address. We never store full payment card numbers on KitFerry servers; we receive payment confirmation webhooks containing your email address, selected plan tier, transaction reference, and subscription period dates to issue your license key.</li>
         <li><strong>License Activation &amp; Offline Refresh:</strong> When you activate a license key inside the desktop app, our Account Server records a cryptographic hash of the license key, a pseudonymous local device identifier, your chosen device label, and activation timestamps to issue short-lived (up to 14-day) signed offline license tokens.</li>
+        <li><strong>Free <span class="nowrap">Single-Application</span> Restore Verification:</strong> Offline workstation scans and isolated restore previews run locally without contacting our Account Server. When you start your one free live <span class="nowrap">single-application</span> restore on a target PC without a paid license, the desktop client sends our Account Server a <span class="nowrap">purpose-specific</span> <code class="mono-inline">HMAC-SHA256</code> target identifier (isolated from paid license device identifiers) and a random operation ID to reserve, confirm, or release that target PC's <span class="nowrap">one-time</span> free allowance. The request contains no account login, OS username, raw hardware serial, application name, or file paths, and our Account Server stores only <span class="nowrap">server-blinded</span> cryptographic tags and reservation status.</li>
         <li><strong>Repair Shop &amp; IT Trial Applications:</strong> If you submit the <span class="nowrap">7-day</span> shop key form, we collect your shop or IT team name, work email, public website or Google Maps URL, and estimated monthly migration volume solely to verify commercial eligibility and deliver your trial key.</li>
       </ul>
 
@@ -124,7 +125,7 @@
 
       <h2>5. How we use information &amp; data sharing</h2>
       <p>
-        We use collected account and billing records strictly to deliver license keys, verify subscription status, prevent payment fraud, provide customer support, and comply with tax and accounting obligations. We do not sell personal information or use customer files to train machine-learning models. We share minimal operational data only with essential infrastructure sub-processors (regulated payment gateways such as Airwallex and transactional license-delivery email providers).
+        We use collected account and billing records strictly to deliver license keys, verify subscription status and the one-time free restore allowance, prevent payment fraud, provide customer support, and comply with tax and accounting obligations. We do not sell personal information or use customer files to train machine-learning models. We share minimal operational data only with essential infrastructure sub-processors (regulated payment gateways such as Airwallex and transactional license-delivery email providers).
       </p>
 
       <h2>6. Data retention &amp; deletion rights</h2>
