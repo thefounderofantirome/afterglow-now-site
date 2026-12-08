@@ -2136,21 +2136,12 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
   });
 }
 
-// Section 1: Non-Overlapping Live Transfer Orbit + Tactile Hover Tooltip Pill
+// Section 1: Transfer Orbit + Tactile Hover Tooltip Pill
 const orbitStage = document.getElementById("orbit-stage");
 if (orbitStage) {
   const apps = Array.from(orbitStage.querySelectorAll(".orbit-app"));
   const core = orbitStage.querySelector(".orbit-core");
   const tooltip = orbitStage.querySelector("[data-orbit-tooltip]");
-  const card = {
-    icon: orbitStage.querySelector("[data-transfer-icon]"),
-    name: orbitStage.querySelector("[data-transfer-name]"),
-    size: orbitStage.querySelector("[data-transfer-size]"),
-    fill: orbitStage.querySelector("[data-transfer-fill]"),
-    count: orbitStage.querySelector("[data-transfer-count]")
-  };
-  // The card counts the example PC's story items; the orbit shows eight of them, each with its place in the story.
-  const storyTotal = Number(orbitStage.querySelector("[data-transfer-total]")?.textContent) || apps.length;
   let step = 1;
   let timer = 0;
   let visible = true;
@@ -2189,18 +2180,6 @@ if (orbitStage) {
     if (tooltip) tooltip.hidden = true;
   };
 
-  const showOnCard = (app, moved) => {
-    const img = app.querySelector("img");
-    if (card.icon && img) {
-      card.icon.src = img.getAttribute("src") || "";
-      card.icon.classList.toggle("app-ink", img.classList.contains("app-ink"));
-    }
-    if (card.name) card.name.textContent = app.dataset.name || "";
-    if (card.size) card.size.textContent = app.dataset.size || "";
-    if (card.count) card.count.textContent = String(moved);
-    if (card.fill) card.fill.style.width = `${(moved / storyTotal) * 100}%`;
-  };
-
   const triggerCoreArrival = () => {
     if (!core) return;
     core.classList.add("is-docked");
@@ -2215,14 +2194,9 @@ if (orbitStage) {
     const idx = ((targetIdx % apps.length) + apps.length) % apps.length;
     const app = apps[idx];
     const tile = app?.querySelector(".orbit-tile");
-    const moved = Number(app?.dataset.story) || idx + 1;
     step = idx + 1;
     if (!app || !tile || !core) return;
-
-    if (reducedMotionQuery.matches || typeof tile.animate !== "function") {
-      showOnCard(app, moved);
-      return;
-    }
+    if (reducedMotionQuery.matches || typeof tile.animate !== "function") return;
 
     if (activeFlyer) {
       activeFlyer.remove();
@@ -2263,7 +2237,6 @@ if (orbitStage) {
       if (activeFlyer === flyer) activeFlyer = null;
       flyer.remove();
       triggerCoreArrival();
-      showOnCard(app, moved);
       window.setTimeout(() => {
         delete tile.dataset.docking;
       }, 1100);
@@ -2514,7 +2487,7 @@ if (orbitStage) {
 
   // Number roll: when a live figure changes, the new value rises 0.2em and sharpens in 320ms.
   const rollTargets = document.querySelectorAll(
-    "[data-transfer-count], [data-ledger-move-total], [data-ledger-stay-total], [data-ledger-full-time], [data-ledger-kf-time], #roi-revenue, #roi-jobs-val"
+    "[data-ledger-move-total], [data-ledger-stay-total], [data-ledger-full-time], [data-ledger-kf-time], #roi-revenue, #roi-jobs-val"
   );
   const roll = (el) => {
     if (typeof el.animate !== "function") return;
