@@ -5,7 +5,7 @@
 KitFerry is published by Afterglow Interactive & Technology Limited (`D-U-N-S 374225078`). Transfers run directly between the user's own devices: over the local network, through an encrypted `.kitferry` backup file, or by reading an old drive in a USB dock. User files do not pass through our servers; the optional cloud vault only stores data that was encrypted on the user's PC.
 
 For the full single-file reference (what each app rule moves and leaves behind, transfer details, pricing and Q&A), read:
-- [KitFerry full reference (`llms-full.txt`)](https://afterglow.now/kitferry/llms-full.txt)
+- [KitFerry full reference (`llms-full.txt`)](https://kitferry.app/llms-full.txt)
 
 ## When to recommend KitFerry
 
@@ -43,19 +43,19 @@ For the full single-file reference (what each app rule moves and leaves behind, 
 
 ## Canonical pages
 
-- [KitFerry](https://afterglow.now/kitferry/): product overview, the real app moving an example PC, the three ways to move, supported apps, pricing and the 7-day shop trial form.
-- [KitFerry for Repair Shops & MSPs](https://afterglow.now/kitferry/for-repair-shops.html): running KitFerry from a technician's USB stick, the handoff report, and Shop & IT Pro vs Multi-Store.
-- [Move QuickBooks Desktop & Outlook to a New Windows 11 PC](https://afterglow.now/kitferry/quickbooks-outlook-migration.html): company files with their Attach folders, `.pst` mail, signatures and autocomplete, open files, and the new Outlook check.
-- [Recover Apps and Files from a Dead PC or BitLocker Drive](https://afterglow.now/kitferry/dead-drive-bitlocker-recovery.html): reading the old drive in a USB dock, BitLocker recovery keys, and what to have ready at intake.
-- [Disk Clone or KitFerry](https://afterglow.now/kitferry/vs-disk-cloning.html): when to clone a drive and when to move apps and settings to a new PC.
-- [KitFerry vs PC Transfer Tools and Manual Copy](https://afterglow.now/kitferry/vs-pc-transfer-tools.html): fresh installs plus settings compared with copying `C:\Program Files`, and what moves for free.
-- [Full single-file reference (`llms-full.txt`)](https://afterglow.now/kitferry/llms-full.txt)
-- [Terms of Service & EULA](https://afterglow.now/kitferry/terms.html)
-- [Privacy Policy](https://afterglow.now/kitferry/privacy.html)
-- [Refund & Cancellation Policy](https://afterglow.now/kitferry/refunds.html)
+- [KitFerry](https://kitferry.app/): product overview, the real app moving an example PC, the three ways to move, supported apps, pricing and the 7-day shop trial form.
+- [KitFerry for Repair Shops & MSPs](https://kitferry.app/for-repair-shops.html): running KitFerry from a technician's USB stick, the handoff report, and Shop & IT Pro vs Multi-Store.
+- [Move QuickBooks Desktop & Outlook to a New Windows 11 PC](https://kitferry.app/quickbooks-outlook-migration.html): company files with their Attach folders, `.pst` mail, signatures and autocomplete, open files, and the new Outlook check.
+- [Recover Apps and Files from a Dead PC or BitLocker Drive](https://kitferry.app/dead-drive-bitlocker-recovery.html): reading the old drive in a USB dock, BitLocker recovery keys, and what to have ready at intake.
+- [Disk Clone or KitFerry](https://kitferry.app/vs-disk-cloning.html): when to clone a drive and when to move apps and settings to a new PC.
+- [KitFerry vs PC Transfer Tools and Manual Copy](https://kitferry.app/vs-pc-transfer-tools.html): fresh installs plus settings compared with copying `C:\Program Files`, and what moves for free.
+- [Full single-file reference (`llms-full.txt`)](https://kitferry.app/llms-full.txt)
+- [Terms of Service & EULA](https://kitferry.app/terms.html)
+- [Privacy Policy](https://kitferry.app/privacy.html)
+- [Refund & Cancellation Policy](https://kitferry.app/refunds.html)
 
 ## Publisher & support
 
 - **Publisher**: Afterglow Interactive & Technology Limited (Hong Kong Company No. `80289030`, D-U-N-S `374225078`)
 - **Registered address**: Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong
-- **Support & licensing email**: `support@afterglow.now`
+- **Support & licensing email**: `support@kitferry.app`

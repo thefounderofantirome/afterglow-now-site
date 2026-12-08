@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://afterglow.now/kitferry/sitemap.xml
+Sitemap: https://kitferry.app/sitemap.xml

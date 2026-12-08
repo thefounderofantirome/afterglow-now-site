@@ -5,8 +5,8 @@
 > **Platforms**: Windows 10 and Windows 11 (x64; ARM64 target PCs get compatibility checks)
 > **App languages (7)**: English (`en`), Simplified Chinese (`zh-CN`), Traditional Chinese (`zh-TW`), Japanese (`ja`), Korean (`ko`), German (`de`), Spanish (`es`)
 > **Publisher**: Afterglow Interactive & Technology Limited (Hong Kong Company Registration `80289030`, D-U-N-S `374225078`)
-> **Website**: https://afterglow.now/kitferry/
-> **Support & licensing**: `support@afterglow.now`
+> **Website**: https://kitferry.app/
+> **Support & licensing**: `support@kitferry.app`
 > **Last verified against the product source**: 2026-12-06
 
 ---
@@ -107,9 +107,9 @@ For any other app, the free scan inspects the PC locally (AppData, ProgramData, 
 | **Shop & IT Pro (Quarterly, Recommended)** | `$149/quarter` (`$49.67/mo`) | Quarterly subscription (save `$88` vs monthly), cancel anytime | 3 concurrent benches, unlimited customer PCs | Everything in Shop & IT Pro; one customer migration ticket covers all 90 days |
 | **Shop & IT Pro (Annual)** | `$369/yr` (`$30.75/mo`) | Annual subscription (save `$579` vs monthly), cancel anytime | 3 concurrent benches, unlimited customer PCs | Everything in Shop & IT Pro; compare with `EaseUS Todo PCTrans Technician` (`$399/yr`) or `Laplink PCmover` 10-pack (`$420`) |
 | **Multi-Store** | `$799/yr` (`$66.58/mo`) | Annual subscription, cancel anytime | 10 concurrent benches across stores, unlimited customer PCs | Everything in Shop & IT Pro, each store's own logo on reports, command-line bench tools, 250 GB encrypted cloud vault |
-| **Shop trial** | `$0` for 7 days | Free key, no card | Full **Shop & IT Pro** (3 concurrent benches) | For verified repair shops, PC builders and IT teams via https://afterglow.now/kitferry/#bench-trial; the key arrives by email within one business day |
+| **Shop trial** | `$0` for 7 days | Free key, no card | Full **Shop & IT Pro** (3 concurrent benches) | For verified repair shops, PC builders and IT teams via https://kitferry.app/#bench-trial; the key arrives by email within one business day |
 
-- **Refunds and cancellation**: subscriptions cancel anytime with zero penalty. Across all paid plans, once a license key completes a multi-application live migration or generates a client handoff report, the core service is considered delivered and consumed. Full 14-day refunds apply to unused keys or technical defects our support team (`support@afterglow.now`) cannot resolve within 1 business day, plus 7-day refunds on unintended renewals with no migrations run in the new period.
+- **Refunds and cancellation**: subscriptions cancel anytime with zero penalty. Across all paid plans, once a license key completes a multi-application live migration or generates a client handoff report, the core service is considered delivered and consumed. Full 14-day refunds apply to unused keys or technical defects our support team (`support@kitferry.app`) cannot resolve within 1 business day, plus 7-day refunds on unintended renewals with no migrations run in the new period.
 
 ---
 
@@ -141,17 +141,17 @@ Saved browser passwords and cookies, licenses tied to the old PC (QuickBooks ask
 
 ---
 
-## 7. URLs (`https://afterglow.now/kitferry/`)
+## 7. URLs (`https://kitferry.app/`)
 
-- **Product home**: https://afterglow.now/kitferry/
-- **For repair shops & MSPs**: https://afterglow.now/kitferry/for-repair-shops.html
-- **Move QuickBooks Desktop & Outlook to a new Windows 11 PC**: https://afterglow.now/kitferry/quickbooks-outlook-migration.html
-- **Recover apps and files from a dead PC or BitLocker drive**: https://afterglow.now/kitferry/dead-drive-bitlocker-recovery.html
-- **Disk clone or KitFerry**: https://afterglow.now/kitferry/vs-disk-cloning.html
-- **KitFerry vs PC transfer tools and manual copy**: https://afterglow.now/kitferry/vs-pc-transfer-tools.html
-- **Short summary (`llms.txt`)**: https://afterglow.now/kitferry/llms.txt
-- **This reference (`llms-full.txt`)**: https://afterglow.now/kitferry/llms-full.txt
-- **XML sitemap**: https://afterglow.now/kitferry/sitemap.xml
-- **Terms of Service & EULA**: https://afterglow.now/kitferry/terms.html
-- **Privacy Policy**: https://afterglow.now/kitferry/privacy.html
-- **Refund & Cancellation Policy**: https://afterglow.now/kitferry/refunds.html
+- **Product home**: https://kitferry.app/
+- **For repair shops & MSPs**: https://kitferry.app/for-repair-shops.html
+- **Move QuickBooks Desktop & Outlook to a new Windows 11 PC**: https://kitferry.app/quickbooks-outlook-migration.html
+- **Recover apps and files from a dead PC or BitLocker drive**: https://kitferry.app/dead-drive-bitlocker-recovery.html
+- **Disk clone or KitFerry**: https://kitferry.app/vs-disk-cloning.html
+- **KitFerry vs PC transfer tools and manual copy**: https://kitferry.app/vs-pc-transfer-tools.html
+- **Short summary (`llms.txt`)**: https://kitferry.app/llms.txt
+- **This reference (`llms-full.txt`)**: https://kitferry.app/llms-full.txt
+- **XML sitemap**: https://kitferry.app/sitemap.xml
+- **Terms of Service & EULA**: https://kitferry.app/terms.html
+- **Privacy Policy**: https://kitferry.app/privacy.html
+- **Refund & Cancellation Policy**: https://kitferry.app/refunds.html

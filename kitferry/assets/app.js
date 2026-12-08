@@ -1,3 +1,14 @@
+if (
+  typeof window !== "undefined" &&
+  (window.location.hostname === "afterglow.now" ||
+    window.location.hostname === "www.afterglow.now" ||
+    window.location.hostname === "www.kitferry.app" ||
+    window.location.hostname === "kitferry.founder-958.workers.dev")
+) {
+  const nextPath = window.location.pathname.replace(/^\/kitferry(?=\/|$)/, "") || "/";
+  window.location.replace(`https://kitferry.app${nextPath}${window.location.search}${window.location.hash}`);
+}
+
 const cfg = window.KITFERRY_SITE_CONFIG || {};
 const header = document.querySelector(".site-header");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1987,7 +1998,7 @@ document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
     openModal({
       title: label,
       copy: "Online card checkout is opening soon. Email us for a payment link, or start with the free trial to scan your PC and move one app.",
-      href: `mailto:${cfg.salesEmail || "support@afterglow.now"}?subject=${subject}`,
+      href: `mailto:${cfg.salesEmail || "support@kitferry.app"}?subject=${subject}`,
       ctaLabel: "Email for a payment link"
     });
   });
@@ -2006,7 +2017,7 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
     const ver = cfg.productVersion || "1.1.0";
     const isMac = kind === "macUniversalUrl";
     const platformLabel = isMac ? "macOS" : "Windows 10 & 11";
-    const email = cfg.supportEmail || "support@afterglow.now";
+    const email = cfg.supportEmail || "support@kitferry.app";
     const subject = encodeURIComponent(`KitFerry v${ver} for ${platformLabel} installer link`);
     const mailtoHref = `mailto:${email}?subject=${subject}`;
 
@@ -2087,13 +2098,13 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
       const body = encodeURIComponent(
         `Shop or IT Team Name: ${payload.shopName}\nWork Email: ${payload.contactEmail}\nWebsite / Google Maps: ${payload.websiteOrMapsUrl}\nMonthly Migrations: ${payload.monthlyMigrations}`
       );
-      const mailtoHref = `mailto:${cfg.salesEmail || "support@afterglow.now"}?subject=${subject}&body=${body}`;
+      const mailtoHref = `mailto:${cfg.salesEmail || "support@kitferry.app"}?subject=${subject}&body=${body}`;
       trialNoticeText.innerHTML = "";
       const span = document.createElement("span");
       span.textContent = "Email draft ready: ";
       const link = document.createElement("a");
       link.href = mailtoHref;
-      link.textContent = `Send request to ${cfg.salesEmail || "support@afterglow.now"}`;
+      link.textContent = `Send request to ${cfg.salesEmail || "support@kitferry.app"}`;
       link.className = "inline-link";
       trialNoticeText.append(span, link);
       trialNotice.hidden = false;
