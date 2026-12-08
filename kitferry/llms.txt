@@ -35,7 +35,7 @@ For the full single-file reference (what each app rule moves and leaves behind, 
 ## Pricing (USD)
 
 - **Free**: scan every app and folder with sizes before committing. One app moves for real at no cost on each new PC. Moving folders such as Desktop and Documents needs a license. No card required.
-- **Personal 30-Day Pass**: `$69` once. 30 days on up to 3 of the buyer's own PCs, unlimited retries, every app and folder, old-drive and BitLocker read-only recovery included. Never renews.
+- **Personal 30-Day Pass**: `$69` once. 30 days on up to 3 of the buyer's own PCs, unlimited retries, every app and folder, old-drive and BitLocker read-only recovery included. The 30 days start when the key is first activated on a PC; an unactivated key never expires. Never renews.
 - **Shop & IT Pro**: `$79/month`, `$149/quarter` (`$49.67/month`, recommended), or `$369/year` (`$30.75/month`). 3 concurrent technician benches, unlimited customer PCs, branded PDF handoff reports (logo, ticket number, support QR code, sign-off lines), shared de-identified team setups, 50 GB encrypted cloud vault.
 - **Multi-Store**: `$799/year` (`$66.58/month`). 10 concurrent benches across stores, unlimited customer PCs, each store's own logo on reports, command-line bench tools, 250 GB encrypted cloud vault.
 - **Shop trial**: Shop & IT Pro free for 7 days for verified repair shops, PC builders and IT teams. No card required.
