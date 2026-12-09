@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KitFerry · 換新電腦軟體搬家，將應用程式移轉至全新 Windows 11 電腦</title>
-  <meta name="description" content="將 QuickBooks 帳冊、Outlook 郵件、瀏覽器設定檔與應用程式設定移轉至全新 Windows 11 電腦，舊電腦仍能開機或硬碟已無法開機皆可。應用程式在新電腦重新乾淨安裝，快取與暫存檔留在舊電腦。">
+  <title>KitFerry · Windows 11 換新電腦軟體搬家，將舊電腦應用程式與設定移轉至新電腦</title>
+  <meta name="description" content="將舊電腦的 QuickBooks 公司帳冊、Outlook 郵件、瀏覽器設定檔與應用程式設定移轉至全新 Windows 11 電腦，支援正常開機舊機與無法開機硬碟外接盒唯讀提取。程式於新機重新乾淨安裝，並自動略過暫存檔與快取。">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)">
@@ -21,23 +21,23 @@
   <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-  <link rel="alternate" type="text/markdown" href="./llms.txt" title="KitFerry LLM 摘要">
-  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 完整技術規格（供 LLM 使用）">
+  <link rel="alternate" type="text/markdown" href="./llms.txt" title="KitFerry 繁體中文 LLM 技術摘要">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 完整技術與商業規格書（llms-full.txt）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="KitFerry">
-  <meta property="og:title" content="KitFerry · 換新電腦軟體搬家，將應用程式移轉至全新 Windows 11 電腦">
-  <meta property="og:description" content="從仍能開機的舊電腦或無法開機的硬碟，移轉 QuickBooks 帳冊、Outlook 郵件、瀏覽器設定檔與應用程式設定。維修門市交機時附上印有門市圖示的報告。">
+  <meta property="og:title" content="KitFerry · Windows 11 換新電腦軟體搬家，將舊電腦應用程式與設定移轉至新電腦">
+  <meta property="og:description" content="無論舊電腦仍可開機或硬碟無法開機，皆可移轉 QuickBooks 帳冊、Outlook 郵件、瀏覽器設定檔與軟體設定。電腦維修工作室可列印附門市圖示的換機交付報告。">
   <meta property="og:url" content="https://kitferry.app/zh-tw/">
   <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="KitFerry 正在選擇要移轉至新 Windows 11 電腦的應用程式與資料夾，並略過暫存檔。">
+  <meta property="og:image:alt" content="KitFerry 選擇要移轉至全新 Windows 11 電腦的應用程式與資料夾，並自動略過暫存檔。">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KitFerry · 換新電腦軟體搬家，將應用程式移轉至全新 Windows 11 電腦">
-  <meta name="twitter:description" content="從仍能開機的舊電腦或無法開機的硬碟，移轉 QuickBooks 帳冊、Outlook 郵件、瀏覽器設定檔與應用程式設定。維修門市交機時附上印有門市圖示的報告。">
+  <meta name="twitter:title" content="KitFerry · Windows 11 換新電腦軟體搬家，將舊電腦應用程式與設定移轉至新電腦">
+  <meta name="twitter:description" content="無論舊電腦仍可開機或硬碟無法開機，皆可移轉 QuickBooks 帳冊、Outlook 郵件、瀏覽器設定檔與軟體設定。電腦維修工作室可列印附門市圖示的換機交付報告。">
   <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
-  <meta name="twitter:image:alt" content="KitFerry 正在選擇要移轉至新 Windows 11 電腦的應用程式與資料夾，並略過暫存檔。">
+  <meta name="twitter:image:alt" content="KitFerry 選擇要移轉至全新 Windows 11 電腦的應用程式與資料夾，並自動略過暫存檔。">
   <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="../assets/fonts/noto-sans-tc-site.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/styles.css">
@@ -61,7 +61,7 @@
       ],
       "description": "適用於家庭與維修門市的選擇性電腦換機移轉軟體。可從仍能開機的電腦或其硬碟移轉應用程式、QuickBooks 帳冊、Outlook 郵件與瀏覽器設定檔，透過語意 1:1 對應（semantic 1:1 matching）將設定對應至新的使用者資料夾，並將暫存快取留在舊電腦。",
       "featureList": [
-        "約 70 款常用應用程式與資料夾內建現成規則；其他任何應用程式由免費掃描透過語意 1:1 對應（semantic 1:1 matching）自動對應",
+        "內建約 70 項常用應用程式與資料夾現成規則；其餘任意軟體皆可在免費掃描時透過語意 1:1 對應（semantic 1:1 matching）自動對應設定",
         "讀取無法開機電腦的硬碟（含 BitLocker 加密），全程不寫入",
         "以一次性 6 位數配對碼，在同一網路上的兩台電腦間加密直傳",
         "以 .kitferry 加密備份檔移轉，不需要網路",
@@ -109,12 +109,12 @@
               "name": "付費前可以先試用嗎？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "可以。你可以免費掃描電腦，檢視每個應用程式、資料夾與容量，並免費實際移轉 1 款應用程式。移轉資料夾或更多應用程式需要授權；經核驗的維修門市與 IT 團隊可申請 7 天 Shop & IT Pro 金鑰。"
+                "text": "可以。你可以免費掃描電腦，檢視每個應用程式、資料夾與容量，並免費實際移轉 1 款應用程式。移轉資料夾或更多應用程式需要授權；經核驗的維修門市與 IT 團隊可申請 7 天維修店與 IT 專業版金鑰。"
               }
             },
             {
               "@type": "Question",
-              "name": "新電腦還沒到，可以先買通行證嗎？",
+              "name": "新電腦還沒到貨，可以先購買通行證嗎？",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "可以。30 天從你第一次在 KitFerry 啟用金鑰時才開始計算，未使用的金鑰永遠不會過期。隨時都能購買，等到新電腦上再啟用。"
@@ -173,7 +173,7 @@
               "name": "冷門的會計或 CAD 軟體呢？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "約 70 款常用應用程式與資料夾有現成規則。其他軟體則由免費掃描在 AppData、ProgramData 與登錄檔中尋找設定，透過語意 1:1 對應（semantic 1:1 matching）整理，並在移轉前列出找到的內容與容量。"
+                "text": "約 70 項常用應用程式與資料夾已內建現成規則。其他軟體則由免費掃描在 AppData、ProgramData 與登錄檔中尋找設定，透過語意 1:1 對應（semantic 1:1 matching）整理，並在移轉前列出找到的內容與容量。"
               }
             },
             {
@@ -308,7 +308,7 @@
         <div class="hero-copy">
 
           <h1 class="hero-title" id="hero-title">將應用程式<wbr>搬進<wbr>全新 <span class="nowrap">Windows 11 電腦。</span></h1>
-          <p class="hero-lead">QuickBooks 帳冊、Outlook 郵件、瀏覽器設定檔與應用程式設定，舊電腦仍能開機或硬碟已無法開機都能移轉。應用程式在新電腦重新乾淨安裝，快取與暫存檔留在舊電腦。</p>
+          <p class="hero-lead">無論舊電腦仍可正常運作，或是硬碟已無法開機，皆可移轉 QuickBooks 帳冊、Outlook 郵件、瀏覽器設定檔與各項軟體設定。應用程式於新機重新乾淨安裝，並自動略過暫存檔與快取。</p>
           <div class="hero-actions" id="download">
             <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載免費試用版</span></a>
             <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label">申請 <span class="nowrap">7 天</span>門市金鑰</span></a>
@@ -392,8 +392,8 @@
 
         <div class="demo-foot">
           <ol class="demo-rail" id="demo-rail" aria-label="移轉流程">
-            <li><button type="button" data-demo-step="scan"><strong>掃描。</strong>KitFerry 讀取已安裝的內容，舊電腦上的任何東西都不會變更。</button></li>
-            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>選擇。</strong>勾選應用程式與資料夾，移轉容量與留下的項目會即時更新。</button></li>
+            <li><button type="button" data-demo-step="scan"><strong>掃描。</strong>KitFerry 讀取已安裝的應用程式，不會更動舊電腦上的任何檔案。</button></li>
+            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>選擇。</strong>勾選應用程式與資料夾，預計傳輸容量與略過的暫存檔會即時更新。</button></li>
             <li><button type="button" data-demo-step="pair"><strong>配對。</strong>以一次性 6 位數配對碼，連接同一網路上的兩台電腦。</button></li>
             <li><button type="button" data-demo-step="send"><strong>傳送。</strong>檔案在兩台電腦之間加密直傳，連線中斷後會接續傳送。</button></li>
             <li><button type="button" data-demo-step="done"><strong>完成。</strong>舊電腦確認傳送完畢；新電腦自動安裝應用程式，設定各自歸位。</button></li>
@@ -408,7 +408,7 @@
 
         <div class="demo-note">
           <p class="demo-note-title">在你自己的電腦上試用 KitFerry。</p>
-          <p class="demo-note-body">這五個畫面記錄了 Arthur 範例電腦的移轉過程（10 個項目、5.3&nbsp;GB、49&nbsp;秒）。在 Windows&nbsp;10 與 11 上可免費掃描全部內容，並免費移轉 1 款應用程式。</p>
+          <p class="demo-note-body">這五個畫面完整呈現 Arthur 範例電腦的移轉過程（共 10 項、5.3&nbsp;GB、耗時 49&nbsp;秒）。支援 Windows&nbsp;10 與 11 免費全機掃描，並免費移轉 1 款應用程式。</p>
           <div class="demo-note-actions">
             <button class="btn btn-secondary demo-note-copy" type="button" data-demo-copy><span class="btn-label">複製下載連結</span></button>
             <a class="btn btn-primary demo-note-download" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download><span class="btn-label">下載 Windows 版</span></a>
@@ -599,7 +599,7 @@
               </div>
               <div class="ledger-detail" id="ledger-more-personal-desktop-documents" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">略過項目：</span> <code>node_modules</code></p>
-                <p>node_modules 是可重新下載的網站套件，npm 一行指令就能重新安裝。</p>
+                <p>node_modules 是隨時可重新下載的前端套件目錄，透過 npm 一行指令即可重新安裝。</p>
               </div>
             </li>
             <li class="ledger-row" data-item="microsoft-outlook-office" data-move-bytes="1283457024" data-stay-bytes="48234496">
@@ -635,7 +635,7 @@
               <div class="ledger-detail" id="ledger-more-intuit-quickbooks" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">略過項目：</span> <code>Temp</code> <code>Logs</code></p>
                 <p>QuickBooks 的暫存檔與診斷日誌會在首次啟動時重新建立。</p>
-                <p>QuickBooks Desktop 沒有自動安裝套件：請自行安裝主程式，它的檔案已經就位。</p>
+                <p>QuickBooks Desktop 沒有自動安裝套件：請自行安裝主程式，你的公司帳冊與附件已經就位。</p>
               </div>
             </li>
             <li class="ledger-row" data-item="mapped-network-drives" data-move-bytes="3072" data-stay-bytes="0">
@@ -710,7 +710,7 @@
 
         <div class="sieve-foot">
           <p class="sieve-note">瀏覽器已儲存的密碼與 Cookie 也會留在舊電腦。它們只在舊電腦的 Windows 帳戶下有效，因此報告會列出每個需要重新登入的瀏覽器與應用程式。</p>
-          <p class="sieve-cta"><span>免費掃描會為你電腦上的每個應用程式列出這份明細。</span> <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載免費試用版</span></a></p>
+          <p class="sieve-cta"><span>免費掃描會為你電腦上的每一款軟體列出這份移轉與略過明細。</span> <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載免費試用版</span></a></p>
         </div>
       </div>
     </section>
@@ -734,7 +734,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">新硬體上的乾淨系統</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td class="no" data-label="硬碟對拷">否</td><td data-label="手動複製">是</td></tr>
+              <tr><th scope="row">保留新硬體原廠乾淨系統</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td class="no" data-label="硬碟對拷">否</td><td data-label="手動複製">是</td></tr>
               <tr><th scope="row">應用程式設定與設定檔</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td data-label="硬碟對拷">是</td><td data-label="手動複製">部分</td></tr>
               <tr><th scope="row">略過快取</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td class="no" data-label="硬碟對拷">否</td><td data-label="手動複製">部分</td></tr>
               <tr><th scope="row">自動重新安裝支援的應用程式</th><td class="is-us" data-label="KitFerry"><span class="yes">是，自動安裝</span></td><td class="no" data-label="硬碟對拷">否</td><td data-label="手動複製">手動</td></tr>
@@ -758,8 +758,8 @@
     <section class="section" id="adapters" aria-labelledby="modules-title">
       <div class="wrap">
         <header class="section-head section-head-center">
-          <h2 class="section-title section-title-statement" id="modules-title">你的<wbr>應用程式<wbr>都在<wbr>清單上。</h2>
-          <p class="section-lead">約 70 款常用應用程式與資料夾有現成規則，知道它們的設定存放在哪裡。其他軟體則由免費掃描透過語意 1:1 對應（semantic 1:1 matching）在你的電腦上找出設定，並在移轉前列出找到的內容。</p>
+          <h2 class="section-title section-title-statement" id="modules-title">你常用的軟體，都在<wbr>清單上。</h2>
+          <p class="section-lead">約 70 項常用應用程式與資料夾已內建現成規則，知道它們的設定存放在哪裡。其他軟體則由免費掃描透過語意 1:1 對應（semantic 1:1 matching）在你的電腦上找出設定，並在移轉前列出找到的內容。</p>
         </header>
       </div>
 
@@ -768,7 +768,7 @@
         <div class="marquee-viewport">
           <div class="marquee-track marquee-left" style="--marquee-duration: 54s;">
             <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-active="true" data-app-name="QuickBooks Desktop" data-rule="manual" data-status="現成規則 · 需自行安裝主程式" data-moves="「文件」與「公用文件」中的公司檔案（.QBW、.TLG）與 Attach 資料夾，以及最近使用的檔案清單。" data-skips="Temp、Logs" data-note="QuickBooks 在新電腦會要求輸入一次授權。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/quickbooks.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>QuickBooks Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-active="true" data-app-name="QuickBooks Desktop" data-rule="manual" data-status="現成規則 · 需自行安裝主程式" data-moves="位於「文件」與「公用文件」中的公司帳冊（.QBW、.TLG）、Attach 附件資料夾，以及最近開啟帳冊清單。" data-skips="Temp、Logs" data-note="QuickBooks 在新電腦會要求輸入一次授權。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/quickbooks.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>QuickBooks Desktop</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="傳統版 Outlook" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves=".pst 郵件封存檔、簽名、範本、自訂字典與自動完成清單。" data-skips="Temp、Cache，以及會從郵件伺服器重建的 .ost 檔" data-note="請在新電腦為每個郵件帳號登入一次。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/outlook.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>傳統版 Outlook</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Microsoft 365" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="Word 與 Office 範本、自訂字典，以及 Excel 個人巨集活頁簿。" data-skips="Temp、Cache"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/word.svg" alt="" width="24" height="24"><img src="../assets/icons/excel.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft 365</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="1Password" data-rule="catalog" data-status="掃描時自動對應 · 自動安裝程式"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/1password-v2.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/1password-v2-light.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>1Password</strong></span></button>
@@ -843,7 +843,7 @@
           <div class="lookup-bar">
             <label class="module-search lookup-input" for="module-filter">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
-              <input id="module-filter" type="search" placeholder="輸入任一應用程式，例如 AutoCAD…" autocomplete="off" spellcheck="false" aria-label="查詢 KitFerry 是否有某款應用程式的現成規則" aria-describedby="module-inspector" aria-keyshortcuts="/">
+              <input id="module-filter" type="search" placeholder="輸入任意軟體名稱，例如 AutoCAD…" autocomplete="off" spellcheck="false" aria-label="查詢 KitFerry 是否有某款應用程式的現成規則" aria-describedby="module-inspector" aria-keyshortcuts="/">
               <kbd class="search-kbd" aria-hidden="true">/</kbd>
             </label>
             <div class="lookup-samples" role="group" aria-label="查詢範例">
@@ -871,7 +871,7 @@
             </div>
             <div class="inspector-col inspector-col-moves">
               <span class="inspector-label" id="inspector-moves-label">會移轉</span>
-              <span class="inspector-path" id="inspector-moves">「文件」與「公用文件」中的公司檔案（.QBW、.TLG）與 Attach 資料夾，以及最近使用的檔案清單。</span>
+              <span class="inspector-path" id="inspector-moves">位於「文件」與「公用文件」中的公司帳冊（.QBW、.TLG）、Attach 附件資料夾，以及最近開啟帳冊清單。</span>
               <span class="inspector-note" id="inspector-note">QuickBooks 在新電腦會要求輸入一次授權。</span>
             </div>
             <div class="inspector-col inspector-col-skips" id="inspector-skips-col">
@@ -916,15 +916,15 @@
     <section class="section section-band" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title section-title-quiet pricing-title" id="pricing-title"><span class="title-line">個人電腦<wbr>一次<wbr>付清，</span><span class="title-line">門市<wbr>可按月、按季或按年<wbr>付費。</span></h2>
+          <h2 class="section-title section-title-quiet pricing-title" id="pricing-title"><span class="title-line">個人<wbr>換機<wbr>一次<wbr>買斷，</span><span class="title-line">門市<wbr>可按月、按季或按年<wbr>付費。</span></h2>
         </header>
 
         <div class="audiences" id="who">
           <article class="audience-home" id="personal-pass-card" data-plan-card="personal_30d" aria-labelledby="home-plan-title">
             <div class="audience-home-head">
               <h3 class="plan-name" id="home-plan-title">個人<wbr>換機</h3>
-              <p class="plan-price-line"><span class="plan-price">$69</span><span class="plan-period">一次付清</span></p>
-              <p class="plan-billed-note">個人換機通行證 · 不限重試次數</p>
+              <p class="plan-price-line"><span class="plan-price">$69</span><span class="plan-period">買斷</span></p>
+              <p class="plan-billed-note">個人 30 天換機通行證 · 不限重試次數</p>
             </div>
             <ul class="plan-features">
               <li>首次啟用後 30&nbsp;天有效</li>
@@ -941,17 +941,17 @@
           <div class="audience-shop">
             <div class="audience-shop-head">
               <div class="audience-shop-titlegroup">
-                <h3 class="audience-title">Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro</h3>
+                <h3 class="audience-title">維修店與 IT 專業版（Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro）</h3>
                 <p class="audience-sub">適合電腦維修門市、企業內部 IT 與<span class="nowrap">多機</span>工作室。</p>
               </div>
               <a class="inline-link audience-trial-link" href="#bench-trial">用免費的 <span class="nowrap">7 天</span>門市金鑰在你的工作台試用</a>
             </div>
 
-            <ul class="shop-includes" aria-label="每種 Shop &amp; IT Pro 計費方案皆包含">
+            <ul class="shop-includes" aria-label="每種維修店與 IT 專業版計費方案皆包含">
               <li>3 台工作台同時在線</li>
               <li>不限客戶電腦台數</li>
               <li>附門市圖示、工單號與 QR Code 的報告</li>
-              <li>團隊共用的去識別化設定</li>
+              <li>團隊共享去識別化裝機範本</li>
               <li>50&nbsp;GB 加密雲端保險庫</li>
             </ul>
 
@@ -963,7 +963,7 @@
                   <p class="plan-billed-note">按月計費 · 隨時可取消</p>
                 </div>
                 <ul class="plan-features">
-                  <li>完整 Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro 工作台授權</li>
+                  <li>完整維修店與 IT 專業版工作台授權</li>
                   <li>適合旺季加量或單次辦公室換機</li>
                 </ul>
                 <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_monthly" data-plan-label="KitFerry Shop &amp; IT Pro（月繳，$79/月）"><span class="btn-label">選擇月繳</span></a>
@@ -999,7 +999,7 @@
 
           <article class="audience-home audience-multistore" id="multi-store-card" data-plan-card="multi_store_annual" aria-labelledby="multistore-plan-title">
             <div class="audience-home-head">
-              <h3 class="plan-name" id="multistore-plan-title"><span class="nowrap">Multi-Store</span></h3>
+              <h3 class="plan-name" id="multistore-plan-title"><span class="nowrap">多店連鎖版（Multi-Store）</span></h3>
               <p class="plan-price-line"><span class="plan-price">$799</span><span class="plan-period">/ 年</span></p>
               <p class="plan-billed-note">折合 $66.58/月 · 按年計費</p>
             </div>
@@ -1010,7 +1010,7 @@
               <li>250&nbsp;GB 加密雲端保險庫</li>
             </ul>
             <div class="audience-home-cta">
-              <a class="btn btn-secondary" href="#bench-trial" data-checkout-plan="multi_store_annual" data-plan-label="KitFerry Multi-Store（$799/年）"><span class="btn-label">選擇 Multi-Store</span></a>
+              <a class="btn btn-secondary" href="#bench-trial" data-checkout-plan="multi_store_annual" data-plan-label="KitFerry Multi-Store（$799/年）"><span class="btn-label">選擇多店連鎖版</span></a>
               <p class="audience-note">每間分店皆不限客戶電腦台數。</p>
             </div>
           </article>
@@ -1024,7 +1024,7 @@
       <div class="wrap trial-layout">
         <div class="trial-copy">
           <h2 class="section-title section-title-quiet" id="trial-title">工作台專用的免費 <span class="nowrap">7 天</span>金鑰。</h2>
-          <p class="section-lead">經核驗的維修門市與 IT 團隊可免費使用 Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro 7&nbsp;天。我們會查看你的官方網站或地圖商家頁面，確認你經營維修門市或 IT 部門，並在一個工作天內以電子郵件寄出金鑰。</p>
+          <p class="section-lead">經核驗的維修門市與 IT 團隊可免費使用維修店與 IT 專業版（Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro）7&nbsp;天。我們會查看你的官方網站或 Google 地圖商家頁面，確認你經營維修門市或 IT 部門，並在一個工作天內以電子郵件寄出金鑰。</p>
         </div>
 
         <div class="form-card">
@@ -1035,7 +1035,7 @@
             <div class="form-group">
               <label class="form-row" for="shop-name"><span>門市或 IT 團隊名稱</span><input id="shop-name" name="shopName" type="text" autocomplete="organization" required minlength="2" maxlength="120" placeholder="Northside PC Repair LLC"></label>
               <label class="form-row" for="shop-email"><span>工作電子郵件</span><input id="shop-email" name="contactEmail" type="email" autocomplete="email" required maxlength="160" placeholder="bench@northsidepcrepair.com"></label>
-              <label class="form-row" for="shop-url"><span>官方網站或地圖連結</span><input id="shop-url" name="websiteOrMapsUrl" type="url" autocomplete="url" required maxlength="300" placeholder="https://maps.google.com/?cid=…"></label>
+              <label class="form-row" for="shop-url"><span>官方網站或 Google 地圖連結</span><input id="shop-url" name="websiteOrMapsUrl" type="url" autocomplete="url" required maxlength="300" placeholder="https://maps.google.com/?cid=…"></label>
               <label class="form-row" for="shop-volume"><span>每月換機台數</span>
                 <span class="form-select">
                   <select id="shop-volume" name="monthlyMigrations">
@@ -1069,11 +1069,11 @@
               <span>付費前可以先試用嗎？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>可以。你可以免費掃描電腦，檢視每個應用程式、資料夾與容量，並免費實際移轉 1 款應用程式。移轉資料夾或更多應用程式需要授權；經核驗的維修門市與 IT 團隊可申請 <span class="nowrap">7 天</span> Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro 金鑰。</p>
+            <p>可以。你可以免費掃描電腦，檢視每個應用程式、資料夾與容量，並免費實際移轉 1 款應用程式。移轉資料夾或更多應用程式需要授權；經核驗的維修門市與 IT 團隊可申請 <span class="nowrap">7 天</span>維修店與 IT 專業版金鑰。</p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>新電腦還沒到，可以先買通行證嗎？</span>
+              <span>新電腦還沒到貨，可以先購買通行證嗎？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>可以。30&nbsp;天從你第一次在 KitFerry 啟用金鑰時才開始計算，未使用的金鑰永遠不會過期。隨時都能購買，等到新電腦上再啟用。</p>
@@ -1125,7 +1125,7 @@
               <span>冷門的會計或 CAD 軟體呢？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>約 70 款常用應用程式與資料夾有現成規則。其他軟體則由免費掃描在 <code class="mono-inline">AppData</code>、<code class="mono-inline">ProgramData</code> 與登錄檔中尋找設定，透過語意 1:1 對應（semantic 1:1 matching）整理，並在移轉前列出找到的內容與容量。</p>
+            <p>約 70 項常用應用程式與資料夾已內建現成規則。其他軟體則由免費掃描在 <code class="mono-inline">AppData</code>、<code class="mono-inline">ProgramData</code> 與登錄檔中尋找設定，透過語意 1:1 對應（semantic 1:1 matching）整理，並在移轉前列出找到的內容與容量。</p>
           </details>
           <details class="faq-item">
             <summary>

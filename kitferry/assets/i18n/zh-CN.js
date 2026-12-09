@@ -299,7 +299,7 @@ window.KITFERRY_I18N = {
   "roiCalculator": {
     "pcsPerMonth": "{jobs} 台 / 月",
     "perPc": "${cost} / 台",
-    "caption": "Shop & IT Pro（$149 / 季）按每月 {jobs} 单分摊",
+    "caption": "维修店与 IT 专业版（$149 / 季）按每月 {jobs} 单分摊",
     "revenuePerMo": "${revenue} / 月"
   },
   "modals": {
@@ -323,8 +323,8 @@ window.KITFERRY_I18N = {
     "submitting": "正在提交…",
     "requestBtn": "申请 7 天门店试用码",
     "validationError": "请检查门店或团队名称、工作邮箱，以及官网或地图门店链接。",
-    "requestReceived": "申请已收到（编号 {requestId}）。核验你的门店或机构链接后，我们会将 7 天 Shop & IT Pro 试用码发送至 {email}。",
-    "requestReceivedNoId": "申请已收到。核验你的门店或机构链接后，我们会将 7 天 Shop & IT Pro 试用码发送至 {email}。"
+    "requestReceived": "申请已收到（编号 {requestId}）。核验你的门店或机构链接后，我们会将 7 天维修店与 IT 专业版试用码发送至 {email}。",
+    "requestReceivedNoId": "申请已收到。核验你的门店或机构链接后，我们会将 7 天维修店与 IT 专业版试用码发送至 {email}。"
   }
 };
 window.KITFERRY_LANGUAGE_OFFERS = {"en":{"text":"This page is also in English.","action":"Read in English","close":"Close"},"zh-CN":{"text":"此页面也有简体中文版。","action":"切换到简体中文","close":"关闭"},"zh-TW":{"text":"此頁面也有繁體中文版。","action":"切換到繁體中文","close":"關閉"},"ja":{"text":"このページは日本語でもご覧いただけます。","action":"日本語で表示","close":"閉じる"},"ko":{"text":"이 페이지는 한국어로도 볼 수 있습니다.","action":"한국어로 보기","close":"닫기"},"de":{"text":"Diese Seite gibt es auch auf Deutsch.","action":"Auf Deutsch lesen","close":"Schließen"},"es":{"text":"Esta página también está en español.","action":"Ver en español","close":"Cerrar"}};

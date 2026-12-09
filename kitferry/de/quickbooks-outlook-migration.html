@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QuickBooks Desktop &amp; Outlook auf einen neuen Windows-11-PC umziehen · KitFerry</title>
-  <meta name="description" content="QuickBooks-Desktop-Firmendateien samt Anhängen sowie Outlook-.pst-Mails, Signaturen, Vorlagen und AutoVervollständigen auf einen neuen Windows-11-PC umziehen, auch bei geöffneten Apps. Pfade folgen einem geänderten Windows-Benutzernamen.">
+  <title>QuickBooks und Outlook PST auf neuen Windows-11-PC umziehen · KitFerry</title>
+  <meta name="description" content="QuickBooks-Desktop-Firmendateien samt Anhängen sowie Outlook-.pst-Archive, Signaturen, Vorlagen und AutoVervollständigen auf einen neuen Windows-11-PC übertragen, selbst bei geöffneten Programmen. Pfade passen sich einem neuen Windows-Benutzernamen automatisch an.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
@@ -21,15 +21,15 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="KitFerry">
-  <meta property="og:title" content="QuickBooks Desktop &amp; Outlook auf einen neuen Windows-11-PC umziehen">
-  <meta property="og:description" content="KitFerry kopiert QuickBooks-Firmendateien samt Attach-Ordnern sowie Outlook-.pst-Archive, Signaturen und AutoVervollständigen und warnt dich, wenn auf dem neuen PC nur die neue Outlook-App installiert ist.">
+  <meta property="og:title" content="QuickBooks Desktop &amp; klassisches Outlook auf Windows 11 umziehen">
+  <meta property="og:description" content="KitFerry kopiert QuickBooks-Firmendateien samt Attach-Ordnern sowie Outlook-.pst-Archive, Signaturen und AutoVervollständigen und warnt vorab, falls auf dem neuen PC nur das neue Outlook vorinstalliert ist.">
   <meta property="og:url" content="https://kitferry.app/de/quickbooks-outlook-migration.html">
   <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="QuickBooks Desktop &amp; Outlook auf einen neuen Windows-11-PC umziehen">
-  <meta name="twitter:description" content="Firmendateien, Anhänge, .pst-Mails, Signaturen und AutoVervollständigen auf Windows 11 umgezogen, mit einem Bericht, wo noch eine Lizenz oder ein Passwort fehlt.">
+  <meta name="twitter:title" content="QuickBooks Desktop &amp; klassisches Outlook auf Windows 11 umziehen">
+  <meta name="twitter:description" content="Firmendateien, Anhänge, .pst-Postfächer, Signaturen und AutoVervollständigen sauber auf Windows 11 übertragen, mit Bericht über offene Lizenzen und Passwörter.">
   <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
   <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
@@ -148,8 +148,8 @@
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
             <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC-Werkstätten &amp; Systemhäuser</strong><span>Vom USB-Stick starten, Berichte mit deinem Logo drucken</span></a>
-            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html" aria-current="page"><strong>QuickBooks &amp; klassisches Outlook</strong><span>Firmendateien, Anhänge und .pst-Mails</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Defekter PC &amp; BitLocker-Laufwerk</strong><span>Das Laufwerk eines PCs auslesen, der nicht startet</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html" aria-current="page"><strong>QuickBooks &amp; klassisches Outlook</strong><span>Firmendateien, Anhänge und .pst-Archive</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Defekter PC &amp; BitLocker-Laufwerk</strong><span>Ausgebautes Laufwerk eines defekten PCs auslesen</span></a>
             <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs. Festplatte klonen</strong><span>Wann Klonen passt und wann KitFerry</span></a>
             <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs. PC-Umzugstools</strong><span>Frische App-Installation, dann deine Einstellungen</span></a>
           </div>
@@ -361,11 +361,11 @@
         <div class="guide-split" data-reveal>
           <div>
             <h2 class="section-title" id="workflow-split-title">Ob der alte PC startet oder nicht</h2>
-            <p class="section-lead section-desc">Startet der alte PC noch, koppelst du ihn per 6-stelligem Code mit dem neuen und kopierst über das Netzwerk. Startet er nicht mehr, steckst du sein Laufwerk am neuen PC in ein USB-Dock und wählst „Altes Laufwerk“. KitFerry liest nur von diesem Laufwerk.</p>
+            <p class="section-lead section-desc">Startet der alte PC noch, koppelst du ihn per 6-stelligem Kopplungscode mit dem neuen und kopierst über das Netzwerk. Startet er nicht mehr, steckst du sein Laufwerk am neuen PC in ein USB-Dock und wählst „Altes Laufwerk“. KitFerry liest nur von diesem Laufwerk.</p>
             <p class="guide-related">Siehe auch: <a href="./dead-drive-bitlocker-recovery.html">Defekter PC &amp; BitLocker-Laufwerk</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC-Werkstätten &amp; Systemhäuser</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry vs. Festplatte klonen</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry vs. PC-Umzugstools</a></span></p>
           </div>
           <article class="guide-card">
-            <h3>Drei Schritte am Umstellungstag</h3>
+            <h3>Drei Schritte am Umzugstag</h3>
             <ol class="guide-checklist guide-steps">
               <li><strong>Zuerst scannen.</strong> Sieh jede Firmendatei und jedes <code class="mono-inline">.pst</code>-Archiv samt Größe, bevor du den neuen PC anfasst. Der Scan ist kostenlos.</li>
               <li><strong>Umziehen.</strong> Microsoft 365 wird, wo verfügbar, automatisch neu installiert (zum Aktivieren anmelden); QuickBooks installierst du selbst. Pfade folgen dem neuen Windows-Benutzernamen.</li>
@@ -484,7 +484,7 @@
             <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20" decoding="async">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">Apps, Einstellungen und Dateien auf einen neuen PC umziehen.</p>
+          <p class="footer-tagline">Programme, Einstellungen und Dateien auf einen neuen PC umziehen.</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">Produkt</h3>
@@ -516,7 +516,7 @@
         <div class="footer-col">
           <h3 class="footer-col-title">Rechtliches</h3>
           <ul class="footer-col-links">
-            <li><a href="./terms.html">AGB</a></li>
+            <li><a href="./terms.html">AGB &amp; EULA</a></li>
             <li><a href="./privacy.html">Datenschutz</a></li>
             <li><a href="./refunds.html">Erstattung &amp; Kündigung</a></li>
           </ul>

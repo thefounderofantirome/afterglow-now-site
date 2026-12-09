@@ -299,7 +299,7 @@ window.KITFERRY_I18N = {
   "roiCalculator": {
     "pcsPerMonth": "每月 {jobs} 台電腦",
     "perPc": "每台 ${cost}",
-    "caption": "Shop & IT Pro（每季 $149）分攤至每月 {jobs} 件換機工單",
+    "caption": "維修店與 IT 專業版（每季 $149）分攤至每月 {jobs} 件換機工單",
     "revenuePerMo": "每月 ${revenue}"
   },
   "modals": {
@@ -323,8 +323,8 @@ window.KITFERRY_I18N = {
     "submitting": "正在送出…",
     "requestBtn": "申請 7 天門市試用金鑰",
     "validationError": "請檢查門市或團隊名稱、工作信箱，以及官方網站或 Google 地圖網址。",
-    "requestReceived": "已收到申請（{requestId}）。核對門市或團隊資訊無誤後，我們會將 7 天 Shop & IT Pro 試用金鑰寄至 {email}。",
-    "requestReceivedNoId": "已收到申請。核對門市或團隊資訊無誤後，我們會將 7 天 Shop & IT Pro 試用金鑰寄至 {email}。"
+    "requestReceived": "已收到申請（{requestId}）。核對門市或團隊資訊無誤後，我們會將 7 天維修店與 IT 專業版試用金鑰寄至 {email}。",
+    "requestReceivedNoId": "已收到申請。核對門市或團隊資訊無誤後，我們會將 7 天維修店與 IT 專業版試用金鑰寄至 {email}。"
   }
 };
 window.KITFERRY_LANGUAGE_OFFERS = {"en":{"text":"This page is also in English.","action":"Read in English","close":"Close"},"zh-CN":{"text":"此页面也有简体中文版。","action":"切换到简体中文","close":"关闭"},"zh-TW":{"text":"此頁面也有繁體中文版。","action":"切換到繁體中文","close":"關閉"},"ja":{"text":"このページは日本語でもご覧いただけます。","action":"日本語で表示","close":"閉じる"},"ko":{"text":"이 페이지는 한국어로도 볼 수 있습니다.","action":"한국어로 보기","close":"닫기"},"de":{"text":"Diese Seite gibt es auch auf Deutsch.","action":"Auf Deutsch lesen","close":"Schließen"},"es":{"text":"Esta página también está en español.","action":"Ver en español","close":"Cerrar"}};

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KitFerry · 새 Windows 11 PC로 프로그램 옮기기</title>
-  <meta name="description" content="QuickBooks 파일, Outlook 메일, 브라우저 프로필과 앱 설정을 아직 켜지는 PC나 부팅되지 않는 드라이브에서 새 Windows 11 PC로 옮기세요. 앱은 깨끗하게 새로 설치되고, 캐시와 임시 파일은 이전 PC에 남습니다.">
+  <title>KitFerry · 윈도우 11 새 컴퓨터 프로그램 옮기기 및 PC 데이터·설정 이전</title>
+  <meta name="description" content="켜지는 이전 PC는 물론 부팅 안 되는 노트북 SSD에서도 QuickBooks 파일, Outlook 메일, 브라우저 프로필과 앱 설정을 새 Windows 11 PC로 깔끔하게 옮기세요. 앱은 새로 설치하고 임시 캐시 파일은 자동으로 제외합니다.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)">
@@ -21,23 +21,23 @@
   <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-  <link rel="alternate" type="text/markdown" href="./llms.txt" title="KitFerry LLM 요약">
-  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry LLM용 전체 기술 사양">
+  <link rel="alternate" type="text/markdown" href="./llms.txt" title="KitFerry LLM 요약 (한국어)">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry LLM용 전체 기술 사양서">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="KitFerry">
-  <meta property="og:title" content="KitFerry · 새 Windows 11 PC로 프로그램 옮기기">
-  <meta property="og:description" content="아직 켜지는 PC나 부팅되지 않는 드라이브에서 QuickBooks 파일, Outlook 메일, 브라우저 프로필과 앱 설정을 옮기세요. 수리점은 자체 로고를 넣은 보고서와 함께 PC를 돌려줍니다.">
+  <meta property="og:title" content="KitFerry · 윈도우 11 새 컴퓨터 프로그램 옮기기 및 PC 데이터·설정 이전">
+  <meta property="og:description" content="켜지는 이전 PC나 부팅 안 되는 노트북 SSD에서 QuickBooks 파일, Outlook 메일, 브라우저 프로필과 앱 설정을 그대로 옮기세요. 컴퓨터 수리점은 매장 로고가 담긴 인수인계 보고서를 출력할 수 있습니다.">
   <meta property="og:url" content="https://kitferry.app/ko/">
   <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="임시 파일을 제외하고 새 Windows 11 PC로 옮길 앱과 폴더를 고르는 KitFerry 화면.">
+  <meta property="og:image:alt" content="임시 파일을 자동으로 제외하고 새 Windows 11 PC로 옮길 앱과 폴더를 선택하는 KitFerry 화면.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KitFerry · 새 Windows 11 PC로 프로그램 옮기기">
-  <meta name="twitter:description" content="아직 켜지는 PC나 부팅되지 않는 드라이브에서 QuickBooks 파일, Outlook 메일, 브라우저 프로필과 앱 설정을 옮기세요. 수리점은 자체 로고를 넣은 보고서와 함께 PC를 돌려줍니다.">
+  <meta name="twitter:title" content="KitFerry · 윈도우 11 새 컴퓨터 프로그램 옮기기 및 PC 데이터·설정 이전">
+  <meta name="twitter:description" content="켜지는 이전 PC나 부팅 안 되는 노트북 SSD에서 QuickBooks 파일, Outlook 메일, 브라우저 프로필과 앱 설정을 그대로 옮기세요. 컴퓨터 수리점은 매장 로고가 담긴 인수인계 보고서를 출력할 수 있습니다.">
   <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
-  <meta name="twitter:image:alt" content="임시 파일을 제외하고 새 Windows 11 PC로 옮길 앱과 폴더를 고르는 KitFerry 화면.">
+  <meta name="twitter:image:alt" content="임시 파일을 자동으로 제외하고 새 Windows 11 PC로 옮길 앱과 폴더를 선택하는 KitFerry 화면.">
   <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="../assets/fonts/noto-sans-kr-site.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/styles.css">
@@ -59,10 +59,10 @@
         "https://kitferry.app/assets/screens/app-lan-light.png",
         "https://kitferry.app/assets/screens/report-handoff-light.png"
       ],
-      "description": "가정과 수리점을 위한 선택형 PC 이전 소프트웨어입니다. 아직 켜지는 PC나 그 PC의 드라이브에서 앱, QuickBooks 파일, Outlook 메일, 브라우저 프로필을 옮기고, 시맨틱 1:1 매칭(semantic 1:1 matching)으로 설정을 새 사용자 폴더에 매핑하며, 임시 캐시는 이전 PC에 남겨 둡니다.",
+      "description": "개인 사용자와 컴퓨터 수리점을 위한 선택형 PC 데이터 및 설정 이전 프로그램입니다. 정상 작동하는 이전 PC나 부팅 안 되는 드라이브에서 앱, QuickBooks 회사 파일, Outlook 메일, 브라우저 프로필을 가져와 시맨틱 1:1 매칭(semantic 1:1 matching)으로 새 사용자 폴더에 매핑하고 임시 캐시 파일은 이전 PC에 남겨 둡니다.",
       "featureList": [
         "자주 쓰는 앱과 폴더 약 70개용 전용 규칙. 그 밖의 앱은 무료 스캔이 시맨틱 1:1 매칭(semantic 1:1 matching)으로 매핑",
-        "부팅되지 않는 PC의 드라이브를 아무것도 쓰지 않고 읽기(BitLocker 드라이브 포함)",
+        "BitLocker 암호화 드라이브를 포함해 부팅 안 되는 PC의 드라이브에 아무것도 쓰지 않고 읽기 전용으로 추출",
         "같은 네트워크의 두 PC 간 일회용 6자리 코드로 직접 암호화 전송",
         "네트워크 없이 옮길 때 쓰는 암호화된 .kitferry 백업 파일",
         "브라우저, 셰이더, 앱 캐시는 이전 PC에 남김",
@@ -109,7 +109,7 @@
               "name": "결제하기 전에 써 볼 수 있나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "네. PC를 스캔해 모든 앱과 폴더, 용량을 무료로 확인할 수 있습니다. 앱 1개는 비용 없이 실제로 옮길 수 있습니다. 폴더나 더 많은 앱을 옮기려면 라이선스가 필요하며, 확인된 수리점과 IT 팀은 7일 수리점·IT 프로(Shop & IT Pro) 키를 신청할 수 있습니다."
+                "text": "네. PC를 스캔해 모든 앱과 폴더, 용량을 무료로 확인할 수 있습니다. 앱 1개는 비용 없이 실제로 옮길 수 있습니다. 폴더나 더 많은 앱을 옮기려면 라이선스가 필요하며, 운영이 확인된 컴퓨터 수리점과 IT 팀은 7일 무료 수리점·IT 프로(Shop & IT Pro) 체험 키를 신청할 수 있습니다."
               }
             },
             {
@@ -162,7 +162,7 @@
             },
             {
               "@type": "Question",
-              "name": "브라우저 로그인도 옮겨지나요?",
+              "name": "브라우저 자동 로그인 상태도 함께 넘어가나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Chrome과 Edge는 저장된 비밀번호와 쿠키를 이전 PC의 Windows 계정에 묶어 두므로 복사할 수 없습니다. KitFerry는 프로필, 북마크, 확장 프로그램, 탭 그룹을 옮기고, 다시 로그인할 브라우저를 하나씩 알려 줍니다."
@@ -170,7 +170,7 @@
             },
             {
               "@type": "Question",
-              "name": "특수 회계 프로그램이나 CAD 소프트웨어는요?",
+              "name": "특수 업종용 회계 프로그램이나 CAD 소프트웨어도 지원하나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "자주 쓰는 앱과 폴더 약 70개에는 전용 규칙이 있습니다. 그 밖의 앱은 무료 스캔이 AppData, ProgramData, 레지스트리에서 설정을 찾아 시맨틱 1:1 매칭(semantic 1:1 matching)으로 매핑하고, 옮기기 전에 찾은 항목을 용량과 함께 보여 줍니다."
@@ -212,7 +212,7 @@
           <div class="nav-popover" id="guides-menu" hidden>
             <a class="nav-popover-item" href="./for-repair-shops.html">
               <span class="nav-popover-title">컴퓨터 수리점 및 MSP</span>
-              <span class="nav-popover-desc">USB 메모리로 실행하고 매장 로고를 넣은 보고서 인쇄</span>
+              <span class="nav-popover-desc">USB 하나로 실행하고 매장 로고가 담긴 인수인계 보고서 인쇄</span>
             </a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html">
               <span class="nav-popover-title">QuickBooks 및 클래식 Outlook</span>
@@ -308,7 +308,7 @@
         <div class="hero-copy">
 
           <h1 class="hero-title" id="hero-title">새 <span class="nowrap">Windows 11 PC로</span> 앱을 옮기세요.</h1>
-          <p class="hero-lead">QuickBooks 파일, Outlook 메일, 브라우저 프로필과 앱 설정을 아직 켜지는 PC나 부팅되지 않는 드라이브에서 옮깁니다. 앱은 깨끗하게 새로 설치되고, 캐시와 임시 파일은 이전 PC에 남습니다.</p>
+          <p class="hero-lead">켜지는 이전 컴퓨터는 물론 부팅 안 되는 노트북 SSD에서도 QuickBooks 파일, Outlook 메일, 브라우저 프로필과 앱 설정을 그대로 이전합니다. 앱은 깨끗하게 새로 설치되고 임시 캐시 파일은 자동으로 제외됩니다.</p>
           <div class="hero-actions" id="download">
             <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 체험판 다운로드</span></a>
             <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label"><span class="nowrap">7일</span> 매장 키 받기</span></a>
@@ -342,7 +342,7 @@
         <header class="section-head">
           <h2 class="section-title" id="product-title">KitFerry가 Arthur의 이전 PC를 옮기는 모습을 보세요.</h2>
           <p class="section-lead section-lead-live">브라우저에서 예시 PC로 실행되는 실제 앱입니다. 원하는 항목을 체크하거나 해제해 보세요. 내 PC가 필요한 단계에서는 앱이 알려 줍니다.</p>
-          <p class="section-lead section-lead-stills">Arthur의 예시 PC에서 가져온 실제 화면을 단계별로 살펴보세요. 모든 용량, 규칙, 화면은 출시된 앱 그대로입니다.</p>
+          <p class="section-lead section-lead-stills">Arthur의 예시 PC에서 캡처한 실제 화면을 단계별로 살펴보세요. 용량, 규칙, 화면 구성 모두 실제 출시된 앱 그대로입니다.</p>
         </header>
       </div>
 
@@ -408,7 +408,7 @@
 
         <div class="demo-note">
           <p class="demo-note-title">내 PC에서 KitFerry를 써 보세요.</p>
-          <p class="demo-note-body">위 다섯 화면은 Arthur의 예시 PC(10개 항목, 5.3&nbsp;GB, 49초)를 따라갑니다. Windows&nbsp;10 및 11에서 전체 스캔은 무료이고, 앱 1개도 무료로 옮길 수 있습니다.</p>
+          <p class="demo-note-body">위 다섯 화면은 Arthur의 예시 PC(10개 항목, 5.3&nbsp;GB, 49초)를 기준으로 보여 줍니다. Windows&nbsp;10 및 11에서 전체 무료 스캔 후 앱 1개를 무료로 옮겨 볼 수 있습니다.</p>
           <div class="demo-note-actions">
             <button class="btn btn-secondary demo-note-copy" type="button" data-demo-copy><span class="btn-label">다운로드 링크 복사</span></button>
             <a class="btn btn-primary demo-note-download" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download><span class="btn-label">Windows용 다운로드</span></a>
@@ -425,7 +425,7 @@
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title" id="how-title">이전 PC가 켜져 있든, 고장 났든, 멀리 있든.</h2>
-          <p class="section-lead">상황에 맞는 경로를 고르세요. 어느 경로든 끝은 같습니다. 앱은 새로 설치되고, 설정은 새 사용자 폴더에 들어가며, 보고서가 남습니다.</p>
+          <p class="section-lead">상황에 맞는 경로를 고르세요. 어느 경로로 옮기든 결과는 같습니다. 앱은 새로 설치되고, 설정은 새 사용자 폴더에 맞춰 들어가며, 완료 후 인수인계 보고서가 생성됩니다.</p>
         </header>
         <div class="channel-grid">
           <article class="channel-card">
@@ -533,7 +533,7 @@
               </div>
               <div class="ledger-detail" id="ledger-more-google-chrome" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">제외 항목:</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>Service Worker</code> <code>GrShaderCache</code> <code>DawnWebGPUCache</code> <code>component_crx_cache</code> <code>Crashpad</code></p>
-                <p>브라우저 캐시는 웹을 쓰면서 다시 채워지고, 셰이더 캐시는 이전 그래픽카드용입니다.</p>
+                <p>브라우저 캐시는 웹을 탐색하면서 자연스럽게 다시 채워지며, 셰이더 캐시는 이전 그래픽카드에 맞춰 생성된 데이터입니다.</p>
                 <p>저장된 비밀번호와 쿠키도 남습니다. 새 PC에서 다시 로그인하세요.</p>
               </div>
             </li>
@@ -551,7 +551,7 @@
               </div>
               <div class="ledger-detail" id="ledger-more-microsoft-edge" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">제외 항목:</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>Service Worker</code> <code>ShaderCache</code> <code>Edge Shopping</code> <code>Crashpad</code></p>
-                <p>브라우저 캐시는 웹을 쓰면서 다시 채워지고, 셰이더 캐시는 이전 그래픽카드용입니다.</p>
+                <p>브라우저 캐시는 웹을 탐색하면서 자연스럽게 다시 채워지며, 셰이더 캐시는 이전 그래픽카드에 맞춰 생성된 데이터입니다.</p>
                 <p>저장된 비밀번호와 쿠키도 남습니다. 새 PC에서 다시 로그인하세요.</p>
               </div>
             </li>
@@ -569,7 +569,7 @@
               </div>
               <div class="ledger-detail" id="ledger-more-obs-studio" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">제외 항목:</span> <code>logs</code> <code>crashes</code> <code>plugin_config_cache</code> <code>Cache</code></p>
-                <p>세션 로그와 충돌 덤프는 이전 PC의 기록입니다. OBS가 새로 기록합니다.</p>
+                <p>세션 로그와 충돌 덤프는 이전 PC의 실행 기록이며, 새 PC에서 OBS를 실행하면 새로 기록됩니다.</p>
               </div>
             </li>
             <li class="ledger-row" data-item="user-custom-fonts" data-move-bytes="195035136" data-stay-bytes="0">
@@ -599,7 +599,7 @@
               </div>
               <div class="ledger-detail" id="ledger-more-personal-desktop-documents" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">제외 항목:</span> <code>node_modules</code></p>
-                <p>node_modules는 다시 받을 수 있는 웹사이트 패키지입니다. npm 명령 한 번으로 다시 설치됩니다.</p>
+                <p>node_modules는 언제든 다시 받을 수 있는 개발 패키지 폴더입니다. 새 PC에서 npm 명령어 한 줄로 깨끗하게 재설치할 수 있습니다.</p>
               </div>
             </li>
             <li class="ledger-row" data-item="microsoft-outlook-office" data-move-bytes="1283457024" data-stay-bytes="48234496">
@@ -710,7 +710,7 @@
 
         <div class="sieve-foot">
           <p class="sieve-note">브라우저에 저장된 비밀번호와 쿠키도 남습니다. 이전 PC의 Windows 계정에서만 작동하므로, 다시 로그인할 브라우저와 앱은 보고서에 하나씩 정리됩니다.</p>
-          <p class="sieve-cta"><span>무료 스캔은 내 PC의 모든 앱에 대해 옮길 용량과 남길 용량을 이렇게 나눠 보여 줍니다.</span> <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 체험판 다운로드</span></a></p>
+          <p class="sieve-cta"><span>무료 스캔을 실행하면 내 PC의 모든 앱에서 옮길 용량과 남길 용량을 미리 확인할 수 있습니다.</span> <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 체험판 다운로드</span></a></p>
         </div>
       </div>
     </section>
@@ -719,7 +719,7 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title section-title-quiet" id="compare-title">그냥 드라이브를 복제하면 안 될까요?</h2>
+          <h2 class="section-title section-title-quiet" id="compare-title">왜 디스크를 통째로 복제하지 않을까요?</h2>
           <p class="section-lead">복제하면 오래된 Windows와 드라이버, 쌓인 잡동사니까지 새 PC로 넘어갑니다. 폴더를 직접 복사하면 AppData와 레지스트리에 저장된 설정이 빠집니다.</p>
         </header>
         <div class="compare-scroll">
@@ -736,7 +736,7 @@
             <tbody>
               <tr><th scope="row">새 하드웨어에 깨끗하게 설치</th><td class="is-us" data-label="KitFerry"><span class="yes">예</span></td><td class="no" data-label="디스크 복제">아니요</td><td data-label="수동 복사">예</td></tr>
               <tr><th scope="row">앱 설정과 프로필</th><td class="is-us" data-label="KitFerry"><span class="yes">예</span></td><td data-label="디스크 복제">예</td><td data-label="수동 복사">일부만</td></tr>
-              <tr><th scope="row">캐시는 남겨 둠</th><td class="is-us" data-label="KitFerry"><span class="yes">예</span></td><td class="no" data-label="디스크 복제">아니요</td><td data-label="수동 복사">일부만</td></tr>
+              <tr><th scope="row">임시 캐시 파일 자동 제외</th><td class="is-us" data-label="KitFerry"><span class="yes">예</span></td><td class="no" data-label="디스크 복제">아니요</td><td data-label="수동 복사">일부만</td></tr>
               <tr><th scope="row">지원 앱 자동 재설치</th><td class="is-us" data-label="KitFerry"><span class="yes">예, 자동으로</span></td><td class="no" data-label="디스크 복제">아니요</td><td data-label="수동 복사">수동으로</td></tr>
               <tr><th scope="row">새 사용자 이름에 맞춰 경로 매핑</th><td class="is-us" data-label="KitFerry"><span class="yes">예</span></td><td class="no" data-label="디스크 복제">아니요</td><td class="no" data-label="수동 복사">아니요</td></tr>
               <tr><th scope="row">이전 PC가 부팅되지 않을 때</th><td class="is-us" data-label="KitFerry"><span class="yes">USB 독에서 드라이브 직접 읽기</span></td><td data-label="디스크 복제">드라이브가 읽힐 때만</td><td data-label="수동 복사">수동으로</td></tr>
@@ -924,7 +924,7 @@
             <div class="audience-home-head">
               <h3 class="plan-name" id="home-plan-title">내 PC용</h3>
               <p class="plan-price-line"><span class="plan-price">$69</span><span class="plan-period">1회 결제</span></p>
-              <p class="plan-billed-note">개인용 패스 · 재시도 무제한</p>
+              <p class="plan-billed-note">개인용 30일 패스 · 재시도 무제한</p>
             </div>
             <ul class="plan-features">
               <li>첫 활성화부터 30일</li>
@@ -951,7 +951,7 @@
               <li>동시 작업대 3대</li>
               <li>고객 PC 무제한</li>
               <li>로고·접수 번호·QR 코드 보고서</li>
-              <li>비식별화된 설정 공유</li>
+              <li>비식별화된 공유 템플릿</li>
               <li>50&nbsp;GB 암호화 볼트</li>
             </ul>
 
@@ -1069,7 +1069,7 @@
               <span>결제하기 전에 써 볼 수 있나요?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>네. PC를 스캔해 모든 앱과 폴더, 용량을 무료로 확인할 수 있습니다. 앱 1개는 비용 없이 실제로 옮길 수 있습니다. 폴더나 더 많은 앱을 옮기려면 라이선스가 필요하며, 확인된 수리점과 IT 팀은 <span class="nowrap">7일</span> 수리점·IT 프로(Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro) 키를 신청할 수 있습니다.</p>
+            <p>네. PC를 스캔해 모든 앱과 폴더, 용량을 무료로 확인할 수 있습니다. 앱 1개는 비용 없이 실제로 옮길 수 있습니다. 폴더나 더 많은 앱을 옮기려면 라이선스가 필요하며, 운영이 확인된 컴퓨터 수리점과 IT 팀은 <span class="nowrap">7일</span> 무료 수리점·IT 프로(Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro) 체험 키를 신청할 수 있습니다.</p>
           </details>
           <details class="faq-item">
             <summary>
@@ -1115,14 +1115,14 @@
           </details>
           <details class="faq-item">
             <summary>
-              <span>브라우저 로그인도 옮겨지나요?</span>
+              <span>브라우저 자동 로그인 상태도 함께 넘어가나요?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>Chrome과 Edge는 저장된 비밀번호와 쿠키를 이전 PC의 Windows 계정에 묶어 두므로 복사할 수 없습니다. KitFerry는 프로필, 북마크, 확장 프로그램, 탭 그룹을 옮기고, 다시 로그인할 브라우저를 하나씩 알려 줍니다.</p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>특수 회계 프로그램이나 CAD 소프트웨어는요?</span>
+              <span>특수 업종용 회계 프로그램이나 CAD 소프트웨어도 지원하나요?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>자주 쓰는 앱과 폴더 약 70개에는 전용 규칙이 있습니다. 그 밖의 앱은 무료 스캔이 <code class="mono-inline">AppData</code>, <code class="mono-inline">ProgramData</code>, 레지스트리에서 설정을 찾아 시맨틱 1:1 매칭(semantic 1:1 matching)으로 매핑하고, 옮기기 전에 찾은 항목을 용량과 함께 보여 줍니다.</p>

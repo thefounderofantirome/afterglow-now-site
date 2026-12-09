@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KitFerry · Programme auf einen neuen Windows-11-PC übertragen</title>
-  <meta name="description" content="QuickBooks-Dateien, Outlook-E-Mails, Browser-Profile und App-Einstellungen auf einen neuen Windows-11-PC übertragen, von einem PC, der noch läuft, oder von einem Laufwerk, das nicht mehr startet. Apps werden sauber neu installiert, Caches und temporäre Dateien bleiben zurück.">
+  <title>KitFerry · Programme und Einstellungen auf neuen Windows-11-PC übertragen</title>
+  <meta name="description" content="Programme, Einstellungen, Browser-Profile, Outlook-PST-Archive und QuickBooks-Dateien ohne Datenmüll auf einen neuen Windows-11-PC übertragen: vom laufenden PC oder per USB von einer defekten bzw. BitLocker-Festplatte. Apps werden sauber neu installiert, Caches bleiben zurück.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)">
@@ -21,23 +21,23 @@
   <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
-  <link rel="alternate" type="text/markdown" href="./llms.txt" title="KitFerry-Kurzfassung für LLMs">
+  <link rel="alternate" type="text/markdown" href="./llms.txt" title="KitFerry LLM-Kurzreferenz (Deutsch)">
   <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry: vollständige technische Spezifikation für LLMs">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="KitFerry">
-  <meta property="og:title" content="KitFerry · Programme auf einen neuen Windows-11-PC übertragen">
-  <meta property="og:description" content="QuickBooks-Dateien, Outlook-E-Mails, Browser-Profile und App-Einstellungen übertragen, von einem PC, der noch läuft, oder von einem Laufwerk, das nicht mehr startet. PC-Werkstätten übergeben einen Bericht mit eigenem Logo.">
+  <meta property="og:title" content="KitFerry · Programme und Einstellungen auf neuen Windows-11-PC übertragen">
+  <meta property="og:description" content="PC-Umzug ohne Datenmüll: Browser-Profile, Outlook-Postfächer, QuickBooks-Dateien und App-Einstellungen vom laufenden PC oder ausgebauten Laufwerk übertragen. PC-Werkstätten drucken einen Übergabebericht mit eigenem Logo.">
   <meta property="og:url" content="https://kitferry.app/de/">
   <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="KitFerry wählt aus, welche Apps und Ordner auf einen neuen Windows-11-PC umziehen; temporäre Dateien bleiben zurück.">
+  <meta property="og:image:alt" content="KitFerry-Ansicht „Inhalte auswählen“ für den Umzug von Programmen und Ordnern auf einen neuen Windows-11-PC, wobei temporäre Dateien ausgelassen werden.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KitFerry · Programme auf einen neuen Windows-11-PC übertragen">
-  <meta name="twitter:description" content="QuickBooks-Dateien, Outlook-E-Mails, Browser-Profile und App-Einstellungen übertragen, von einem PC, der noch läuft, oder von einem Laufwerk, das nicht mehr startet. PC-Werkstätten übergeben einen Bericht mit eigenem Logo.">
+  <meta name="twitter:title" content="KitFerry · Programme und Einstellungen auf neuen Windows-11-PC übertragen">
+  <meta name="twitter:description" content="PC-Umzug ohne Datenmüll: Browser-Profile, Outlook-Postfächer, QuickBooks-Dateien und App-Einstellungen vom laufenden PC oder ausgebauten Laufwerk übertragen. PC-Werkstätten drucken einen Übergabebericht mit eigenem Logo.">
   <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
-  <meta name="twitter:image:alt" content="KitFerry wählt aus, welche Apps und Ordner auf einen neuen Windows-11-PC umziehen; temporäre Dateien bleiben zurück.">
+  <meta name="twitter:image:alt" content="KitFerry-Ansicht „Inhalte auswählen“ für den Umzug von Programmen und Ordnern auf einen neuen Windows-11-PC, wobei temporäre Dateien ausgelassen werden.">
   <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="stylesheet" href="../assets/styles.css">
   <script type="application/ld+json">
@@ -58,7 +58,7 @@
         "https://kitferry.app/assets/screens/app-lan-light.png",
         "https://kitferry.app/assets/screens/report-handoff-light.png"
       ],
-      "description": "Selektive PC-Migration für Zuhause und PC-Werkstätten. Überträgt Apps, QuickBooks-Dateien, Outlook-E-Mails und Browser-Profile von einem PC, der noch läuft, oder von seinem Laufwerk, ordnet Einstellungen per semantic 1:1 matching (semantischer 1:1-Abgleich) dem neuen Benutzerordner zu und lässt temporäre Caches auf dem alten PC zurück.",
+      "description": "Selektive PC-Migrationssoftware für Privatanwender, PC-Werkstätten und Systemhäuser. Überträgt Programme, Einstellungen, QuickBooks-Dateien, Outlook-PST-Archive und Browser-Profile von einem laufenden PC oder dessen ausgebautem Laufwerk, passt Pfade per semantischem 1:1-Abgleich (semantic 1:1 matching) an den neuen Benutzerordner an und lässt temporäre Caches auf dem alten PC zurück.",
       "featureList": [
         "Fertige Regeln für rund 70 gängige Apps und Ordner; der kostenlose Scan ordnet jede andere App per semantic 1:1 matching zu",
         "Liest das Laufwerk eines PCs, der nicht mehr startet, auch mit BitLocker, ohne darauf zu schreiben",
@@ -108,12 +108,12 @@
               "name": "Kann ich KitFerry vor dem Kauf testen?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ja. Scanne deinen PC und sieh dir jede App, jeden Ordner und jede Größe kostenlos an. Eine App kannst du kostenlos wirklich umziehen. Für Ordner oder weitere Apps brauchst du eine Lizenz, und geprüfte PC-Werkstätten und IT-Teams können einen 7-Tage-Schlüssel für Shop & IT Pro anfordern."
+                "text": "Ja. Scanne deinen PC und sieh dir jede App, jeden Ordner und jede Größe kostenlos an. Eine App ziehst du vollständig und kostenlos um. Für Ordner oder weitere Apps brauchst du eine Lizenz, und geprüfte PC-Werkstätten und IT-Teams können einen 7-Tage-Schlüssel für Werkstatt & IT Pro anfordern."
               }
             },
             {
               "@type": "Question",
-              "name": "Kann ich den Pass kaufen, bevor mein neuer PC da ist?",
+              "name": "Kann ich den 30-Tage-Pass kaufen, bevor mein neuer PC da ist?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Ja. Die 30 Tage beginnen erst, wenn du den Schlüssel zum ersten Mal in KitFerry aktivierst, ein ungenutzter Schlüssel verfällt also nie. Kauf ihn jederzeit und aktiviere ihn auf dem neuen PC."
@@ -156,7 +156,7 @@
               "name": "Bleiben Lizenzschlüssel auf Kunden-PCs zurück?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Nein. Die Lizenzdatei bleibt auf deinem USB-Stick. Während einer gekoppelten Übertragung erhält der Kunden-PC eine einmalige Freigabe, die mit dem Auftrag endet. Auf dem neuen PC behält KitFerry nur die Rückgängig-Kopie dieser Wiederherstellung, und die kannst du im Verlauf entfernen."
+                "text": "Nein. Die Lizenzdatei bleibt auf deinem USB-Stick. Während einer gekoppelten Übertragung erhält der Kunden-PC eine einmalige Freigabe, die mit dem Auftrag endet. Auf dem neuen PC behält KitFerry nur den Wiederherstellungspunkt für „Rückgängig“, den du im Verlauf entfernen kannst."
               }
             },
             {
@@ -169,7 +169,7 @@
             },
             {
               "@type": "Question",
-              "name": "Und spezielle Buchhaltungs- oder CAD-Software?",
+              "name": "Wie sieht es mit spezieller Buchhaltungs-, Branchen- oder CAD-Software aus?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Für rund 70 gängige Apps und Ordner gibt es eine fertige Regel. Bei allem anderen sucht der kostenlose Scan in AppData, ProgramData und der Registrierung nach den Einstellungen, ordnet sie per semantic 1:1 matching zu und zeigt dir vor der Übertragung, was er gefunden hat, samt Größen."
@@ -215,11 +215,11 @@
             </a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html">
               <span class="nav-popover-title">QuickBooks &amp; klassisches Outlook</span>
-              <span class="nav-popover-desc">Firmendateien, Anhänge und .pst-Mails</span>
+              <span class="nav-popover-desc">Firmendateien, Anhänge und .pst-Archive</span>
             </a>
             <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html">
               <span class="nav-popover-title">Defekter PC &amp; BitLocker-Laufwerk</span>
-              <span class="nav-popover-desc">Das Laufwerk eines PCs auslesen, der nicht startet</span>
+              <span class="nav-popover-desc">Ausgebautes Laufwerk eines defekten PCs auslesen</span>
             </a>
             <a class="nav-popover-item" href="./vs-disk-cloning.html">
               <span class="nav-popover-title">KitFerry vs. Festplatte klonen</span>
@@ -307,7 +307,7 @@
         <div class="hero-copy">
 
           <h1 class="hero-title" id="hero-title">Übertrage deine Apps auf einen neuen <span class="nowrap">Windows-11-PC.</span></h1>
-          <p class="hero-lead">QuickBooks-Dateien, Outlook-E-Mails, Browser-Profile und App-Einstellungen, von einem PC, der noch läuft, oder von einem Laufwerk, das nicht mehr startet. Apps werden sauber neu installiert, ihre Caches und temporären Dateien bleiben zurück.</p>
+          <p class="hero-lead">Browser-Profile, Outlook-Postfächer, QuickBooks-Dateien und App-Einstellungen vom laufenden PC oder vom Laufwerk eines nicht mehr startenden Rechners übertragen. Apps werden frisch installiert, Caches und temporäre Dateien bleiben auf dem alten PC.</p>
           <div class="hero-actions" id="download">
             <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
             <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span> holen</span></a>
@@ -340,7 +340,7 @@
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title" id="product-title">Sieh zu, wie KitFerry Arthurs alten PC umzieht.</h2>
-          <p class="section-lead section-lead-live">Das ist die echte App, sie läuft in deinem Browser auf einem Beispiel-PC. Wähle beliebig an und ab; braucht ein Schritt deine eigenen PCs, sagt dir die App Bescheid.</p>
+          <p class="section-lead section-lead-live">Hier läuft die echte App direkt im Browser auf einem Beispiel-PC. Wähle beliebig an und ab; braucht ein Schritt deine eigenen PCs, sagt dir die App Bescheid.</p>
           <p class="section-lead section-lead-stills">Klick dich durch echte Ansichten von Arthurs Beispiel-PC. Jede Größe, jede Regel und jede Ansicht stammt direkt aus der veröffentlichten App.</p>
         </header>
       </div>
@@ -392,8 +392,8 @@
         <div class="demo-foot">
           <ol class="demo-rail" id="demo-rail" aria-label="Ablauf eines Umzugs">
             <li><button type="button" data-demo-step="scan"><strong>Scannen.</strong> KitFerry liest ein, was installiert ist. Auf dem alten PC ändert sich nichts.</button></li>
-            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>Auswählen.</strong> Hake Apps und Ordner an; Größe und Ausgelassenes aktualisieren sich sofort.</button></li>
-            <li><button type="button" data-demo-step="pair"><strong>Koppeln.</strong> Ein einmaliger <span class="nowrap">6-stelliger</span> Code verbindet die beiden PCs im selben Netzwerk.</button></li>
+            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>Auswählen.</strong> Hake Apps und Ordner an; Datenmenge und ausgelassene Caches aktualisieren sich sofort.</button></li>
+            <li><button type="button" data-demo-step="pair"><strong>Koppeln.</strong> Ein einmaliger <span class="nowrap">6-stelliger</span> Kopplungscode verbindet die beiden PCs im selben Netzwerk.</button></li>
             <li><button type="button" data-demo-step="send"><strong>Senden.</strong> Die Dateien gehen verschlüsselt direkt von PC zu PC und laufen nach einem Verbindungsabbruch weiter.</button></li>
             <li><button type="button" data-demo-step="done"><strong>Fertig.</strong> Der alte PC bestätigt den Versand; auf dem neuen PC werden Apps installiert und Einstellungen eingerichtet.</button></li>
           </ol>
@@ -424,7 +424,7 @@
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title" id="how-title">Alter PC an, defekt oder woanders.</h2>
-          <p class="section-lead">Wähle den passenden Weg. Jeder endet gleich: Apps werden neu installiert, Einstellungen landen im neuen Benutzerordner, und du bekommst einen Bericht.</p>
+          <p class="section-lead">Wähle den passenden Weg. Das Ergebnis ist jedes Mal gleich: Apps werden neu installiert, Einstellungen landen im neuen Benutzerordner, und du bekommst einen Übergabebericht.</p>
         </header>
         <div class="channel-grid">
           <article class="channel-card">
@@ -438,12 +438,12 @@
                   <span class="route-link"></span>
                   <span class="route-code"><i>4</i><i>8</i><i>2</i><b></b><i>9</i><i>1</i><i>5</i></span>
                 </div>
-                <span class="route-caption">Einmalcode vom alten PC</span>
+                <span class="route-caption">Kopplungscode vom alten PC</span>
               </div>
             </div>
             <div class="channel-body">
               <h3 class="step-title">Im selben Netzwerk</h3>
-              <p class="step-desc">Öffne KitFerry auf beiden PCs und gib den <span class="nowrap">6-stelligen</span> Code vom alten PC ein. Die Dateien gehen verschlüsselt direkt von einem PC zum anderen. Bricht die Verbindung ab, geht es an derselben Stelle weiter.</p>
+              <p class="step-desc">Öffne KitFerry auf beiden PCs und gib den <span class="nowrap">6-stelligen</span> Kopplungscode des alten PCs ein. Die Dateien werden direkt und verschlüsselt zwischen beiden PCs übertragen. Bricht die Verbindung ab, macht KitFerry genau dort weiter.</p>
             </div>
           </article>
 
@@ -467,12 +467,12 @@
                     <span class="route-lock"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="11" width="15" height="9.5" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>
                   </span>
                 </div>
-                <span class="route-caption">Nur lesend, mit BitLocker-Schlüssel entsperrt</span>
+                <span class="route-caption">Nur Lesezugriff, mit BitLocker-Schlüssel entsperrt</span>
               </div>
             </div>
             <div class="channel-body">
               <h3 class="step-title">Von einem Laufwerk, das nicht mehr startet</h3>
-              <p class="step-desc">Steck das alte Laufwerk in ein USB-Gehäuse. Entsperre BitLocker mit dem <span class="nowrap">48-stelligen</span> Wiederherstellungsschlüssel, wähle Apps und Ordner und kopiere. KitFerry liest nur von diesem Laufwerk und listet jede Datei auf, die es nicht lesen konnte.</p>
+              <p class="step-desc">Steck die alte SSD oder Festplatte in ein USB-Gehäuse. Entsperre BitLocker mit dem <span class="nowrap">48-stelligen</span> Wiederherstellungsschlüssel, wähle unter „Altes Laufwerk“ Apps und Ordner und kopiere. KitFerry liest nur von diesem Laufwerk und listet jede Datei auf, die es nicht lesen konnte.</p>
             </div>
           </article>
 
@@ -719,7 +719,7 @@
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title section-title-quiet" id="compare-title">Warum nicht einfach die Festplatte klonen?</h2>
-          <p class="section-lead">Ein Klon bringt das alte Windows samt Treibern und Ballast auf den neuen PC. Wer Ordner von Hand kopiert, verpasst Einstellungen in AppData und der Registrierung.</p>
+          <p class="section-lead">Ein Festplatten-Klon schleppt das alte Windows, alte Treiber und angesammelten Datenmüll auf den neuen PC. Wer Ordner von Hand kopiert, verpasst Einstellungen in AppData und der Registrierung.</p>
         </header>
         <div class="compare-scroll">
           <table class="compare">
@@ -733,7 +733,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Saubere Installation auf neuer Hardware</th><td class="is-us" data-label="KitFerry"><span class="yes">Ja</span></td><td class="no" data-label="Festplatte klonen">Nein</td><td data-label="Manuell kopieren">Ja</td></tr>
+              <tr><th scope="row">Sauberes Windows auf neuer Hardware</th><td class="is-us" data-label="KitFerry"><span class="yes">Ja</span></td><td class="no" data-label="Festplatte klonen">Nein</td><td data-label="Manuell kopieren">Ja</td></tr>
               <tr><th scope="row">App-Einstellungen und Profile</th><td class="is-us" data-label="KitFerry"><span class="yes">Ja</span></td><td data-label="Festplatte klonen">Ja</td><td data-label="Manuell kopieren">Teilweise</td></tr>
               <tr><th scope="row">Lässt Caches zurück</th><td class="is-us" data-label="KitFerry"><span class="yes">Ja</span></td><td class="no" data-label="Festplatte klonen">Nein</td><td data-label="Manuell kopieren">Teilweise</td></tr>
               <tr><th scope="row">Installiert unterstützte Apps automatisch neu</th><td class="is-us" data-label="KitFerry"><span class="yes">Ja, automatisch</span></td><td class="no" data-label="Festplatte klonen">Nein</td><td data-label="Manuell kopieren">Von Hand</td></tr>
@@ -768,7 +768,7 @@
           <div class="marquee-track marquee-left" style="--marquee-duration: 54s;">
             <div class="marquee-group">
               <button class="marquee-app-card" type="button" data-active="true" data-app-name="QuickBooks Desktop" data-rule="manual" data-status="Fertige Regel · App selbst installieren" data-moves="Firmendateien (.QBW, .TLG) und der Attach-Ordner aus Dokumente und Öffentliche Dokumente, dazu die Liste zuletzt geöffneter Dateien." data-skips="Temp, Logs" data-note="QuickBooks fragt auf dem neuen PC einmal nach der Lizenz."><span class="app-icons" aria-hidden="true"><img src="../assets/icons/quickbooks.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>QuickBooks Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Classic Outlook" data-rule="auto" data-status="Fertige Regel · wird automatisch installiert" data-moves=".pst-Mailarchive, Signaturen, Vorlagen, Benutzerwörterbücher und die AutoVervollständigen-Liste." data-skips="Temp, Cache und .ost-Dateien, die sich vom Mailserver neu aufbauen" data-note="Melde dich auf dem neuen PC einmal bei jedem Mailkonto an."><span class="app-icons" aria-hidden="true"><img src="../assets/icons/outlook.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Classic Outlook</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Klassisches Outlook" data-rule="auto" data-status="Fertige Regel · wird automatisch installiert" data-moves=".pst-Mailarchive, Signaturen, Vorlagen, Benutzerwörterbücher und die AutoVervollständigen-Liste." data-skips="Temp, Cache und .ost-Dateien, die sich vom Mailserver neu aufbauen" data-note="Melde dich auf dem neuen PC einmal bei jedem Mailkonto an."><span class="app-icons" aria-hidden="true"><img src="../assets/icons/outlook.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Klassisches Outlook</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Microsoft 365" data-rule="auto" data-status="Fertige Regel · wird automatisch installiert" data-moves="Word- und Office-Vorlagen, Benutzerwörterbücher und die persönliche Makroarbeitsmappe von Excel." data-skips="Temp, Cache"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/word.svg" alt="" width="24" height="24"><img src="../assets/icons/excel.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft 365</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="1Password" data-rule="catalog" data-status="Beim Scan zugeordnet · wird automatisch installiert"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/1password-v2.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/1password-v2-light.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>1Password</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Bitwarden" data-rule="catalog" data-status="Beim Scan zugeordnet · wird automatisch installiert"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/bitwarden-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Bitwarden</strong></span></button>
@@ -889,12 +889,12 @@
     <section class="section" id="after" aria-labelledby="after-title">
       <div class="wrap after-layout">
         <div class="after-copy">
-          <h2 class="section-title section-title-quiet" id="after-title">Kommt eine App falsch an, mach nur diese App rückgängig.</h2>
+          <h2 class="section-title section-title-quiet" id="after-title">Hakt es bei einer App, mach nur diese App rückgängig.</h2>
           <p class="section-lead">Jede Wiederherstellung legt für jede App einen Wiederherstellungspunkt an. Die Abschlussansicht zeigt, was übertragen wurde, bei welchen Apps du dich neu anmeldest und was noch zu erledigen ist.</p>
           <div class="after-list" role="tablist" aria-label="Nach dem Umzug" aria-orientation="vertical">
             <button class="after-item" type="button" role="tab" id="after-tab-undo" aria-selected="true" aria-controls="after-figure" data-after-shot="undo"><strong>Eine App rückgängig machen.</strong> Der Verlauf listet jeden Umzug. Mach die ganze Wiederherstellung oder eine einzelne App rückgängig; hast du seitdem eine Datei bearbeitet, fragt KitFerry, bevor es sie anfasst.</button>
             <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>Neu anmelden.</strong> Gespeicherte Passwörter und Cookies bleiben auf dem alten PC, deshalb listet die Abschlussansicht jede App auf, bei der du dich neu anmeldest. Bei Arthur: Chrome, Edge, Outlook und Slack.</button>
-            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>Der Bericht.</strong> Druck ihn aus oder speichere ihn als PDF. PC-Werkstätten ergänzen ihr Logo, die Ticketnummer und einen Support-Link mit QR-Code; Ausdruck und PDF enthalten unten Unterschriftszeilen für Techniker und Kunde.</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>Der Übergabebericht.</strong> Druck ihn aus oder wähle „Als PDF speichern“. PC-Werkstätten und Systemhäuser ergänzen ihr Logo, die Ticketnummer und einen Support-Link mit QR-Code; Ausdruck und PDF enthalten unten Unterschriftszeilen für Techniker und Kunde.</button>
           </div>
         </div>
         <figure class="after-shot" id="after-figure" role="tabpanel" aria-labelledby="after-tab-undo" data-shot="undo">
@@ -940,13 +940,13 @@
           <div class="audience-shop">
             <div class="audience-shop-head">
               <div class="audience-shop-titlegroup">
-                <h3 class="audience-title">Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro</h3>
+                <h3 class="audience-title">Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro</h3>
                 <p class="audience-sub">Für PC-Werkstätten, interne IT-Abteilungen und Studios mit mehreren PCs.</p>
               </div>
               <a class="inline-link audience-trial-link" href="#bench-trial">Kostenlos an deiner Werkbank testen, mit dem <span class="nowrap">7-Tage-Werkstatt-Key</span></a>
             </div>
 
-            <ul class="shop-includes" aria-label="In jedem Abrechnungsmodell von Shop &amp; IT Pro enthalten">
+            <ul class="shop-includes" aria-label="In jedem Abrechnungsmodell von Werkstatt &amp; IT Pro enthalten">
               <li>3 gleichzeitige Werkbänke</li>
               <li>Unbegrenzt viele Kunden-PCs</li>
               <li>Berichte mit Logo, Ticket &amp; QR</li>
@@ -962,10 +962,10 @@
                   <p class="plan-billed-note">Monatliche Abrechnung · Jederzeit kündbar</p>
                 </div>
                 <ul class="plan-features">
-                  <li>Volle Werkstattlizenz für Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro</li>
+                  <li>Volle Lizenz für Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro</li>
                   <li>Passt zu Saisonspitzen oder einem einzelnen Büro-Rollout</li>
                 </ul>
-                <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_monthly" data-plan-label="KitFerry Shop &amp; IT Pro (Monatlich, $79/Monat)"><span class="btn-label">Monatlich starten</span></a>
+                <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_monthly" data-plan-label="KitFerry Werkstatt &amp; IT Pro (Monatlich, $79/Monat)"><span class="btn-label">Monatlich starten</span></a>
               </article>
 
               <article class="plan" data-featured="true" data-plan-card="shop_pro_quarterly">
@@ -978,7 +978,7 @@
                   <li>Alle Kunden-PCs für 90&nbsp;Tage</li>
                   <li>Deckt starke und ruhige Werkstattmonate ab</li>
                 </ul>
-                <a class="btn btn-primary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_quarterly" data-plan-label="KitFerry Shop &amp; IT Pro (Quartalsweise, $149/Quartal)"><span class="btn-label">Quartalsweise starten</span></a>
+                <a class="btn btn-primary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_quarterly" data-plan-label="KitFerry Werkstatt &amp; IT Pro (Quartalsweise, $149/Quartal)"><span class="btn-label">Quartalsweise starten</span></a>
               </article>
 
               <article class="plan" data-plan-card="shop_pro_annual">
@@ -991,7 +991,7 @@
                   <li>Niedrigster Monatspreis für den Ganzjahresbetrieb</li>
                   <li>Eine Jahresrechnung für interne IT &amp; Systemhäuser</li>
                 </ul>
-                <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_annual" data-plan-label="KitFerry Shop &amp; IT Pro (Jährlich, $369/Jahr)"><span class="btn-label">Jährlich starten</span></a>
+                <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_annual" data-plan-label="KitFerry Werkstatt &amp; IT Pro (Jährlich, $369/Jahr)"><span class="btn-label">Jährlich starten</span></a>
               </article>
             </div>
           </div>
@@ -1003,7 +1003,7 @@
               <p class="plan-billed-note">$66,58/Monat · Jährliche Abrechnung</p>
             </div>
             <ul class="plan-features">
-              <li>10 gleichzeitige Werkbänke in allen Filialen</li>
+              <li>10 gleichzeitige Werkbänke über alle Filialen hinweg</li>
               <li>Eigenes Filial-Logo auf Berichten</li>
               <li>Kommandozeilen-Tools für die Werkbank</li>
               <li>250&nbsp;GB verschlüsselter Cloud-Tresor</li>
@@ -1023,7 +1023,7 @@
       <div class="wrap trial-layout">
         <div class="trial-copy">
           <h2 class="section-title section-title-quiet" id="trial-title">Ein kostenloser <span class="nowrap">7-Tage-Schlüssel</span> für deine Werkbank.</h2>
-          <p class="section-lead">Geprüfte PC-Werkstätten und IT-Teams nutzen Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro 7&nbsp;Tage kostenlos. Wir prüfen deine Website oder deinen Maps-Eintrag, um zu bestätigen, dass du eine Werkstatt oder IT-Abteilung betreibst, und schicken dir innerhalb eines Werktags einen Schlüssel per E-Mail.</p>
+          <p class="section-lead">Geprüfte PC-Werkstätten und IT-Teams nutzen Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro 7&nbsp;Tage kostenlos. Wir prüfen deine Website oder deinen Maps-Eintrag, um zu bestätigen, dass du eine Werkstatt oder IT-Abteilung betreibst, und schicken dir innerhalb eines Werktags einen Schlüssel per E-Mail.</p>
         </div>
 
         <div class="form-card">
@@ -1059,7 +1059,7 @@
     <section class="section section-faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap-text faq-layout">
         <div class="faq-head">
-          <h2 class="section-title section-title-quiet" id="faq-title">Fragen</h2>
+          <h2 class="section-title section-title-quiet" id="faq-title">Häufige Fragen</h2>
           <p class="section-lead">Für alles andere schreib an <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
         </div>
         <div class="faq-list">
@@ -1068,11 +1068,11 @@
               <span>Kann ich KitFerry vor dem Kauf testen?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>Ja. Scanne deinen PC und sieh dir jede App, jeden Ordner und jede Größe kostenlos an. Eine App kannst du kostenlos wirklich umziehen. Für Ordner oder weitere Apps brauchst du eine Lizenz, und geprüfte PC-Werkstätten und IT-Teams können einen <span class="nowrap">7-Tage-Schlüssel</span> für Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro anfordern.</p>
+            <p>Ja. Scanne deinen PC und sieh dir jede App, jeden Ordner und jede Größe kostenlos an. Eine App ziehst du vollständig und kostenlos um. Für Ordner oder weitere Apps brauchst du eine Lizenz, und geprüfte PC-Werkstätten und IT-Teams können einen <span class="nowrap">7-Tage-Schlüssel</span> für Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro anfordern.</p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Kann ich den Pass kaufen, bevor mein neuer PC da ist?</span>
+              <span>Kann ich den 30-Tage-Pass kaufen, bevor mein neuer PC da ist?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>Ja. Die 30&nbsp;Tage beginnen erst, wenn du den Schlüssel zum ersten Mal in KitFerry aktivierst, ein ungenutzter Schlüssel verfällt also nie. Kauf ihn jederzeit und aktiviere ihn auf dem neuen&nbsp;PC.</p>
@@ -1110,7 +1110,7 @@
               <span>Bleiben Lizenzschlüssel auf Kunden-PCs zurück?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>Nein. Die Lizenzdatei bleibt auf deinem USB-Stick. Während einer gekoppelten Übertragung erhält der Kunden-PC eine einmalige Freigabe, die mit dem Auftrag endet. Auf dem neuen PC behält KitFerry nur die Rückgängig-Kopie dieser Wiederherstellung, und die kannst du im Verlauf entfernen.</p>
+            <p>Nein. Die Lizenzdatei bleibt auf deinem USB-Stick. Während einer gekoppelten Übertragung erhält der Kunden-PC eine einmalige Freigabe, die mit dem Auftrag endet. Auf dem neuen PC behält KitFerry nur den Wiederherstellungspunkt für „Rückgängig“, den du im Verlauf entfernen kannst.</p>
           </details>
           <details class="faq-item">
             <summary>
@@ -1121,7 +1121,7 @@
           </details>
           <details class="faq-item">
             <summary>
-              <span>Und spezielle Buchhaltungs- oder CAD-Software?</span>
+              <span>Wie sieht es mit spezieller Buchhaltungs-, Branchen- oder CAD-Software aus?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>Für rund 70 gängige Apps und Ordner gibt es eine fertige Regel. Bei allem anderen sucht der kostenlose Scan in <code class="mono-inline">AppData</code>, <code class="mono-inline">ProgramData</code> und der Registrierung nach den Einstellungen, ordnet sie per semantic 1:1 matching zu und zeigt dir vor der Übertragung, was er gefunden hat, samt Größen.</p>
@@ -1173,7 +1173,7 @@
 
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Starte mit einem kostenlosen Scan deines alten PCs.</h2>
-            <p class="closing-desc">Sieh dir alles an, was er findet, und zieh eine App kostenlos um.</p>
+            <p class="closing-desc">Sieh dir alles an, was KitFerry findet, und zieh eine App kostenlos um.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
             </div>
@@ -1204,7 +1204,7 @@
             <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">Apps, Einstellungen und Dateien auf einen neuen PC umziehen.</p>
+          <p class="footer-tagline">Programme, Einstellungen und Dateien auf einen neuen PC umziehen.</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">Produkt</h3>
@@ -1236,7 +1236,7 @@
         <div class="footer-col">
           <h3 class="footer-col-title">Rechtliches</h3>
           <ul class="footer-col-links">
-            <li><a href="./terms.html">AGB</a></li>
+            <li><a href="./terms.html">AGB &amp; EULA</a></li>
             <li><a href="./privacy.html">Datenschutz</a></li>
             <li><a href="./refunds.html">Erstattung &amp; Kündigung</a></li>
           </ul>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QuickBooks Desktop と Outlook を新しい Windows 11 PC へ移行 · KitFerry</title>
-  <meta name="description" content="QuickBooks Desktop の会社ファイルと添付ファイル、Outlook の .pst メール、署名、テンプレート、オートコンプリートを、アプリを開いたままでも新しい Windows 11 PC へ移行できます。Windows のユーザー名が変わっても、パスは新しいユーザー名に追従します。">
+  <meta name="description" content="QuickBooks Desktop の会社ファイルと添付フォルダー、Outlook の .pst メールアーカイブ、署名、テンプレート、オートコンプリートをアプリ起動中でも新しい Windows 11 PC へ移行。Windows ユーザー名が変わってもパスを自動更新します。">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
@@ -22,14 +22,14 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="KitFerry">
   <meta property="og:title" content="QuickBooks Desktop と Outlook を新しい Windows 11 PC へ移行">
-  <meta property="og:description" content="KitFerry は QuickBooks の会社ファイルと Attach フォルダー、Outlook の .pst アーカイブ、署名、オートコンプリートをコピーし、新しい PC に「新しい Outlook」アプリしかない場合は事前に知らせます。">
+  <meta property="og:description" content="QuickBooks の会社ファイルと Attach フォルダー、Outlook の .pst アーカイブ・署名・オートコンプリートをまとめて移行。新しい PC に「新しい Outlook」しか入っていない場合は事前に警告します。">
   <meta property="og:url" content="https://kitferry.app/ja/quickbooks-outlook-migration.html">
   <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="QuickBooks Desktop と Outlook を新しい Windows 11 PC へ移行">
-  <meta name="twitter:description" content="会社ファイル、添付ファイル、.pst メール、署名、オートコンプリートを Windows 11 へ移行。ライセンスやパスワードの再入力が必要なものはレポートで確認できます。">
+  <meta name="twitter:description" content="会社ファイル、添付データ、.pst メール、署名、オートコンプリートを Windows 11 へ移行し、再認証やパスワード入力が必要な項目をレポートで一覧化。">
   <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
   <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
@@ -362,11 +362,11 @@
         <div class="guide-split" data-reveal>
           <div>
             <h2 class="section-title" id="workflow-split-title">古い PC が起動してもしなくても</h2>
-            <p class="section-lead section-desc">古い PC が起動するなら、6 桁のコードで新しい PC とペアリングしてネットワーク経由でコピーします。起動しない場合は、ドライブを新しい PC の USB ドックに入れて旧ドライブから復元します。KitFerry はそのドライブを読み取るだけです。</p>
+            <p class="section-lead section-desc">古い PC が起動するなら、6 桁のコードで新しい PC とペアリングしてネットワーク経由でコピーします。起動しない場合は、ドライブを新しい PC の USB ドックに入れて「旧ドライブ」から復元します。読み取り専用で、旧ドライブのデータは一切変更しません。</p>
             <p class="guide-related">関連ガイド：<a href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC 修理店・MSP 向け</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry と PC 引越しソフトの違い</a></span></p>
           </div>
           <article class="guide-card">
-            <h3>切り替え当日の 3 ステップ</h3>
+            <h3>PC 入れ替え当日の 3 ステップ</h3>
             <ol class="guide-checklist guide-steps">
               <li><strong>まずスキャン。</strong>新しい PC に手を付ける前に、すべての会社ファイルと <code class="mono-inline">.pst</code> アーカイブを容量付きで確認します。スキャンは無料です。</li>
               <li><strong>移行。</strong>Microsoft 365 は利用可能な場合に自動で再インストールされます（サインインでライセンス認証）。QuickBooks はご自身でインストールしてください。パスは新しい Windows ユーザー名に追従します。</li>
@@ -381,7 +381,7 @@
       <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
           <h2 class="section-title section-title-quiet" id="faq-title">QuickBooks と Outlook に関する質問</h2>
-          <p class="section-lead section-desc">複数のデスクで一斉に切り替える場合は、<a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a> までメールでご相談ください。</p>
+          <p class="section-lead section-desc">複数台の事務 PC を一斉に入れ替える場合は、<a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a> までメールでご相談ください。</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">

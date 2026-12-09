@@ -299,7 +299,7 @@ window.KITFERRY_I18N = {
   "roiCalculator": {
     "pcsPerMonth": "月 {jobs} 台",
     "perPc": "${cost} / 台",
-    "caption": "Shop & IT Pro（$149 / 四半期）・月 {jobs} 台移行時",
+    "caption": "修理店・IT プロ版（$149 / 四半期）・月 {jobs} 台移行時",
     "revenuePerMo": "${revenue} / 月"
   },
   "modals": {
@@ -323,8 +323,8 @@ window.KITFERRY_I18N = {
     "submitting": "送信中...",
     "requestBtn": "7日間無料ショップキーを申請",
     "validationError": "店舗・チーム名、メールアドレス、Webサイトまたは Google マップの URL をご確認ください。",
-    "requestReceived": "申請を受け付けました（{requestId}）。店舗・法人情報を確認のうえ、7日間無料の Shop & IT Pro キーを {email} 宛てにお送りします。",
-    "requestReceivedNoId": "申請を受け付けました。店舗・法人情報を確認のうえ、7日間無料の Shop & IT Pro キーを {email} 宛てにお送りします。"
+    "requestReceived": "申請を受け付けました（{requestId}）。店舗・法人情報を確認のうえ、7日間無料の修理店・IT プロ版キーを {email} 宛てにお送りします。",
+    "requestReceivedNoId": "申請を受け付けました。店舗・法人情報を確認のうえ、7日間無料の修理店・IT プロ版キーを {email} 宛てにお送りします。"
   }
 };
 window.KITFERRY_LANGUAGE_OFFERS = {"en":{"text":"This page is also in English.","action":"Read in English","close":"Close"},"zh-CN":{"text":"此页面也有简体中文版。","action":"切换到简体中文","close":"关闭"},"zh-TW":{"text":"此頁面也有繁體中文版。","action":"切換到繁體中文","close":"關閉"},"ja":{"text":"このページは日本語でもご覧いただけます。","action":"日本語で表示","close":"閉じる"},"ko":{"text":"이 페이지는 한국어로도 볼 수 있습니다.","action":"한국어로 보기","close":"닫기"},"de":{"text":"Diese Seite gibt es auch auf Deutsch.","action":"Auf Deutsch lesen","close":"Schließen"},"es":{"text":"Esta página también está en español.","action":"Ver en español","close":"Cerrar"}};
