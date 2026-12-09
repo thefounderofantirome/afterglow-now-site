@@ -44,16 +44,16 @@
         {
           "@type": "HowTo",
           "@id": "https://kitferry.app/zh-tw/dead-drive-bitlocker-recovery.html#howto",
-          "name": "如何將無法開機電腦上的應用程式與檔案救回到新的 Windows 11 電腦",
-          "description": "使用 KitFerry 以 USB 外接盒讀取無法開機電腦的硬碟、解鎖 BitLocker，並將應用程式、設定、QuickBooks、Outlook 與瀏覽器設定檔複製到新的 Windows 11 電腦。",
+          "name": "如何從無法開機的舊電腦硬碟救回應用程式與檔案至全新 Windows 11 電腦",
+          "description": "使用 KitFerry 透過 USB 外接盒讀取無法開機電腦的硬碟、解鎖 BitLocker 加密，並將應用程式、設定、QuickBooks、Outlook 與瀏覽器設定檔移轉至全新 Windows 11 電腦。",
           "supply": [
             {
               "@type": "HowToSupply",
-              "name": "適用舊 NVMe 或 SATA 硬碟的 USB 外接盒或硬碟底座"
+              "name": "對應舊電腦 NVMe 或 SATA 硬碟規格的 USB 硬碟外接盒或硬碟底座"
             },
             {
               "@type": "HowToSupply",
-              "name": "48 位數 BitLocker 復原金鑰（若硬碟已加密）"
+              "name": "48 位數 BitLocker 復原金鑰（若該硬碟已啟用 BitLocker 加密）"
             }
           ],
           "step": [
@@ -61,19 +61,19 @@
               "@type": "HowToStep",
               "position": 1,
               "name": "連接舊硬碟",
-              "text": "從無法開機的電腦取出 NVMe 或 SATA 硬碟，用 USB 外接盒或硬碟底座接上新的 Windows 11 電腦。"
+              "text": "從無法開機的電腦中取出 NVMe 或 SATA 硬碟，裝入 USB 硬碟外接盒或底座並連接至全新 Windows 11 電腦。"
             },
             {
               "@type": "HowToStep",
               "position": 2,
               "name": "解鎖並掃描",
-              "text": "在 KitFerry 中選擇「在這台電腦接收」，再選「舊硬碟」。若硬碟使用 BitLocker，請輸入 48 位數復原金鑰。KitFerry 會讀取使用者資料夾與舊 Windows 登錄檔，不會寫入硬碟。"
+              "text": "在 KitFerry 中選擇「在這台電腦接收」→「舊硬碟」。若硬碟已啟用 BitLocker 加密，請輸入 48 位數復原金鑰。KitFerry 會在不寫入舊硬碟的前提下，唯讀讀取使用者資料夾與舊系統的 Windows 登錄檔。"
             },
             {
               "@type": "HowToStep",
               "position": 3,
               "name": "勾選並還原",
-              "text": "勾選要帶走的應用程式與資料夾，再選擇「還原到此電腦」。暫存檔會留在舊硬碟；有 Windows 套件的支援應用程式會自動全新安裝，路徑也會透過語意 1:1 對應（semantic 1:1 matching）跟著新的 Windows 使用者名稱更新。"
+              "text": "勾選要帶走的應用程式與資料夾，點選「還原到此電腦」。暫存檔會留在舊硬碟上；具備對應 Windows 套件的應用程式會在新機上自動乾淨重裝，且路徑會透過語意 1:1 對應（semantic 1:1 matching）自動跟隨新電腦的 Windows 使用者名稱。"
             }
           ],
           "inLanguage": "zh-TW"
@@ -105,39 +105,39 @@
               "name": "KitFerry 會在舊硬碟上寫入任何資料嗎？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "不會。KitFerry 只讀取舊硬碟，讀取登錄檔前也會先複製一份。舊硬碟維持原狀，可以繼續當作備份。"
+                "text": "不會。KitFerry 全程僅對舊硬碟進行唯讀存取，且在解析 Windows 登錄檔前會先將登錄檔複本複製出來再行讀取。舊硬碟保持原狀，可繼續作為原始備份留存。"
               }
             },
             {
               "@type": "Question",
-              "name": "硬碟有 BitLocker 加密怎麼辦？",
+              "name": "如果舊硬碟被 BitLocker 加密鎖住了怎麼辦？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Windows 11 在許多筆電上會自動開啟裝置加密。請從機主的 Microsoft 帳戶（aka.ms/myrecoverykey）或公司的 IT 管理員取得 48 位數復原金鑰，在 KitFerry 輸入即可解鎖硬碟。每個加密磁碟區會各自要求對應的金鑰。"
+                "text": "Windows 11 在許多筆電上會預設自動開啟裝置加密。請至機主的 Microsoft 帳戶（aka.ms/myrecoverykey）或向企業 IT 管理員取得 48 位數復原金鑰，輸入 KitFerry 即可解鎖硬碟。若硬碟內有多個加密磁碟區，各磁碟區會分別要求對應的金鑰。"
               }
             },
             {
               "@type": "Question",
-              "name": "為什麼不直接用檔案總管開啟舊的使用者資料夾？",
+              "name": "為什麼不直接用 Windows 檔案總管打開舊硬碟的使用者資料夾？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "檔案總管會要求權限，按下「繼續」後就會更改舊硬碟上該資料夾的權限。它也看不到存放在登錄檔裡的設定。KitFerry 讀取使用者資料夾、AppData 與舊登錄檔時，不會更改任何權限。"
+                "text": "用檔案總管點開舊使用者資料夾時會跳出權限提示，一旦按下「繼續」，Windows 就會直接改寫舊硬碟上的資料夾存取權限；此外，檔案總管也看不到儲存在舊系統登錄檔裡的軟體設定。KitFerry 能在完全不更動舊硬碟權限的前提下，唯讀讀取使用者資料夾、AppData 與舊系統登錄檔。"
               }
             },
             {
               "@type": "Question",
-              "name": "硬碟有部分無法讀取怎麼辦？",
+              "name": "如果硬碟有部分磁區損壞無法讀取怎麼辦？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry 會繼續執行。無法讀取的檔案會被略過，並在複製完成時列出。同一個資料夾發生三次讀取錯誤後，會略過該資料夾的其餘檔案，避免損壞的區域拖住整個複製過程。"
+                "text": "KitFerry 會繼續往下執行，不會整筆卡死。無法讀取的檔案會自動略過，並在複製完成後列出完整明細。若同一個資料夾內發生三次讀取錯誤，系統會自動略過該資料夾剩餘項目，避免老化磁區拖垮整次救援進度。"
               }
             },
             {
               "@type": "Question",
-              "name": "需要先騰出空間存放封存檔嗎？",
+              "name": "需要先在新電腦騰出額外空間來存放備份封存檔嗎？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "不需要。KitFerry 直接從外接盒中的硬碟複製到新電腦的對應位置，只需要容納所選項目的空間。"
+                "text": "不需要。KitFerry 會直接從外接盒中的舊硬碟讀取檔案並寫入新電腦的對應位置，新電腦只需要具備足夠容納所選項目的空間即可。"
               }
             }
           ],
@@ -159,21 +159,21 @@
       <nav class="nav-links" aria-label="主選單">
         <a href="./index.html#how">運作方式</a>
         <a href="./index.html#adapters">支援軟體</a>
-        <a href="./index.html#compare">比較</a>
+        <a href="./index.html#compare">方案比較</a>
         <div class="nav-dropdown">
           <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
-            <span>指南</span>
+            <span>專題指南</span>
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>維修門市與 MSP</strong><span>從隨身碟執行，列印附門市圖示的報告</span></a>
-            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks 與傳統版 Outlook</strong><span>公司帳冊、附件與 .pst 郵件</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>無法開機硬碟與 BitLocker 救援</strong><span>讀取無法開機電腦的硬碟</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry 與硬碟對拷克隆比較</strong><span>何時該對拷，何時該用 KitFerry</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry 與傳統換機軟體比較</strong><span>先全新安裝應用程式，再帶回你的設定</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>電腦維修門市與 MSP</strong><span>隨身碟免安裝即插即用，列印附門市圖示的交付報告</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks 與傳統版 Outlook</strong><span>公司帳冊、附件資料夾與 .pst 郵件封存檔</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>無法開機硬碟與 BitLocker 救援</strong><span>透過外接盒唯讀提取無法開機電腦的硬碟資料</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry 與硬碟對拷克隆比較</strong><span>何時適合硬碟對拷、何時該用 KitFerry 換機</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry 與傳統換機軟體比較</strong><span>於新電腦乾淨重裝軟體，再精準還原個人設定</span></a>
           </div>
         </div>
-        <a href="./index.html#pricing">價格</a>
+        <a href="./index.html#pricing">方案價格</a>
         <a href="#faq">常見問題</a>
       </nav>
       <div class="topbar-actions">
@@ -191,7 +191,7 @@
             <a class="lang-option" data-lang-link="es" href="../es/dead-drive-bitlocker-recovery.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">西班牙文</span></a>
           </div>
         </div>
-        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切換色彩主題">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切換淺色或深色外觀">
           <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -214,12 +214,12 @@
         <nav class="mobile-nav-links" aria-label="行動版導覽">
           <a href="./index.html#how">運作方式</a>
           <a href="./index.html#adapters">支援軟體</a>
-          <a href="./index.html#compare">比較</a>
-          <a href="./index.html#pricing">價格</a>
+          <a href="./index.html#compare">方案比較</a>
+          <a href="./index.html#pricing">方案價格</a>
           <a href="./index.html#bench-trial">門市金鑰</a>
           <a href="#faq">常見問題</a>
-          <span class="mobile-nav-group-label" aria-hidden="true">指南</span>
-          <a href="./for-repair-shops.html">維修門市與 MSP</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">專題指南</span>
+          <a href="./for-repair-shops.html">電腦維修門市與 MSP</a>
           <a href="./quickbooks-outlook-migration.html">QuickBooks 與傳統版 Outlook</a>
           <a href="./dead-drive-bitlocker-recovery.html" aria-current="page">無法開機硬碟與 BitLocker 救援</a>
           <a href="./vs-disk-cloning.html">KitFerry 與硬碟對拷克隆比較</a>
@@ -236,7 +236,7 @@
           <a data-lang-link="es" href="../es/dead-drive-bitlocker-recovery.html" hreflang="es" lang="es" translate="no">Español</a>
         </nav>
         <div class="mobile-nav-cta">
-          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載免費試用版</span></a>
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免費下載試用</span></a>
         </div>
       </div>
     </div>
@@ -247,28 +247,28 @@
       <div class="wrap">
         <div class="guide-hero-grid">
           <div>
-            <nav class="breadcrumb" aria-label="導覽路徑">
+            <nav class="breadcrumb" aria-label="麵包屑導覽">
               <a href="./index.html">KitFerry</a>
               <span aria-hidden="true">/</span>
               <span>無法開機硬碟與 BitLocker 救援</span>
             </nav>
-            <h1 class="guide-title">從無法<wbr>開機的電腦<wbr>救回<wbr>應用程式與檔案。</h1>
-            <p class="guide-lead">把舊硬碟裝進 USB 外接盒接上新電腦，用復原金鑰解鎖 BitLocker，再選擇要帶走的項目。KitFerry 只會讀取舊硬碟，並直接複製到新電腦，不需要預留空間給封存檔。</p>
+            <h1 class="guide-title">從無法<wbr>開機的電腦<wbr>硬碟<wbr>救回<wbr>應用程式與檔案。</h1>
+            <p class="guide-lead">將舊硬碟裝入 USB 外接盒連接至新電腦，輸入復原金鑰解鎖 BitLocker，再勾選要帶走的項目。KitFerry 全程僅對舊硬碟進行唯讀存取，並將資料直接複製到新電腦定位，無須額外預留空間存放中繼封存檔。</p>
             <div class="hero-actions" id="download">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載免費試用版</span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免費下載試用</span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申請 <span class="nowrap">7 天</span>門市金鑰</span></a>
             </div>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-bitlocker" data-screen-key="app-bitlocker" src="../assets/screens/zh-TW/app-bitlocker-light.webp" width="2400" height="1550" alt="KitFerry 從舊硬碟接收的畫面，顯示磁碟 D: 的 48 位數 BitLocker 復原金鑰解鎖區，主要按鈕為「唯讀解鎖」。" decoding="async" fetchpriority="high">
+            <img data-screen-base="app-bitlocker" data-screen-key="app-bitlocker" src="../assets/screens/zh-TW/app-bitlocker-light.webp" width="2400" height="1550" alt="KitFerry 的「在這台電腦接收」→「舊硬碟」畫面，顯示 D: 磁碟區的 48 位數 BitLocker 復原金鑰解鎖介面，並以唯讀模式解鎖作為主要操作。" decoding="async" fetchpriority="high">
           </div>
         </div>
-        <aside class="geo-summary" aria-label="重點資訊">
+        <aside class="geo-summary" aria-label="重點規格">
           <dl class="geo-spec-grid">
-            <div><dt>支援硬碟</dt><dd>NVMe 或 SATA，裝入外接盒</dd></div>
-            <div><dt>加密</dt><dd>BitLocker 復原金鑰</dd></div>
-            <div><dt>舊硬碟</dt><dd>唯讀</dd></div>
-            <div><dt>免費試用</dt><dd>免費掃描，免費移轉 1&nbsp;款應用程式</dd></div>
+            <div><dt>支援硬碟介面</dt><dd>NVMe 或 SATA 外接盒</dd></div>
+            <div><dt>磁碟加密</dt><dd>BitLocker 復原金鑰解鎖</dd></div>
+            <div><dt>舊硬碟讀寫狀態</dt><dd>全程唯讀存取</dd></div>
+            <div><dt>免費試用</dt><dd>免費掃描，免費移轉 1&nbsp;款軟體</dd></div>
           </dl>
         </aside>
       </div>
@@ -277,21 +277,21 @@
     <section class="section section-band" aria-labelledby="forensics-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="forensics-title">對舊<wbr>硬碟<span class="nowrap">唯讀存取</span></h2>
-          <p class="section-lead section-desc">在檔案總管把 <code class="mono-inline">D:\Users</code> 拖過來，會改掉舊資料夾的權限，還會漏掉所有存放在登錄檔裡的設定。</p>
+          <h2 class="section-title" id="forensics-title">對舊<wbr>硬碟<wbr>全程<span class="nowrap">唯讀存取</span></h2>
+          <p class="section-lead section-desc">若直接在檔案總管拖曳複製 <code class="mono-inline">D:\Users</code>，點擊繼續取得權限時會改寫舊硬碟上的資料夾權限，而且會漏掉所有儲存在 Windows 登錄檔內的軟體設定。</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>BitLocker 解鎖</h3>
-            <p>Windows 11 在許多筆電上會自動開啟裝置加密，機主可能不知道硬碟已經上鎖。在 KitFerry 輸入 48 位數復原金鑰即可；每個加密磁碟區會各自要求對應的金鑰。</p>
+            <p>Windows 11 在許多筆電上會自動開啟裝置加密，因此機主本人往往不知道硬碟已被上鎖。只要在 KitFerry 輸入 48 位數復原金鑰即可解鎖；若硬碟含有多個加密磁碟區，各磁碟區會分別提示輸入對應金鑰。</p>
           </article>
           <article class="guide-card">
-            <h3>從複本<wbr>讀取<wbr>登錄檔</h3>
-            <p>KitFerry 會先複製 <code class="mono-inline">NTUSER.DAT</code> 與 <code class="mono-inline">SOFTWARE</code> 登錄區，再從複本讀取，藉此得知裝過哪些應用程式、設定存放在哪裡，以及對應了哪些網路磁碟機，全程不寫入舊硬碟。</p>
+            <h3>先複製<wbr>複本再讀取<wbr>登錄檔</h3>
+            <p>KitFerry 會先將 <code class="mono-inline">NTUSER.DAT</code> 與 <code class="mono-inline">SOFTWARE</code> 登錄檔單元複製出來再行解析，藉此掌握舊電腦裝過哪些應用程式、設定存放在何處以及曾掛載哪些網路磁碟機，全程不會對舊硬碟寫入任何位元組。</p>
           </article>
           <article class="guide-card">
-            <h3>不需<wbr>中繼封存檔</h3>
-            <p>檔案從外接盒直接寫到新電腦上的對應位置，只需要容納所選項目的空間。路徑會透過語意 1:1 對應（semantic 1:1 matching）跟著新的 Windows 使用者名稱更新。</p>
+            <h3>無須<wbr>中繼封存檔</h3>
+            <p>檔案會從外接盒直接寫入新電腦上的對應位置，你只需要具備容納所選項目的磁碟空間。所有路徑皆會透過語意 1:1 對應（semantic 1:1 matching）自動跟隨新電腦的 Windows 使用者名稱。</p>
           </article>
         </div>
       </div>
@@ -300,12 +300,12 @@
     <section class="section" aria-labelledby="rescue-matrix-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="rescue-matrix-title">KitFerry、檔案<wbr>總管或硬碟<wbr>對拷</h2>
-          <p class="section-lead section-desc">電腦無法開機、機主已有新的 Windows 11 電腦時，每種方式如何處理舊硬碟。</p>
+          <h2 class="section-title" id="rescue-matrix-title">KitFerry、檔案<wbr>總管與硬碟<wbr>對拷</h2>
+          <p class="section-lead section-desc">當舊電腦無法開機、而使用者已購入全新 Windows 11 電腦時，三種救援方式在維修工作台上的實際表現。</p>
         </header>
         <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="rescue-matrix-title" data-reveal>
           <table class="compare-table">
-            <caption class="visually-hidden">處理無法開機電腦的硬碟：KitFerry 舊硬碟模式、檔案總管複製與硬碟對拷的比較</caption>
+            <caption class="visually-hidden">針對無法開機電腦的硬碟：KitFerry 舊硬碟模式、Windows 檔案總管手動複製與硬碟對拷克隆之比較</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -314,60 +314,60 @@
             </colgroup>
             <thead>
               <tr>
-                <th scope="col">工作台實務</th>
+                <th scope="col">工作台實務情境</th>
                 <th scope="col" class="cell-kf">KitFerry</th>
-                <th scope="col">檔案總管複製</th>
-                <th scope="col">硬碟對拷</th>
+                <th scope="col">檔案總管手動複製</th>
+                <th scope="col">硬碟對拷克隆</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">舊硬碟</th>
-                <td class="cell-kf" data-label="KitFerry">唯讀</td>
-                <td class="no" data-label="檔案總管複製">按下「繼續」後權限會被更改</td>
-                <td data-label="硬碟對拷">讀取舊硬碟；新電腦的 Windows 會被覆蓋</td>
+                <th scope="row">舊硬碟讀寫狀態</th>
+                <td class="cell-kf" data-label="KitFerry">全程唯讀存取</td>
+                <td class="no" data-label="檔案總管手動複製">點擊「繼續」時改寫舊硬碟資料夾權限</td>
+                <td data-label="硬碟對拷克隆">讀取舊硬碟，並覆寫新電腦出廠的 Windows</td>
               </tr>
               <tr>
-                <th scope="row">BitLocker</th>
-                <td class="cell-kf" data-label="KitFerry">在 KitFerry 內用復原金鑰解鎖</td>
-                <td data-label="檔案總管複製">Windows 逐一要求各磁碟的金鑰</td>
-                <td class="no" data-label="硬碟對拷">需先在 Windows 中解鎖</td>
+                <th scope="row">BitLocker 加密</th>
+                <td class="cell-kf" data-label="KitFerry">在 KitFerry 內輸入復原金鑰直接解鎖</td>
+                <td data-label="檔案總管手動複製">由 Windows 逐一提示各磁碟區輸入金鑰</td>
+                <td class="no" data-label="硬碟對拷克隆">需先在 Windows 中手動完成解鎖</td>
               </tr>
               <tr>
-                <th scope="row">登錄檔中的設定</th>
-                <td class="cell-kf" data-label="KitFerry">從舊登錄檔讀取</td>
-                <td class="no" data-label="檔案總管複製">檔案總管看不到</td>
-                <td data-label="硬碟對拷">連同舊 Windows 一起複製</td>
+                <th scope="row">儲存在登錄檔中的軟體設定</th>
+                <td class="cell-kf" data-label="KitFerry">從舊系統登錄檔離線讀取並還原</td>
+                <td class="no" data-label="檔案總管手動複製">檔案總管無法檢視登錄檔設定</td>
+                <td data-label="硬碟對拷克隆">連同舊 Windows 系統一併複製</td>
               </tr>
               <tr>
-                <th scope="row">舊 Windows 無法開機</th>
-                <td class="cell-kf" data-label="KitFerry">應用程式與檔案移轉到新電腦原有的 Windows</td>
-                <td data-label="檔案總管複製">只有檔案；應用程式需手動重新設定</td>
-                <td class="no" data-label="硬碟對拷">新電腦得到同樣損壞的 Windows</td>
+                <th scope="row">舊 Windows 損毀無法開機</th>
+                <td class="cell-kf" data-label="KitFerry">將應用程式與檔案移轉至新電腦原生的 Windows</td>
+                <td data-label="檔案總管手動複製">僅能複製檔案；軟體皆須手動重裝重設</td>
+                <td class="no" data-label="硬碟對拷克隆">把損毀的舊 Windows 原樣拷進新電腦</td>
               </tr>
               <tr>
-                <th scope="row">Application Data 之類的資料夾迴圈</th>
-                <td class="cell-kf" data-label="KitFerry">安全略過</td>
-                <td class="no" data-label="檔案總管複製">出現拒絕存取與路徑過長錯誤</td>
-                <td data-label="硬碟對拷">原樣複製</td>
+                <th scope="row">Application Data 等目錄捷徑迴圈</th>
+                <td class="cell-kf" data-label="KitFerry">自動辨識並安全略過</td>
+                <td class="no" data-label="檔案總管手動複製">出現拒絕存取與路徑過長錯誤</td>
+                <td data-label="硬碟對拷克隆">原樣照單全收</td>
               </tr>
               <tr>
                 <th scope="row">快取與暫存檔</th>
-                <td class="cell-kf" data-label="KitFerry">略過，複製前先顯示大小</td>
-                <td data-label="檔案總管複製">與其他檔案一起複製</td>
-                <td class="no" data-label="硬碟對拷">與其他檔案一起複製</td>
+                <td class="cell-kf" data-label="KitFerry">自動略過，並在複製前先顯示省下的容量</td>
+                <td data-label="檔案總管手動複製">連同其他檔案一併複製過去</td>
+                <td class="no" data-label="硬碟對拷克隆">連同其他磁區一併完整複製</td>
               </tr>
               <tr>
                 <th scope="row">新電腦上的應用程式</th>
-                <td class="cell-kf" data-label="KitFerry">有對應 Windows 套件時自動全新安裝，再還原設定</td>
-                <td class="no" data-label="檔案總管複製">每款應用程式都要手動安裝與設定</td>
-                <td data-label="硬碟對拷">舊驅動程式與程式檔一併帶過來</td>
+                <td class="cell-kf" data-label="KitFerry">有對應 Windows 套件時自動乾淨重裝，再還原設定</td>
+                <td class="no" data-label="檔案總管手動複製">每款軟體皆須手動下載安裝並重新設定</td>
+                <td data-label="硬碟對拷克隆">把舊機驅動程式與舊版程式檔一併帶入新機</td>
               </tr>
               <tr>
-                <th scope="row">復原與紀錄</th>
-                <td class="cell-kf" data-label="KitFerry">可按應用程式復原，可列印報告</td>
-                <td class="no" data-label="檔案總管複製">無</td>
-                <td class="no" data-label="硬碟對拷">無</td>
+                <th scope="row">復原與交接紀錄</th>
+                <td class="cell-kf" data-label="KitFerry">可按應用程式復原、列印交付報告</td>
+                <td class="no" data-label="檔案總管手動複製">無</td>
+                <td class="no" data-label="硬碟對拷克隆">無</td>
               </tr>
             </tbody>
           </table>
@@ -379,12 +379,12 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <h2 class="section-title" id="bitlocker-split-title">事前<wbr>準備</h2>
-            <p class="section-lead section-desc">趁機主還在櫃檯，請對方用手機登入 <code class="mono-inline">aka.ms/myrecoverykey</code>，念出 <span class="nowrap">48 位數</span>金鑰。接著把硬碟裝進外接盒並執行免費掃描，報價前就能看到可以救回哪些內容。</p>
-            <p class="guide-related">延伸閱讀：<a href="./quickbooks-outlook-migration.html">QuickBooks 與傳統版 Outlook</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry 與硬碟對拷克隆比較</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry 與傳統換機軟體比較</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">維修門市與 MSP</a></span></p>
+            <h2 class="section-title" id="bitlocker-split-title">收件或救援<wbr>前需<wbr>準備的項目</h2>
+            <p class="section-lead section-desc">趁機主還在門市櫃檯時，請對方用手機登入 <code class="mono-inline">aka.ms/myrecoverykey</code> 查詢並提供 <span class="nowrap">48 位數</span>復原金鑰。接著將舊硬碟裝入外接盒執行免費掃描，就能在正式報價前先看清所有可救回的應用程式與實際容量。</p>
+            <p class="guide-related">延伸閱讀：<a href="./quickbooks-outlook-migration.html">QuickBooks 與傳統版 Outlook</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry 與硬碟對拷克隆比較</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry 與傳統換機軟體比較</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">電腦維修門市與 MSP</a></span></p>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/zh-TW/app-drive-light.webp" width="2400" height="1590" alt="新電腦上的 KitFerry 以唯讀存取讀取 Arthur 已解鎖的硬碟 D:\Users\Arthur：已勾選 Google Chrome、Microsoft Edge 與 OBS Studio，已略過 8.3 GB 暫存檔，已選 10 項 · 5.3 GB，準備還原。" decoding="async">
+            <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/zh-TW/app-drive-light.webp" width="2400" height="1590" alt="新電腦上的 KitFerry 以唯讀存取讀取 Arthur 已解鎖的 D:\Users\Arthur 舊硬碟：已勾選 Google Chrome、Microsoft Edge 與 OBS Studio，已略過 8.3 GB 暫存檔，共選取 10 項（5.3 GB）準備還原。" decoding="async">
           </div>
         </div>
       </div>
@@ -394,7 +394,7 @@
       <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
           <h2 class="section-title section-title-quiet" id="faq-title"><span class="nowrap">舊硬碟</span>與 BitLocker 常見<wbr>問題</h2>
-          <p class="section-lead section-desc">某顆硬碟處理不順？請來信 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>。</p>
+          <p class="section-lead section-desc">在特定硬碟上遇到棘手狀況？歡迎來信至 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>。</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
@@ -403,43 +403,43 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              不會。KitFerry 只讀取舊硬碟，讀取登錄檔前也會先複製一份。舊硬碟維持原狀，可以繼續當作備份。
+              不會。KitFerry 全程僅對舊硬碟進行唯讀存取，且在解析 Windows 登錄檔前會先將登錄檔複本複製出來再行讀取。舊硬碟保持原狀，可繼續作為原始備份留存。
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>硬碟有 BitLocker 加密怎麼辦？</span>
+              <span>如果舊硬碟被 BitLocker 加密鎖住了怎麼辦？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Windows 11 在許多筆電上會自動開啟裝置加密。請從機主的 Microsoft 帳戶（<code class="mono-inline">aka.ms/myrecoverykey</code>）或公司的 IT 管理員取得 48 位數復原金鑰，在 KitFerry 輸入即可解鎖硬碟。每個加密磁碟區會各自要求對應的金鑰。
+              Windows 11 在許多筆電上會預設自動開啟裝置加密。請至機主的 Microsoft 帳戶（<code class="mono-inline">aka.ms/myrecoverykey</code>）或向企業 IT 管理員取得 48 位數復原金鑰，輸入 KitFerry 即可解鎖硬碟。若硬碟內有多個加密磁碟區，各磁碟區會分別要求對應的金鑰。
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>為什麼不直接用檔案總管開啟舊的使用者資料夾？</span>
+              <span>為什麼不直接用 Windows 檔案總管打開舊硬碟的使用者資料夾？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              檔案總管會要求權限，按下「繼續」後就會更改舊硬碟上該資料夾的權限。它也看不到存放在登錄檔裡的設定。KitFerry 讀取使用者資料夾、AppData 與舊登錄檔時，不會更改任何權限。
+              用檔案總管點開舊使用者資料夾時會跳出權限提示，一旦按下「繼續」，Windows 就會直接改寫舊硬碟上的資料夾存取權限；此外，檔案總管也看不到儲存在舊系統登錄檔裡的軟體設定。KitFerry 能在完全不更動舊硬碟權限的前提下，唯讀讀取使用者資料夾、AppData 與舊系統登錄檔。
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>硬碟有部分無法讀取怎麼辦？</span>
+              <span>如果硬碟有部分磁區損壞無法讀取怎麼辦？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry 會繼續執行。無法讀取的檔案會被略過，並在複製完成時列出。同一個資料夾發生三次讀取錯誤後，會略過該資料夾的其餘檔案，避免損壞的區域拖住整個複製過程。
+              KitFerry 會繼續往下執行，不會整筆卡死。無法讀取的檔案會自動略過，並在複製完成後列出完整明細。若同一個資料夾內發生三次讀取錯誤，系統會自動略過該資料夾剩餘項目，避免老化磁區拖垮整次救援進度。
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>需要先騰出空間存放封存檔嗎？</span>
+              <span>需要先在新電腦騰出額外空間來存放備份封存檔嗎？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              不需要。KitFerry 直接從外接盒中的硬碟複製到新電腦的對應位置，只需要容納所選項目的空間。
+              不需要。KitFerry 會直接從外接盒中的舊硬碟讀取檔案並寫入新電腦的對應位置，新電腦只需要具備足夠容納所選項目的空間即可。
             </p>
           </details>
         </div>
@@ -475,10 +475,10 @@
             </div>
           </div>
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">免費<wbr>掃描舊硬碟。</h2>
-            <p class="closing-desc">付費前先看到 KitFerry 能救回的每個應用程式與資料夾及其大小。掃描免費，還能免費實際移轉 1 款應用程式。維修門市與 IT 團隊可申請 <span class="nowrap">7 天</span>的維修店與 IT 專業版（Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro）金鑰。</p>
+            <h2 class="closing-title" id="closing-title">免費<wbr>掃描<wbr>你的舊硬碟。</h2>
+            <p class="closing-desc">付費前先看清 KitFerry 可救回的所有應用程式、資料夾與實際容量。全機掃描完全免費，並可免費實測移轉 1 款應用程式。電腦維修門市與企業 IT 團隊可申請免費 <span class="nowrap">7 天</span>維修店與 IT 專業版（Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro）試用金鑰。</p>
             <div class="hero-actions closing-actions">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載免費試用版</span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免費下載試用</span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申請 <span class="nowrap">7 天</span>門市金鑰</span></a>
             </div>
           </div>
@@ -507,21 +507,21 @@
             <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20" decoding="async">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">將應用程式、設定與檔案移轉至全新電腦。</p>
+          <p class="footer-tagline">將應用程式、設定與檔案乾淨移轉至新電腦。</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">產品</h3>
           <ul class="footer-col-links">
             <li><a href="./index.html#how">運作方式</a></li>
             <li><a href="./index.html#adapters">支援軟體</a></li>
-            <li><a href="./index.html#compare">比較</a></li>
-            <li><a href="./index.html#pricing">價格</a></li>
+            <li><a href="./index.html#compare">方案比較</a></li>
+            <li><a href="./index.html#pricing">方案價格</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">指南</h3>
+          <h3 class="footer-col-title">專題<wbr>指南</h3>
           <ul class="footer-col-links">
-            <li><a href="./for-repair-shops.html">維修門市與 MSP</a></li>
+            <li><a href="./for-repair-shops.html">電腦維修門市與 MSP</a></li>
             <li><a href="./quickbooks-outlook-migration.html">QuickBooks 與傳統版 Outlook</a></li>
             <li><a href="./dead-drive-bitlocker-recovery.html" aria-current="page">無法開機硬碟與 BitLocker 救援</a></li>
             <li><a href="./vs-disk-cloning.html">KitFerry 與硬碟對拷克隆比較</a></li>
@@ -529,7 +529,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">支援</h3>
+          <h3 class="footer-col-title">支援<wbr>服務</h3>
           <ul class="footer-col-links">
             <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
             <li><a href="./index.html#bench-trial">門市金鑰</a></li>

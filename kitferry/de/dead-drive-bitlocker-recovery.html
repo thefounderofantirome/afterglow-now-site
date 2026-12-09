@@ -43,12 +43,12 @@
         {
           "@type": "HowTo",
           "@id": "https://kitferry.app/de/dead-drive-bitlocker-recovery.html#howto",
-          "name": "So holst du Apps und Dateien von einem PC, der nicht mehr startet, auf einen neuen Windows-11-PC",
-          "description": "Das Laufwerk eines PCs, der nicht mehr startet, im USB-Dock auslesen, BitLocker entsperren und Apps, Einstellungen, QuickBooks, Outlook und Browser-Profile mit KitFerry auf einen neuen Windows-11-PC kopieren.",
+          "name": "Programme und Dateien von einem nicht mehr startenden PC auf einen neuen Windows-11-PC übertragen",
+          "description": "Das ausgebaute Laufwerk eines defekten PCs per USB-Dock auslesen, BitLocker entsperren und Programme, Einstellungen, QuickBooks, Outlook sowie Browser-Profile mit KitFerry auf einen neuen Windows-11-PC übertragen.",
           "supply": [
             {
               "@type": "HowToSupply",
-              "name": "USB-Gehäuse oder Dock für das alte NVMe- oder SATA-Laufwerk"
+              "name": "USB-Gehäuse oder USB-Dock für die alte NVMe- oder SATA-Festplatte/SSD"
             },
             {
               "@type": "HowToSupply",
@@ -60,19 +60,19 @@
               "@type": "HowToStep",
               "position": 1,
               "name": "Altes Laufwerk anschließen",
-              "text": "Bau das NVMe- oder SATA-Laufwerk aus dem PC aus, der nicht mehr startet, und schließ es per USB-Gehäuse oder Dock an den neuen Windows-11-PC an."
+              "text": "Baue die NVMe- oder SATA-SSD bzw. Festplatte aus dem defekten PC aus und verbinde sie über ein USB-Gehäuse oder USB-Dock mit dem neuen Windows-11-PC."
             },
             {
               "@type": "HowToStep",
               "position": 2,
               "name": "Entsperren und scannen",
-              "text": "Wähle in KitFerry „Auf diesem PC empfangen“ und dann „Altes Laufwerk“. Ist das Laufwerk mit BitLocker verschlüsselt, gib seinen 48-stelligen Wiederherstellungsschlüssel ein. KitFerry liest die Benutzerordner und die alte Windows-Registrierung, ohne auf das Laufwerk zu schreiben."
+              "text": "Wähle in KitFerry „Auf diesem PC empfangen“ und danach „Altes Laufwerk“. Ist das Laufwerk mit BitLocker verschlüsselt, gib den 48-stelligen Wiederherstellungsschlüssel ein. KitFerry liest die Benutzerordner und die alte Windows-Registrierung aus, ohne auf das Laufwerk zu schreiben."
             },
             {
               "@type": "HowToStep",
               "position": 3,
-              "name": "Auswählen und wiederherstellen",
-              "text": "Hake die Apps und Ordner an, die mitkommen sollen, und wähle „Auf diesem PC wiederherstellen“. Temporäre Dateien bleiben zurück, unterstützte Apps werden automatisch frisch installiert, wo es ein Windows-Paket gibt, und Pfade folgen dem neuen Windows-Benutzernamen per semantischem 1:1-Abgleich (semantic 1:1 matching)."
+              "name": "Inhalte auswählen und wiederherstellen",
+              "text": "Hake die gewünschten Programme und Ordner an und starte „Auf diesem PC wiederherstellen“. Temporäre Dateien bleiben zurück, unterstützte Programme mit Windows-Paket werden frisch installiert, und Dateipfade folgen dem neuen Windows-Benutzernamen per semantischem 1:1-Abgleich (semantic 1:1 matching)."
             }
           ],
           "inLanguage": "de"
@@ -101,42 +101,42 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Schreibt KitFerry etwas auf das alte Laufwerk?",
+              "name": "Schreibt KitFerry irgendetwas auf das alte Laufwerk?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Nein. KitFerry liest nur davon und kopiert die Registrierungsdateien, bevor es sie liest. Das Laufwerk bleibt, wie es war, und dient weiter als Sicherung."
+                "text": "Nein. KitFerry greift ausschließlich lesend darauf zu und kopiert die Registrierungsdateien vor dem Auslesen. Das alte Laufwerk bleibt unverändert und dient weiterhin als unverfälschtes Original-Backup."
               }
             },
             {
               "@type": "Question",
-              "name": "Was ist, wenn das Laufwerk mit BitLocker verschlüsselt ist?",
+              "name": "Was mache ich, wenn das Laufwerk mit BitLocker verschlüsselt ist?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Windows 11 schaltet die Geräteverschlüsselung auf vielen Laptops von selbst ein. Hol den 48-stelligen Wiederherstellungsschlüssel aus dem Microsoft-Konto des Besitzers unter aka.ms/myrecoverykey oder von der IT-Abteilung der Organisation und gib ihn in KitFerry ein, um das Laufwerk zu entsperren. Jedes verschlüsselte Volume fragt nach seinem eigenen Schlüssel."
+                "text": "Windows 11 aktiviert die Geräteverschlüsselung auf vielen Notebooks automatisch im Hintergrund. Rufe den 48-stelligen Wiederherstellungsschlüssel im Microsoft-Konto des Eigentümers unter aka.ms/myrecoverykey oder über die Unternehmens-IT ab und gib ihn direkt in KitFerry ein. Jede verschlüsselte Partition fragt bei Bedarf nach ihrem eigenen Schlüssel."
               }
             },
             {
               "@type": "Question",
-              "name": "Warum nicht einfach den alten Benutzerordner im Datei-Explorer öffnen?",
+              "name": "Warum öffne ich den alten Benutzerordner nicht einfach im Windows-Explorer?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Der Datei-Explorer fragt nach einer Berechtigung und ändert nach einem Klick auf „Fortsetzen“ die Ordnerberechtigungen auf dem alten Laufwerk. Einstellungen aus der Registrierung kann er außerdem nicht anzeigen. KitFerry liest Benutzerordner, AppData und die alte Registrierung, ohne Berechtigungen zu ändern."
+                "text": "Der Datei-Explorer verlangt Administratorrechte und überschreibt nach Klick auf „Fortsetzen“ dauerhaft die NTFS-Zugriffsrechte (ACLs) auf dem alten Laufwerk. Zudem zeigt er keine Einstellungen aus der Windows-Registrierung an. KitFerry liest Benutzerordner, AppData und die alte Registrierung, ohne Berechtigungen auf dem Quelllaufwerk zu verändern."
               }
             },
             {
               "@type": "Question",
-              "name": "Was ist, wenn Teile des Laufwerks nicht lesbar sind?",
+              "name": "Was passiert, wenn einzelne Sektoren des Laufwerks nicht mehr lesbar sind?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry macht weiter. Nicht lesbare Dateien werden übersprungen und nach dem Kopieren aufgelistet. Nach drei Lesefehlern in einem Ordner überspringt KitFerry den Rest dieses Ordners, damit ein defekter Bereich das Kopieren nicht aufhält."
+                "text": "KitFerry läuft weiter. Nicht lesbare Dateien werden übersprungen und nach Abschluss einzeln im Bericht aufgeführt. Nach drei Lesefehlern innerhalb desselben Ordners überspringt KitFerry den Rest dieses Ordners, damit ein beschädigter Bereich den gesamten Kopiervorgang nicht blockiert."
               }
             },
             {
               "@type": "Question",
-              "name": "Brauche ich erst freien Platz für ein Archiv?",
+              "name": "Brauche ich zusätzlichen Speicherplatz für eine Archivdatei dazwischen?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Nein. KitFerry kopiert direkt vom angedockten Laufwerk an den richtigen Ort auf dem neuen PC, du brauchst also nur Platz für deine Auswahl."
+                "text": "Nein. KitFerry kopiert direkt vom angeschlossenen USB-Laufwerk an den Zielort auf dem neuen PC. Du benötigst also nur Speicherplatz für die tatsächlich ausgewählten Inhalte."
               }
             }
           ],
@@ -165,11 +165,11 @@
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC-Werkstätten &amp; Systemhäuser</strong><span>Vom USB-Stick starten, Berichte mit deinem Logo drucken</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC-Werkstätten &amp; Systemhäuser</strong><span>Vom USB-Stick starten, Übergabeberichte mit eigenem Logo</span></a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; klassisches Outlook</strong><span>Firmendateien, Anhänge und .pst-Archive</span></a>
             <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>Defekter PC &amp; BitLocker-Laufwerk</strong><span>Ausgebautes Laufwerk eines defekten PCs auslesen</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs. Festplatte klonen</strong><span>Wann Klonen passt und wann KitFerry</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs. PC-Umzugstools</strong><span>Frische App-Installation, dann deine Einstellungen</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs. Festplatte klonen</strong><span>Wann sich Klonen lohnt und wann KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs. PC-Umzugstools</strong><span>Frische Neuinstallation, danach deine Einstellungen</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">Preise</a>
@@ -251,21 +251,21 @@
               <span aria-hidden="true">/</span>
               <span>Defekter PC &amp; BitLocker-Laufwerk</span>
             </nav>
-            <h1 class="guide-title">Apps und Dateien von einem PC holen, der nicht mehr startet.</h1>
-            <p class="guide-lead">Steck das alte Laufwerk am neuen PC in ein USB-Dock, entsperre BitLocker mit dem Wiederherstellungsschlüssel und wähle aus, was mitkommt. KitFerry liest nur vom alten Laufwerk und kopiert direkt auf den neuen PC, du brauchst also keinen Platz für ein Archiv.</p>
+            <h1 class="guide-title">Programme und Dateien von einem PC holen, der nicht mehr startet.</h1>
+            <p class="guide-lead">Setze das alte Laufwerk am neuen PC in ein USB-Dock ein, entsperre BitLocker mit dem Wiederherstellungsschlüssel und wähle aus, was mitkommen soll. KitFerry liest ausschließlich vom alten Laufwerk und überträgt direkt auf den neuen PC, ganz ohne Platzbedarf für ein Zwischenarchiv.</p>
             <div class="hero-actions" id="download">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span> holen</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
             </div>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-bitlocker" data-screen-key="app-bitlocker" src="../assets/screens/de/app-bitlocker-light.webp" width="2400" height="1550" alt="KitFerry-Ansicht „Altes Laufwerk“ mit dem Eingabefeld für den 48-stelligen BitLocker-Wiederherstellungsschlüssel für Laufwerk D: und „Schreibgeschützt entsperren“ als Hauptaktion." decoding="async" fetchpriority="high">
+            <img data-screen-base="app-bitlocker" data-screen-key="app-bitlocker" src="../assets/screens/de/app-bitlocker-light.webp" width="2400" height="1550" alt="KitFerry-Ansicht „Altes Laufwerk“ mit der Eingabemaske für den 48-stelligen BitLocker-Wiederherstellungsschlüssel für Laufwerk D: und reinem Lesezugriff als Hauptaktion." decoding="async" fetchpriority="high">
           </div>
         </div>
         <aside class="geo-summary" aria-label="Eckdaten">
           <dl class="geo-spec-grid">
             <div><dt>Laufwerke</dt><dd>NVMe oder SATA im Dock</dd></div>
-            <div><dt>Verschlüsselung</dt><dd>BitLocker-Wiederherstellungsschlüssel</dd></div>
+            <div><dt>Verschlüsselung</dt><dd>BitLocker-Schlüssel (48 Ziffern)</dd></div>
             <div><dt>Altes Laufwerk</dt><dd>Nur Lesezugriff</dd></div>
             <div><dt>Kostenlos testen</dt><dd>Gratis-Scan, 1&nbsp;App umziehen</dd></div>
           </dl>
@@ -276,21 +276,21 @@
     <section class="section section-band" aria-labelledby="forensics-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="forensics-title">Nur Lesezugriff auf das alte Laufwerk</h2>
-          <p class="section-lead section-desc">Wer <code class="mono-inline">D:\Users</code> im Datei-Explorer herüberzieht, ändert die Berechtigungen des alten Ordners und verpasst jede Einstellung, die in der Registrierung liegt.</p>
+          <h2 class="section-title" id="forensics-title">Reiner Lesezugriff auf dem alten Laufwerk</h2>
+          <p class="section-lead section-desc">Wer <code class="mono-inline">D:\Users</code> im Datei-Explorer herüberzieht, verändert die Ordnerberechtigungen auf der alten Festplatte und verliert sämtliche Einstellungen aus der Registrierung.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <h3>BitLocker entsperren</h3>
-            <p>Windows 11 schaltet die Geräteverschlüsselung auf vielen Laptops von selbst ein, sodass der Besitzer oft nicht weiß, dass das Laufwerk gesperrt ist. Gib den 48-stelligen Wiederherstellungsschlüssel in KitFerry ein; jedes verschlüsselte Volume fragt nach seinem eigenen Schlüssel.</p>
+            <h3>BitLocker direkt entsperren</h3>
+            <p>Windows 11 schaltet die Geräteverschlüsselung auf vielen Laptops von selbst ein, sodass der Besitzer oft gar nichts von der Sperre weiß. Gib den 48-stelligen Wiederherstellungsschlüssel in KitFerry ein; jedes verschlüsselte Volume fragt nach seinem eigenen Schlüssel.</p>
           </article>
           <article class="guide-card">
-            <h3>Die Registrierung, aus einer Kopie gelesen</h3>
-            <p>KitFerry kopiert <code class="mono-inline">NTUSER.DAT</code> und den <code class="mono-inline">SOFTWARE</code>-Hive, bevor es sie liest. So erfährt es, welche Apps installiert waren, wo ihre Einstellungen liegen und welche Netzlaufwerke verbunden waren, ohne auf das alte Laufwerk zu schreiben.</p>
+            <h3>Registrierung aus einer Kopie gelesen</h3>
+            <p>KitFerry kopiert <code class="mono-inline">NTUSER.DAT</code> und den <code class="mono-inline">SOFTWARE</code>-Hive vor dem Einlesen lokal, erkennt installierte Programme, Einstellungspfade sowie verbundene Netzlaufwerke und schreibt kein einziges Byte auf das alte Laufwerk.</p>
           </article>
           <article class="guide-card">
-            <h3>Kein Zwischenarchiv</h3>
-            <p>Dateien gehen direkt vom Dock an ihren Platz auf dem neuen PC, du brauchst also nur Platz für deine Auswahl. Pfade folgen dem neuen Windows-Benutzernamen per semantischem 1:1-Abgleich (semantic 1:1 matching).</p>
+            <h3>Kein Zwischenarchiv nötig</h3>
+            <p>Die Dateien wandern direkt aus dem USB-Dock an ihren Zielort auf dem neuen PC, sodass du nur Platz für deine Auswahl brauchst. Alle Pfade folgen dem neuen Windows-Benutzernamen per semantischem 1:1-Abgleich (semantic 1:1 matching).</p>
           </article>
         </div>
       </div>
@@ -299,12 +299,12 @@
     <section class="section" aria-labelledby="rescue-matrix-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="rescue-matrix-title">KitFerry, Datei-Explorer oder Festplatten-Klon</h2>
-          <p class="section-lead section-desc">Was jede Methode mit dem Laufwerk eines PCs macht, der nicht mehr startet, wenn sein Besitzer einen neuen Windows-11-PC hat.</p>
+          <h2 class="section-title" id="rescue-matrix-title">KitFerry, Datei-Explorer oder Festplatte klonen</h2>
+          <p class="section-lead section-desc">Wie jede Methode mit dem Laufwerk eines defekten PCs umgeht, wenn bereits ein neuer Windows-11-PC bereitsteht.</p>
         </header>
         <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="rescue-matrix-title" data-reveal>
           <table class="compare-table">
-            <caption class="visually-hidden">KitFerry mit „Altes Laufwerk“, Kopie im Datei-Explorer und Festplatten-Klon für das Laufwerk eines PCs, der nicht mehr startet</caption>
+            <caption class="visually-hidden">Vergleich zwischen KitFerry-Laufwerksmodus, Datei-Explorer und Festplatten-Klon beim Laufwerk eines nicht mehr startenden PCs</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -315,7 +315,7 @@
               <tr>
                 <th scope="col">An der Werkbank</th>
                 <th scope="col" class="cell-kf">KitFerry</th>
-                <th scope="col">Explorer-Kopie</th>
+                <th scope="col">Datei-Explorer</th>
                 <th scope="col">Festplatte klonen</th>
               </tr>
             </thead>
@@ -323,50 +323,50 @@
               <tr>
                 <th scope="row">Altes Laufwerk</th>
                 <td class="cell-kf" data-label="KitFerry">Nur Lesezugriff</td>
-                <td class="no" data-label="Explorer-Kopie">Berechtigungen ändern sich nach Klick auf „Fortsetzen“</td>
-                <td data-label="Festplatte klonen">Gelesen; Windows des neuen PCs wird überschrieben</td>
+                <td class="no" data-label="Datei-Explorer">Berechtigungen ändern sich nach Klick auf „Fortsetzen“</td>
+                <td data-label="Festplatte klonen">Lesend; überschreibt das Windows des neuen PCs</td>
               </tr>
               <tr>
                 <th scope="row">BitLocker</th>
-                <td class="cell-kf" data-label="KitFerry">In KitFerry per Wiederherstellungsschlüssel entsperrt</td>
-                <td data-label="Explorer-Kopie">Windows fragt je Laufwerk nach dem Schlüssel</td>
-                <td class="no" data-label="Festplatte klonen">Erst in Windows entsperren</td>
+                <td class="cell-kf" data-label="KitFerry">Direkt mit Wiederherstellungsschlüssel in KitFerry entsperrt</td>
+                <td data-label="Datei-Explorer">Windows fragt pro Laufwerksbuchstabe nach dem Schlüssel</td>
+                <td class="no" data-label="Festplatte klonen">Muss vorab manuell in Windows entsperrt werden</td>
               </tr>
               <tr>
                 <th scope="row">Einstellungen in der Registrierung</th>
-                <td class="cell-kf" data-label="KitFerry">Aus der alten Registrierung gelesen</td>
-                <td class="no" data-label="Explorer-Kopie">Im Datei-Explorer nicht sichtbar</td>
-                <td data-label="Festplatte klonen">Mit dem alten Windows kopiert</td>
+                <td class="cell-kf" data-label="KitFerry">Aus der alten Registrierung ausgelesen</td>
+                <td class="no" data-label="Datei-Explorer">Im Datei-Explorer unsichtbar</td>
+                <td data-label="Festplatte klonen">Samt altem Windows mitkopiert</td>
               </tr>
               <tr>
-                <th scope="row">Altes Windows startet nicht</th>
-                <td class="cell-kf" data-label="KitFerry">Apps und Dateien ziehen ins eigene Windows des neuen PCs um</td>
-                <td data-label="Explorer-Kopie">Nur Dateien; Apps von Hand neu einrichten</td>
-                <td class="no" data-label="Festplatte klonen">Der neue PC bekommt dasselbe defekte Windows</td>
+                <th scope="row">Altes Windows startet nicht mehr</th>
+                <td class="cell-kf" data-label="KitFerry">Apps und Dateien ziehen ins frische Windows des neuen PCs um</td>
+                <td data-label="Datei-Explorer">Nur lose Dateien; alle Apps von Hand neu einrichten</td>
+                <td class="no" data-label="Festplatte klonen">Der neue PC erhält dasselbe defekte Windows</td>
               </tr>
               <tr>
                 <th scope="row">Ordnerschleifen wie „Anwendungsdaten“</th>
-                <td class="cell-kf" data-label="KitFerry">Sicher übersprungen</td>
-                <td class="no" data-label="Explorer-Kopie">Fehler „Zugriff verweigert“ und „Pfad zu lang“</td>
-                <td data-label="Festplatte klonen">Unverändert kopiert</td>
+                <td class="cell-kf" data-label="KitFerry">Sicher erkannt und übersprungen</td>
+                <td class="no" data-label="Datei-Explorer">Fehler „Zugriff verweigert“ und „Pfad zu lang“</td>
+                <td data-label="Festplatte klonen">Unverändert mitkopiert</td>
               </tr>
               <tr>
-                <th scope="row">Cache und temporäre Dateien</th>
-                <td class="cell-kf" data-label="KitFerry">Ausgelassen; Größe vor dem Kopieren sichtbar</td>
-                <td data-label="Explorer-Kopie">Mit allem anderen kopiert</td>
-                <td class="no" data-label="Festplatte klonen">Mit allem anderen kopiert</td>
+                <th scope="row">Caches und temporäre Dateien</th>
+                <td class="cell-kf" data-label="KitFerry">Ausgelassen; Größe wird vor dem Kopieren angezeigt</td>
+                <td data-label="Datei-Explorer">Wird komplett mitkopiert</td>
+                <td class="no" data-label="Festplatte klonen">Wird komplett mitkopiert</td>
               </tr>
               <tr>
-                <th scope="row">Apps auf dem neuen PC</th>
-                <td class="cell-kf" data-label="KitFerry">Frische automatische Installation, wo ein Windows-Paket existiert, danach die Einstellungen</td>
-                <td class="no" data-label="Explorer-Kopie">Jede App von Hand installiert und eingerichtet</td>
-                <td data-label="Festplatte klonen">Alte Treiber und App-Dateien kommen mit</td>
+                <th scope="row">Programme auf dem neuen PC</th>
+                <td class="cell-kf" data-label="KitFerry">Frische Installation bei vorhandenem Windows-Paket, danach Einstellungen</td>
+                <td class="no" data-label="Datei-Explorer">Jedes Programm einzeln laden und einrichten</td>
+                <td data-label="Festplatte klonen">Alte Treiber und Programmordner kommen mit</td>
               </tr>
               <tr>
-                <th scope="row">Rückgängig und Nachweis</th>
-                <td class="cell-kf" data-label="KitFerry">Rückgängig pro App, druckbarer Bericht</td>
-                <td class="no" data-label="Explorer-Kopie">Fehlt</td>
-                <td class="no" data-label="Festplatte klonen">Fehlt</td>
+                <th scope="row">Rückgängig &amp; Protokoll</th>
+                <td class="cell-kf" data-label="KitFerry">Rückgängig pro App, druckbarer Übergabebericht</td>
+                <td class="no" data-label="Datei-Explorer">Keines</td>
+                <td class="no" data-label="Festplatte klonen">Keines</td>
               </tr>
             </tbody>
           </table>
@@ -379,11 +379,11 @@
         <div class="guide-split" data-reveal>
           <div>
             <h2 class="section-title" id="bitlocker-split-title">Was du bereithalten solltest</h2>
-            <p class="section-lead section-desc">Bitte den Besitzer, sich noch am Tresen auf dem Handy unter <code class="mono-inline">aka.ms/myrecoverykey</code> anzumelden und den <span class="nowrap">48-stelligen</span> Schlüssel vorzulesen. Steck dann das Laufwerk ins Dock und starte den kostenlosen Scan, damit du vor dem Kostenvoranschlag siehst, was sich retten lässt.</p>
-            <p class="guide-related">Siehe auch: <a href="./quickbooks-outlook-migration.html">QuickBooks &amp; klassisches Outlook</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry vs. Festplatte klonen</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry vs. PC-Umzugstools</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC-Werkstätten &amp; Systemhäuser</a></span></p>
+            <p class="section-lead section-desc">Bitte den Besitzer direkt bei der Annahme am Tresen, sich auf dem Smartphone unter <code class="mono-inline">aka.ms/myrecoverykey</code> anzumelden und den <span class="nowrap">48-stelligen</span> Schlüssel vorzulesen. Setze das Laufwerk anschließend in das USB-Dock ein und starte den kostenlosen Scan, um vor dem Kostenvoranschlag genau zu sehen, was wiederhergestellt werden kann.</p>
+            <p class="guide-related">Weiterführend: <a href="./quickbooks-outlook-migration.html">QuickBooks &amp; klassisches Outlook</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry vs. Festplatte klonen</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry vs. PC-Umzugstools</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC-Werkstätten &amp; Systemhäuser</a></span></p>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/de/app-drive-light.webp" width="2400" height="1590" alt="KitFerry auf dem neuen PC liest Arthurs entsperrtes Laufwerk unter D:\Users\Arthur mit reinem Lesezugriff: Google Chrome, Microsoft Edge und OBS Studio angehakt, 8.3 GB temporäre Dateien ausgelassen, 10 gewählt, 5.3 GB bereit zur Wiederherstellung." decoding="async">
+            <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/de/app-drive-light.webp" width="2400" height="1590" alt="KitFerry liest auf dem neuen PC Arthurs entsperrtes Laufwerk unter D:\Users\Arthur im reinen Lesezugriff: Google Chrome, Microsoft Edge und OBS Studio ausgewählt, 8.3 GB temporäre Dateien ausgelassen, 10 gewählt und 5.3 GB bereit zur Wiederherstellung." decoding="async">
           </div>
         </div>
       </div>
@@ -392,53 +392,53 @@
     <section class="section section-faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
-          <h2 class="section-title section-title-quiet" id="faq-title">Fragen zu alten Laufwerken und BitLocker</h2>
-          <p class="section-lead section-desc">Du kommst bei einem Laufwerk nicht weiter? Schreib an <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
+          <h2 class="section-title section-title-quiet" id="faq-title">Fragen zu alten Laufwerken &amp; BitLocker</h2>
+          <p class="section-lead section-desc">Du kommst bei einem bestimmten Laufwerk nicht weiter? Schreib uns an <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>
-              <span>Schreibt KitFerry etwas auf das alte Laufwerk?</span>
+              <span>Schreibt KitFerry irgendetwas auf das alte Laufwerk?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Nein. KitFerry liest nur davon und kopiert die Registrierungsdateien, bevor es sie liest. Das Laufwerk bleibt, wie es war, und dient weiter als Sicherung.
+              Nein. KitFerry greift ausschließlich lesend darauf zu und kopiert die Registrierungsdateien vor dem Auslesen. Das alte Laufwerk bleibt unverändert und dient weiterhin als unverfälschtes Original-Backup.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Was ist, wenn das Laufwerk mit BitLocker verschlüsselt ist?</span>
+              <span>Was mache ich, wenn das Laufwerk mit BitLocker verschlüsselt ist?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Windows 11 schaltet die Geräteverschlüsselung auf vielen Laptops von selbst ein. Hol den 48-stelligen Wiederherstellungsschlüssel aus dem Microsoft-Konto des Besitzers unter <code class="mono-inline">aka.ms/myrecoverykey</code> oder von der IT-Abteilung der Organisation und gib ihn in KitFerry ein, um das Laufwerk zu entsperren. Jedes verschlüsselte Volume fragt nach seinem eigenen Schlüssel.
+              Windows 11 aktiviert die Geräteverschlüsselung auf vielen Notebooks automatisch im Hintergrund. Rufe den 48-stelligen Wiederherstellungsschlüssel im Microsoft-Konto des Eigentümers unter <code class="mono-inline">aka.ms/myrecoverykey</code> oder über die Unternehmens-IT ab und gib ihn direkt in KitFerry ein. Jede verschlüsselte Partition fragt bei Bedarf nach ihrem eigenen Schlüssel.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Warum nicht einfach den alten Benutzerordner im Datei-Explorer öffnen?</span>
+              <span>Warum öffne ich den alten Benutzerordner nicht einfach im Windows-Explorer?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Der Datei-Explorer fragt nach einer Berechtigung und ändert nach einem Klick auf „Fortsetzen“ die Ordnerberechtigungen auf dem alten Laufwerk. Einstellungen aus der Registrierung kann er außerdem nicht anzeigen. KitFerry liest Benutzerordner, AppData und die alte Registrierung, ohne Berechtigungen zu ändern.
+              Der Datei-Explorer verlangt Administratorrechte und überschreibt nach Klick auf „Fortsetzen“ dauerhaft die NTFS-Zugriffsrechte (ACLs) auf dem alten Laufwerk. Zudem zeigt er keine Einstellungen aus der Windows-Registrierung an. KitFerry liest Benutzerordner, AppData und die alte Registrierung, ohne Berechtigungen auf dem Quelllaufwerk zu verändern.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Was ist, wenn Teile des Laufwerks nicht lesbar sind?</span>
+              <span>Was passiert, wenn einzelne Sektoren des Laufwerks nicht mehr lesbar sind?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry macht weiter. Nicht lesbare Dateien werden übersprungen und nach dem Kopieren aufgelistet. Nach drei Lesefehlern in einem Ordner überspringt KitFerry den Rest dieses Ordners, damit ein defekter Bereich das Kopieren nicht aufhält.
+              KitFerry läuft weiter. Nicht lesbare Dateien werden übersprungen und nach Abschluss einzeln im Bericht aufgeführt. Nach drei Lesefehlern innerhalb desselben Ordners überspringt KitFerry den Rest dieses Ordners, damit ein beschädigter Bereich den gesamten Kopiervorgang nicht blockiert.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Brauche ich erst freien Platz für ein Archiv?</span>
+              <span>Brauche ich zusätzlichen Speicherplatz für eine Archivdatei dazwischen?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Nein. KitFerry kopiert direkt vom angedockten Laufwerk an den richtigen Ort auf dem neuen PC, du brauchst also nur Platz für deine Auswahl.
+              Nein. KitFerry kopiert direkt vom angeschlossenen USB-Laufwerk an den Zielort auf dem neuen PC. Du benötigst also nur Speicherplatz für die tatsächlich ausgewählten Inhalte.
             </p>
           </details>
         </div>
@@ -475,10 +475,10 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Scanne das alte Laufwerk kostenlos.</h2>
-            <p class="closing-desc">Sieh vor dem Kauf jede App und jeden Ordner, den KitFerry retten kann, samt Größe. Der Scan ist kostenlos, und eine App ziehst du vollständig und kostenlos um. PC-Werkstätten und IT-Teams bekommen einen <span class="nowrap">7-Tage</span>-Key für Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro.</p>
+            <p class="closing-desc">Sieh jedes Programm und jeden Ordner, den KitFerry retten kann, samt Dateigröße vor dem Kauf. Der Scan ist kostenlos, und eine App zieht gratis echt um. PC-Werkstätten und IT-Teams erhalten einen <span class="nowrap">7-Tage</span>-Key für Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span> holen</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
             </div>
           </div>
         </div>
@@ -506,7 +506,7 @@
             <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20" decoding="async">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">Programme, Einstellungen und Dateien auf einen neuen PC umziehen.</p>
+          <p class="footer-tagline">Programme, Einstellungen und Dateien auf einen frischen PC umziehen.</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">Produkt</h3>
@@ -540,7 +540,7 @@
           <ul class="footer-col-links">
             <li><a href="./terms.html">AGB &amp; EULA</a></li>
             <li><a href="./privacy.html">Datenschutz</a></li>
-            <li><a href="./refunds.html">Erstattung &amp; Kündigung</a></li>
+            <li><a href="./refunds.html">Rückerstattung &amp; Kündigung</a></li>
           </ul>
         </div>
       </div>

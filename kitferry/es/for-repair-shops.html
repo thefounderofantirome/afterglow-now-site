@@ -49,7 +49,7 @@
           "softwareVersion": "1.1.0",
           "url": "https://kitferry.app/es/for-repair-shops.html",
           "image": "https://kitferry.app/assets/og/kitferry-og.png",
-          "description": "Software de migración de PC para talleres de reparación, ensambladores de PC y MSP. Se ejecuta desde la memoria USB del técnico, transfiere apps, ajustes y archivos entre PC de clientes o desde el disco de un PC que no arranca, e imprime un informe de entrega con el logo del taller y el número de ticket.",
+          "description": "Software de migración de PC para talleres de reparación, ensambladores de equipos y proveedores MSP. Se ejecuta desde la memoria USB del técnico, transfiere aplicaciones, ajustes y archivos entre PC de clientes o desde el disco de un equipo que no arranca, e imprime un informe de entrega con el logo del taller y el número de ticket.",
           "offers": {
             "@type": "AggregateOffer",
             "lowPrice": "79",
@@ -89,26 +89,26 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "¿Queda algo en el PC del cliente?",
+              "name": "¿Queda algo guardado en el PC del cliente?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ni archivo de licencia ni clave de taller. Ejecuta la versión portátil de KitFerry desde tu memoria USB y la licencia se queda en ella. Durante una transferencia enlazada, el PC del cliente recibe un permiso que termina con el trabajo. Lo único que KitFerry conserva en el PC nuevo es la copia para deshacer esa restauración, y puedes eliminarla desde el Historial."
+                "text": "Ningún archivo de licencia ni clave de taller. Ejecuta la versión portátil de KitFerry desde tu memoria USB y la licencia permanece en el USB. Durante una transferencia vinculada, el PC del cliente recibe un permiso temporal que termina al finalizar el trabajo. Lo único que KitFerry conserva en el PC nuevo es el punto de restauración para poder deshacer, y puedes borrarlo desde el Historial."
               }
             },
             {
               "@type": "Question",
-              "name": "¿Cómo conseguimos la clave gratuita de Taller e IT Pro de 7 días?",
+              "name": "¿Cómo conseguimos la clave gratuita de 7 días de Taller e IT Pro?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Envía el nombre de tu taller o equipo de IT, tu correo profesional y tu sitio web o ficha de Google Maps con el formulario de clave de taller de 7 días. Confirmamos tu ficha y te enviamos por correo una clave para 3 técnicos en un día hábil. El día 7 no se cobra nada."
+                "text": "Envía el nombre de tu taller o equipo de IT, tu correo profesional y el enlace de tu sitio web o ficha de Google Maps mediante el formulario de clave de taller de 7 días. Confirmamos tu ficha comercial y te enviamos por correo una clave para 3 técnicos en un día hábil. No se cobra nada el día 7."
               }
             },
             {
               "@type": "Question",
-              "name": "¿Puede el informe llevar nuestro logo, número de ticket y enlace de soporte?",
+              "name": "¿Puede el informe incluir nuestro logo, número de ticket y enlace de soporte?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Sí, en todos los planes de taller. Añade el nombre de tu taller, tu logo, el número de ticket y tu enlace de soporte, y el informe imprime un código QR con ese enlace. Enumera lo que se transfirió, los archivos temporales omitidos y lo que el cliente aún tiene que hacer, como iniciar sesión en Chrome, con líneas de firma para ti y para el cliente."
+                "text": "Sí, en todos los planes comerciales. Añade el nombre de tu taller, tu logo, el número de ticket y tu enlace de soporte, y el informe imprimirá un código QR hacia ese enlace. Enumera qué se transfirió, los archivos temporales omitidos y lo que el cliente aún debe completar, como iniciar sesión en Chrome, junto con líneas de firma para el técnico y el cliente."
               }
             },
             {
@@ -116,7 +116,7 @@
               "name": "¿Adónde van los datos de los clientes si usamos la bóveda en la nube?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "A tu bóveda, cifrados en tu PC de taller con la frase clave de la bóveda antes de subirse. Nunca tenemos esa frase clave. Las transferencias por red, los archivos de respaldo y las copias desde un disco anterior nunca pasan por nuestros servidores."
+                "text": "A tu propia bóveda, cifrados previamente en tu equipo de trabajo con tu frase clave antes de subirse. Nosotros nunca poseemos esa frase clave. Las transferencias por red local, los archivos de respaldo .kitferry y las lecturas de disco anterior nunca pasan por nuestros servidores."
               }
             }
           ],
@@ -135,9 +135,9 @@
         <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
         <span>KitFerry</span>
       </a>
-      <nav class="nav-links" aria-label="Principal">
+      <nav class="nav-links" aria-label="Navegación principal">
         <a href="./index.html#how">Cómo funciona</a>
-        <a href="./index.html#adapters">Apps</a>
+        <a href="./index.html#adapters">Aplicaciones</a>
         <a href="./index.html#compare">Comparar</a>
         <div class="nav-dropdown">
           <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
@@ -145,10 +145,10 @@
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html" aria-current="page"><strong>Talleres de reparación y MSP</strong><span>Úsalo desde un USB e imprime informes con tu logo</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html" aria-current="page"><strong>Talleres de reparación y MSP</strong><span>Ejecuta desde un USB e imprime informes con tu logo</span></a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks y Outlook clásico</strong><span>Archivos de empresa, adjuntos y correo .pst</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Disco averiado y BitLocker</strong><span>Lee el disco de un PC que no arranca</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry frente a clonar el disco</strong><span>Cuándo clonar y cuándo usar KitFerry</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Disco sin arranque y BitLocker</strong><span>Lee el disco de un PC que no enciende</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry frente a clonar disco</strong><span>Cuándo clonar y cuándo usar KitFerry</span></a>
             <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry frente a asistentes de transferencia</strong><span>Instalación limpia de apps y después tus ajustes</span></a>
           </div>
         </div>
@@ -192,7 +192,7 @@
       <div class="wrap mobile-nav-inner">
         <nav class="mobile-nav-links" aria-label="Navegación móvil">
           <a href="./index.html#how">Cómo funciona</a>
-          <a href="./index.html#adapters">Apps</a>
+          <a href="./index.html#adapters">Aplicaciones</a>
           <a href="./index.html#compare">Comparar</a>
           <a href="./index.html#pricing">Precios</a>
           <a href="./index.html#bench-trial">Clave de taller</a>
@@ -200,8 +200,8 @@
           <span class="mobile-nav-group-label" aria-hidden="true">Guías</span>
           <a href="./for-repair-shops.html" aria-current="page">Talleres de reparación y MSP</a>
           <a href="./quickbooks-outlook-migration.html">QuickBooks y Outlook clásico</a>
-          <a href="./dead-drive-bitlocker-recovery.html">Disco averiado y BitLocker</a>
-          <a href="./vs-disk-cloning.html">KitFerry frente a clonar el disco</a>
+          <a href="./dead-drive-bitlocker-recovery.html">Disco sin arranque y BitLocker</a>
+          <a href="./vs-disk-cloning.html">KitFerry frente a clonar disco</a>
           <a href="./vs-pc-transfer-tools.html">KitFerry frente a asistentes de transferencia</a>
         </nav>
         <span class="mobile-nav-group-label" aria-hidden="true">Idioma</span>
@@ -232,21 +232,21 @@
               <span>Talleres de reparación y MSP</span>
             </nav>
             <h1 class="guide-title">Migra los PC de tus clientes desde una memoria USB.</h1>
-            <p class="guide-lead">Tu licencia se queda en la memoria USB, así que en el PC del cliente no queda ninguna clave ni archivo de licencia. Enlaza el PC anterior y el nuevo con un código de 6 dígitos, o lee el disco anterior en una base USB. En la entrega, imprime un informe con tu logo, el número de ticket, lo que se transfirió y en qué apps aún tiene que iniciar sesión el cliente.</p>
+            <p class="guide-lead">Tu licencia permanece en la memoria USB, de modo que nunca queda ninguna clave ni archivo de licencia en el PC del cliente. Enlaza el PC anterior y el nuevo con un código de 6 dígitos, o lee el disco anterior en una base USB. En el momento de la entrega, imprime un informe con tu logo, el número de ticket, lo transferido y las aplicaciones donde el cliente debe iniciar sesión.</p>
             <div class="hero-actions" id="download">
               <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Obtener clave de taller de <span class="nowrap">7 días</span></span></a>
               <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Descargar prueba gratis</span></a>
             </div>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="../assets/screens/es/report-handoff-light.webp" width="2150" height="1550" alt="Informe de entrega de ejemplo de Northside PC Repair para el ticket #4819, con un código QR de soporte: 10 elementos ya en este PC, 5.3 GB, y la lista «Pendiente por confirmar»: instalar QuickBooks Desktop tú mismo, iniciar sesión en Google Chrome, Microsoft Edge, Microsoft Office &amp; Outlook y Slack, y abrir Outlook clásico para los archivos de correo restaurados y el autocompletado." loading="eager" fetchpriority="high">
+            <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="../assets/screens/es/report-handoff-light.webp" width="2150" height="1550" alt="Informe de entrega de muestra de Northside PC Repair para el ticket #4819 con código QR de soporte: 10 elementos ya en este PC, 5.3 GB, y una lista de tareas pendientes: instalar QuickBooks Desktop manualmente, iniciar sesión en Google Chrome, Microsoft Edge, Microsoft Office &amp; Outlook y Slack, y abrir Outlook clásico para acceder a los archivos de correo restaurados y al autocompletado." loading="eager" fetchpriority="high">
           </div>
         </div>
         <aside class="geo-summary" aria-label="Datos clave">
           <dl class="geo-spec-grid">
-            <div><dt>Técnicos simultáneos</dt><dd>3, o 10 con Multitienda</dd></div>
+            <div><dt>Técnicos simultáneos</dt><dd>3, o 10 en Multitienda</dd></div>
             <div><dt>PC de clientes</dt><dd>Ilimitados</dd></div>
-            <div><dt>Queda en el PC del cliente</dt><dd>Ni licencia ni clave</dd></div>
+            <div><dt>Rastro en el PC del cliente</dt><dd>Sin licencia ni clave</dd></div>
             <div><dt>Prueba de Taller&nbsp;e&nbsp;IT&nbsp;Pro</dt><dd>7&nbsp;días, sin tarjeta</dd></div>
           </dl>
         </aside>
@@ -257,20 +257,20 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="bench-workflow-title">De la recepción a la entrega</h2>
-          <p class="section-desc">Cada trabajo se ejecuta desde tu memoria USB, arranque o no el PC anterior del cliente.</p>
+          <p class="section-desc">Cada trabajo se ejecuta desde tu memoria USB, tanto si el PC anterior del cliente aún enciende como si no.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <h3>La licencia se queda en tu USB</h3>
-            <p>Ejecuta la versión portátil de KitFerry desde tu memoria USB. El archivo de licencia está ahí y requiere una comprobación por internet al menos cada 14&nbsp;días. El PC del cliente enlazado recibe un permiso solo para ese trabajo, y en él no se escribe ninguna clave ni archivo de licencia.</p>
+            <h3>La licencia permanece en el USB</h3>
+            <p>Ejecuta la versión portátil de KitFerry desde tu memoria USB. El archivo de licencia vive allí y solo requiere validación por internet al menos una vez cada 14&nbsp;días. El PC del cliente vinculado recibe permiso únicamente para ese trabajo, sin escribir ninguna clave ni archivo de licencia en su disco.</p>
           </article>
           <article class="guide-card">
-            <h3>Cuando el PC anterior no arranca</h3>
-            <p>Pon su disco en una base USB conectada al PC nuevo y desbloquea BitLocker con la clave de recuperación de 48 dígitos. KitFerry solo lee de ese disco y enumera cualquier archivo que no haya podido leer.</p>
+            <h3>Cuando el PC no enciende</h3>
+            <p>Coloca su disco en una base USB conectada al PC nuevo y desbloquea BitLocker con la clave de recuperación de 48 dígitos. KitFerry accede exclusivamente en modo de solo lectura y detalla cualquier archivo que no haya podido leer.</p>
           </article>
           <article class="guide-card">
-            <h3>Un informe para la entrega</h3>
-            <p>Imprime o guarda un PDF con tu logo, el número de ticket y un código QR que lleva a tu página de soporte. Enumera lo que se transfirió, los archivos temporales y los programas basura preinstalados que se dejaron fuera, y lo que el cliente aún tiene que hacer, con líneas de firma para ti y para el cliente.</p>
+            <h3>Un informe para el mostrador</h3>
+            <p>Imprime o guarda un PDF con tu logo, el número de ticket y un código QR hacia tu página de soporte. Enumera lo transferido, los archivos temporales y programas basura preinstalados que se dejaron fuera, y los pasos pendientes del cliente, con líneas de firma para ti y para el cliente.</p>
           </article>
         </div>
       </div>
@@ -281,12 +281,12 @@
         <div class="guide-split" data-reveal>
           <div>
             <h2 class="section-title" id="lan-vault-title">Enlaza dos PC con un código de <span class="nowrap">6 dígitos</span></h2>
-            <p class="section-desc">Abre KitFerry en ambos PC dentro de la misma red, por cable o Wi-Fi, y escribe en el nuevo el código de enlace de 6 dígitos del PC anterior. La transferencia va cifrada y sigue donde se detuvo si se suelta un cable. Si el PC nuevo aún no tiene KitFerry, puede descargarlo desde una dirección local que muestra el PC anterior.</p>
-            <p class="section-desc">Guarda una configuración estándar como perfil en la nube, sin contraseñas ni sesiones iniciadas, y aplícala al siguiente PC desde cualquier puesto.</p>
-            <p class="guide-related">Relacionado: <a href="./vs-disk-cloning.html">KitFerry frente a clonar el disco</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry frente a asistentes de transferencia</a></span></p>
+            <p class="section-desc">Abre KitFerry en ambos PC conectados a la misma red por cable o Wi-Fi y escribe en el nuevo el código de enlace de 6 dígitos del equipo anterior. La transferencia va cifrada y continúa donde se detuvo si se desconecta un cable. Si el PC nuevo aún carece de KitFerry, puede descargarlo desde una dirección local mostrada en el PC anterior.</p>
+            <p class="section-desc">Guarda una configuración estándar como perfil en la nube, sin contraseñas ni sesiones iniciadas, y aplícala en el siguiente equipo desde cualquier banco de trabajo.</p>
+            <p class="guide-related">Relacionado: <a href="./vs-disk-cloning.html">KitFerry frente a clonar disco</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry frente a asistentes de transferencia</a></span></p>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-lan" data-screen-key="app-lan" src="../assets/screens/es/app-lan-light.webp" width="1640" height="1160" alt="Pantalla «Emparejar PC receptor» de KitFerry con la licencia Taller Técnico: código de enlace de 6 dígitos, «Esperando al PC receptor…» y «Detener»." decoding="async">
+            <img data-screen-base="app-lan" data-screen-key="app-lan" src="../assets/screens/es/app-lan-light.webp" width="1640" height="1160" alt="Pantalla «Emparejar PC receptor» de KitFerry con la licencia Taller Técnico, un código de enlace de 6 dígitos, el estado «Esperando al PC receptor…» y el botón «Detener»." decoding="async">
           </div>
         </div>
       </div>
@@ -296,27 +296,27 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="bench-tiers-title">$149 cubren todos tus trabajos durante 90&nbsp;días</h2>
-          <p class="section-desc">Taller&nbsp;e&nbsp;IT&nbsp;Pro (Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro) cuesta $149 al trimestre ($49.67 al mes), una tarifa plana para todos los PC de clientes que migres. Indica tus trabajos al mes y lo que cobras por cada uno para ver tu coste de software por PC, y después compara los planes comerciales.</p>
+          <p class="section-desc">Taller&nbsp;e&nbsp;IT&nbsp;Pro cuesta $149 al trimestre ($49.67 al mes), tarifa plana para todos los PC de clientes que migres. Ajusta tus trabajos mensuales y tu tarifa por servicio para calcular tu coste de software por PC, y compara después los planes comerciales.</p>
         </header>
 
         <div class="roi-card" style="margin-bottom: 32px;" aria-label="Coste de Taller e IT Pro por PC de cliente">
           <div class="roi-controls">
             <div class="roi-control-group">
               <div class="roi-control-head">
-                <label for="roi-jobs">Migraciones al mes</label>
+                <label for="roi-jobs">Trabajos de migración al mes</label>
                 <span id="roi-jobs-val">18 PC / mes</span>
               </div>
               <input id="roi-jobs" type="range" min="2" max="80" step="1" value="18">
             </div>
             <div class="roi-control-group">
               <div class="roi-control-head">
-                <span>Lo que cobras por migración</span>
+                <span>Tu tarifa cobrada por migración</span>
               </div>
-              <div class="roi-rates" role="tablist" aria-label="Tarifa por migración">
-                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="149">$149 / trabajo</button>
-                <button type="button" role="tab" aria-selected="true" tabindex="0" data-roi-rate="199">$199 / trabajo</button>
-                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="249">$249 / trabajo</button>
-                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="349">$349 / trabajo</button>
+              <div class="roi-rates" role="tablist" aria-label="Tarifa por trabajo de migración">
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="149">$149 / servicio</button>
+                <button type="button" role="tab" aria-selected="true" tabindex="0" data-roi-rate="199">$199 / servicio</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="249">$249 / servicio</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="349">$349 / servicio</button>
               </div>
             </div>
           </div>
@@ -327,16 +327,16 @@
             </div>
             <div class="roi-breakdown">
               <div><span>Facturación mensual por migraciones</span><strong id="roi-revenue">$3,582 / mes</strong></div>
-              <div><span>Peso en la facturación</span><strong id="roi-cost-pct">1.4%</strong></div>
+              <div><span>Proporción de la facturación</span><strong id="roi-cost-pct">1.4%</strong></div>
             </div>
           </div>
         </div>
 
-        <p class="section-desc" style="margin-bottom: 20px;">Todos los planes comerciales cubren PC de clientes ilimitados por red local, archivo de respaldo o disco anterior.</p>
+        <p class="section-desc" style="margin-bottom: 20px;">Todos los planes comerciales incluyen PC de clientes ilimitados por red local, archivo de respaldo o lectura de disco anterior.</p>
 
         <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="bench-tiers-title" data-reveal>
           <table class="compare-table compare-table-2">
-            <caption class="visually-hidden">Planes comerciales de KitFerry: Taller e IT Pro (Shop &amp; IT Pro; $79 al mes, $149 al trimestre o $369 al año) y Multitienda (Multi-Store; $799 al año)</caption>
+            <caption class="visually-hidden">Planes comerciales de KitFerry: Taller e IT Pro ($79 al mes, $149 al trimestre o $369 al año) y Multitienda ($799 al año)</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -367,8 +367,8 @@
               </tr>
               <tr>
                 <th scope="row">Configuraciones compartidas</th>
-                <td class="cell-kf" data-label="Taller e IT Pro">Perfiles en la nube desidentificados, compartidos entre tus técnicos</td>
-                <td data-label="Multitienda">Perfiles en la nube compartidos y herramientas de taller por línea de comandos</td>
+                <td class="cell-kf" data-label="Taller e IT Pro">Perfiles en la nube desidentificados compartidos entre tus técnicos</td>
+                <td data-label="Multitienda">Perfiles en la nube compartidos, más herramientas de taller por línea de comandos</td>
               </tr>
               <tr>
                 <th scope="row">Bóveda cifrada en la nube</th>
@@ -390,34 +390,34 @@
       <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
           <h2 class="section-title section-title-quiet" id="faq-title">Preguntas de talleres</h2>
-          <p class="section-desc">¿Puestos para varias tiendas o paquetes para ensambladores? Escribe a <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
+          <p class="section-desc">¿Necesitas puestos para varias tiendas o paquetes para ensambladores? Escribe a <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>
-              <span>¿Queda algo en el PC del cliente?</span>
+              <span>¿Queda algo guardado en el PC del cliente?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Ni archivo de licencia ni clave de taller. Ejecuta la versión portátil de KitFerry desde tu memoria USB y la licencia se queda en ella. Durante una transferencia enlazada, el PC del cliente recibe un permiso que termina con el trabajo. Lo único que KitFerry conserva en el PC nuevo es la copia para deshacer esa restauración, y puedes eliminarla desde el Historial.
+              Ningún archivo de licencia ni clave de taller. Ejecuta la versión portátil de KitFerry desde tu memoria USB y la licencia permanece en el USB. Durante una transferencia vinculada, el PC del cliente recibe un permiso temporal que termina al finalizar el trabajo. Lo único que KitFerry conserva en el PC nuevo es el punto de restauración para poder deshacer, y puedes borrarlo desde el Historial.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>¿Cómo conseguimos la clave gratuita de Taller&nbsp;e&nbsp;IT&nbsp;Pro de <span class="nowrap">7 días</span>?</span>
+              <span>¿Cómo conseguimos la clave gratuita de <span class="nowrap">7 días</span> de Taller&nbsp;e&nbsp;IT&nbsp;Pro?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Envía el nombre de tu taller o equipo de IT, tu correo profesional y tu sitio web o ficha de Google Maps con el <a class="inline-link" href="./index.html#bench-trial">formulario de clave de taller de <span class="nowrap">7 días</span></a>. Confirmamos tu ficha y te enviamos por correo una clave para 3 técnicos en un día hábil. El día 7 no se cobra nada.
+              Envía el nombre de tu taller o equipo de IT, tu correo profesional y el enlace de tu sitio web o ficha de Google Maps mediante el <a class="inline-link" href="./index.html#bench-trial">formulario de clave de taller de <span class="nowrap">7 días</span></a>. Confirmamos tu ficha comercial y te enviamos por correo una clave para 3 técnicos en un día hábil. No se cobra nada el día 7.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>¿Puede el informe llevar nuestro logo, número de ticket y enlace de soporte?</span>
+              <span>¿Puede el informe incluir nuestro logo, número de ticket y enlace de soporte?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Sí, en todos los planes de taller. Añade el nombre de tu taller, tu logo, el número de ticket y tu enlace de soporte, y el informe imprime un código QR con ese enlace. Enumera lo que se transfirió, los archivos temporales omitidos y lo que el cliente aún tiene que hacer, como iniciar sesión en Chrome, con líneas de firma para ti y para el cliente.
+              Sí, en todos los planes comerciales. Añade el nombre de tu taller, tu logo, el número de ticket y tu enlace de soporte, y el informe imprimirá un código QR hacia ese enlace. Enumera qué se transfirió, los archivos temporales omitidos y lo que el cliente aún debe completar, como iniciar sesión en Chrome, junto con líneas de firma para el técnico y el cliente.
             </p>
           </details>
           <details class="faq-item">
@@ -426,7 +426,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              A tu bóveda, cifrados en tu PC de taller con la frase clave de la bóveda antes de subirse. Nunca tenemos esa frase clave. Las transferencias por red, los archivos de respaldo y las copias desde un disco anterior nunca pasan por nuestros servidores.
+              A tu propia bóveda, cifrados previamente en tu equipo de trabajo con tu frase clave antes de subirse. Nosotros nunca poseemos esa frase clave. Las transferencias por red local, los archivos de respaldo .kitferry y las lecturas de disco anterior nunca pasan por nuestros servidores.
             </p>
           </details>
         </div>
@@ -459,7 +459,7 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Prueba Taller&nbsp;e&nbsp;IT&nbsp;Pro<br> gratis durante 7&nbsp;días.</h2>
-            <p class="closing-desc">Para talleres de reparación, ensambladores de PC y equipos de IT verificados: 3&nbsp;puestos de técnico, informes con tu logo y 50&nbsp;GB de bóveda cifrada.</p>
+            <p class="closing-desc">Para talleres de reparación, ensambladores de PC y equipos de IT verificados: 3&nbsp;puestos de técnico, informes con tu logo y 50&nbsp;GB de almacenamiento cifrado en bóveda.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Obtener clave de taller de <span class="nowrap">7 días</span></span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#pricing"><span class="btn-label">Ver todos los planes</span></a>
@@ -498,7 +498,7 @@
           <h3 class="footer-col-title">Producto</h3>
           <ul class="footer-col-links">
             <li><a href="./index.html#how">Cómo funciona</a></li>
-            <li><a href="./index.html#adapters">Apps</a></li>
+            <li><a href="./index.html#adapters">Aplicaciones</a></li>
             <li><a href="./index.html#compare">Comparar</a></li>
             <li><a href="./index.html#pricing">Precios</a></li>
           </ul>
@@ -508,8 +508,8 @@
           <ul class="footer-col-links">
             <li><a href="./for-repair-shops.html" aria-current="page">Talleres de reparación y MSP</a></li>
             <li><a href="./quickbooks-outlook-migration.html">QuickBooks y Outlook clásico</a></li>
-            <li><a href="./dead-drive-bitlocker-recovery.html">Disco averiado y BitLocker</a></li>
-            <li><a href="./vs-disk-cloning.html">KitFerry frente a clonar el disco</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">Disco sin arranque y BitLocker</a></li>
+            <li><a href="./vs-disk-cloning.html">KitFerry frente a clonar disco</a></li>
             <li><a href="./vs-pc-transfer-tools.html">KitFerry frente a asistentes de transferencia</a></li>
           </ul>
         </div>
@@ -518,7 +518,7 @@
           <ul class="footer-col-links">
             <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
             <li><a href="./index.html#bench-trial">Clave de taller</a></li>
-            <li><a href="./index.html#faq">Preguntas</a></li>
+            <li><a href="./index.html#faq">Preguntas frecuentes</a></li>
           </ul>
         </div>
         <div class="footer-col">

@@ -49,7 +49,7 @@
           "softwareVersion": "1.1.0",
           "url": "https://kitferry.app/de/for-repair-shops.html",
           "image": "https://kitferry.app/assets/og/kitferry-og.png",
-          "description": "PC-Umzugssoftware für PC-Werkstätten, Systembuilder und Systemhäuser. Sie läuft vom USB-Stick des Technikers, überträgt Apps, Einstellungen und Dateien zwischen Kunden-PCs oder vom Laufwerk eines PCs, der nicht mehr startet, und druckt einen Übergabebericht mit Logo und Ticketnummer der Werkstatt.",
+          "description": "PC-Migrationssoftware für PC-Werkstätten, Systemhäuser, PC-Assemblierer und MSPs. Läuft portabel vom USB-Stick des Technikers, überträgt Programme, Einstellungen und Dateien zwischen Kunden-PCs oder vom Laufwerk eines nicht mehr startenden Rechners und druckt einen Übergabebericht mit Werkstatt-Logo und Ticketnummer.",
           "offers": {
             "@type": "AggregateOffer",
             "lowPrice": "79",
@@ -89,34 +89,34 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Bleibt etwas auf dem Kunden-PC zurück?",
+              "name": "Bleibt irgendetwas auf dem Kunden-PC zurück?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Keine Lizenzdatei und kein Werkstatt-Key. Starte das portable KitFerry von deinem USB-Stick, dann bleibt die Lizenz auf dem Stick. Während einer gekoppelten Übertragung erhält der Kunden-PC eine Freigabe, die mit dem Auftrag endet. Auf dem neuen PC behält KitFerry nur den Wiederherstellungspunkt für „Rückgängig“, den du im Verlauf entfernen kannst."
+                "text": "Keine Lizenzdatei und kein Werkstattschlüssel. Starte die portable Version von KitFerry direkt von deinem USB-Stick, damit die Lizenz auf dem Stick bleibt. Während einer gekoppelten Übertragung erhält der Kunden-PC lediglich eine Sitzungsfreigabe für diesen einen Auftrag. Auf dem neuen PC speichert KitFerry ausschließlich den Wiederherstellungspunkt für „Rückgängig“, den du im Verlauf löschen kannst."
               }
             },
             {
               "@type": "Question",
-              "name": "Wie bekommen wir den kostenlosen 7-Tage-Key für Werkstatt & IT Pro?",
+              "name": "Wie erhalten wir den kostenlosen 7-Tage-Schlüssel für Werkstatt & IT Pro?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Sende den Namen deiner Werkstatt oder deines IT-Teams, deine geschäftliche E-Mail-Adresse und deine Website oder deinen Google-Maps-Eintrag über das Formular für den 7-Tage-Werkstatt-Key. Wir prüfen deinen Eintrag und schicken dir innerhalb eines Werktags per E-Mail einen Key für 3 Techniker. An Tag 7 wird nichts abgebucht."
+                "text": "Sende den Namen deiner Werkstatt oder IT-Abteilung, deine geschäftliche E-Mail-Adresse sowie deine Website oder deinen Google-Maps-Eintrag über das Formular für den 7-Tage-Werkstattschlüssel. Wir prüfen den Eintrag und schicken dir innerhalb eines Werktags einen Schlüssel für 3 Techniker-Arbeitsplätze. An Tag 7 erfolgt keine Abbuchung."
               }
             },
             {
               "@type": "Question",
-              "name": "Kann der Bericht unser Logo, die Ticketnummer und unseren Support-Link zeigen?",
+              "name": "Kann der Übergabebericht unser Logo, Ticketnummer und Support-Link tragen?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ja, in jedem Werkstatt-Tarif. Trag Werkstattnamen, Logo, Ticketnummer und Support-Link ein, dann druckt der Bericht einen QR-Code zu diesem Link. Er listet, was umgezogen ist, welche temporären Dateien ausgelassen wurden und was der Kunde noch tun muss, etwa sich bei Chrome anmelden, mit Unterschriftszeilen für dich und den Kunden."
+                "text": "Ja, in jedem Werkstatt-Tarif. Hinterlege Werkstattnamen, Logo, Ticketnummer und Support-Link; der Bericht druckt automatisch einen QR-Code zu diesem Link. Aufgeführt werden alle übertragenen Elemente, die ausgelassenen temporären Dateien sowie offene Schritte für den Kunden wie die Anmeldung in Chrome, ergänzt um Unterschriftszeilen für Techniker und Kunde."
               }
             },
             {
               "@type": "Question",
-              "name": "Wo landen Kundendaten, wenn wir den Cloud-Tresor nutzen?",
+              "name": "Wo liegen Kundendaten, wenn wir den Cloud-Tresor nutzen?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "In deinem Tresor, vor dem Upload auf deinem Werkbank-PC mit deiner Tresor-Passphrase verschlüsselt. Diese Passphrase liegt nie bei uns. Übertragungen im Netzwerk, Backup-Dateien und Kopien vom alten Laufwerk laufen gar nicht über unsere Server."
+                "text": "In deinem eigenen Tresor, noch auf deinem Werkbank-PC mit deiner Passphrase verschlüsselt, bevor ein Upload stattfindet. Wir besitzen diese Passphrase nie. Übertragungen im lokalen Netzwerk, per Backup-Datei und vom alten Laufwerk laufen überhaupt nicht über unsere Server."
               }
             }
           ],
@@ -145,11 +145,11 @@
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html" aria-current="page"><strong>PC-Werkstätten &amp; Systemhäuser</strong><span>Vom USB-Stick starten, Berichte mit deinem Logo drucken</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html" aria-current="page"><strong>PC-Werkstätten &amp; Systemhäuser</strong><span>Vom USB-Stick starten, Übergabeberichte mit eigenem Logo</span></a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; klassisches Outlook</strong><span>Firmendateien, Anhänge und .pst-Archive</span></a>
             <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Defekter PC &amp; BitLocker-Laufwerk</strong><span>Ausgebautes Laufwerk eines defekten PCs auslesen</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs. Festplatte klonen</strong><span>Wann Klonen passt und wann KitFerry</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs. PC-Umzugstools</strong><span>Frische App-Installation, dann deine Einstellungen</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs. Festplatte klonen</strong><span>Wann sich Klonen lohnt und wann KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs. PC-Umzugstools</strong><span>Frische Neuinstallation, danach deine Einstellungen</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">Preise</a>
@@ -215,7 +215,7 @@
           <a data-lang-link="es" href="../es/for-repair-shops.html" hreflang="es" lang="es" translate="no">Español</a>
         </nav>
         <div class="mobile-nav-cta">
-          <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span> holen</span></a>
+          <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
         </div>
       </div>
     </div>
@@ -231,23 +231,23 @@
               <span aria-hidden="true">/</span>
               <span>PC-Werkstätten &amp; Systemhäuser</span>
             </nav>
-            <h1 class="guide-title">Kunden-PCs von einem USB-Stick aus umziehen.</h1>
-            <p class="guide-lead">Deine Lizenz bleibt auf dem Stick, auf dem Kunden-PC bleibt also weder Schlüssel noch Lizenzdatei zurück. Kopple alten und neuen PC per 6-stelligem Code oder lies das alte Laufwerk im USB-Dock aus. Bei der Abholung druckst du einen Übergabebericht: dein Logo, die Ticketnummer, was umgezogen ist und wo sich der Kunde noch anmelden muss.</p>
+            <h1 class="guide-title">Kunden-PCs von einem USB-Stick umziehen.</h1>
+            <p class="guide-lead">Deine Lizenz bleibt auf dem USB-Stick, sodass weder Lizenzschlüssel noch Lizenzdatei auf dem Kunden-PC zurückbleiben. Kopple den alten und neuen PC per 6-stelligem Code oder lies das ausgebaute Laufwerk in einem USB-Dock aus. Bei der Abholung druckst du einen Übergabebericht mit deinem Logo, der Ticketnummer, allen übertragenen Inhalten und den Apps, bei denen sich der Kunde noch anmeldet.</p>
             <div class="hero-actions" id="download">
-              <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span> holen</span></a>
+              <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
               <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
             </div>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="../assets/screens/de/report-handoff-light.webp" width="2150" height="1550" alt="Beispiel-Übergabebericht von Northside PC Repair für Ticket #4819 mit Support-QR-Code: 10 Elemente jetzt auf diesem PC, 5.3 GB, und die Liste „Noch zu erledigen“: QuickBooks Desktop selbst installieren, bei Google Chrome, Microsoft Edge, Microsoft Office &amp; Outlook und Slack anmelden und das klassische Outlook für wiederhergestellte E-Mail-Archive und AutoVervollständigen öffnen." loading="eager" fetchpriority="high">
+            <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="../assets/screens/de/report-handoff-light.webp" width="2150" height="1550" alt="Beispiel-Übergabebericht von Northside PC Repair für Ticket #4819 mit Support-QR-Code: 10 Elemente jetzt auf diesem PC, 5.3 GB, sowie offene Schritte: QuickBooks Desktop selbst installieren, bei Google Chrome, Microsoft Edge, Microsoft Office &amp; Outlook sowie Slack anmelden und das klassische Outlook für wiederhergestellte E-Mail-Archive und AutoVervollständigen öffnen." loading="eager" fetchpriority="high">
           </div>
         </div>
         <aside class="geo-summary" aria-label="Eckdaten">
           <dl class="geo-spec-grid">
-            <div><dt>Techniker gleichzeitig</dt><dd>3, mit Multi-Store 10</dd></div>
+            <div><dt>Gleichzeitige Techniker</dt><dd>3, oder 10 mit Multi-Store</dd></div>
             <div><dt>Kunden-PCs</dt><dd>Unbegrenzt</dd></div>
-            <div><dt>Bleibt auf dem Kunden-PC</dt><dd>Keine Lizenz, kein Schlüssel</dd></div>
-            <div><dt>Testphase Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro</dt><dd>7&nbsp;Tage, ohne Karte</dd></div>
+            <div><dt>Auf dem Kunden-PC</dt><dd>Keine Lizenz, kein Key</dd></div>
+            <div><dt>Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro Testphase</dt><dd>7&nbsp;Tage, ohne Karte</dd></div>
           </dl>
         </aside>
       </div>
@@ -257,20 +257,20 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="bench-workflow-title">Von der Annahme bis zur Abholung</h2>
-          <p class="section-desc">Jeder Auftrag läuft von deinem USB-Stick, ob der alte PC des Kunden noch startet oder nicht.</p>
+          <p class="section-desc">Jeder Auftrag läuft direkt von deinem USB-Stick, unabhängig davon, ob der alte Kunden-PC noch hochfährt.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>Die Lizenz bleibt auf deinem Stick</h3>
-            <p>Starte das portable KitFerry von deinem USB-Stick. Dort liegt die Lizenzdatei, die mindestens alle 14&nbsp;Tage eine Online-Prüfung braucht. Ein gekoppelter Kunden-PC erhält eine Freigabe nur für diesen einen Auftrag, und es wird weder Schlüssel noch Lizenzdatei darauf geschrieben.</p>
+            <p>Starte das portable KitFerry direkt von deinem USB-Stick. Die Lizenzdatei liegt auf dem Stick und benötigt lediglich alle 14&nbsp;Tage einen kurzen Online-Abgleich. Ein gekoppelter Kunden-PC erhält eine Freigabe nur für diesen einzelnen Auftrag; es wird weder Schlüssel noch Lizenzdatei darauf gespeichert.</p>
           </article>
           <article class="guide-card">
             <h3>Wenn der alte PC nicht mehr startet</h3>
-            <p>Steck sein Laufwerk am neuen PC in ein USB-Dock und entsperre BitLocker mit dem 48-stelligen Wiederherstellungsschlüssel. KitFerry liest nur von diesem Laufwerk und listet jede Datei auf, die es nicht lesen konnte.</p>
+            <p>Setze das ausgebaute Laufwerk am neuen PC in ein USB-Dock ein und entsperre BitLocker mit dem 48-stelligen Wiederherstellungsschlüssel. KitFerry greift ausschließlich lesend auf das Laufwerk zu und führt jede Datei auf, die nicht gelesen werden konnte.</p>
           </article>
           <article class="guide-card">
-            <h3>Übergabebericht zur Abholung</h3>
-            <p>Drucke den Bericht oder speichere ihn als PDF, mit deinem Logo, der Ticketnummer und einem QR-Code zu deiner Support-Seite. Er listet, was umgezogen ist, welche temporären Dateien und mitgelieferte Bloatware ausgelassen wurden und was der Kunde noch erledigen muss, mit Unterschriftszeilen für dich und den Kunden.</p>
+            <h3>Ein Übergabebericht zur Abholung</h3>
+            <p>Drucke den Bericht aus oder wähle „Als PDF speichern“ mit deinem Werkstatt-Logo, der Ticketnummer und einem QR-Code zu deiner Support-Seite. Er zeigt alle übertragenen Daten, ausgelassene temporäre Dateien und Adware/Bloatware sowie offene Kundenschritte inklusive Unterschriftszeilen für dich und deinen Kunden.</p>
           </article>
         </div>
       </div>
@@ -280,13 +280,13 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <h2 class="section-title" id="lan-vault-title">Zwei PCs per <span class="nowrap">6-stelligem</span> Code koppeln</h2>
-            <p class="section-desc">Öffne KitFerry auf beiden PCs im selben Netzwerk, per Kabel oder WLAN, und gib den 6-stelligen Kopplungscode des alten PCs am neuen ein. Die Übertragung ist verschlüsselt und macht dort weiter, wo sie aufgehört hat, falls sich ein Kabel löst. Ein neuer PC ohne KitFerry lädt es über eine lokale Adresse, die der alte PC anzeigt.</p>
-            <p class="section-desc">Speichere eine Standardeinrichtung ohne Passwörter und Anmeldungen als Cloud-Profil und wende sie von jeder Werkbank aus auf den nächsten PC an.</p>
-            <p class="guide-related">Siehe auch: <a href="./vs-disk-cloning.html">KitFerry vs. Festplatte klonen</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry vs. PC-Umzugstools</a></span></p>
+            <h2 class="section-title" id="lan-vault-title">Zwei PCs per <span class="nowrap">6-stelligem</span> Code verbinden</h2>
+            <p class="section-desc">Öffne KitFerry auf beiden PCs im selben Netzwerk per LAN-Kabel oder WLAN und gib den 6-stelligen Kopplungscode des alten PCs am neuen ein. Die Übertragung ist verschlüsselt und setzt nahtlos fort, falls sich ein Kabel löst. Ist KitFerry auf dem neuen PC noch nicht vorhanden, lässt es sich direkt über eine lokale Adresse laden, die der alte PC anzeigt.</p>
+            <p class="section-desc">Speichere eine Standard-Einrichtung ohne Passwörter oder Anmeldungen als teilbares Cloud-Profil und wende sie von jeder Werkbank aus auf den nächsten PC an.</p>
+            <p class="guide-related">Weiterführend: <a href="./vs-disk-cloning.html">KitFerry vs. Festplatte klonen</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry vs. PC-Umzugstools</a></span></p>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-lan" data-screen-key="app-lan" src="../assets/screens/de/app-lan-light.webp" width="1640" height="1160" alt="KitFerry-Ansicht „Neuen PC koppeln“ mit der Lizenz Techniker-Werkbank: 6-stelliger Kopplungscode, „Warte auf Empfangs-PC…“ und „Beenden“." decoding="async">
+            <img data-screen-base="app-lan" data-screen-key="app-lan" src="../assets/screens/de/app-lan-light.webp" width="1640" height="1160" alt="KitFerry-Ansicht „Neuen PC koppeln“ mit 6-stelligem Kopplungscode und dem Hinweis „Warte auf Empfangs-PC…“." decoding="async">
           </div>
         </div>
       </div>
@@ -295,24 +295,24 @@
     <section class="section section-band" aria-labelledby="bench-tiers-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="bench-tiers-title">$149 für alle Aufträge in 90&nbsp;Tagen</h2>
-          <p class="section-desc">Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro (Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro) kostet pauschal $149 pro Quartal ($49,67 pro Monat), egal wie viele Kunden-PCs du umziehst. Stell deine Aufträge pro Monat und deinen Preis pro Auftrag ein, um deine Softwarekosten pro PC zu sehen, und vergleiche dann die gewerblichen Tarife.</p>
+          <h2 class="section-title" id="bench-tiers-title">$149 decken jeden Auftrag für 90&nbsp;Tage ab</h2>
+          <p class="section-desc">Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro kostet pauschal $149 pro Quartal ($49,67 pro Monat) für unbegrenzt viele Kunden-PCs. Stell deine monatlichen Aufträge und deinen Preis pro Datenübernahme ein, um deine Softwarekosten pro PC zu berechnen, und vergleiche anschließend die Werkstatt-Tarife.</p>
         </header>
 
-        <div class="roi-card" style="margin-bottom: 32px;" aria-label="Kosten von Werkstatt &amp; IT Pro pro Kunden-PC">
+        <div class="roi-card" style="margin-bottom: 32px;" aria-label="Werkstatt &amp; IT Pro Kosten pro Kunden-PC">
           <div class="roi-controls">
             <div class="roi-control-group">
               <div class="roi-control-head">
-                <label for="roi-jobs">Umzugsaufträge pro Monat</label>
+                <label for="roi-jobs">PC-Umzüge pro Monat</label>
                 <span id="roi-jobs-val">18 PCs / Monat</span>
               </div>
               <input id="roi-jobs" type="range" min="2" max="80" step="1" value="18">
             </div>
             <div class="roi-control-group">
               <div class="roi-control-head">
-                <span>Dein Preis pro Umzugsauftrag</span>
+                <span>Dein Servicepreis pro PC-Umzug</span>
               </div>
-              <div class="roi-rates" role="tablist" aria-label="Preis pro Umzugsauftrag">
+              <div class="roi-rates" role="tablist" aria-label="Servicepreis pro PC-Umzug">
                 <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="149">$149 / Auftrag</button>
                 <button type="button" role="tab" aria-selected="true" tabindex="0" data-roi-rate="199">$199 / Auftrag</button>
                 <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="249">$249 / Auftrag</button>
@@ -326,13 +326,13 @@
               <p class="roi-metric-caption" id="roi-metric-caption">Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro ($149 / Quartal) bei 18 Aufträgen/Monat</p>
             </div>
             <div class="roi-breakdown">
-              <div><span>Umzugsumsatz pro Monat</span><strong id="roi-revenue">$3.582 / Monat</strong></div>
-              <div><span>Anteil am Umsatz</span><strong id="roi-cost-pct">1.4%</strong></div>
+              <div><span>Monatlicher Migrationsumsatz</span><strong id="roi-revenue">$3.582 / Monat</strong></div>
+              <div><span>Softwareanteil am Umsatz</span><strong id="roi-cost-pct">1.4%</strong></div>
             </div>
           </div>
         </div>
 
-        <p class="section-desc" style="margin-bottom: 20px;">Jeder gewerbliche Tarif gilt für unbegrenzt viele Kunden-PCs, per lokalem Netzwerk, Backup-Datei oder altem Laufwerk.</p>
+        <p class="section-desc" style="margin-bottom: 20px;">Jeder gewerbliche Tarif deckt unbegrenzt viele Kunden-PCs über lokales Netzwerk, Backup-Datei oder altes Laufwerk ab.</p>
 
         <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="bench-tiers-title" data-reveal>
           <table class="compare-table compare-table-2">
@@ -352,13 +352,13 @@
             <tbody>
               <tr>
                 <th scope="row">Preis</th>
-                <td class="cell-kf" data-label="Werkstatt &amp; IT Pro">$149 pro&nbsp;Quartal ($49,67/Monat). Auch $79 monatlich oder $369 jährlich.</td>
+                <td class="cell-kf" data-label="Werkstatt &amp; IT Pro">$149 pro&nbsp;Quartal ($49,67/Monat). $79 monatlich oder $369 jährlich.</td>
                 <td data-label="Multi-Store">$799 pro&nbsp;Jahr ($66,58/Monat)</td>
               </tr>
               <tr>
-                <th scope="row">Techniker gleichzeitig</th>
+                <th scope="row">Gleichzeitige Techniker</th>
                 <td class="cell-kf" data-label="Werkstatt &amp; IT Pro">3 gleichzeitige Werkbänke</td>
-                <td data-label="Multi-Store">10 gleichzeitige Werkbänke über alle Filialen hinweg</td>
+                <td data-label="Multi-Store">10 gleichzeitige Werkbänke über Filialen</td>
               </tr>
               <tr>
                 <th scope="row">Übergabebericht</th>
@@ -367,7 +367,7 @@
               </tr>
               <tr>
                 <th scope="row">Geteilte Vorlagen</th>
-                <td class="cell-kf" data-label="Werkstatt &amp; IT Pro">De-identifizierte Cloud-Profile, die deine Techniker teilen</td>
+                <td class="cell-kf" data-label="Werkstatt &amp; IT Pro">Lokal de-identifizierte Cloud-Profile für dein Techniker-Team</td>
                 <td data-label="Multi-Store">Geteilte Cloud-Profile plus Kommandozeilen-Tools für die Werkbank</td>
               </tr>
               <tr>
@@ -376,9 +376,9 @@
                 <td data-label="Multi-Store">250&nbsp;GB</td>
               </tr>
               <tr>
-                <th scope="row">Test &amp; Rückerstattung</th>
-                <td class="cell-kf" data-label="Werkstatt &amp; IT Pro"><span>7&nbsp;Tage kostenlos; <span class="nowrap">14&nbsp;Tage</span> Rückerstattung vor Übertragung mehrerer Apps</span></td>
-                <td data-label="Multi-Store"><span>Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro 7&nbsp;Tage kostenlos testen; <span class="nowrap">14&nbsp;Tage</span> Rückerstattung vor Übertragung mehrerer Apps</span></td>
+                <th scope="row">Testphase &amp; Rückerstattung</th>
+                <td class="cell-kf" data-label="Werkstatt &amp; IT Pro"><span>7&nbsp;Tage kostenlos; <span class="nowrap">14&nbsp;Tage</span> Rückerstattung vor Migration mehrerer Apps</span></td>
+                <td data-label="Multi-Store"><span>Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro 7&nbsp;Tage kostenlos testen; <span class="nowrap">14&nbsp;Tage</span> Rückerstattung vor Migration mehrerer Apps</span></td>
               </tr>
             </tbody>
           </table>
@@ -390,43 +390,43 @@
       <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
           <h2 class="section-title section-title-quiet" id="faq-title">Fragen aus der Werkstatt</h2>
-          <p class="section-desc">Mehrere Standorte oder Pakete für Systembuilder? Schreib an <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
+          <p class="section-desc">Mehrere Standorte oder Systembuilder-Kontingente geplant? Schreib an <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>
-              <span>Bleibt etwas auf dem Kunden-PC zurück?</span>
+              <span>Bleibt irgendetwas auf dem Kunden-PC zurück?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Keine Lizenzdatei und kein Werkstatt-Key. Starte das portable KitFerry von deinem USB-Stick, dann bleibt die Lizenz auf dem Stick. Während einer gekoppelten Übertragung erhält der Kunden-PC eine Freigabe, die mit dem Auftrag endet. Auf dem neuen PC behält KitFerry nur den Wiederherstellungspunkt für „Rückgängig“, den du im Verlauf entfernen kannst.
+              Keine Lizenzdatei und kein Werkstattschlüssel. Starte die portable Version von KitFerry direkt von deinem USB-Stick, damit die Lizenz auf dem Stick bleibt. Während einer gekoppelten Übertragung erhält der Kunden-PC lediglich eine Sitzungsfreigabe für diesen einen Auftrag. Auf dem neuen PC speichert KitFerry ausschließlich den Wiederherstellungspunkt für „Rückgängig“, den du im Verlauf löschen kannst.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Wie bekommen wir den kostenlosen <span class="nowrap">7-Tage</span>-Key für Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro?</span>
+              <span>Wie erhalten wir den kostenlosen <span class="nowrap">7-Tage</span>-Schlüssel für Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Sende den Namen deiner Werkstatt oder deines IT-Teams, deine geschäftliche E-Mail-Adresse und deine Website oder deinen Google-Maps-Eintrag über das <a class="inline-link" href="./index.html#bench-trial">Formular für den <span class="nowrap">7-Tage</span>-Werkstatt-Key</a>. Wir prüfen deinen Eintrag und schicken dir innerhalb eines Werktags per E-Mail einen Key für 3 Techniker. An Tag 7 wird nichts abgebucht.
+              Sende den Namen deiner Werkstatt oder IT-Abteilung, deine geschäftliche E-Mail-Adresse sowie deine Website oder deinen Google-Maps-Eintrag über das <a class="inline-link" href="./index.html#bench-trial">Formular für den <span class="nowrap">7-Tage</span>-Werkstattschlüssel</a>. Wir prüfen den Eintrag und schicken dir innerhalb eines Werktags einen Schlüssel für 3 Techniker-Arbeitsplätze. An Tag 7 erfolgt keine Abbuchung.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Kann der Bericht unser Logo, die Ticketnummer und unseren Support-Link zeigen?</span>
+              <span>Kann der Übergabebericht unser Logo, Ticketnummer und Support-Link tragen?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Ja, in jedem Werkstatt-Tarif. Trag Werkstattnamen, Logo, Ticketnummer und Support-Link ein, dann druckt der Bericht einen QR-Code zu diesem Link. Er listet, was umgezogen ist, welche temporären Dateien ausgelassen wurden und was der Kunde noch tun muss, etwa sich bei Chrome anmelden, mit Unterschriftszeilen für dich und den Kunden.
+              Ja, in jedem Werkstatt-Tarif. Hinterlege Werkstattnamen, Logo, Ticketnummer und Support-Link; der Bericht druckt automatisch einen QR-Code zu diesem Link. Aufgeführt werden alle übertragenen Elemente, die ausgelassenen temporären Dateien sowie offene Schritte für den Kunden wie die Anmeldung in Chrome, ergänzt um Unterschriftszeilen für Techniker und Kunde.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Wo landen Kundendaten, wenn wir den Cloud-Tresor nutzen?</span>
+              <span>Wo liegen Kundendaten, wenn wir den Cloud-Tresor nutzen?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              In deinem Tresor, vor dem Upload auf deinem Werkbank-PC mit deiner Tresor-Passphrase verschlüsselt. Diese Passphrase liegt nie bei uns. Übertragungen im Netzwerk, Backup-Dateien und Kopien vom alten Laufwerk laufen gar nicht über unsere Server.
+              In deinem eigenen Tresor, noch auf deinem Werkbank-PC mit deiner Passphrase verschlüsselt, bevor ein Upload stattfindet. Wir besitzen diese Passphrase nie. Übertragungen im lokalen Netzwerk, per Backup-Datei und vom alten Laufwerk laufen überhaupt nicht über unsere Server.
             </p>
           </details>
         </div>
@@ -442,7 +442,7 @@
                 <span class="bridge-tile">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
                 </span>
-                <span class="bridge-label">Alter PC oder sein Laufwerk</span>
+                <span class="bridge-label">Alter PC oder Laufwerk</span>
               </div>
               <span class="bridge-track"><span class="bridge-pulse"></span></span>
               <div class="bridge-hub bridge-vessel">
@@ -453,15 +453,15 @@
                 <span class="bridge-tile bridge-tile-target">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                 </span>
-                <span class="bridge-label">Neuer PC und Bericht</span>
+                <span class="bridge-label">Neuer PC &amp; Übergabebericht</span>
               </div>
             </div>
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro<br> 7&nbsp;Tage kostenlos testen.</h2>
-            <p class="closing-desc">Für geprüfte PC-Werkstätten, Systembuilder und IT-Teams: 3&nbsp;Techniker-Werkbänke, Berichte mit deinem Logo und 50&nbsp;GB verschlüsselter Tresorspeicher.</p>
+            <p class="closing-desc">Für geprüfte PC-Werkstätten, Systemhäuser, PC-Assemblierer und IT-Teams: 3&nbsp;Techniker-Arbeitsplätze, Berichte mit deinem Logo und 50&nbsp;GB verschlüsselter Tresorspeicher.</p>
             <div class="hero-actions closing-actions">
-              <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span> holen</span></a>
+              <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#pricing"><span class="btn-label">Alle Tarife ansehen</span></a>
             </div>
           </div>
@@ -492,7 +492,7 @@
             <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">Programme, Einstellungen und Dateien auf einen neuen PC umziehen.</p>
+          <p class="footer-tagline">Programme, Einstellungen und Dateien auf einen frischen PC umziehen.</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">Produkt</h3>
@@ -526,7 +526,7 @@
           <ul class="footer-col-links">
             <li><a href="./terms.html">AGB &amp; EULA</a></li>
             <li><a href="./privacy.html">Datenschutz</a></li>
-            <li><a href="./refunds.html">Erstattung &amp; Kündigung</a></li>
+            <li><a href="./refunds.html">Rückerstattung &amp; Kündigung</a></li>
           </ul>
         </div>
       </div>

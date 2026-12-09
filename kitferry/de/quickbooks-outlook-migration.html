@@ -43,26 +43,26 @@
         {
           "@type": "HowTo",
           "@id": "https://kitferry.app/de/quickbooks-outlook-migration.html#howto",
-          "name": "So ziehst du QuickBooks Desktop und Outlook auf einen neuen Windows-11-PC um",
-          "description": "QuickBooks-Desktop-Firmendateien, Transaktionsprotokolle und Anhangsordner sowie Outlook-.pst-Archive, Signaturen und AutoVervollständigen mit KitFerry auf einen neuen Windows-11-PC umziehen.",
+          "name": "QuickBooks Desktop und klassisches Outlook auf einen neuen Windows-11-PC umziehen",
+          "description": "QuickBooks-Desktop-Firmendateien, Transaktionsprotokolle und Anhangsordner sowie Outlook-.pst-Archive, Signaturen und AutoVervollständigen mit KitFerry auf einen neuen Windows-11-PC übertragen.",
           "step": [
             {
               "@type": "HowToStep",
               "position": 1,
               "name": "Alten PC scannen",
-              "text": "Öffne KitFerry auf dem alten PC oder schließ sein Laufwerk per USB-Dock an den neuen PC an. Der Scan findet QuickBooks-Firmendateien in „Dokumente“ und „Öffentliche Dokumente“ samt den Attach-Ordnern daneben sowie Outlook-.pst-Archive, Signaturen, Vorlagen und AutoVervollständigen."
+              "text": "Öffne KitFerry auf dem alten PC oder schließe dessen ausgebautes Laufwerk per USB-Dock am neuen PC an. Der Scan findet QuickBooks-Firmendateien in Dokumente und Öffentliche Dokumente samt danebenliegenden Attach-Ordnern sowie Outlook-.pst-Archive, Signaturen, Vorlagen und AutoVervollständigen."
             },
             {
               "@type": "HowToStep",
               "position": 2,
               "name": "Inhalte auswählen",
-              "text": "Hake QuickBooks Desktop und Microsoft Office & Outlook an. Dateien, die die Apps noch geöffnet halten, werden aus einer Windows-Schattenkopie kopiert; was dann noch gesperrt ist, wird aufgelistet, damit du die App schließen und erneut kopieren kannst. Der Offline-Cache (.ost) von Outlook bleibt zurück, weil Outlook ihn neu vom Mailserver lädt."
+              "text": "Wähle QuickBooks Desktop sowie Microsoft Office & Outlook aus. Noch geöffnete Dateien liest KitFerry über eine Windows-Volumeschattenkopie; verbleibende Dateisperren werden aufgelistet, damit du die App schließen und erneut kopieren kannst. Der Offline-Cache (.ost) von Outlook bleibt zurück, da Outlook ihn frisch vom Mailserver lädt."
             },
             {
               "@type": "HowToStep",
               "position": 3,
-              "name": "Auf den neuen PC umziehen",
-              "text": "Kopple beide PCs per 6-stelligem Code oder bring eine .kitferry Backup-Datei auf einem USB-Laufwerk mit. Microsoft 365 wird, wo verfügbar, automatisch neu installiert (zum Aktivieren anmelden); QuickBooks installierst du selbst und gibst die Lizenz ein, wenn es danach fragt. Pfade folgen dem neuen Windows-Benutzernamen per semantischem 1:1-Abgleich (semantic 1:1 matching), und der Bericht listet, was noch zu tun ist."
+              "name": "Auf den neuen PC übertragen",
+              "text": "Kopple beide PCs per 6-stelligem Code oder nimm eine verschlüsselte .kitferry Backup-Datei auf einem USB-Stick mit. Microsoft 365 wird bei verfügbarem Paket automatisch neu installiert (zur Aktivierung anmelden); QuickBooks installierst du selbst und gibst die Lizenz beim Start ein. Dateipfade folgen dem neuen Windows-Benutzernamen per semantischem 1:1-Abgleich (semantic 1:1 matching), und der Bericht führt alle offenen Schritte auf."
             }
           ],
           "inLanguage": "de"
@@ -91,10 +91,10 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Was ist, wenn Outlook oder QuickBooks noch eine Datei geöffnet hat?",
+              "name": "Was passiert, wenn Outlook oder QuickBooks noch eine Datei geöffnet hält?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry kopiert geöffnete Dateien aus einer Windows-Schattenkopie, du musst also nichts zwangsweise schließen. Ist eine Datei trotzdem gesperrt, steht sie in der Zusammenfassung; schließ dann die App und kopiere erneut."
+                "text": "KitFerry liest geöffnete Dateien über eine Windows-Volumeschattenkopie, sodass du kein Programm hart beenden musst. Bleibt eine Datei dennoch gesperrt, nennt der Abschlussbericht sie ausdrücklich; schließe dann die App und starte den Vorgang erneut."
               }
             },
             {
@@ -102,23 +102,23 @@
               "name": "Warum öffnen sich meine .pst-Dateien auf dem neuen PC nicht?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Viele neue Windows-11-PCs haben nur die neue Outlook-App, die klassische Outlook-Profile und die alte AutoVervollständigen-Liste ignoriert. KitFerry prüft den neuen PC vor dem Umzug und warnt dich, wenn das klassische Outlook fehlt, damit du es zuerst installieren kannst."
+                "text": "Auf vielen neuen Windows-11-PCs ist ab Werk nur die neue Outlook-App installiert, die klassische Outlook-Profile und die bisherige AutoVervollständigen-Liste ignoriert. KitFerry prüft den neuen PC vor der Übertragung und warnt dich, falls das klassische Outlook fehlt, damit du es zuerst installieren kannst."
               }
             },
             {
               "@type": "Question",
-              "name": "Kommen Anhänge und Transaktionsprotokolle mit?",
+              "name": "Kommen Beleg-Anhänge und Transaktionsprotokolle vollständig mit?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ja. KitFerry kopiert die QuickBooks-Ordner in „Dokumente“ und „Öffentliche Dokumente“ vollständig, sodass Firmendateien (.QBW), Transaktionsprotokolle (.TLG) und der Attach-Ordner daneben gemeinsam umziehen. Die Liste der zuletzt geöffneten Firmen wird per semantischem 1:1-Abgleich (semantic 1:1 matching) an den neuen Windows-Benutzernamen angepasst. Liegen Firmendateien woanders, füge diesen Ordner vor dem Kopieren über „Ordner hinzufügen“ hinzu."
+                "text": "Ja. KitFerry überträgt die QuickBooks-Ordner aus Dokumente und Öffentliche Dokumente komplett, sodass Firmendateien (.QBW), Transaktionsprotokolle (.TLG) und der zugehörige Attach-Ordner gemeinsam umziehen. Die Liste zuletzt geöffneter Firmen wird per semantic 1:1 matching an den neuen Windows-Benutzernamen angepasst. Liegen Firmendateien an einem anderen Speicherort, fügst du diesen Ordner vorab über „Ordner hinzufügen“ hinzu."
               }
             },
             {
               "@type": "Question",
-              "name": "Fragen QuickBooks und Outlook erneut nach Passwörtern?",
+              "name": "Fragen QuickBooks und Outlook auf dem neuen PC erneut nach Passwörtern?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ja, einmal. QuickBooks fragt auf dem neuen PC nach seiner Lizenz und Outlook nach dem Passwort jedes Mailkontos, weil Windows gespeicherte Passwörter an den alten PC bindet. Der Bericht listet beides auf. Firmendateien, .pst-Archive, Signaturen und Einstellungen kommen unverändert an."
+                "text": "Ja, einmalig. QuickBooks fragt auf dem neuen PC nach der Lizenz und Outlook nach dem Passwort jedes E-Mail-Kontos, da Windows gespeicherte Zugangsdaten an den alten PC bindet. Der Übergabebericht führt beides auf. Firmendateien, .pst-Archive, Signaturen und Einstellungen kommen unverändert an."
               }
             }
           ],
@@ -147,11 +147,11 @@
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC-Werkstätten &amp; Systemhäuser</strong><span>Vom USB-Stick starten, Berichte mit deinem Logo drucken</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC-Werkstätten &amp; Systemhäuser</strong><span>Vom USB-Stick starten, Übergabeberichte mit eigenem Logo</span></a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html" aria-current="page"><strong>QuickBooks &amp; klassisches Outlook</strong><span>Firmendateien, Anhänge und .pst-Archive</span></a>
             <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Defekter PC &amp; BitLocker-Laufwerk</strong><span>Ausgebautes Laufwerk eines defekten PCs auslesen</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs. Festplatte klonen</strong><span>Wann Klonen passt und wann KitFerry</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs. PC-Umzugstools</strong><span>Frische App-Installation, dann deine Einstellungen</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs. Festplatte klonen</strong><span>Wann sich Klonen lohnt und wann KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs. PC-Umzugstools</strong><span>Frische Neuinstallation, danach deine Einstellungen</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">Preise</a>
@@ -234,21 +234,21 @@
               <span>QuickBooks &amp; klassisches Outlook</span>
             </nav>
             <h1 class="guide-title">QuickBooks und Outlook auf Windows 11 umziehen.</h1>
-            <p class="guide-lead">KitFerry kopiert QuickBooks-Firmendateien samt Anhängen sowie Outlook-<code class="mono-inline">.pst</code>-Archive, Signaturen, Vorlagen und AutoVervollständigen, auch während die Apps geöffnet sind. Was dann noch gesperrt ist, wird aufgelistet, damit du die App schließen und erneut kopieren kannst.</p>
+            <p class="guide-lead">KitFerry kopiert QuickBooks-Firmendateien samt Beleg-Anhängen sowie Outlook-<code class="mono-inline">.pst</code>-Archive, Signaturen, Vorlagen und AutoVervollständigen, selbst wenn die Programme noch geöffnet sind. Sollte eine Datei weiterhin gesperrt sein, wird sie klar aufgelistet, damit du die App schließen und erneut übertragen kannst.</p>
             <div class="hero-actions" id="download">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span> holen</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
             </div>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-selection-office" data-screen-key="app-selection-office" src="../assets/screens/de/app-selection-office-light.webp" width="2400" height="1550" alt="KitFerry-Ansicht „Inhalte auswählen“ mit Fokus auf „Büro &amp; Finanzen“: Desktop &amp; Dokumente, Microsoft Office &amp; Outlook (1.2 GB) und QuickBooks Desktop (968 MB) angehakt, temporäre Dateien ausgelassen." decoding="async" fetchpriority="high">
+            <img data-screen-base="app-selection-office" data-screen-key="app-selection-office" src="../assets/screens/de/app-selection-office-light.webp" width="2400" height="1550" alt="KitFerry-Ansicht „Inhalte auswählen“ im Bereich Büro &amp; Finanzen: Desktop &amp; Dokumente, Microsoft Office &amp; Outlook (1.2 GB) und QuickBooks Desktop (968 MB) ausgewählt, temporäre Dateien ausgelassen." decoding="async" fetchpriority="high">
           </div>
         </div>
         <aside class="geo-summary" aria-label="Eckdaten">
           <dl class="geo-spec-grid">
-            <div><dt>Wird übertragen</dt><dd>Firmendateien und E-Mails</dd></div>
+            <div><dt>Zieht um</dt><dd>Firmendateien &amp; E-Mail</dd></div>
             <div><dt>Bleibt zurück</dt><dd>Outlooks .ost-Cache</dd></div>
-            <div><dt>Fragt am neuen PC erneut</dt><dd>Lizenz und Passwörter</dd></div>
+            <div><dt>Einmalig am neuen PC</dt><dd>Lizenz &amp; Kontopasswörter</dd></div>
             <div><dt>Kostenlos testen</dt><dd>Gratis-Scan, 1&nbsp;App umziehen</dd></div>
           </dl>
         </aside>
@@ -258,12 +258,12 @@
     <section class="section section-band" aria-labelledby="qb-matrix-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="qb-matrix-title">KitFerry, manuelle Kopie oder OneDrive</h2>
-          <p class="section-lead section-desc">Was mit jedem Teil eines Buchhaltungs-PCs bei jeder Methode passiert.</p>
+          <h2 class="section-title" id="qb-matrix-title">KitFerry, manuelles Kopieren oder OneDrive</h2>
+          <p class="section-lead section-desc">Was bei jeder Methode mit den einzelnen Daten eines Buchhaltungs- und Büro-PCs passiert.</p>
         </header>
         <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="qb-matrix-title" data-reveal>
           <table class="compare-table">
-            <caption class="visually-hidden">Umzug von QuickBooks Desktop und Outlook mit KitFerry, manueller USB-Kopie und OneDrive-Sicherung</caption>
+            <caption class="visually-hidden">Migration von QuickBooks Desktop und Outlook mit KitFerry, manuellem USB-Kopieren und OneDrive-Sicherung</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -272,7 +272,7 @@
             </colgroup>
             <thead>
               <tr>
-                <th scope="col">Buchhaltungs- und Maildaten</th>
+                <th scope="col">Buchhaltungs- und E-Mail-Daten</th>
                 <th scope="col" class="cell-kf">KitFerry</th>
                 <th scope="col">Manuell per USB</th>
                 <th scope="col">OneDrive-Sicherung</th>
@@ -280,52 +280,52 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">QuickBooks-Dateien in „Öffentliche Dokumente“</th>
-                <td class="cell-kf" data-label="KitFerry">Vom Scan gefunden</td>
-                <td data-label="Manuell per USB">Außerhalb von „Dokumente“ leicht übersehen</td>
-                <td class="no" data-label="OneDrive-Sicherung">Außerhalb der Ordner, die OneDrive sichert</td>
+                <th scope="row">QuickBooks-Dateien in Öffentliche Dokumente</th>
+                <td class="cell-kf" data-label="KitFerry">Wird beim Scan automatisch erkannt</td>
+                <td data-label="Manuell per USB">Außerhalb von „Dokumente“ leicht zu übersehen</td>
+                <td class="no" data-label="OneDrive-Sicherung">Liegt außerhalb der von OneDrive gesicherten Ordner</td>
               </tr>
               <tr>
                 <th scope="row">Transaktionsprotokolle und Attach-Ordner</th>
-                <td class="cell-kf" data-label="KitFerry">Ziehen mit der Firmendatei um</td>
-                <td data-label="Manuell per USB">Nur wenn du den ganzen Ordner kopierst</td>
+                <td class="cell-kf" data-label="KitFerry">Ziehen gemeinsam mit der Firmendatei um</td>
+                <td data-label="Manuell per USB">Nur vollständig, wenn der gesamte Ordner kopiert wird</td>
                 <td class="no" data-label="OneDrive-Sicherung">Nur in einem synchronisierten Ordner gesichert</td>
               </tr>
               <tr>
                 <th scope="row">In QuickBooks oder Outlook geöffnete Dateien</th>
-                <td class="cell-kf" data-label="KitFerry">Aus einer Schattenkopie kopiert</td>
-                <td data-label="Manuell per USB">Datei-Explorer bricht ab: Datei in Verwendung</td>
-                <td class="no" data-label="OneDrive-Sicherung">Keine Synchronisierung, solange die Datei offen ist</td>
+                <td class="cell-kf" data-label="KitFerry">Wird per Volumeschattenkopie gelesen</td>
+                <td data-label="Manuell per USB">Datei-Explorer bricht ab: Datei wird verwendet</td>
+                <td class="no" data-label="OneDrive-Sicherung">Keine Synchronisierung bei geöffneter Datei</td>
               </tr>
               <tr>
                 <th scope="row">Outlook-Signaturen und AutoVervollständigen</th>
-                <td class="cell-kf" data-label="KitFerry">In die passenden AppData-Ordner wiederhergestellt</td>
+                <td class="cell-kf" data-label="KitFerry">Im passenden AppData-Ordner wiederhergestellt</td>
                 <td data-label="Manuell per USB">Versteckt in AppData</td>
                 <td class="no" data-label="OneDrive-Sicherung">AppData wird nicht gesichert</td>
               </tr>
               <tr>
                 <th scope="row">Neuer PC hat nur das neue Outlook</th>
-                <td class="cell-kf" data-label="KitFerry">Warnung vor dem Umzug</td>
-                <td data-label="Manuell per USB">Fällt erst auf, wenn die .pst-Dateien fehlen</td>
+                <td class="cell-kf" data-label="KitFerry">Warnung vor Beginn der Übertragung</td>
+                <td data-label="Manuell per USB">Fällt erst auf, wenn .pst-Dateien fehlen</td>
                 <td class="no" data-label="OneDrive-Sicherung">Keine Prüfung</td>
               </tr>
               <tr>
-                <th scope="row">Anderer Windows-Benutzername</th>
+                <th scope="row">Abweichender Windows-Benutzername</th>
                 <td class="cell-kf" data-label="KitFerry">Pfade per semantic 1:1 matching angepasst</td>
                 <td data-label="Manuell per USB">Verweise auf letzte Firmen und .pst brechen</td>
                 <td class="no" data-label="OneDrive-Sicherung">Lokale Pfade brechen</td>
               </tr>
               <tr>
-                <th scope="row">Datenmenge</th>
-                <td class="cell-kf" data-label="KitFerry">Keine Grenze per Netzwerk oder Backup-Datei</td>
-                <td data-label="Manuell per USB">Begrenzt durch das USB-Laufwerk</td>
-                <td class="no" data-label="OneDrive-Sicherung">Begrenzt durch deinen OneDrive-Speicher</td>
+                <th scope="row">Datenvolumen</th>
+                <td class="cell-kf" data-label="KitFerry">Kein Limit per Netzwerk oder Backup-Datei</td>
+                <td data-label="Manuell per USB">Begrenzt durch den USB-Stick</td>
+                <td class="no" data-label="OneDrive-Sicherung">Begrenzt durch dein OneDrive-Kontingent</td>
               </tr>
               <tr>
-                <th scope="row">Nachweis des Umzugs</th>
-                <td class="cell-kf" data-label="KitFerry">Druckbarer Bericht</td>
-                <td data-label="Manuell per USB">Fehlt</td>
-                <td class="no" data-label="OneDrive-Sicherung">Fehlt</td>
+                <th scope="row">Nachweis der Übertragung</th>
+                <td class="cell-kf" data-label="KitFerry">Übergabebericht</td>
+                <td data-label="Manuell per USB">Keiner</td>
+                <td class="no" data-label="OneDrive-Sicherung">Keiner</td>
               </tr>
             </tbody>
           </table>
@@ -337,20 +337,20 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="artifacts-title">Was eine Ordnerkopie übersieht</h2>
-          <p class="section-lead section-desc">Wer nur „Dokumente“ kopiert, lässt den gemeinsamen QuickBooks-Ordner in „Öffentliche Dokumente“ aus, ebenso die Outlook-Signaturen und AutoVervollständigen in AppData und jede Datei, die eine App gerade geöffnet hält.</p>
+          <p class="section-lead section-desc">Wer nur den Ordner „Dokumente“ kopiert, verpasst den gemeinsamen QuickBooks-Ordner unter „Öffentliche Dokumente“, die Outlook-Signaturen und AutoVervollständigen-Daten in AppData sowie jede gerade geöffnete Datei.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>QuickBooks-Firmendateien</h3>
-            <p>KitFerry kopiert die QuickBooks-Ordner in „Dokumente“ und „Öffentliche Dokumente“ vollständig: Firmendateien (<code class="mono-inline">.QBW</code>), Transaktionsprotokolle (<code class="mono-inline">.TLG</code>) und den <code class="mono-inline">Attach</code>-Ordner daneben. Die Liste der zuletzt geöffneten Firmen folgt dem neuen Windows-Benutzernamen. Installiere QuickBooks auf dem neuen PC selbst und deaktiviere die Lizenz auf dem alten PC, bevor du ihn ausmusterst.</p>
+            <p>KitFerry kopiert die QuickBooks-Ordner in Dokumente und Öffentliche Dokumente als Ganzes: Firmendateien (<code class="mono-inline">.QBW</code>), Transaktionsprotokolle (<code class="mono-inline">.TLG</code>) und den zugehörigen <code class="mono-inline">Attach</code>-Ordner. Die Liste zuletzt geöffneter Firmen folgt dem neuen Windows-Benutzernamen. Installiere QuickBooks auf dem neuen PC selbst und deaktiviere die Lizenz vor dem Ausmustern auf dem alten Rechner.</p>
           </article>
           <article class="guide-card">
-            <h3>Outlook-Mails und Signaturen</h3>
-            <p>Lokale <code class="mono-inline">.pst</code>-Archive, HTML-Signaturen, Vorlagen, benutzerdefinierte Wörterbücher und die AutoVervollständigen-Liste ziehen mit dem klassischen Outlook-Profil um. Der Offline-Cache (<code class="mono-inline">.ost</code>) bleibt zurück; Outlook lädt ihn neu vom Mailserver.</p>
+            <h3>Outlook-Postfächer und Signaturen</h3>
+            <p>Lokale <code class="mono-inline">.pst</code>-Archive, HTML-Signaturen, Vorlagen, Benutzerwörterbücher und die AutoVervollständigen-Liste ziehen mit dem klassischen Outlook-Profil um. Der Offline-Cache (<code class="mono-inline">.ost</code>) bleibt zurück; Outlook lädt ihn frisch vom Mailserver nach.</p>
           </article>
           <article class="guide-card">
             <h3>Geöffnete Dateien und das neue Outlook</h3>
-            <p>Dateien, die QuickBooks oder Outlook geöffnet halten, kopiert KitFerry aus einer Windows-Schattenkopie. Vor dem Umzug prüft KitFerry den neuen PC. Hat er nur die neue Outlook-App, sagt dir KitFerry, dass du das klassische Outlook installieren sollst, damit sich deine <code class="mono-inline">.pst</code>-Dateien und AutoVervollständigen öffnen.</p>
+            <p>Dateien, die QuickBooks oder Outlook noch geöffnet halten, liest KitFerry über eine Windows-Volumeschattenkopie. Vor dem Umzug prüft KitFerry den neuen PC: Ist dort nur die neue Outlook-App vorhanden, weist dich KitFerry auf die Installation des klassischen Outlook hin, damit sich deine <code class="mono-inline">.pst</code>-Archive und AutoVervollständigen-Daten öffnen lassen.</p>
           </article>
         </div>
       </div>
@@ -360,16 +360,16 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <h2 class="section-title" id="workflow-split-title">Ob der alte PC startet oder nicht</h2>
-            <p class="section-lead section-desc">Startet der alte PC noch, koppelst du ihn per 6-stelligem Kopplungscode mit dem neuen und kopierst über das Netzwerk. Startet er nicht mehr, steckst du sein Laufwerk am neuen PC in ein USB-Dock und wählst „Altes Laufwerk“. KitFerry liest nur von diesem Laufwerk.</p>
-            <p class="guide-related">Siehe auch: <a href="./dead-drive-bitlocker-recovery.html">Defekter PC &amp; BitLocker-Laufwerk</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC-Werkstätten &amp; Systemhäuser</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry vs. Festplatte klonen</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry vs. PC-Umzugstools</a></span></p>
+            <h2 class="section-title" id="workflow-split-title">Egal ob der alte PC noch startet</h2>
+            <p class="section-lead section-desc">Fährt der alte PC noch hoch, koppelst du ihn per 6-stelligem Code mit dem neuen Rechner und überträgst alles über das Netzwerk. Startet er nicht mehr, setzt du sein Laufwerk am neuen PC in ein USB-Dock ein und wählst „Altes Laufwerk“. KitFerry greift ausschließlich lesend auf das Laufwerk zu.</p>
+            <p class="guide-related">Weiterführend: <a href="./dead-drive-bitlocker-recovery.html">Defekter PC &amp; BitLocker-Laufwerk</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC-Werkstätten &amp; Systemhäuser</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry vs. Festplatte klonen</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry vs. PC-Umzugstools</a></span></p>
           </div>
           <article class="guide-card">
             <h3>Drei Schritte am Umzugstag</h3>
             <ol class="guide-checklist guide-steps">
-              <li><strong>Zuerst scannen.</strong> Sieh jede Firmendatei und jedes <code class="mono-inline">.pst</code>-Archiv samt Größe, bevor du den neuen PC anfasst. Der Scan ist kostenlos.</li>
-              <li><strong>Umziehen.</strong> Microsoft 365 wird, wo verfügbar, automatisch neu installiert (zum Aktivieren anmelden); QuickBooks installierst du selbst. Pfade folgen dem neuen Windows-Benutzernamen.</li>
-              <li><strong>Übergeben.</strong> Drucke den Bericht: was umgezogen ist, was ausgelassen wurde und welche Lizenzen und Passwörter neu einzugeben sind.</li>
+              <li><strong>Zuerst scannen.</strong> Prüfe jede Firmendatei und jedes <code class="mono-inline">.pst</code>-Archiv samt Dateigröße, bevor am neuen PC etwas geändert wird. Der Scan ist kostenlos.</li>
+              <li><strong>Übertragen.</strong> Microsoft 365 wird bei verfügbarem Paket automatisch installiert (zur Aktivierung anmelden); QuickBooks installierst du selbst. Alle Pfade folgen dem neuen Windows-Benutzernamen.</li>
+              <li><strong>Übergeben.</strong> Drucke den Übergabebericht aus: was übertragen wurde, was ausgelassen wurde und welche Lizenzen und Passwörter neu einzugeben sind.</li>
             </ol>
           </article>
         </div>
@@ -380,16 +380,16 @@
       <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
           <h2 class="section-title section-title-quiet" id="faq-title">Fragen zu QuickBooks &amp; Outlook</h2>
-          <p class="section-lead section-desc">Du stellst mehrere Arbeitsplätze um? Schreib an <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
+          <p class="section-lead section-desc">Du planst den Umzug für mehrere Büroarbeitsplätze? Schreib uns an <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>
-              <span>Was ist, wenn Outlook oder QuickBooks noch eine Datei geöffnet hat?</span>
+              <span>Was passiert, wenn Outlook oder QuickBooks noch eine Datei geöffnet hält?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry kopiert geöffnete Dateien aus einer Windows-Schattenkopie, du musst also nichts zwangsweise schließen. Ist eine Datei trotzdem gesperrt, steht sie in der Zusammenfassung; schließ dann die App und kopiere erneut.
+              KitFerry liest geöffnete Dateien über eine Windows-Volumeschattenkopie, sodass du kein Programm hart beenden musst. Bleibt eine Datei dennoch gesperrt, nennt der Abschlussbericht sie ausdrücklich; schließe dann die App und starte den Vorgang erneut.
             </p>
           </details>
           <details class="faq-item">
@@ -398,25 +398,25 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Viele neue Windows-11-PCs haben nur die neue Outlook-App, die klassische Outlook-Profile und die alte AutoVervollständigen-Liste ignoriert. KitFerry prüft den neuen PC vor dem Umzug und warnt dich, wenn das klassische Outlook fehlt, damit du es zuerst installieren kannst.
+              Auf vielen neuen Windows-11-PCs ist ab Werk nur die neue Outlook-App installiert, die klassische Outlook-Profile und die bisherige AutoVervollständigen-Liste ignoriert. KitFerry prüft den neuen PC vor der Übertragung und warnt dich, falls das klassische Outlook fehlt, damit du es zuerst installieren kannst.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Kommen Anhänge und Transaktionsprotokolle mit?</span>
+              <span>Kommen Beleg-Anhänge und Transaktionsprotokolle vollständig mit?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Ja. KitFerry kopiert die QuickBooks-Ordner in „Dokumente“ und „Öffentliche Dokumente“ vollständig, sodass Firmendateien (<code class="mono-inline">.QBW</code>), Transaktionsprotokolle (<code class="mono-inline">.TLG</code>) und der <code class="mono-inline">Attach</code>-Ordner daneben gemeinsam umziehen. Die Liste der zuletzt geöffneten Firmen wird per semantischem 1:1-Abgleich (semantic 1:1 matching) an den neuen Windows-Benutzernamen angepasst. Liegen Firmendateien woanders, füge diesen Ordner vor dem Kopieren über „Ordner hinzufügen“ hinzu.
+              Ja. KitFerry überträgt die QuickBooks-Ordner aus Dokumente und Öffentliche Dokumente komplett, sodass Firmendateien (<code class="mono-inline">.QBW</code>), Transaktionsprotokolle (<code class="mono-inline">.TLG</code>) und der zugehörige <code class="mono-inline">Attach</code>-Ordner gemeinsam umziehen. Die Liste zuletzt geöffneter Firmen wird per semantic 1:1 matching an den neuen Windows-Benutzernamen angepasst. Liegen Firmendateien an einem anderen Speicherort, fügst du diesen Ordner vorab über „Ordner hinzufügen“ hinzu.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Fragen QuickBooks und Outlook erneut nach Passwörtern?</span>
+              <span>Fragen QuickBooks und Outlook auf dem neuen PC erneut nach Passwörtern?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Ja, einmal. QuickBooks fragt auf dem neuen PC nach seiner Lizenz und Outlook nach dem Passwort jedes Mailkontos, weil Windows gespeicherte Passwörter an den alten PC bindet. Der Bericht listet beides auf. Firmendateien, <code class="mono-inline">.pst</code>-Archive, Signaturen und Einstellungen kommen unverändert an.
+              Ja, einmalig. QuickBooks fragt auf dem neuen PC nach der Lizenz und Outlook nach dem Passwort jedes E-Mail-Kontos, da Windows gespeicherte Zugangsdaten an den alten PC bindet. Der Übergabebericht führt beides auf. Firmendateien, <code class="mono-inline">.pst</code>-Archive, Signaturen und Einstellungen kommen unverändert an.
             </p>
           </details>
         </div>
@@ -453,10 +453,10 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Scanne deine QuickBooks- und Outlook-Dateien kostenlos.</h2>
-            <p class="closing-desc">Sieh jede Firmendatei und jedes .pst-Archiv, das der Scan findet, samt Größe. Der Scan ist kostenlos, und eine App ziehst du vollständig und kostenlos um.</p>
+            <p class="closing-desc">Sieh jede gefundene Firmendatei und jedes .pst-Archiv samt Größe vorab. Der Scan ist gratis, und eine App zieht kostenlos echt auf den neuen PC um.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span> holen</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
             </div>
           </div>
         </div>
@@ -484,7 +484,7 @@
             <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20" decoding="async">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">Programme, Einstellungen und Dateien auf einen neuen PC umziehen.</p>
+          <p class="footer-tagline">Programme, Einstellungen und Dateien auf einen frischen PC umziehen.</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">Produkt</h3>
@@ -518,7 +518,7 @@
           <ul class="footer-col-links">
             <li><a href="./terms.html">AGB &amp; EULA</a></li>
             <li><a href="./privacy.html">Datenschutz</a></li>
-            <li><a href="./refunds.html">Erstattung &amp; Kündigung</a></li>
+            <li><a href="./refunds.html">Rückerstattung &amp; Kündigung</a></li>
           </ul>
         </div>
       </div>

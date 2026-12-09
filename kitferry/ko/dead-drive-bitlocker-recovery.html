@@ -28,7 +28,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="부팅 안 되는 PC 및 BitLocker 암호화 드라이브에서 앱과 파일 복구">
+  <meta name="twitter:title" content="부팅 안 되는 PC 및 BitLocker 드라이브 데이터·설정 복구">
   <meta name="twitter:description" content="USB 독에서 이전 드라이브를 읽기 전용으로 읽고 BitLocker를 해제한 뒤 중간 압축 파일 없이 Windows 11로 앱과 설정을 바로 복원합니다.">
   <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
   <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
@@ -44,36 +44,36 @@
         {
           "@type": "HowTo",
           "@id": "https://kitferry.app/ko/dead-drive-bitlocker-recovery.html#howto",
-          "name": "켜지지 않는 PC의 앱과 파일을 새 Windows 11 PC로 복구하는 방법",
-          "description": "KitFerry로 켜지지 않는 PC의 드라이브를 USB 독에서 읽고 BitLocker를 해제한 뒤, 앱, 설정, QuickBooks, Outlook, 브라우저 프로필을 새 Windows 11 PC로 복사합니다.",
+          "name": "부팅 안 되는 PC에서 새 Windows 11 PC로 앱과 파일을 복구하는 방법",
+          "description": "KitFerry를 사용해 부팅 안 되는 PC의 드라이브를 USB 독에서 읽기 전용으로 읽고 BitLocker 잠금을 해제한 뒤 앱, 설정, QuickBooks, Outlook, 브라우저 프로필을 새 Windows 11 PC로 복사합니다.",
           "supply": [
             {
               "@type": "HowToSupply",
-              "name": "기존 NVMe 또는 SATA 드라이브용 USB 외장 케이스나 독"
+              "name": "기존 NVMe 또는 SATA 드라이브에 맞는 USB 외장 케이스 또는 독"
             },
             {
               "@type": "HowToSupply",
-              "name": "드라이브가 암호화되어 있다면 48자리 BitLocker 복구 키"
+              "name": "드라이브가 암호화된 경우 48자리 BitLocker 복구 키"
             }
           ],
           "step": [
             {
               "@type": "HowToStep",
               "position": 1,
-              "name": "기존 드라이브 연결",
-              "text": "켜지지 않는 PC에서 NVMe 또는 SATA 드라이브를 꺼내 USB 외장 케이스나 독으로 새 Windows 11 PC에 연결하세요."
+              "name": "이전 드라이브 연결",
+              "text": "켜지지 않는 PC에서 NVMe 또는 SATA 드라이브를 분리하여 USB 외장 케이스나 독을 통해 새 Windows 11 PC에 연결합니다."
             },
             {
               "@type": "HowToStep",
               "position": 2,
               "name": "잠금 해제 및 스캔",
-              "text": "KitFerry에서 ‘이 PC에서 받기’를 연 뒤 ‘기존 드라이브’를 선택하세요. 드라이브에 BitLocker가 걸려 있으면 48자리 복구 키를 입력합니다. KitFerry는 드라이브에 아무것도 쓰지 않고 사용자 폴더와 기존 Windows 레지스트리를 읽습니다."
+              "text": "KitFerry에서 ‘이 PC에서 받기’를 누른 뒤 ‘기존 드라이브’를 선택합니다. 드라이브에 BitLocker가 걸려 있으면 48자리 복구 키를 입력합니다. KitFerry는 기존 드라이브에 아무것도 쓰지 않고 사용자 폴더와 이전 Windows 레지스트리를 읽어 옵니다."
             },
             {
               "@type": "HowToStep",
               "position": 3,
-              "name": "선택 및 복원",
-              "text": "가져올 앱과 폴더를 선택하고 ‘이 PC에 복원’을 누르세요. 임시 파일은 남겨 두고, Windows 패키지가 있는 지원 앱은 자동으로 새로 설치되며, 경로는 시맨틱 1:1 매칭(semantic 1:1 matching)으로 새 Windows 사용자 이름을 따라갑니다."
+              "name": "항목 선택 및 복원",
+              "text": "가져올 앱과 폴더를 선택하고 ‘이 PC에 복원’을 누릅니다. 임시 캐시 파일은 제외되며, Windows 패키지가 있는 지원 앱은 자동으로 새로 설치되고, 시맨틱 1:1 매칭(semantic 1:1 matching)을 통해 새 Windows 사용자 이름에 맞게 경로가 갱신됩니다."
             }
           ],
           "inLanguage": "ko"
@@ -102,10 +102,10 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "KitFerry가 기존 드라이브에 무언가를 쓰나요?",
+              "name": "KitFerry가 기존 드라이브에 데이터를 쓰거나 변경하나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "아니요. KitFerry는 기존 드라이브를 읽기만 하며, 레지스트리 파일도 사본을 만든 뒤에 읽습니다. 드라이브는 원래 상태 그대로 남아 백업 역할을 합니다."
+                "text": "아니요. KitFerry는 기존 드라이브에서 읽기만 수행하며, 레지스트리 파일도 먼저 별도 사본으로 복사한 뒤에 분석합니다. 원본 드라이브는 처음 상태 그대로 보존되어 안전한 백업으로 남습니다."
               }
             },
             {
@@ -113,31 +113,31 @@
               "name": "드라이브가 BitLocker로 암호화되어 있으면 어떻게 하나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Windows 11은 많은 노트북에서 장치 암호화를 자동으로 켭니다. 소유자의 Microsoft 계정(aka.ms/myrecoverykey)이나 조직의 IT 관리자에게서 48자리 복구 키를 받아 KitFerry에 입력하면 드라이브 잠금이 해제됩니다. 암호화된 볼륨마다 각각의 키를 묻습니다."
+                "text": "Windows 11은 많은 노트북에서 기기 암호화를 자동으로 활성화합니다. 소유자의 Microsoft 계정(aka.ms/myrecoverykey) 또는 조직의 IT 관리자에게서 48자리 복구 키를 확인해 KitFerry에 입력하면 잠금이 해제됩니다. 암호화된 볼륨이 여러 개라면 각 볼륨마다 해당 복구 키를 입력합니다."
               }
             },
             {
               "@type": "Question",
-              "name": "파일 탐색기에서 기존 사용자 폴더를 열면 안 되나요?",
+              "name": "파일 탐색기에서 이전 사용자 폴더를 그냥 열면 안 되나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "파일 탐색기는 권한을 요청하고, ‘계속’을 누르면 기존 드라이브에 있는 그 폴더의 권한을 바꿉니다. 레지스트리에 저장된 설정도 보여 주지 못합니다. KitFerry는 권한을 바꾸지 않고 사용자 폴더, AppData, 기존 레지스트리를 읽습니다."
+                "text": "파일 탐색기에서 다른 PC의 사용자 폴더를 열면 권한 승인을 요구하며, ‘계속’을 누르는 순간 기존 드라이브 폴더의 접근 권한(ACL)을 직접 변경해 버립니다. 또한 레지스트리에 저장된 앱 설정은 탐색기에서 볼 수 없습니다. KitFerry는 원본 권한을 전혀 건드리지 않고 사용자 폴더, AppData, 오프라인 레지스트리를 모두 읽어 옵니다."
               }
             },
             {
               "@type": "Question",
-              "name": "드라이브 일부를 읽을 수 없으면 어떻게 되나요?",
+              "name": "드라이브 일부 영역이 손상되어 읽히지 않으면 어떻게 되나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry는 멈추지 않고 계속 진행합니다. 읽을 수 없는 파일은 건너뛰고 복사가 끝나면 목록으로 보여 줍니다. 한 폴더에서 읽기 오류가 세 번 나면 그 폴더의 나머지를 건너뛰어, 손상된 영역 때문에 복사가 멈추지 않게 합니다."
+                "text": "KitFerry는 멈추지 않고 계속 진행합니다. 읽을 수 없는 파일은 건너뛰고 복사가 끝난 뒤 목록으로 정리해 보여 줍니다. 한 폴더에서 읽기 오류가 세 번 발생하면 손상 구역에서 작업이 멈추지 않도록 해당 폴더의 나머지 파일을 건너뛰고 다음 항목으로 넘어갑니다."
               }
             },
             {
               "@type": "Question",
-              "name": "먼저 압축 파일을 만들 여유 공간이 필요한가요?",
+              "name": "먼저 압축 백업 파일을 만들 여유 저장 공간이 필요한가요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "아니요. KitFerry는 독에 꽂은 드라이브에서 새 PC의 제자리로 바로 복사하므로, 고른 항목만큼의 공간만 있으면 됩니다."
+                "text": "필요 없습니다. KitFerry는 독에 연결된 이전 드라이브에서 새 PC의 원래 위치로 곧바로 복사하므로 선택한 항목이 들어갈 공간만 있으면 충분합니다."
               }
             }
           ],
@@ -167,10 +167,10 @@
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
             <a class="nav-popover-item" href="./for-repair-shops.html"><strong>컴퓨터 수리점 및 MSP</strong><span>USB 하나로 실행하고 매장 로고가 담긴 인수인계 보고서 인쇄</span></a>
-            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks 및 클래식 Outlook</strong><span>회사 파일, 첨부 파일, .pst 메일</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>부팅 불가 드라이브 및 BitLocker 복구</strong><span>켜지지 않는 PC의 드라이브 읽기</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs 디스크 복제</strong><span>복제가 맞을 때와 KitFerry가 맞을 때</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs PC 이전 도구</strong><span>앱을 새로 설치한 뒤 설정 복원</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks 및 클래식 Outlook</strong><span>회사 파일, 첨부 폴더 및 .pst 메일 보관함 이전</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>부팅 불가 드라이브 및 BitLocker 복구</strong><span>켜지지 않는 PC의 드라이브를 읽기 전용으로 추출</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs 디스크 복제</strong><span>디스크 복제가 맞을 때와 KitFerry를 써야 할 때의 차이점</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs 기존 PC 이전 도구</strong><span>앱을 깨끗하게 새로 설치한 뒤 설정만 정확히 복원</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">요금제</a>
@@ -223,7 +223,7 @@
           <a href="./quickbooks-outlook-migration.html">QuickBooks 및 클래식 Outlook</a>
           <a href="./dead-drive-bitlocker-recovery.html" aria-current="page">부팅 불가 드라이브 및 BitLocker 복구</a>
           <a href="./vs-disk-cloning.html">KitFerry vs 디스크 복제</a>
-          <a href="./vs-pc-transfer-tools.html">KitFerry vs PC 이전 도구</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry vs 기존 PC 이전 도구</a>
         </nav>
         <span class="mobile-nav-group-label" aria-hidden="true">언어</span>
         <nav class="mobile-nav-langs" aria-label="언어">
@@ -247,28 +247,28 @@
       <div class="wrap">
         <div class="guide-hero-grid">
           <div>
-            <nav class="breadcrumb" aria-label="이동 경로">
+            <nav class="breadcrumb" aria-label="경로">
               <a href="./index.html">KitFerry</a>
               <span aria-hidden="true">/</span>
               <span>부팅 불가 드라이브 및 BitLocker 복구</span>
             </nav>
             <h1 class="guide-title">부팅 안 되는 PC에서 앱과 파일을 복구하세요.</h1>
-            <p class="guide-lead">기존 드라이브를 새 PC의 USB 독에 꽂고, 복구 키로 BitLocker를 해제한 뒤 가져올 항목을 고르세요. KitFerry는 기존 드라이브를 읽기만 하고 새 PC로 곧바로 복사하므로 압축 파일을 둘 공간이 따로 필요 없습니다.</p>
+            <p class="guide-lead">이전 드라이브를 USB 독에 장착해 새 PC에 연결하고, 복구 키로 BitLocker 잠금을 해제한 뒤 가져올 항목을 고르세요. KitFerry는 기존 드라이브를 읽기 전용으로만 읽으며 새 PC로 곧바로 복사하므로 중간 백업 파일용 여유 공간이 따로 필요하지 않습니다.</p>
             <div class="hero-actions" id="download">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 체험판 다운로드</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7일</span> 매장 키 받기</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7일</span> 무료 매장 키 받기</span></a>
             </div>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-bitlocker" data-screen-key="app-bitlocker" src="../assets/screens/ko/app-bitlocker-light.webp" width="2400" height="1550" alt="KitFerry ‘이 PC에서 받기’ 화면의 ‘기존 드라이브’ 탭: D: 드라이브의 48자리 BitLocker 복구 키 입력 칸과 기본 버튼인 ‘읽기 전용 잠금 해제’가 보입니다." decoding="async" fetchpriority="high">
+            <img data-screen-base="app-bitlocker" data-screen-key="app-bitlocker" src="../assets/screens/ko/app-bitlocker-light.webp" width="2400" height="1550" alt="D: 드라이브용 48자리 BitLocker 복구 키 입력창과 ‘읽기 전용 잠금 해제’ 기본 버튼이 표시된 KitFerry ‘이전 드라이브 연결’ 화면." decoding="async" fetchpriority="high">
           </div>
         </div>
-        <aside class="geo-summary" aria-label="핵심 정보">
+        <aside class="geo-summary" aria-label="핵심 요약">
           <dl class="geo-spec-grid">
-            <div><dt>드라이브</dt><dd>독에 꽂은 NVMe 또는 SATA</dd></div>
-            <div><dt>암호화</dt><dd>BitLocker 복구 키</dd></div>
-            <div><dt>기존 드라이브</dt><dd>읽기 전용</dd></div>
-            <div><dt>무료 체험</dt><dd>무료 스캔, 앱 1개 무료 이전</dd></div>
+            <div><dt>지원 드라이브</dt><dd>USB 독에 장착한 NVMe·SATA</dd></div>
+            <div><dt>암호화 해제</dt><dd>48자리 BitLocker 복구 키</dd></div>
+            <div><dt>기존 드라이브 접근</dt><dd>읽기 전용(원본 변경 없음)</dd></div>
+            <div><dt>무료 체험</dt><dd>무료 스캔 · 앱 1개 무료 이전</dd></div>
           </dl>
         </aside>
       </div>
@@ -277,21 +277,21 @@
     <section class="section section-band" aria-labelledby="forensics-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="forensics-title">기존 드라이브는 <span class="nowrap">읽기만</span> 합니다</h2>
-          <p class="section-lead section-desc">파일 탐색기에서 <code class="mono-inline">D:\Users</code>를 끌어다 복사하면 기존 폴더의 권한이 바뀌고, 레지스트리에 저장된 설정은 하나도 옮겨지지 않습니다.</p>
+          <h2 class="section-title" id="forensics-title">기존 드라이브는 <span class="nowrap">읽기 전용</span>으로</h2>
+          <p class="section-lead section-desc">파일 탐색기에서 <code class="mono-inline">D:\Users</code> 폴더를 그대로 끌어다 복사하면 원본 드라이브의 폴더 권한이 변형되고 레지스트리에 저장된 앱 설정이 모두 누락됩니다.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>BitLocker 잠금 해제</h3>
-            <p>Windows 11은 많은 노트북에서 장치 암호화를 자동으로 켜기 때문에, 소유자도 드라이브가 잠긴 줄 모를 수 있습니다. KitFerry에 48자리 복구 키를 입력하세요. 암호화된 볼륨마다 각각의 키를 묻습니다.</p>
+            <p>Windows 11은 많은 노트북에서 기기 암호화를 자동으로 켜 두기 때문에 사용자 본인도 드라이브가 잠겨 있다는 사실을 모르는 경우가 많습니다. KitFerry에 48자리 복구 키를 입력해 잠금을 푸세요. 암호화된 볼륨마다 개별 키 입력을 지원합니다.</p>
           </article>
           <article class="guide-card">
-            <h3>사본으로 읽는 레지스트리</h3>
-            <p>KitFerry는 <code class="mono-inline">NTUSER.DAT</code>와 <code class="mono-inline">SOFTWARE</code> 하이브를 먼저 복사한 뒤 읽습니다. 그래서 기존 드라이브에 아무것도 쓰지 않고도 어떤 앱이 설치되어 있었는지, 설정이 어디에 있는지, 어떤 네트워크 드라이브가 연결되어 있었는지 파악합니다.</p>
+            <h3>사본으로 읽는 오프라인 레지스트리</h3>
+            <p>KitFerry는 기존 드라이브에 아무것도 기록하지 않고 <code class="mono-inline">NTUSER.DAT</code>와 <code class="mono-inline">SOFTWARE</code> 하이브의 사본을 떠서 분석합니다. 이를 통해 설치되어 있던 앱 목록, 설정 경로, 연결된 네트워크 드라이브 정보를 정확히 파악합니다.</p>
           </article>
           <article class="guide-card">
-            <h3>중간 압축 파일 없이</h3>
-            <p>파일은 독에서 새 PC의 제자리로 바로 복사되므로, 고른 항목만큼의 공간만 있으면 됩니다. 경로는 시맨틱 1:1 매칭(semantic 1:1 matching)으로 새 Windows 사용자 이름을 따라갑니다.</p>
+            <h3>중간 압축 파일 없이 바로 이전</h3>
+            <p>외장 독에 꽂힌 드라이브에서 새 PC의 제 위치로 파일이 곧바로 복사되므로 선택한 항목만큼의 용량만 있으면 됩니다. 파일과 설정 내부 경로는 시맨틱 1:1 매칭(semantic 1:1 matching)으로 새 Windows 사용자 이름에 맞춰 갱신됩니다.</p>
           </article>
         </div>
       </div>
@@ -300,12 +300,12 @@
     <section class="section" aria-labelledby="rescue-matrix-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="rescue-matrix-title">KitFerry, 파일 탐색기, 디스크 복제 비교</h2>
-          <p class="section-lead section-desc">소유자가 새 Windows 11 PC를 마련했을 때, 켜지지 않는 PC의 드라이브를 방식별로 어떻게 다루는지 보여 줍니다.</p>
+          <h2 class="section-title" id="rescue-matrix-title">KitFerry, 파일 탐색기 복사, 디스크 복제 비교</h2>
+          <p class="section-lead section-desc">고객이 새 Windows 11 PC를 준비했을 때, 부팅 안 되는 이전 PC 드라이브를 다루는 세 가지 방식의 차이를 비교합니다.</p>
         </header>
         <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="rescue-matrix-title" data-reveal>
           <table class="compare-table">
-            <caption class="visually-hidden">켜지지 않는 PC의 드라이브를 다루는 KitFerry 기존 드라이브 모드, 파일 탐색기 복사, 디스크 복제 비교</caption>
+            <caption class="visually-hidden">부팅 안 되는 PC 드라이브 복구 시 KitFerry 기존 드라이브 모드, 파일 탐색기 복사, 디스크 복제 비교</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -314,7 +314,7 @@
             </colgroup>
             <thead>
               <tr>
-                <th scope="col">작업대에서</th>
+                <th scope="col">작업대 기준 항목</th>
                 <th scope="col" class="cell-kf">KitFerry</th>
                 <th scope="col">파일 탐색기 복사</th>
                 <th scope="col">디스크 복제</th>
@@ -322,50 +322,50 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">기존 드라이브</th>
-                <td class="cell-kf" data-label="KitFerry">읽기 전용</td>
-                <td class="no" data-label="파일 탐색기 복사">‘계속’을 누르면 권한이 바뀜</td>
-                <td data-label="디스크 복제">읽기만 하지만 새 PC의 Windows를 덮어씀</td>
+                <th scope="row">기존 드라이브 처리</th>
+                <td class="cell-kf" data-label="KitFerry">읽기 전용(원본 보존)</td>
+                <td class="no" data-label="파일 탐색기 복사">‘계속’ 클릭 시 원본 폴더 권한(ACL) 변경됨</td>
+                <td data-label="디스크 복제">원본을 읽어 새 PC의 순정 Windows를 덮어씀</td>
               </tr>
               <tr>
-                <th scope="row">BitLocker</th>
-                <td class="cell-kf" data-label="KitFerry">KitFerry에서 복구 키로 해제</td>
-                <td data-label="파일 탐색기 복사">드라이브마다 Windows가 키를 요청</td>
-                <td class="no" data-label="디스크 복제">먼저 Windows에서 해제해야 함</td>
+                <th scope="row">BitLocker 암호화</th>
+                <td class="cell-kf" data-label="KitFerry">KitFerry 안에서 복구 키로 잠금 해제</td>
+                <td data-label="파일 탐색기 복사">드라이브마다 잠금 해제 창 호출</td>
+                <td class="no" data-label="디스크 복제">먼저 Windows에서 수동 해제 필요</td>
               </tr>
               <tr>
-                <th scope="row">레지스트리의 설정</th>
-                <td class="cell-kf" data-label="KitFerry">기존 레지스트리에서 읽음</td>
-                <td class="no" data-label="파일 탐색기 복사">파일 탐색기에서 보이지 않음</td>
-                <td data-label="디스크 복제">기존 Windows와 함께 복사됨</td>
+                <th scope="row">레지스트리 내 앱 설정</th>
+                <td class="cell-kf" data-label="KitFerry">오프라인 레지스트리에서 자동 추출</td>
+                <td class="no" data-label="파일 탐색기 복사">파일 탐색기에서 확인 불가</td>
+                <td data-label="디스크 복제">고장 난 Windows와 함께 통째 복사</td>
               </tr>
               <tr>
-                <th scope="row">기존 Windows가 부팅되지 않을 때</th>
-                <td class="cell-kf" data-label="KitFerry">앱과 파일이 새 PC의 Windows로 이동</td>
-                <td data-label="파일 탐색기 복사">파일만 복사, 앱은 직접 다시 설정</td>
-                <td class="no" data-label="디스크 복제">새 PC도 같은 고장 난 Windows를 받음</td>
+                <th scope="row">기존 Windows 부팅 불가 시</th>
+                <td class="cell-kf" data-label="KitFerry">새 PC의 깨끗한 Windows 위로 앱과 파일만 이전</td>
+                <td data-label="파일 탐색기 복사">파일만 복사되며 앱과 설정은 수동 재설정</td>
+                <td class="no" data-label="디스크 복제">손상된 Windows가 새 PC로 그대로 복제됨</td>
               </tr>
               <tr>
-                <th scope="row">Application Data 같은 폴더 루프</th>
-                <td class="cell-kf" data-label="KitFerry">안전하게 건너뜀</td>
-                <td class="no" data-label="파일 탐색기 복사">액세스 거부, 경로 길이 초과 오류</td>
-                <td data-label="디스크 복제">그대로 복사됨</td>
+                <th scope="row">Application Data 등 심볼릭 링크 루프</th>
+                <td class="cell-kf" data-label="KitFerry">무한 루프 없이 안전하게 건너뜀</td>
+                <td class="no" data-label="파일 탐색기 복사">접근 거부 및 경로 길이 초과 오류로 중단</td>
+                <td data-label="디스크 복제">그대로 섹터 복제</td>
               </tr>
               <tr>
-                <th scope="row">캐시와 임시 파일</th>
-                <td class="cell-kf" data-label="KitFerry">제외, 복사 전에 용량 표시</td>
-                <td data-label="파일 탐색기 복사">다른 파일과 함께 모두 복사됨</td>
-                <td class="no" data-label="디스크 복제">다른 파일과 함께 모두 복사됨</td>
+                <th scope="row">임시 파일 및 캐시</th>
+                <td class="cell-kf" data-label="KitFerry">자동 제외 및 복사 전 제외 용량 표시</td>
+                <td data-label="파일 탐색기 복사">모든 캐시 파일까지 함께 복사</td>
+                <td class="no" data-label="디스크 복제">모든 캐시 파일까지 함께 복사</td>
               </tr>
               <tr>
-                <th scope="row">새 PC의 앱</th>
-                <td class="cell-kf" data-label="KitFerry">Windows 패키지가 있으면 자동으로 새로 설치한 뒤 설정 복원</td>
-                <td class="no" data-label="파일 탐색기 복사">앱마다 직접 설치하고 설정</td>
-                <td data-label="디스크 복제">예전 드라이버와 앱 파일까지 따라옴</td>
+                <th scope="row">새 PC의 앱 설치</th>
+                <td class="cell-kf" data-label="KitFerry">Windows 패키지 지원 앱 자동 재설치 후 설정 복원</td>
+                <td class="no" data-label="파일 탐색기 복사">모든 앱을 일일이 직접 설치하고 수동 설정</td>
+                <td data-label="디스크 복제">구형 하드웨어 드라이버와 예전 프로그램 파일이 함께 넘어옴</td>
               </tr>
               <tr>
-                <th scope="row">되돌리기와 기록</th>
-                <td class="cell-kf" data-label="KitFerry">앱별 되돌리기, 인쇄 가능한 보고서</td>
+                <th scope="row">되돌리기 및 작업 기록</th>
+                <td class="cell-kf" data-label="KitFerry">앱별 되돌리기, 인쇄 가능한 인수인계 보고서</td>
                 <td class="no" data-label="파일 탐색기 복사">없음</td>
                 <td class="no" data-label="디스크 복제">없음</td>
               </tr>
@@ -379,12 +379,12 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <h2 class="section-title" id="bitlocker-split-title">미리 준비할 것</h2>
-            <p class="section-lead section-desc">고객이 아직 카운터에 있을 때 휴대폰으로 <code class="mono-inline">aka.ms/myrecoverykey</code>에 로그인해 <span class="nowrap">48자리</span> 키를 불러 달라고 하세요. 그런 다음 드라이브를 독에 꽂고 무료 스캔을 실행하면, 견적을 내기 전에 복구할 수 있는 항목을 확인할 수 있습니다.</p>
-            <p class="guide-related">관련 가이드: <a href="./quickbooks-outlook-migration.html">QuickBooks 및 클래식 Outlook</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry vs 디스크 복제</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry vs PC 이전 도구</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">컴퓨터 수리점 및 MSP</a></span></p>
+            <h2 class="section-title" id="bitlocker-split-title">접수할 때 미리 챙길 항목</h2>
+            <p class="section-lead section-desc">고객이 매장에 있을 때 스마트폰으로 <code class="mono-inline">aka.ms/myrecoverykey</code>에 로그인해 <span class="nowrap">48자리</span> 복구 키를 확인해 달라고 안내하세요. 그 자리에서 드라이브를 독에 꽂고 무료 스캔을 돌리면 견적을 안내하기 전에 복구 가능한 앱과 파일 용량을 정확히 보여 줄 수 있습니다.</p>
+            <p class="guide-related">관련 가이드: <a href="./quickbooks-outlook-migration.html">QuickBooks 및 클래식 Outlook</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry vs 디스크 복제</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry vs 기존 PC 이전 도구</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">컴퓨터 수리점 및 MSP</a></span></p>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/ko/app-drive-light.webp" width="2400" height="1590" alt="새 PC의 KitFerry가 잠금 해제된 Arthur의 드라이브(D:\Users\Arthur)를 읽기 전용으로 읽는 화면: Google Chrome, Microsoft Edge, OBS Studio가 선택되어 있고, 임시 파일 8.3 GB는 제외되었으며, 10개 선택됨 · 5.3 GB가 복원할 준비를 마쳤습니다." decoding="async">
+            <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/ko/app-drive-light.webp" width="2400" height="1590" alt="새 PC에서 D:\Users\Arthur 경로의 잠금 해제된 드라이브를 읽기 전용으로 읽고 있는 KitFerry 화면: Google Chrome, Microsoft Edge, OBS Studio가 선택되고 임시 파일 8.3 GB는 제외되었으며, 10개 항목(5.3 GB)이 복원 준비 완료 상태로 표시되어 있습니다." decoding="async">
           </div>
         </div>
       </div>
@@ -393,17 +393,17 @@
     <section class="section section-faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
-          <h2 class="section-title section-title-quiet" id="faq-title"><span class="nowrap">기존 드라이브</span> 및 BitLocker 자주 묻는 질문</h2>
-          <p class="section-lead section-desc">특정 드라이브에서 막히셨나요? <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>으로 메일을 보내 주세요.</p>
+          <h2 class="section-title section-title-quiet" id="faq-title"><span class="nowrap">이전 드라이브</span> 및 BitLocker 자주 묻는 질문</h2>
+          <p class="section-lead section-desc">특정 드라이브 복구 중 막히는 부분이 있나요? <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>으로 메일을 보내 주세요.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>
-              <span>KitFerry가 기존 드라이브에 무언가를 쓰나요?</span>
+              <span>KitFerry가 기존 드라이브에 데이터를 쓰거나 변경하나요?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              아니요. KitFerry는 기존 드라이브를 읽기만 하며, 레지스트리 파일도 사본을 만든 뒤에 읽습니다. 드라이브는 원래 상태 그대로 남아 백업 역할을 합니다.
+              아니요. KitFerry는 기존 드라이브에서 읽기만 수행하며, 레지스트리 파일도 먼저 별도 사본으로 복사한 뒤에 분석합니다. 원본 드라이브는 처음 상태 그대로 보존되어 안전한 백업으로 남습니다.
             </p>
           </details>
           <details class="faq-item">
@@ -412,34 +412,34 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Windows 11은 많은 노트북에서 장치 암호화를 자동으로 켭니다. 소유자의 Microsoft 계정(<code class="mono-inline">aka.ms/myrecoverykey</code>)이나 조직의 IT 관리자에게서 48자리 복구 키를 받아 KitFerry에 입력하면 드라이브 잠금이 해제됩니다. 암호화된 볼륨마다 각각의 키를 묻습니다.
+              Windows 11은 많은 노트북에서 기기 암호화를 자동으로 활성화합니다. 소유자의 Microsoft 계정(<code class="mono-inline">aka.ms/myrecoverykey</code>) 또는 조직의 IT 관리자에게서 48자리 복구 키를 확인해 KitFerry에 입력하면 잠금이 해제됩니다. 암호화된 볼륨이 여러 개라면 각 볼륨마다 해당 복구 키를 입력합니다.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>파일 탐색기에서 기존 사용자 폴더를 열면 안 되나요?</span>
+              <span>파일 탐색기에서 이전 사용자 폴더를 그냥 열면 안 되나요?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              파일 탐색기는 권한을 요청하고, ‘계속’을 누르면 기존 드라이브에 있는 그 폴더의 권한을 바꿉니다. 레지스트리에 저장된 설정도 보여 주지 못합니다. KitFerry는 권한을 바꾸지 않고 사용자 폴더, AppData, 기존 레지스트리를 읽습니다.
+              파일 탐색기에서 다른 PC의 사용자 폴더를 열면 권한 승인을 요구하며, ‘계속’을 누르는 순간 기존 드라이브 폴더의 접근 권한(ACL)을 직접 변경해 버립니다. 또한 레지스트리에 저장된 앱 설정은 탐색기에서 볼 수 없습니다. KitFerry는 원본 권한을 전혀 건드리지 않고 사용자 폴더, AppData, 오프라인 레지스트리를 모두 읽어 옵니다.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>드라이브 일부를 읽을 수 없으면 어떻게 되나요?</span>
+              <span>드라이브 일부 영역이 손상되어 읽히지 않으면 어떻게 되나요?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry는 멈추지 않고 계속 진행합니다. 읽을 수 없는 파일은 건너뛰고 복사가 끝나면 목록으로 보여 줍니다. 한 폴더에서 읽기 오류가 세 번 나면 그 폴더의 나머지를 건너뛰어, 손상된 영역 때문에 복사가 멈추지 않게 합니다.
+              KitFerry는 멈추지 않고 계속 진행합니다. 읽을 수 없는 파일은 건너뛰고 복사가 끝난 뒤 목록으로 정리해 보여 줍니다. 한 폴더에서 읽기 오류가 세 번 발생하면 손상 구역에서 작업이 멈추지 않도록 해당 폴더의 나머지 파일을 건너뛰고 다음 항목으로 넘어갑니다.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>먼저 압축 파일을 만들 여유 공간이 필요한가요?</span>
+              <span>먼저 압축 백업 파일을 만들 여유 저장 공간이 필요한가요?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              아니요. KitFerry는 독에 꽂은 드라이브에서 새 PC의 제자리로 바로 복사하므로, 고른 항목만큼의 공간만 있으면 됩니다.
+              필요 없습니다. KitFerry는 독에 연결된 이전 드라이브에서 새 PC의 원래 위치로 곧바로 복사하므로 선택한 항목이 들어갈 공간만 있으면 충분합니다.
             </p>
           </details>
         </div>
@@ -455,7 +455,7 @@
                 <span class="bridge-tile">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 12h.01M10 12h.01M15 12h3"></path></svg>
                 </span>
-                <span class="bridge-label">기존 드라이브</span>
+                <span class="bridge-label">이전 드라이브</span>
               </div>
               <span class="bridge-track">
                 <span class="bridge-pulse"></span>
@@ -475,11 +475,11 @@
             </div>
           </div>
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">기존 드라이브를 무료로 스캔하세요.</h2>
-            <p class="closing-desc">결제하기 전에 KitFerry가 복구할 수 있는 모든 앱과 폴더를 용량과 함께 확인하세요. 스캔은 무료이며, 앱 1개는 무료로 실제로 옮길 수 있습니다. 컴퓨터 수리점과 IT 팀은 <span class="nowrap">7일</span> 수리점·IT&nbsp;프로 키를 받을 수 있습니다.</p>
+            <h2 class="closing-title" id="closing-title">이전 드라이브를 무료로 스캔해 보세요.</h2>
+            <p class="closing-desc">결제하기 전에 KitFerry가 복구할 수 있는 모든 앱과 폴더, 용량을 먼저 확인하세요. 스캔은 무료이며 앱 1개는 비용 없이 실제로 옮겨 볼 수 있습니다. 컴퓨터 수리점과 IT 팀은 <span class="nowrap">7일</span> 무료 수리점·IT 프로 키를 신청할 수 있습니다.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 체험판 다운로드</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7일</span> 매장 키 받기</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7일</span> 무료 매장 키 받기</span></a>
             </div>
           </div>
         </div>
@@ -507,7 +507,7 @@
             <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20" decoding="async">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">앱, 설정, 파일을 새 PC로 옮깁니다.</p>
+          <p class="footer-tagline">앱, 설정, 파일을 새 PC로 깔끔하게 옮깁니다.</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">제품</h3>
@@ -525,7 +525,7 @@
             <li><a href="./quickbooks-outlook-migration.html">QuickBooks 및 클래식 Outlook</a></li>
             <li><a href="./dead-drive-bitlocker-recovery.html" aria-current="page">부팅 불가 드라이브 및 BitLocker 복구</a></li>
             <li><a href="./vs-disk-cloning.html">KitFerry vs 디스크 복제</a></li>
-            <li><a href="./vs-pc-transfer-tools.html">KitFerry vs PC 이전 도구</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry vs 기존 PC 이전 도구</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -541,7 +541,7 @@
           <ul class="footer-col-links">
             <li><a href="./terms.html">이용약관 및 EULA</a></li>
             <li><a href="./privacy.html">개인정보 처리방침</a></li>
-            <li><a href="./refunds.html">환불 및 해지</a></li>
+            <li><a href="./refunds.html">환불 및 해지 정책</a></li>
           </ul>
         </div>
       </div>

@@ -45,7 +45,7 @@
           "@type": "WebPage",
           "@id": "https://kitferry.app/ja/vs-pc-transfer-tools.html",
           "name": "KitFerry と従来のパソコン引越しソフト・手動コピーの比較（Windows 11）",
-          "description": "KitFerry と従来の PC 引越しソフトや手動コピーとの比較：Windows パッケージがあるアプリの自動クリーンインストール、semantic 1:1 matching による設定の移行、使用中データベースの安全なコピー、ローカルネットワークでの 6 桁ペアリング、アプリごとの「戻す」。",
+          "description": "従来の PC 引越しソフトや手動コピーと KitFerry の技術比較：Windows パッケージがあるアプリのクリーン自動導入、semantic 1:1 matching による設定パスの更新、使用中データベースの一貫したスナップショット取得、ローカルネットワーク上の 6 桁ペアリング、アプリ単位の取り消し機能。",
           "url": "https://kitferry.app/ja/vs-pc-transfer-tools.html",
           "datePublished": "2026-11-30",
           "dateModified": "2026-12-09",
@@ -70,7 +70,7 @@
             {
               "@type": "ListItem",
               "position": 2,
-              "name": "KitFerry と PC 引越しソフトの違い",
+              "name": "KitFerry と従来の PC 引越しソフト比較",
               "item": "https://kitferry.app/ja/vs-pc-transfer-tools.html"
             }
           ]
@@ -81,26 +81,26 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "C:\\Program Files を新しい PC にコピーしないのはなぜですか？",
+              "name": "なぜ C:\\Program Files をそのまま新しい PC にコピーしないのですか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "インストーラーは、サービス、ランタイム、アプリパッケージを Windows に登録します。コピーした Program Files フォルダーにはその登録がなく、古い DLL も持ち込みます。クリーンインストールしてからユーザーの設定を復元すれば、この問題を避けられます。"
+                "text": "正規のインストーラーは Windows に対してサービス、ランタイム、アプリパッケージ情報を登録します。Program Files フォルダーだけをコピーしてもそれらの登録が行われず、古い DLL まで持ち込んでしまいます。現行版をクリーンインストールしてからユーザー設定を復元することで、こうした不整合を防げます。"
               }
             },
             {
               "@type": "Question",
-              "name": "新しい PC で Windows のユーザー名が違う場合はどうなりますか？",
+              "name": "新しい PC で Windows のユーザーフォルダー名が変わった場合はどうなりますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "新しい PC では、Windows がユーザーフォルダーに別の名前を付けることがよくあります（例：C:\\Users\\david と C:\\Users\\dave_）。KitFerry は semantic 1:1 matching で新旧のユーザーフォルダーを対応付け、アプリの設定、OBS のシーンコレクション、ワークスペースファイル内のパスを更新します。"
+                "text": "新しい Windows 11 PC では C:\\Users\\david が C:\\Users\\dave_ になるなど、ユーザーフォルダー名が変わることがよくあります。KitFerry は semantic 1:1 matching で新旧のユーザーフォルダーを対応付け、アプリ設定、OBS シーンコレクション、ワークスペースファイル内の参照パスを自動で書き換えます。"
               }
             },
             {
               "@type": "Question",
-              "name": "転送中に Wi-Fi が切れたり、ノート PC がスリープしたりしたらどうなりますか？",
+              "name": "転送の途中で Wi-Fi が切れたりノート PC がスリープしたりした場合はどうなりますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "転送は、正しく届いた最後のデータから再開します。最初からやり直す必要はなく、ライセンスにも影響しません。"
+                "text": "正常に届いた最後のデータ位置から転送を再開します。最初からやり直す必要はなく、ライセンス枠にも影響しません。"
               }
             },
             {
@@ -108,7 +108,7 @@
               "name": "$69 の個人向けパスは自動更新されますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "いいえ。$69 の 1 回払いで、ご自身の PC 3 台まで 30 日間使えます。やり直しは無制限、旧ドライブと BitLocker からの復元も含まれ、定期課金もありません。30 日間は最初にキーを有効化した時点から始まるので、新しい PC が届く前に購入しておけます。購入前に、すべてを無料でスキャンし、1 アプリを実際に無料で移行できます。"
+                "text": "いいえ。$69 の 1 回限りの買い切りで、ご自身の PC 最大 3 台まで 30 日間、回数無制限のリトライ、旧ドライブおよび BitLocker 復元を含めて利用でき、サブスクリプション課金は一切ありません。30 日間のカウントは最初にキーを有効化した時点から始まるため、新しい PC が届く前に購入しておけます。購入前には全体の無料スキャンと 1 アプリの無料移行をお試しいただけます。"
               }
             }
           ],
@@ -127,7 +127,7 @@
         <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
         <span>KitFerry</span>
       </a>
-      <nav class="nav-links" aria-label="メイン">
+      <nav class="nav-links" aria-label="メインナビゲーション">
         <a href="./index.html#how">移行方法</a>
         <a href="./index.html#adapters">対応アプリ</a>
         <a href="./index.html#compare">比較</a>
@@ -137,11 +137,11 @@
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC 修理店・MSP 向け</strong><span>USB メモリから実行し、自店のロゴ入りレポートを印刷</span></a>
-            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks と従来の Outlook</strong><span>会社ファイル、添付ファイル、.pst メール</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>起動しない PC・BitLocker 復元</strong><span>起動しない PC のドライブを読み取る</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry とディスククローンの違い</strong><span>クローンが向く場面と KitFerry が向く場面</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html" aria-current="page"><strong>KitFerry と PC 引越しソフトの違い</strong><span>アプリをクリーンに入れ直してから設定を復元</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC 修理店・MSP 向け</strong><span>USB メモリから起動し、店舗ロゴ入りレポートを出力</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks と従来の Outlook</strong><span>会社データ、添付フォルダー、.pst メールの移行</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>起動しない PC・BitLocker 復元</strong><span>起動しない PC のドライブを読み取り専用で救出</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry とディスククローンの違い</strong><span>クローンを使う場面と KitFerry を使う場面</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html" aria-current="page"><strong>KitFerry と従来の PC 引越しソフト比較</strong><span>アプリをクリーンに再導入してから設定を復元</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">料金</a>
@@ -194,7 +194,7 @@
           <a href="./quickbooks-outlook-migration.html">QuickBooks と従来の Outlook</a>
           <a href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a>
           <a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a>
-          <a href="./vs-pc-transfer-tools.html" aria-current="page">KitFerry と PC 引越しソフトの違い</a>
+          <a href="./vs-pc-transfer-tools.html" aria-current="page">KitFerry と従来の PC 引越しソフト比較</a>
         </nav>
         <span class="mobile-nav-group-label" aria-hidden="true">言語</span>
         <nav class="mobile-nav-langs" aria-label="言語">
@@ -221,25 +221,25 @@
             <nav class="breadcrumb" aria-label="パンくずリスト">
               <a href="./index.html">KitFerry</a>
               <span aria-hidden="true">/</span>
-              <span>KitFerry と PC 引越しソフトの違い</span>
+              <span>KitFerry と従来の PC 引越しソフト比較</span>
             </nav>
-            <h1 class="guide-title">アプリは入れ直し、設定を引き継ぐ。</h1>
-            <p class="guide-lead">従来の引越しソフトは、古い PC の <code class="mono-inline">C:\Program Files</code> とレジストリキーをコピーします。KitFerry は Windows パッケージがあるアプリの最新版を自動でインストールし、そのあと設定を新しいユーザーフォルダーへコピーします。</p>
+            <h1 class="guide-title">アプリは再導入し、設定を引き継ぐ。</h1>
+            <p class="guide-lead">旧来の引越しソフトは古い PC の <code class="mono-inline">C:\Program Files</code> やレジストリキーをそのままコピーします。KitFerry は Windows パッケージが存在するアプリを現行バージョンで自動クリーンインストールしたうえで、新しいユーザーフォルダーへ設定を復元します。</p>
             <div class="hero-actions" id="download">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></a>
             </div>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-receive-install" data-screen-key="app-receive-install" src="../assets/screens/ja/app-receive-install-light.webp" width="2400" height="1550" alt="新しい PC 上の KitFerry が、Arthur の設定を新しいユーザーフォルダーへ復元する前に、対応アプリの最新版をインストールしている画面。" loading="eager" fetchpriority="high">
+            <img data-screen-base="app-receive-install" data-screen-key="app-receive-install" src="../assets/screens/ja/app-receive-install-light.webp" width="2400" height="1550" alt="新しい PC 上で Arthur の設定を新しいユーザーフォルダーへ復元する前に、対応アプリのクリーンな現行バージョンを自動インストールしている KitFerry。" loading="eager" fetchpriority="high">
           </div>
         </div>
-        <aside class="geo-summary" aria-label="要点">
+        <aside class="geo-summary" aria-label="主な仕様">
           <dl class="geo-spec-grid">
-            <div><dt>アプリ</dt><dd>入れ直してから設定を復元</dd></div>
-            <div><dt>ユーザー名の変更</dt><dd>パスを更新</dd></div>
-            <div><dt>接続が切れたとき</dt><dd>途中から再開</dd></div>
-            <div><dt>無料のお試し</dt><dd>スキャン無料、1&nbsp;アプリまで移行無料</dd></div>
+            <div><dt>アプリの導入</dt><dd>クリーン導入＋設定復元</dd></div>
+            <div><dt>ユーザー名の変更</dt><dd>参照パスを自動更新</dd></div>
+            <div><dt>通信の中断時</dt><dd>停止位置から再開</dd></div>
+            <div><dt>無料体験</dt><dd>無料スキャン・1&nbsp;アプリ移行</dd></div>
           </dl>
         </aside>
       </div>
@@ -248,12 +248,12 @@
     <section class="section section-band" aria-labelledby="mover-matrix-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="mover-matrix-title">KitFerry、引越しウィザード、USB コピーを比較</h2>
-          <p class="section-desc">Windows 11 へアプリと設定を移す方法ごとの違いです。</p>
+          <h2 class="section-title" id="mover-matrix-title">KitFerry、引越しウィザード、USB コピーの比較</h2>
+          <p class="section-desc">Windows 11 へアプリと設定を移行する際の、各アプローチの違いです。</p>
         </header>
         <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="mover-matrix-title" data-reveal>
           <table class="compare-table">
-            <caption class="visually-hidden">アプリと設定の移行：KitFerry、従来の PC 引越しウィザード、USB 手動コピーの比較</caption>
+            <caption class="visually-hidden">KitFerry、従来の PC 引越しウィザード、手動 USB コピーによるアプリ・設定移行の比較</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -262,60 +262,60 @@
             </colgroup>
             <thead>
               <tr>
-                <th scope="col">移行する内容</th>
+                <th scope="col">移行の仕組み</th>
                 <th scope="col" class="cell-kf">KitFerry</th>
                 <th scope="col">従来の引越しウィザード</th>
-                <th scope="col">USB で手動コピー</th>
+                <th scope="col">USB 手動コピー</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">新しい PC のアプリ</th>
+                <th scope="row">新しい PC 上のアプリ</th>
                 <td class="cell-kf" data-label="KitFerry">クリーンインストール後に設定を復元</td>
                 <td data-label="従来の引越しウィザード">古い Program Files とレジストリキーをコピー</td>
-                <td data-label="USB で手動コピー">アプリを 1 つずつダウンロードして設定</td>
+                <td data-label="USB 手動コピー">1 つずつ手動でダウンロード・初期設定</td>
               </tr>
               <tr>
                 <th scope="row">Windows ユーザー名の変更</th>
-                <td class="cell-kf" data-label="KitFerry">semantic 1:1 matching でパスを更新</td>
-                <td data-label="従来の引越しウィザード">パスが旧ユーザー名を指したままのことがある</td>
-                <td data-label="USB で手動コピー">シーン、保管庫、最近使ったファイルのリンクが切れる</td>
+                <td class="cell-kf" data-label="KitFerry">semantic 1:1 matching でパスを自動更新</td>
+                <td data-label="従来の引越しウィザード">旧ユーザー名のパスが残る場合がある</td>
+                <td data-label="USB 手動コピー">シーン、保管庫、最近開いたファイルの履歴がリンク切れ</td>
               </tr>
               <tr>
                 <th scope="row">キャッシュフォルダー</th>
-                <td class="cell-kf" data-label="KitFerry">40 種類以上の既知のキャッシュフォルダーを除外</td>
-                <td data-label="従来の引越しウィザード">AppData ごとコピー</td>
-                <td data-label="USB で手動コピー">AppData ごとコピー</td>
+                <td class="cell-kf" data-label="KitFerry">40 種類以上の既知キャッシュを除外</td>
+                <td data-label="従来の引越しウィザード">AppData ごと一緒にコピー</td>
+                <td data-label="USB 手動コピー">AppData ごと一緒にコピー</td>
               </tr>
               <tr>
-                <th scope="row">2 台の PC の接続</th>
-                <td class="cell-kf" data-label="KitFerry">6 桁のコード、暗号化転送</td>
-                <td data-label="従来の引越しウィザード">ツールによりケーブルまたはプロダクトキー</td>
-                <td data-label="USB で手動コピー">外付けドライブ</td>
+                <th scope="row">2 台の PC の接続方法</th>
+                <td class="cell-kf" data-label="KitFerry">6 桁コードによる暗号化転送</td>
+                <td data-label="従来の引越しウィザード">専用ケーブルやキー（製品による）</td>
+                <td data-label="USB 手動コピー">外付けドライブの抜き差し</td>
               </tr>
               <tr>
-                <th scope="row">接続が切れたとき</th>
-                <td class="cell-kf" data-label="KitFerry">止まった位置から再開</td>
-                <td data-label="従来の引越しウィザード">ツールによる</td>
-                <td data-label="USB で手動コピー">フォルダーを手作業で比較</td>
+                <th scope="row">通信切断時</th>
+                <td class="cell-kf" data-label="KitFerry">停止した位置から自動再開</td>
+                <td data-label="従来の引越しウィザード">ツールにより異なる</td>
+                <td data-label="USB 手動コピー">手作業でフォルダー差分を比較</td>
               </tr>
               <tr>
                 <th scope="row">ブラウザのパスワードと Cookie</th>
-                <td class="cell-kf" data-label="KitFerry">プロファイルは移行。再サインインが必要なブラウザをレポートに記載</td>
-                <td data-label="従来の引越しウィザード">新しい PC で読めない暗号化ファイルをコピー</td>
-                <td data-label="USB で手動コピー">ブックマークを手動でエクスポート</td>
+                <td class="cell-kf" data-label="KitFerry">プロファイルを移行し、再サインイン対象をレポートに明記</td>
+                <td data-label="従来の引越しウィザード">新 PC で復号できない暗号化ファイルをコピー</td>
+                <td data-label="USB 手動コピー">ブックマークを手動エクスポート</td>
               </tr>
               <tr>
-                <th scope="row">購入前のお試し</th>
-                <td class="cell-kf" data-label="KitFerry">スキャン無料、1 アプリの移行も無料</td>
-                <td data-label="従来の引越しウィザード">ツールによる</td>
-                <td data-label="USB で手動コピー">無料。設定に数時間かかる</td>
+                <th scope="row">支払い前の確認</th>
+                <td class="cell-kf" data-label="KitFerry">無料スキャン ＋ 1 アプリ無料移行</td>
+                <td data-label="従来の引越しウィザード">ツールにより異なる</td>
+                <td data-label="USB 手動コピー">無料。手作業に数時間</td>
               </tr>
               <tr>
-                <th scope="row">元に戻す</th>
-                <td class="cell-kf" data-label="KitFerry">アプリ単位または復元全体</td>
+                <th scope="row">取り消し（戻す）</th>
+                <td class="cell-kf" data-label="KitFerry">アプリ単位・復元全体の取り消し</td>
                 <td data-label="従来の引越しウィザード">移行全体（対応製品のみ）</td>
-                <td data-label="USB で手動コピー">手作業でファイルを削除</td>
+                <td data-label="USB 手動コピー">手動でファイルを削除</td>
               </tr>
             </tbody>
           </table>
@@ -326,21 +326,21 @@
     <section class="section" aria-labelledby="arch-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="arch-title">アプリと設定は別々に移行</h2>
-          <p class="section-desc">KitFerry はアプリをインストールし、設定を復元し、使用中のデータベースを安全にコピーして、元に戻す手段を残します。</p>
+          <h2 class="section-title" id="arch-title">アプリ本体と設定を別々に移行</h2>
+          <p class="section-desc">KitFerry は各アプリをクリーンに導入し、設定を復元し、使用中のデータベースも安全にコピーしたうえで、いつでも元に戻せる復元ポイントを残します。</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <h3>クリーンインストール後に設定を復元</h3>
-            <p>Windows パッケージがある対応アプリは、自動でクリーンインストールされます。そのあと KitFerry が AppData フォルダーとレジストリの設定を復元し、semantic 1:1 matching でユーザー名が変わってもパスが追従するようにします。</p>
+            <h3>クリーン導入してから設定を復元</h3>
+            <p>Windows パッケージがある対応アプリは自動でクリーンインストールされます。その後に AppData フォルダーとレジストリ設定を復元し、ユーザー名が変わっていても semantic 1:1 matching でパスを追従させます。</p>
           </article>
           <article class="guide-card">
-            <h3>使用中のデータベースも安全にコピー</h3>
-            <p>アプリが書き込み中のデータベースをそのままコピーすると、ブラウザの履歴やアプリのデータが壊れることがあります。KitFerry はデータベースごとに整合性のあるスナップショットを取り、アプリが開いているファイルは Windows のシャドウ コピーからコピーします。</p>
+            <h3>使用中データベースの安全なコピー</h3>
+            <p>アプリが書き込み中のデータベースをそのままファイルコピーすると、ブラウザ履歴やアプリデータが破損する恐れがあります。KitFerry は各データベースの一貫したスナップショットを取得し、開かれたままのファイルは Windows ボリューム シャドウ コピーからコピーします。</p>
           </article>
           <article class="guide-card">
-            <h3>どのアプリも個別に戻せる</h3>
-            <p>どの復元でも、既存のファイルに手を加える前にアプリごとの復元ポイントを保存します。うまく移行できなかったものがあれば、Windows を初期化せずに、そのアプリだけ、または復元全体を元に戻せます。</p>
+            <h3>どのアプリでも個別に「戻す」</h3>
+            <p>すべての復元では既存ファイルを書き換える前にアプリ単位の復元ポイントを保存します。万一特定のアプリで不具合が出ても、Windows を初期化することなくその 1 アプリだけ、または復元全体を元に戻せます。</p>
           </article>
         </div>
       </div>
@@ -350,14 +350,14 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <h2 class="section-title" id="protocol-title">PC から PC へ直接</h2>
-            <p class="section-desc">同じネットワーク上の新旧の PC を 6 桁のコードでペアリングするか、暗号化された <code class="mono-inline">.kitferry</code> バックアップファイルを USB ドライブに保存します。ファイルはお使いの PC 間を直接移動し、クラウドストレージを経由しません。</p>
-            <p class="section-desc">Chrome と Edge は保存済みのパスワードと Cookie を古い PC の Windows アカウントにひも付けているため、コピーできません。KitFerry はプロファイル、ブックマーク、拡張機能、タブグループを移行し、保存済みのパスワードと Cookie は古い PC に残します。再サインインが必要なブラウザはレポートに記載されます。</p>
+            <h2 class="section-title" id="protocol-title">PC 間で直接転送</h2>
+            <p class="section-desc">同じネットワーク上で 6 桁のペアリングコードを使って新旧 PC をつなぐか、暗号化された <code class="mono-inline">.kitferry</code> バックアップファイルを USB ドライブに保存して運びます。ファイルはご自身の端末間を直接移動し、クラウドストレージを経由しません。</p>
+            <p class="section-desc">Chrome や Edge は保存済みパスワードと Cookie を旧 PC の Windows アカウントに紐づけて保護しているため別 PC へ複製できません。KitFerry はプロファイル、ブックマーク、拡張機能、タブグループを移行して保存済みパスワードと Cookie を旧 PC に残し、再サインインが必要なブラウザを完了レポートに一覧表示します。</p>
             <p class="guide-related">関連ガイド：<a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC 修理店・MSP 向け</a></span></p>
           </div>
           <article class="guide-card">
             <h3>購入前に 1 アプリを無料で移行</h3>
-            <p>カード登録なしで無料スキャンし、1 アプリを実際に移行できます。それ以外の移行には <strong>$69 の個人向け 30日間パス</strong>が必要です。初回の有効化から 30&nbsp;日間、ご自身の PC 3&nbsp;台まで使え、旧ドライブと BitLocker からの復元も含まれます。自動更新はありません。</p>
+            <p>カード登録不要で全体を無料スキャンし、1 アプリを実際に無料で移行できます。残りのすべてのアプリとフォルダーの移行には <strong>$69 の個人向け 30日間パス</strong>をご利用ください。初回有効化から 30&nbsp;日間、ご自身の PC 最大 3&nbsp;台まで、旧ドライブおよび BitLocker 復元も含めて利用でき、自動更新は一切ありません。</p>
           </article>
         </div>
       </div>
@@ -366,35 +366,35 @@
     <section class="section section-faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
-          <h2 class="section-title section-title-quiet" id="faq-title">移行に関する質問</h2>
-          <p class="section-desc">特定のアプリについてのご質問は、<a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a> までお寄せください。</p>
+          <h2 class="section-title section-title-quiet" id="faq-title">パソコン引越しに関する質問</h2>
+          <p class="section-desc">特定のアプリの移行についてのご質問は <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a> までお問い合わせください。</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>
-              <span>C:\Program Files を新しい PC にコピーしないのはなぜですか？</span>
+              <span>なぜ C:\Program Files をそのまま新しい PC にコピーしないのですか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              インストーラーは、サービス、ランタイム、アプリパッケージを Windows に登録します。コピーした Program Files フォルダーにはその登録がなく、古い DLL も持ち込みます。クリーンインストールしてからユーザーの設定を復元すれば、この問題を避けられます。
+              正規のインストーラーは Windows に対してサービス、ランタイム、アプリパッケージ情報を登録します。Program Files フォルダーだけをコピーしてもそれらの登録が行われず、古い DLL まで持ち込んでしまいます。現行版をクリーンインストールしてからユーザー設定を復元することで、こうした不整合を防げます。
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>新しい PC で Windows のユーザー名が違う場合はどうなりますか？</span>
+              <span>新しい PC で Windows のユーザーフォルダー名が変わった場合はどうなりますか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              新しい PC では、Windows がユーザーフォルダーに別の名前を付けることがよくあります（例：<code class="mono-inline">C:\Users\david</code> と <code class="mono-inline">C:\Users\dave_</code>）。KitFerry は semantic 1:1 matching で新旧のユーザーフォルダーを対応付け、アプリの設定、OBS のシーンコレクション、ワークスペースファイル内のパスを更新します。
+              新しい Windows 11 PC では <code class="mono-inline">C:\Users\david</code> が <code class="mono-inline">C:\Users\dave_</code> になるなど、ユーザーフォルダー名が変わることがよくあります。KitFerry は semantic 1:1 matching で新旧のユーザーフォルダーを対応付け、アプリ設定、OBS シーンコレクション、ワークスペースファイル内の参照パスを自動で書き換えます。
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>転送中に Wi-Fi が切れたり、ノート PC がスリープしたりしたらどうなりますか？</span>
+              <span>転送の途中で Wi-Fi が切れたりノート PC がスリープしたりした場合はどうなりますか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              転送は、正しく届いた最後のデータから再開します。最初からやり直す必要はなく、ライセンスにも影響しません。
+              正常に届いた最後のデータ位置から転送を再開します。最初からやり直す必要はなく、ライセンス枠にも影響しません。
             </p>
           </details>
           <details class="faq-item">
@@ -403,7 +403,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              いいえ。$69 の 1 回払いで、ご自身の PC 3 台まで 30&nbsp;日間使えます。やり直しは無制限、旧ドライブと BitLocker からの復元も含まれ、定期課金もありません。30&nbsp;日間は最初にキーを有効化した時点から始まるので、新しい PC が届く前に購入しておけます。購入前に、すべてを無料でスキャンし、1 アプリを実際に無料で移行できます。
+              いいえ。$69 の 1 回限りの買い切りで、ご自身の PC 最大 3 台まで 30&nbsp;日間、回数無制限のリトライ、旧ドライブおよび BitLocker 復元を含めて利用でき、サブスクリプション課金は一切ありません。30&nbsp;日間のカウントは最初にキーを有効化した時点から始まるため、新しい PC が届く前に購入しておけます。購入前には全体の無料スキャンと 1 アプリの無料移行をお試しいただけます。
             </p>
           </details>
         </div>
@@ -435,8 +435,8 @@
             </div>
           </div>
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">新しい PC で、1 アプリを無料で移行。</h2>
-            <p class="closing-desc">購入前に、Chrome のプロファイル、OBS のシーン、VS Code の設定、QuickBooks の会社ファイルなどを、ご自身の PC で確かめられます。</p>
+            <h2 class="closing-title" id="closing-title">新しい PC へ、まずは 1 アプリを無料で移行。</h2>
+            <p class="closing-desc">購入前に、Chrome プロファイル、OBS シーン、VS Code 設定、QuickBooks 会社ファイルなどを実際にお手元の新 PC へ移して動作を確かめられます。</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
               <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></a>
@@ -456,7 +456,7 @@
       <div class="modal-body" id="modal-copy"></div>
       <div class="modal-foot">
         <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">キャンセル</span></button>
-        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">続ける</span></a>
+        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">次へ</span></a>
       </div>
     </div>
   </div>
@@ -469,7 +469,7 @@
             <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">アプリ、設定、ファイルを新しい PC へ。</p>
+          <p class="footer-tagline">アプリ、設定、ファイルを新しい PC へクリーンに移行。</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">製品</h3>
@@ -487,7 +487,7 @@
             <li><a href="./quickbooks-outlook-migration.html">QuickBooks と従来の Outlook</a></li>
             <li><a href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a></li>
             <li><a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a></li>
-            <li><a href="./vs-pc-transfer-tools.html" aria-current="page">KitFerry と PC 引越しソフトの違い</a></li>
+            <li><a href="./vs-pc-transfer-tools.html" aria-current="page">KitFerry と従来の PC 引越しソフト比較</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -499,11 +499,11 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">法務</h3>
+          <h3 class="footer-col-title">法務・規約</h3>
           <ul class="footer-col-links">
             <li><a href="./terms.html">利用規約・EULA</a></li>
-            <li><a href="./privacy.html">プライバシー</a></li>
-            <li><a href="./refunds.html">返金・解約</a></li>
+            <li><a href="./privacy.html">プライバシーポリシー</a></li>
+            <li><a href="./refunds.html">返金および解約ポリシー</a></li>
           </ul>
         </div>
       </div>

@@ -21,7 +21,7 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="KitFerry">
-  <meta property="og:title" content="Festplatte klonen oder KitFerry: Alternative beim Wechsel auf Windows 11">
+  <meta property="og:title" content="Festplatte klonen oder KitFerry: Welcher Weg passt zu einem neuen Windows-11-PC?">
   <meta property="og:description" content="Ein Festplatten-Klon übernimmt das alte Windows samt alten Treibern und Caches auf den neuen PC. KitFerry behält das frische Windows des neuen Rechners bei und überträgt Programme, Einstellungen und Dateien, auch von einem Laufwerk, das nicht mehr startet.">
   <meta property="og:url" content="https://kitferry.app/de/vs-disk-cloning.html">
   <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
@@ -44,7 +44,7 @@
           "@type": "TechArticle",
           "@id": "https://kitferry.app/de/vs-disk-cloning.html#article",
           "headline": "Festplatte klonen oder KitFerry: wann welche Methode passt",
-          "description": "Wann du ein Laufwerk klonst (Macrium Reflect, Clonezilla, Acronis) und wann du Apps, Einstellungen und Dateien mit KitFerry umziehst: bei einem neuen Windows-11-PC oder einem alten PC, der nicht mehr startet.",
+          "description": "Wann sich ein Festplatten-Klon (Macrium Reflect, Clonezilla, Acronis) eignet und wann du Programme, Einstellungen und Dateien mit KitFerry überträgst: beim Wechsel auf einen neuen Windows-11-PC oder bei einem alten PC, der nicht mehr startet.",
           "url": "https://kitferry.app/de/vs-disk-cloning.html",
           "image": "https://kitferry.app/assets/og/kitferry-og.png",
           "datePublished": "2026-11-30",
@@ -94,15 +94,15 @@
               "name": "Kann KitFerry Daten von einem PC holen, der nicht mehr startet?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ja. Bau das Laufwerk aus, schließ es per USB-Gehäuse oder Dock an den neuen PC an und wähle „Auf diesem PC empfangen“ und dann „Altes Laufwerk“. Entsperre BitLocker bei Nachfrage mit dem Wiederherstellungsschlüssel. KitFerry liest nur vom alten Laufwerk."
+                "text": "Ja. Baue das Laufwerk aus, schließe es in einem USB-Gehäuse oder USB-Dock an den neuen PC an und wähle „Auf diesem PC empfangen“ und danach „Altes Laufwerk“. Entsperre BitLocker bei Bedarf mit dem Wiederherstellungsschlüssel. KitFerry greift ausschließlich lesend auf das alte Laufwerk zu."
               }
             },
             {
               "@type": "Question",
-              "name": "Warum nicht einfach das alte Laufwerk auf den neuen PC klonen?",
+              "name": "Warum klone ich das alte Laufwerk nicht einfach auf den neuen PC?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ein Klon ersetzt das Windows des neuen PCs durch das alte, samt Treibern für die alte Hardware. Auf anderer Hardware kann das den Start verhindern (INACCESSIBLE_BOOT_DEVICE) oder Energiesparmodus, WLAN und andere Geräte ohne passende Treiber lassen. KitFerry lässt Windows und Treiber des neuen PCs so, wie sie ausgeliefert wurden."
+                "text": "Ein Klon überschreibt das vorinstallierte Windows des neuen PCs mit dem alten System samt Treibern für die alte Hardware. Auf abweichender Hardware kann das zu Startfehlern (INACCESSIBLE_BOOT_DEVICE) führen oder Energiesparmodus, WLAN und Chipsatz ohne passende Treiber zurücklassen. KitFerry lässt das Windows und die Treiber des neuen PCs unangetastet."
               }
             },
             {
@@ -110,7 +110,7 @@
               "name": "Wie werden QuickBooks- und Outlook-Dateien behandelt?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry findet QuickBooks-Firmendateien (.QBW) samt Transaktionsprotokollen und Attach-Ordnern sowie Outlook-.pst-Archive. Es prüft jede Datei nach dem Kopieren und passt Pfade per semantischem 1:1-Abgleich (semantic 1:1 matching) an, wenn sich der Windows-Benutzername ändert."
+                "text": "KitFerry findet QuickBooks-Firmendateien (.QBW) mitsamt Transaktionsprotokollen und Attach-Ordnern sowie Outlook-.pst-Archive. Jede Datei wird nach dem Kopieren geprüft, und bei einem geänderten Windows-Benutzernamen passt KitFerry die Pfade per semantischem 1:1-Abgleich (semantic 1:1 matching) an."
               }
             },
             {
@@ -118,7 +118,7 @@
               "name": "Kann ich einen Umzug rückgängig machen, ohne den neuen PC neu aufzusetzen?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ja. Mach im Verlauf eine einzelne App oder die ganze Wiederherstellung rückgängig. Dateien und Einstellungen kehren zum vorherigen Stand zurück, Windows selbst bleibt unberührt, und von KitFerry installierte Apps bleiben installiert."
+                "text": "Ja. Über den Verlauf kannst du gezielt eine einzelne App oder die gesamte Wiederherstellung rückgängig machen. Dateien und Einstellungen kehren auf den vorherigen Stand zurück, Windows selbst bleibt unberührt, und von KitFerry installierte Programme bleiben installiert."
               }
             }
           ],
@@ -147,11 +147,11 @@
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC-Werkstätten &amp; Systemhäuser</strong><span>Vom USB-Stick starten, Berichte mit deinem Logo drucken</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC-Werkstätten &amp; Systemhäuser</strong><span>Vom USB-Stick starten, Übergabeberichte mit eigenem Logo</span></a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks &amp; klassisches Outlook</strong><span>Firmendateien, Anhänge und .pst-Archive</span></a>
             <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Defekter PC &amp; BitLocker-Laufwerk</strong><span>Ausgebautes Laufwerk eines defekten PCs auslesen</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html" aria-current="page"><strong>KitFerry vs. Festplatte klonen</strong><span>Wann Klonen passt und wann KitFerry</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs. PC-Umzugstools</strong><span>Frische App-Installation, dann deine Einstellungen</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html" aria-current="page"><strong>KitFerry vs. Festplatte klonen</strong><span>Wann sich Klonen lohnt und wann KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs. PC-Umzugstools</strong><span>Frische Neuinstallation, danach deine Einstellungen</span></a>
           </div>
         </div>
         <a href="./index.html#pricing">Preise</a>
@@ -233,23 +233,23 @@
               <span aria-hidden="true">/</span>
               <span>KitFerry vs. Festplatte klonen</span>
             </nav>
-            <h1 class="guide-title">Klonen oder KitFerry: was wann passt.</h1>
-            <p class="guide-lead">Klone, wenn du eine größere SSD in denselben PC einbaust. Nimm KitFerry, wenn der PC selbst neu ist oder der alte nicht mehr startet.</p>
+            <h1 class="guide-title">Festplatte klonen oder KitFerry: wann welche passt.</h1>
+            <p class="guide-lead">Klone das Laufwerk, wenn du eine größere SSD in denselben PC einbaust. Nutze KitFerry, wenn der PC selbst neu ist oder der alte Rechner nicht mehr startet.</p>
             <div class="hero-actions" id="download">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span> holen</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
             </div>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/de/app-drive-light.webp" width="2400" height="1590" alt="KitFerry liest das alte Laufwerk eines PCs, der nicht mehr startet (Arthur unter D:\Users\Arthur), mit dem Hinweis „Nur Lesezugriff, auf dem alten Laufwerk ändert sich nichts“: Google Chrome, Microsoft Edge und OBS Studio angehakt, Firefox nicht angehakt, 10 gewählt, 5.3 GB." loading="eager" fetchpriority="high">
+            <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/de/app-drive-light.webp" width="2400" height="1590" alt="KitFerry liest das alte Laufwerk eines nicht mehr startenden PCs aus (Arthur unter D:\Users\Arthur) mit dem Hinweis, dass das ursprüngliche Laufwerk unverändert bleibt: Google Chrome, Microsoft Edge und OBS Studio ausgewählt, Firefox abgewählt, 10 gewählt, 5.3 GB." loading="eager" fetchpriority="high">
           </div>
         </div>
         <aside class="geo-summary" aria-label="Eckdaten">
           <dl class="geo-spec-grid">
             <div><dt>Gleicher PC, größere SSD</dt><dd>Festplatte klonen</dd></div>
-            <div><dt>Neuer PC</dt><dd>KitFerry nutzen</dd></div>
-            <div><dt>Alter PC startet nicht</dt><dd>KitFerry und ein Dock</dd></div>
-            <div><dt>Rückgängig mit KitFerry</dt><dd>Pro App, ohne Neuaufsetzen</dd></div>
+            <div><dt>Neuer PC</dt><dd>KitFerry verwenden</dd></div>
+            <div><dt>Alter PC startet nicht</dt><dd>KitFerry + USB-Dock</dd></div>
+            <div><dt>Rückgängig mit KitFerry</dt><dd>Pro App, ohne Neuinstallation</dd></div>
           </dl>
         </aside>
       </div>
@@ -258,12 +258,12 @@
     <section class="section section-band" aria-labelledby="clone-matrix-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="clone-matrix-title">KitFerry, Festplatten-Klon oder Ordnerkopie</h2>
-          <p class="section-desc">Wie jede Methode den Umzug auf einen neuen Windows-11-PC bewältigt. Macrium Reflect, Clonezilla und Acronis sind Klon-Tools.</p>
+          <h2 class="section-title" id="clone-matrix-title">KitFerry, Festplatte klonen oder Ordner kopieren</h2>
+          <p class="section-desc">Wie jede Methode den Wechsel auf einen neuen Windows-11-PC löst. Macrium Reflect, Clonezilla und Acronis sind klassische Klon-Programme.</p>
         </header>
         <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="clone-matrix-title" data-reveal>
           <table class="compare-table">
-            <caption class="visually-hidden">Umzug auf einen neuen Windows-11-PC mit KitFerry, Festplatten-Klon oder manueller Ordnerkopie</caption>
+            <caption class="visually-hidden">Umzug auf einen neuen Windows-11-PC mit KitFerry, Festplatten-Klon oder manuellem Ordnerkopieren</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -272,60 +272,60 @@
             </colgroup>
             <thead>
               <tr>
-                <th scope="col">Umzug auf neuen PC</th>
+                <th scope="col">Umzug auf einen neuen PC</th>
                 <th scope="col" class="cell-kf">KitFerry</th>
                 <th scope="col">Festplatte klonen</th>
-                <th scope="col">Manuelle Ordnerkopie</th>
+                <th scope="col">Ordner manuell kopieren</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">Windows auf dem neuen PC</th>
-                <td class="cell-kf" data-label="KitFerry">Bleibt wie ausgeliefert</td>
-                <td data-label="Festplatte klonen">Durch das Windows des alten Laufwerks ersetzt</td>
-                <td data-label="Manuelle Ordnerkopie">Bleibt wie ausgeliefert</td>
+                <td class="cell-kf" data-label="KitFerry">Bleibt im Werkszustand erhalten</td>
+                <td data-label="Festplatte klonen">Wird durch das Windows des alten Laufwerks ersetzt</td>
+                <td data-label="Ordner manuell kopieren">Bleibt im Werkszustand erhalten</td>
               </tr>
               <tr>
-                <th scope="row">Andere Hardware</th>
-                <td class="cell-kf" data-label="KitFerry">Apps und Einstellungen; Treiber bleiben wie ausgeliefert</td>
-                <td data-label="Festplatte klonen">Bringt alte Chipsatz- und Filtertreiber mit</td>
-                <td data-label="Manuelle Ordnerkopie">Dateien ziehen um; Einstellungen bleiben zurück</td>
+                <th scope="row">Abweichende Hardware</th>
+                <td class="cell-kf" data-label="KitFerry">Apps und Einstellungen; Treiber des neuen PCs bleiben erhalten</td>
+                <td data-label="Festplatte klonen">Schleppt alte Chipsatz- und Filtertreiber mit</td>
+                <td data-label="Ordner manuell kopieren">Nur Dateien ziehen um; Einstellungen fehlen</td>
               </tr>
               <tr>
                 <th scope="row">Cache-Ordner</th>
-                <td class="cell-kf" data-label="KitFerry">Bleiben zurück, Größe vorab sichtbar</td>
-                <td data-label="Festplatte klonen">Sektor für Sektor kopiert</td>
-                <td data-label="Manuelle Ordnerkopie">Kopiert, sofern nicht aussortiert</td>
+                <td class="cell-kf" data-label="KitFerry">Ausgelassen, Größe vorab sichtbar</td>
+                <td data-label="Festplatte klonen">Sektor für Sektor mitkopiert</td>
+                <td data-label="Ordner manuell kopieren">Mitkopiert, sofern nicht manuell aussortiert</td>
               </tr>
               <tr>
-                <th scope="row">Installierte Apps</th>
-                <td class="cell-kf" data-label="KitFerry">Frische automatische Installation, wo ein Windows-Paket existiert, danach die Einstellungen</td>
-                <td data-label="Festplatte klonen">Kopiert den alten Program-Files-Ordner</td>
-                <td data-label="Manuelle Ordnerkopie">Jede App herunterladen und installieren</td>
+                <th scope="row">Programme</th>
+                <td class="cell-kf" data-label="KitFerry">Frische Installation bei vorhandenem Windows-Paket, danach Einstellungen</td>
+                <td data-label="Festplatte klonen">Kopiert den alten Ordner Program Files</td>
+                <td data-label="Ordner manuell kopieren">Jedes Programm einzeln herunterladen und installieren</td>
               </tr>
               <tr>
-                <th scope="row">Anderer Windows-Benutzername</th>
+                <th scope="row">Abweichender Windows-Benutzername</th>
                 <td class="cell-kf" data-label="KitFerry">Pfade per semantic 1:1 matching angepasst</td>
-                <td data-label="Festplatte klonen">Behält das alte Konto</td>
-                <td data-label="Manuelle Ordnerkopie">Feste C:\Users-Pfade brechen</td>
+                <td data-label="Festplatte klonen">Behält das alte Benutzerkonto bei</td>
+                <td data-label="Ordner manuell kopieren">Feste C:\Users-Pfade brechen</td>
               </tr>
               <tr>
                 <th scope="row">Alter PC startet nicht mehr</th>
                 <td class="cell-kf" data-label="KitFerry">Liest das Laufwerk im USB-Dock aus</td>
-                <td data-label="Festplatte klonen">Nur wenn das Laufwerk noch lesbar ist, und das defekte Windows kommt mit</td>
-                <td data-label="Manuelle Ordnerkopie">Von Hand, ohne Einstellungen aus der Registrierung</td>
+                <td data-label="Festplatte klonen">Nur bei lesbarem Laufwerk, und das defekte Windows zieht mit um</td>
+                <td data-label="Ordner manuell kopieren">Von Hand, ohne Einstellungen aus der Registrierung</td>
               </tr>
               <tr>
                 <th scope="row">Rückgängig nach dem Umzug</th>
-                <td class="cell-kf" data-label="KitFerry">Pro App, über den Verlauf</td>
+                <td class="cell-kf" data-label="KitFerry">Pro App direkt über den Verlauf</td>
                 <td data-label="Festplatte klonen">Ganzes Laufwerk neu bespielen</td>
-                <td data-label="Manuelle Ordnerkopie">Dateien von Hand löschen</td>
+                <td data-label="Ordner manuell kopieren">Dateien einzeln von Hand löschen</td>
               </tr>
               <tr>
                 <th scope="row">Nachweis für den Kunden</th>
-                <td class="cell-kf" data-label="KitFerry">Druckbarer Bericht</td>
-                <td data-label="Festplatte klonen">Nur ein Klon-Protokoll</td>
-                <td data-label="Manuelle Ordnerkopie">Fehlt</td>
+                <td class="cell-kf" data-label="KitFerry">Übergabebericht</td>
+                <td data-label="Festplatte klonen">Nur technisches Klon-Protokoll</td>
+                <td data-label="Ordner manuell kopieren">Keiner</td>
               </tr>
             </tbody>
           </table>
@@ -337,20 +337,20 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="breakdown-title">Der neue PC behält sein eigenes Windows</h2>
-          <p class="section-desc">Starte mit dem Windows, das auf dem neuen PC vorinstalliert war, und hol dann Apps, Einstellungen und Dateien dazu.</p>
+          <p class="section-desc">Starte mit dem sauberen Windows, mit dem der neue PC ausgeliefert wurde, und nimm gezielt deine Programme, Einstellungen und Dateien mit.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <h3>Treiber für genau diese Hardware</h3>
-            <p>Ein neuer PC kommt mit Treibern für seinen eigenen Chipsatz, seinen Speicher und seine Energieverwaltung. KitFerry lässt sie unangetastet und installiert aktuelle Versionen deiner Apps automatisch, wo es ein Windows-Paket gibt.</p>
+            <h3>Passende Treiber für diese Hardware</h3>
+            <p>Ein neuer PC wird ab Werk mit abgestimmten Treibern für Chipsatz, Massenspeicher und Energieverwaltung ausgeliefert. KitFerry lässt diese unberührt und installiert aktuelle Versionen deiner Programme automatisch überall dort, wo ein Windows-Paket verfügbar ist.</p>
           </article>
           <article class="guide-card">
             <h3>Caches bleiben auf dem alten Laufwerk</h3>
-            <p>Ein Klon kopiert Browser- und Grafik-Caches, den Medien-Cache von Premiere und <code class="mono-inline">CachedData</code> von VS Code Byte für Byte. KitFerry lässt über 40 bekannte Cache-Ordner zurück, und der Scan zeigt vor dem Kopieren, wie viel das auf deinem PC ausmacht.</p>
+            <p>Ein Klon kopiert Browser- und Grafik-Caches, den Medien-Cache von Premiere sowie <code class="mono-inline">CachedData</code> von VS Code Byte für Byte mit. KitFerry lässt über 40 bekannte Cache-Verzeichnisse zurück und zeigt im Scan vorab genau an, wie viel Speicherplatz das auf deinem PC ausmacht.</p>
           </article>
           <article class="guide-card">
             <h3>Wenn der alte PC nicht mehr startet</h3>
-            <p>Wer ein Laufwerk klont, das nicht mehr startet, überträgt denselben Fehler auf den neuen PC. KitFerry liest das alte Laufwerk im USB-Dock, entsperrt BitLocker mit dem Wiederherstellungsschlüssel und kopiert nur Benutzerordner und App-Einstellungen.</p>
+            <p>Wer ein nicht mehr startendes Laufwerk klont, überträgt denselben Fehler auf den neuen Rechner. KitFerry liest das alte Laufwerk im USB-Dock aus, entsperrt BitLocker mit dem Wiederherstellungsschlüssel und übernimmt gezielt Benutzerordner und App-Einstellungen.</p>
           </article>
         </div>
       </div>
@@ -360,13 +360,13 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <h2 class="section-title" id="use-case-title">Wann ein Klon das richtige Werkzeug ist</h2>
-            <p class="section-desc">Du tauschst im selben Laptop eine intakte SSD mit 512&nbsp;GB gegen eine mit 2&nbsp;TB? Das erledigen Macrium Reflect oder Clonezilla schnell. Bei einem neuen PC, einem ausgemusterten Windows-10-Desktop oder einem defekten Mainboard startest du mit frischem Windows und holst nur, was du nutzt.</p>
-            <p class="guide-related">Siehe auch: <a href="./vs-pc-transfer-tools.html">KitFerry vs. PC-Umzugstools</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC-Werkstätten &amp; Systemhäuser</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./index.html#pricing">Preise</a></span></p>
+            <h2 class="section-title" id="use-case-title">Wann ein Festplatten-Klon das richtige Werkzeug ist</h2>
+            <p class="section-desc">Du möchtest eine gesunde 512-GB-SSD im selben Laptop durch eine 2-TB-SSD ersetzen? Das erledigen Macrium Reflect oder Clonezilla schnell und direkt. Steht dagegen ein neuer PC, die Ablösung eines alten Windows-10-Rechners oder ein Mainboard-Defekt an, startest du auf einem frischen Windows und nimmst nur das mit, was du wirklich nutzt.</p>
+            <p class="guide-related">Weiterführend: <a href="./vs-pc-transfer-tools.html">KitFerry vs. PC-Umzugstools</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC-Werkstätten &amp; Systemhäuser</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./index.html#pricing">Preise</a></span></p>
           </div>
           <article class="guide-card">
-            <h3>Was KitFerry von einem alten Laufwerk liest</h3>
-            <p>Schließ es mit einem beliebigen USB-Gehäuse oder Dock an, ohne Archivdatei dazwischen. KitFerry liest Benutzerordner, die alte Registrierung, QuickBooks-Firmendateien, Outlook-<code class="mono-inline">.pst</code>-Archive, Browser-Profile, OBS-Szenen, VS-Code-Erweiterungen und installierte Schriften und schreibt nichts auf das Laufwerk.</p>
+            <h3>Was KitFerry von einem alten Laufwerk ausliest</h3>
+            <p>Schließe das Laufwerk über ein beliebiges USB-Gehäuse oder Dock an, ohne eine Archivdatei dazwischenzuschalten. KitFerry liest Benutzerordner, die alte Registrierung, QuickBooks-Firmendateien, Outlook-<code class="mono-inline">.pst</code>-Archive, Browser-Profile, OBS-Szenen, VS-Code-Erweiterungen und installierte Schriften aus und schreibt nichts auf das Laufwerk.</p>
           </article>
         </div>
       </div>
@@ -376,7 +376,7 @@
       <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
           <h2 class="section-title section-title-quiet" id="faq-title">Fragen zu Klonen und alten Laufwerken</h2>
-          <p class="section-desc">Du brauchst Rat zu einer bestimmten Partitionierung? Schreib an <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
+          <p class="section-desc">Du brauchst Rat zu einer speziellen Partitionierung? Schreib an <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
@@ -385,16 +385,16 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Ja. Bau das Laufwerk aus, schließ es per USB-Gehäuse oder Dock an den neuen PC an und wähle „Auf diesem PC empfangen“ und dann „Altes Laufwerk“. Entsperre BitLocker bei Nachfrage mit dem Wiederherstellungsschlüssel. KitFerry liest nur vom alten Laufwerk.
+              Ja. Baue das Laufwerk aus, schließe es in einem USB-Gehäuse oder USB-Dock an den neuen PC an und wähle „Auf diesem PC empfangen“ und danach „Altes Laufwerk“. Entsperre BitLocker bei Bedarf mit dem Wiederherstellungsschlüssel. KitFerry greift ausschließlich lesend auf das alte Laufwerk zu.
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>Warum nicht einfach das alte Laufwerk auf den neuen PC klonen?</span>
+              <span>Warum klone ich das alte Laufwerk nicht einfach auf den neuen PC?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Ein Klon ersetzt das Windows des neuen PCs durch das alte, samt Treibern für die alte Hardware. Auf anderer Hardware kann das den Start verhindern (<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>) oder Energiesparmodus, WLAN und andere Geräte ohne passende Treiber lassen. KitFerry lässt Windows und Treiber des neuen PCs so, wie sie ausgeliefert wurden.
+              Ein Klon überschreibt das vorinstallierte Windows des neuen PCs mit dem alten System samt Treibern für die alte Hardware. Auf abweichender Hardware kann das zu Startfehlern (<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>) führen oder Energiesparmodus, WLAN und Chipsatz ohne passende Treiber zurücklassen. KitFerry lässt das Windows und die Treiber des neuen PCs unangetastet.
             </p>
           </details>
           <details class="faq-item">
@@ -403,7 +403,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry findet QuickBooks-Firmendateien (<code class="mono-inline">.QBW</code>) samt Transaktionsprotokollen und Attach-Ordnern sowie Outlook-<code class="mono-inline">.pst</code>-Archive. Es prüft jede Datei nach dem Kopieren und passt Pfade per semantischem 1:1-Abgleich (semantic 1:1 matching) an, wenn sich der Windows-Benutzername ändert.
+              KitFerry findet QuickBooks-Firmendateien (<code class="mono-inline">.QBW</code>) mitsamt Transaktionsprotokollen und Attach-Ordnern sowie Outlook-<code class="mono-inline">.pst</code>-Archive. Jede Datei wird nach dem Kopieren geprüft, und bei einem geänderten Windows-Benutzernamen passt KitFerry die Pfade per semantischem 1:1-Abgleich (semantic 1:1 matching) an.
             </p>
           </details>
           <details class="faq-item">
@@ -412,7 +412,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Ja. Mach im Verlauf eine einzelne App oder die ganze Wiederherstellung rückgängig. Dateien und Einstellungen kehren zum vorherigen Stand zurück, Windows selbst bleibt unberührt, und von KitFerry installierte Apps bleiben installiert.
+              Ja. Über den Verlauf kannst du gezielt eine einzelne App oder die gesamte Wiederherstellung rückgängig machen. Dateien und Einstellungen kehren auf den vorherigen Stand zurück, Windows selbst bleibt unberührt, und von KitFerry installierte Programme bleiben installiert.
             </p>
           </details>
         </div>
@@ -428,7 +428,7 @@
                 <span class="bridge-tile">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
                 </span>
-                <span class="bridge-label">Alter PC oder sein Laufwerk</span>
+                <span class="bridge-label">Alter PC oder Laufwerk</span>
               </div>
               <span class="bridge-track"><span class="bridge-pulse"></span></span>
               <div class="bridge-hub bridge-vessel">
@@ -445,10 +445,10 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Scanne deinen alten PC kostenlos.</h2>
-            <p class="closing-desc">Sieh vor dem Kauf jede App, die KitFerry findet, und wie viel Cache zurückbleibt. Eine App ziehst du vollständig und kostenlos um. PC-Werkstätten und IT-Teams bekommen einen <span class="nowrap">7-Tage</span>-Key für Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro.</p>
+            <p class="closing-desc">Sieh vor dem Kauf jedes gefundene Programm und wie viel Cache zurückbleibt. Eine App zieht kostenlos echt um. PC-Werkstätten und IT-Teams erhalten einen <span class="nowrap">7-Tage</span>-Key für Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span> holen</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
             </div>
           </div>
         </div>
@@ -478,7 +478,7 @@
             <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">Programme, Einstellungen und Dateien auf einen neuen PC umziehen.</p>
+          <p class="footer-tagline">Programme, Einstellungen und Dateien auf einen frischen PC umziehen.</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">Produkt</h3>
@@ -512,7 +512,7 @@
           <ul class="footer-col-links">
             <li><a href="./terms.html">AGB &amp; EULA</a></li>
             <li><a href="./privacy.html">Datenschutz</a></li>
-            <li><a href="./refunds.html">Erstattung &amp; Kündigung</a></li>
+            <li><a href="./refunds.html">Rückerstattung &amp; Kündigung</a></li>
           </ul>
         </div>
       </div>

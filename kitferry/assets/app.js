@@ -1643,9 +1643,11 @@ if (appWall) {
   const entries = [
     ...primaryCards.map((card) => {
       const name = card.getAttribute("data-app-name") || "";
+      const label = card.querySelector(".marquee-app-text strong")?.textContent.trim() || name;
       return {
         name,
-        keys: namesOf([name, ...(ALIASES[iconOf(card)] || [])]),
+        label,
+        keys: namesOf([name, label, ...(ALIASES[iconOf(card)] || [])]),
         rule: card.getAttribute("data-rule") || "scan",
         status: card.getAttribute("data-status") || "",
         moves: card.getAttribute("data-moves") || "",
@@ -1687,7 +1689,7 @@ if (appWall) {
     paintIcon(entry.card);
     const isCatalog = entry.rule === "catalog";
     const listed = entry.rule !== "scan" && !isCatalog;
-    const name = typedName || entry.name;
+    const name = typedName || entry.label || entry.name;
     const [state, ...rest] = (entry.status || STATUS[entry.rule] || STATUS.scan).split(" · ");
     if (inspector) {
       inspector.dataset.rule = entry.rule;

@@ -22,11 +22,11 @@
   <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
   <link rel="alternate" type="text/markdown" href="./llms.txt" title="KitFerry LLM 向け日本語サマリー">
-  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry LLM 向け技術仕様の全文">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry Full Technical Specification for LLMs">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="KitFerry">
-  <meta property="og:title" content="KitFerry · 新しい Windows 11 PC へアプリと設定を移行するパソコン引越しソフト">
+  <meta property="og:title" content="KitFerry · 新しい Windows 11 PC へアプリと設定を移行">
   <meta property="og:description" content="QuickBooks データ、Outlook メール、ブラウザプロファイル、アプリ設定を起動中の PC や起動しないドライブから新しい Windows 11 PC へ移行。PC 修理店向けに店舗ロゴ入りの引き渡しレポート出力にも対応。">
   <meta property="og:url" content="https://kitferry.app/ja/">
   <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
@@ -34,7 +34,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="一時ファイルを除外しながら、新しい Windows 11 PC へ移行するアプリとフォルダーを選択している KitFerry の画面。">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KitFerry · 新しい Windows 11 PC へアプリと設定を移行するパソコン引越しソフト">
+  <meta name="twitter:title" content="KitFerry · 新しい Windows 11 PC へアプリと設定を移行">
   <meta name="twitter:description" content="QuickBooks データ、Outlook メール、ブラウザプロファイル、アプリ設定を起動中の PC や起動しないドライブから新しい Windows 11 PC へ移行。PC 修理店向けに店舗ロゴ入りの引き渡しレポート出力にも対応。">
   <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
   <meta name="twitter:image:alt" content="一時ファイルを除外しながら、新しい Windows 11 PC へ移行するアプリとフォルダーを選択している KitFerry の画面。">
@@ -59,15 +59,15 @@
         "https://kitferry.app/assets/screens/app-lan-light.png",
         "https://kitferry.app/assets/screens/report-handoff-light.png"
       ],
-      "description": "個人でのパソコン引越しや PC 修理店・キッティング現場向けの選択型 PC 移行ソフト。まだ動く PC またはそのドライブから、アプリ、QuickBooks ファイル、Outlook メール、ブラウザプロファイルを移行し、semantic 1:1 matching で設定を新しいユーザーフォルダーに対応付け、一時キャッシュは古い PC に残します。",
+      "description": "個人でのパソコン引越しや PC 修理店・キッティング現場向けの選択型 PC 移行ソフト。起動中の PC または取り出した旧ドライブからアプリ、QuickBooks データ、Outlook メール、ブラウザプロファイルを移行し、semantic 1:1 matching で新しいユーザーフォルダーへ設定パスを自動調整、一時キャッシュは旧 PC に残します。",
       "featureList": [
-        "よく使われる約 70 のアプリとフォルダーに対応ルールを用意し、その他のアプリも無料スキャンで semantic 1:1 matching により対応付け",
-        "起動しない PC のドライブを、BitLocker で暗号化されたものも含め、書き込みせずに読み取り",
-        "使い捨ての 6 桁コードで、同じネットワーク上の 2 台の PC 間を暗号化して直接転送",
-        "ネットワークなしで移行できる暗号化 .kitferry バックアップファイル",
-        "ブラウザ、シェーダー、アプリのキャッシュは古い PC に残す",
-        "パッケージがあるアプリは WinGet で再インストールしてから設定を復元",
-        "アプリ単位の「戻す」と印刷できる引き渡しレポート"
+        "約 70 種類の主要アプリ・フォルダーに対応ルールを内蔵し、その他のアプリも無料スキャン時に semantic 1:1 matching で設定を自動検出",
+        "起動しない PC のドライブ（BitLocker 暗号化ドライブを含む）を読み取り専用で一切変更せずに直接復元",
+        "同一ネットワーク上の 2 台の PC 間を 6 桁の使い捨てペアリングコードで暗号化ダイレクト転送",
+        "ネットワーク不要で持ち運べる暗号化 .kitferry バックアップファイル",
+        "ブラウザ・シェーダー・アプリのキャッシュや一時ファイルを旧 PC に残してクリーンに移行",
+        "WinGet パッケージが存在するアプリをクリーンに自動再インストールしてから設定を復元",
+        "アプリ単位の「戻す」（取り消し）機能と印刷・PDF 保存に対応した引き渡しレポート"
       ],
       "offers": {
         "@type": "AggregateOffer",
@@ -109,15 +109,15 @@
               "name": "購入前に試せますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "はい。PC をスキャンして、すべてのアプリ、フォルダー、容量を無料で確認できます。アプリ 1 件は実際に無料で移行できます。フォルダーや 2 件目以降のアプリの移行にはライセンスが必要です。確認済みの PC 修理店と IT チームは、修理店・IT プロ版を 7日間試せるキーを申請できます。"
+                "text": "はい。PC を無料でスキャンし、すべてのアプリ、フォルダー、容量を事前に確認できます。さらに、アプリ 1 件を実際に無料で移行できます。フォルダーや 2 件目以降のアプリ移行にはライセンスが必要です。また、確認済みの PC 修理店や IT 部門は 7日間無料の修理店・IT プロ版キーを申請できます。"
               }
             },
             {
               "@type": "Question",
-              "name": "新しい PC が届く前にパスを購入できますか？",
+              "name": "新しい PC が届く前にパスを購入しておけますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "はい。30 日間の期間は KitFerry で初めてキーを有効化した時点から始まるため、未使用のキーに有効期限はありません。いつでも購入して、新しい PC で有効化できます。"
+                "text": "はい。30 日間の有効期間は KitFerry 内で最初にキーを有効化（アクティベート）した時点から開始されるため、未使用のキーに有効期限はありません。いつでも事前に購入し、新しい PC が届いてから有効化できます。"
               }
             },
             {
@@ -125,7 +125,7 @@
               "name": "移行されないものは何ですか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "ブラウザに保存されたパスワードと Cookie、古い PC に紐づいたライセンス（QuickBooks はライセンスの再入力を求めます）、ドライバー、Windows 本体です。再サインインが必要なアプリと、その他の残りの作業はレポートに一覧表示されます。"
+                "text": "ブラウザに保存されたパスワードと Cookie、旧 PC のハードウェアに紐づいたライセンス（QuickBooks は新しい PC で再認証を求めます）、デバイスドライバー、および Windows 本体は移行されません。完了レポートに再サインインが必要なアプリや残りの作業がすべて一覧表示されます。"
               }
             },
             {
@@ -133,23 +133,23 @@
               "name": "2 台の PC を同時に起動しておく必要はありますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "必要なのはネットワーク転送のときだけです。それ以外の場合は、古い PC でバックアップファイルを保存して新しい PC で開くか、古い PC のドライブを USB ケースに入れて読み取ります。"
+                "text": "同時に起動するのはローカルネットワーク転送のときだけです。それ以外の場合は、古い PC で .kitferry バックアップファイルを保存して新しい PC で開くか、古い PC から取り出したドライブを USB ケースに入れて新しい PC で読み取れます。"
               }
             },
             {
               "@type": "Question",
-              "name": "復元で問題が起きたらどうなりますか？",
+              "name": "復元後に問題が起きた場合はどうなりますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "すべての復元で復元ポイントを残します。「復元を取り消す」を使うと、復元で追加したものを削除し、置き換えたものを元に戻します。対象は復元全体でも 1 つのアプリでも選べます。移行後に編集したファイルがあれば、変更する前に KitFerry が確認します。"
+                "text": "すべての復元では事前に復元ポイントが保存されます。「この復元を元に戻す」またはアプリごとの「戻す」を実行すると、追加したファイルを削除し、置き換えたファイルを元の状態に復旧します。移行後に編集したファイルがある場合は、上書き前に KitFerry が確認を求めます。"
               }
             },
             {
               "@type": "Question",
-              "name": "プログラムはコピーされますか、再インストールされますか？",
+              "name": "プログラムはそのままコピーされますか、それとも再インストールされますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "再インストールされます。Windows パッケージ マネージャー（WinGet）のパッケージがあるアプリは新しい PC にクリーンインストールされ、そのあと設定とプロファイルが semantic 1:1 matching で移されます。QuickBooks Desktop のようにパッケージがないアプリは、ファイルを所定の場所に置いたうえで、手動でインストールするアプリとして一覧表示します。インストールに失敗した場合は、手動で実行するための正確なコマンドを KitFerry が表示します。"
+                "text": "再インストールされます。Windows パッケージ マネージャー（WinGet）にパッケージがあるアプリは新しい PC にクリーンインストールされた後、semantic 1:1 matching によって設定やプロファイルが復元されます。QuickBooks Desktop など自動パッケージがないアプリは、データと設定を所定の場所へ配置したうえで手動導入リストに案内されます。自動インストールに失敗した場合は、手動実行用の正確なコマンドも表示されます。"
               }
             },
             {
@@ -157,7 +157,7 @@
               "name": "顧客の PC にライセンスキーは残りますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "残りません。ライセンスファイルはお手元の USB メモリに置いたままです。ペアリング転送中、顧客の PC にはその作業限りの一時的な許可が与えられ、作業の終了とともに失効します。KitFerry が新しい PC に残すのはその復元の取り消し用コピーだけで、「復元履歴」から削除できます。"
+                "text": "残りません。ライセンスファイルは作業者の USB メモリ内に留まります。ペアリング転送中、顧客の PC にはその作業限りの一時許可のみが付与され、完了と同時に終了します。新しい PC に残るのは復元取り消し用の復元ポイントのみで、「復元履歴」からいつでも削除できます。"
               }
             },
             {
@@ -165,7 +165,7 @@
               "name": "ブラウザのログイン状態は引き継がれますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Chrome と Edge は保存済みのパスワードと Cookie を古い PC の Windows アカウントにひも付けて保護しているため、コピーできません。KitFerry はプロファイル、ブックマーク、拡張機能、タブグループを移行し、再サインインが必要なブラウザを一覧表示します。"
+                "text": "Chrome や Edge は保存済みパスワードと Cookie を旧 PC の Windows アカウントで暗号化しているため、別 PC へそのままコピーすることはできません。KitFerry はプロファイル、ブックマーク、拡張機能、タブグループを移行し、再サインインが必要なブラウザを完了レポートに一覧表示します。"
               }
             },
             {
@@ -173,15 +173,15 @@
               "name": "専門的な会計ソフトや CAD ソフトにも対応していますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "よく使われる約 70 のアプリとフォルダーには対応ルールがあります。それ以外は、無料スキャンが AppData、ProgramData、レジストリから設定を探して semantic 1:1 matching で対応付け、見つかった内容を容量とともに移行前に表示します。"
+                "text": "約 70 種類の主要アプリ・フォルダーには事前定義ルールが用意されています。それ以外のソフトについても、無料スキャンが AppData、ProgramData、レジストリから設定場所を探索し、semantic 1:1 matching でマッピングした検出内容と容量を移行前に提示します。"
               }
             },
             {
               "@type": "Question",
-              "name": "解約と返金はどのような仕組みですか？",
+              "name": "解約や返金の仕組みを教えてください。",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry は Afterglow Interactive & Technology Limited が提供するセルフサービス型のデスクトップソフトウェアです。店舗向けのサブスクリプションはいつでも解約できます。未使用のキー（複数アプリの移行または顧客向け引き渡しレポートの作成前）と、解決できない技術的不具合は、14 日以内であれば全額返金の対象です。詳しくは返金および解約ポリシーのページをご覧ください。"
+                "text": "KitFerry は Afterglow Interactive & Technology Limited が提供するセルフサービス型のデスクトップソフトウェアです。店舗向けサブスクリプションはいつでも解約できます。未使用のキー（複数アプリの本番移行または顧客引き渡しレポート生成前）や解決できない技術的不具合については、購入後 14 日以内の全額返金に対応しています。詳細は返金および解約ポリシーページをご確認ください。"
               }
             }
           ],
@@ -200,7 +200,7 @@
         <img src="../assets/icons/kitferry.svg" alt="" width="22" height="22">
         <span>KitFerry</span>
       </a>
-      <nav class="nav-links" aria-label="メイン">
+      <nav class="nav-links" aria-label="メインナビゲーション">
         <a href="#how">移行方法</a>
         <a href="#adapters">対応アプリ</a>
         <a href="#compare">比較</a>
@@ -212,23 +212,23 @@
           <div class="nav-popover" id="guides-menu" hidden>
             <a class="nav-popover-item" href="./for-repair-shops.html">
               <span class="nav-popover-title">PC 修理店・MSP 向け</span>
-              <span class="nav-popover-desc">USB メモリから実行し、自店のロゴ入りレポートを印刷</span>
+              <span class="nav-popover-desc">USB メモリから起動し、店舗ロゴ入りレポートを出力</span>
             </a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html">
               <span class="nav-popover-title">QuickBooks と従来の Outlook</span>
-              <span class="nav-popover-desc">会社ファイル、添付ファイル、.pst メール</span>
+              <span class="nav-popover-desc">会社データ、添付フォルダー、.pst メールの移行</span>
             </a>
             <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html">
               <span class="nav-popover-title">起動しない PC・BitLocker 復元</span>
-              <span class="nav-popover-desc">起動しない PC のドライブを読み取る</span>
+              <span class="nav-popover-desc">起動しない PC のドライブを読み取り専用で救出</span>
             </a>
             <a class="nav-popover-item" href="./vs-disk-cloning.html">
               <span class="nav-popover-title">KitFerry とディスククローンの違い</span>
-              <span class="nav-popover-desc">クローンが向く場面と KitFerry が向く場面</span>
+              <span class="nav-popover-desc">クローンを使う場面と KitFerry を使う場面</span>
             </a>
             <a class="nav-popover-item" href="./vs-pc-transfer-tools.html">
-              <span class="nav-popover-title">KitFerry と PC 引越しソフトの違い</span>
-              <span class="nav-popover-desc">アプリをクリーンに入れ直してから設定を復元</span>
+              <span class="nav-popover-title">KitFerry と従来の PC 引越しソフト比較</span>
+              <span class="nav-popover-desc">アプリをクリーンに再導入してから設定を復元</span>
             </a>
           </div>
         </div>
@@ -270,7 +270,7 @@
     </div>
     <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
       <div class="wrap mobile-nav-inner">
-        <nav class="mobile-nav-links" aria-label="モバイル">
+        <nav class="mobile-nav-links" aria-label="モバイルナビゲーション">
           <a href="#how">移行方法</a>
           <a href="#adapters">対応アプリ</a>
           <a href="#compare">比較</a>
@@ -282,7 +282,7 @@
           <a href="./quickbooks-outlook-migration.html">QuickBooks と従来の Outlook</a>
           <a href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a>
           <a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a>
-          <a href="./vs-pc-transfer-tools.html">KitFerry と PC 引越しソフトの違い</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry と従来の PC 引越しソフト比較</a>
         </nav>
         <span class="mobile-nav-group-label" aria-hidden="true">言語</span>
         <nav class="mobile-nav-langs" aria-label="言語">
@@ -308,12 +308,12 @@
         <div class="hero-copy">
 
           <h1 class="hero-title" id="hero-title">アプリを新しい <span class="nowrap">Windows 11 PC</span> へ移行。</h1>
-          <p class="hero-lead">QuickBooks のファイル、Outlook のメール、ブラウザプロファイル、アプリの設定を、まだ動く PC からも、起動しないドライブからも移せます。アプリはクリーンに再インストールされ、キャッシュと一時ファイルは古い PC に残ります。</p>
+          <p class="hero-lead">QuickBooks の会社ファイル、Outlook メール、ブラウザプロファイル、各アプリの設定を、まだ動く古い PC からも起動しないドライブからも引き継げます。アプリはクリーンに再インストールされ、キャッシュや一時ファイルは古い PC に残します。</p>
           <div class="hero-actions" id="download">
             <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
             <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></a>
           </div>
-          <p class="hero-meta"><span class="hero-meta-item">スキャンは無料。1 アプリまで無料で移行。カード登録は不要。</span><span class="hero-meta-item">Windows 10 &amp; 11</span></p>
+          <p class="hero-meta"><span class="hero-meta-item">無料スキャン・1 アプリ無料移行・カード登録不要</span><span class="hero-meta-item">Windows 10 &amp; 11</span></p>
         </div>
 
         <div class="orbit-stage" id="orbit-stage" aria-hidden="true">
@@ -341,8 +341,8 @@
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title" id="product-title">Arthur の古い PC を移行する様子を見る。</h2>
-          <p class="section-lead section-lead-live">ブラウザ上で、実際の KitFerry アプリがサンプル PC のデータで動いています。自由にチェックを付け外しでき、ご自身の PC が必要な操作に進むとアプリが案内します。</p>
-          <p class="section-lead section-lead-stills">Arthur のサンプル PC の実際の画面を順に確認できます。容量、ルール、画面はすべて製品版アプリのものです。</p>
+          <p class="section-lead section-lead-live">ブラウザ上で実際の KitFerry アプリがサンプル PC のデータで動作しています。自由にチェックを付け外しでき、実機が必要な操作に進むとアプリが案内します。</p>
+          <p class="section-lead section-lead-stills">Arthur のサンプル PC から取得した実画面で手順を確認できます。容量、ルール、画面表示はすべて製品版アプリそのものです。</p>
         </header>
       </div>
 
@@ -374,7 +374,7 @@
               </div>
               <button class="demo-raise" type="button" data-demo-raise aria-label="新しい PC のウィンドウを前面に表示"></button>
               <div class="demo-view" data-demo-src="../app-demo/index.html?role=receiver&amp;lang=ja">
-                <img class="demo-poster" src="../assets/screens/ja/demo-receiver-scan-light.webp" data-screen-base="demo-receiver-scan" alt="ローカルネットワークで接続を待っている、Arthur の新しい PC 上の KitFerry" width="960" height="624" loading="lazy" decoding="async" draggable="false">
+                <img class="demo-poster" src="../assets/screens/ja/demo-receiver-scan-light.webp" data-screen-base="demo-receiver-scan" alt="ローカルネットワーク上で待機している Arthur の新しい PC 上の KitFerry" width="960" height="624" loading="lazy" decoding="async" draggable="false">
               </div>
             </div>
           </div>
@@ -391,16 +391,16 @@
         </div>
 
         <div class="demo-foot">
-          <ol class="demo-rail" id="demo-rail" aria-label="移行の流れ">
-            <li><button type="button" data-demo-step="scan"><strong>スキャン。</strong>インストール済みの内容を KitFerry が読み取ります。古い PC は何も変更されません。</button></li>
-            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>選択。</strong>アプリとフォルダーにチェックを入れると、移行する容量と残すデータがその場で更新されます。</button></li>
-            <li><button type="button" data-demo-step="pair"><strong>ペアリング。</strong>使い捨ての 6 桁のコードで、同じネットワーク上の 2 台の PC をつなぎます。</button></li>
-            <li><button type="button" data-demo-step="send"><strong>送信。</strong>ファイルは暗号化されて PC 間を直接流れ、接続が切れても続きから再開します。</button></li>
-            <li><button type="button" data-demo-step="done"><strong>完了。</strong>古い PC に送信完了が表示され、新しい PC ではアプリがインストールされて設定が所定の場所に収まります。</button></li>
+          <ol class="demo-rail" id="demo-rail" aria-label="移行の 5 つのステップ">
+            <li><button type="button" data-demo-step="scan"><strong>1. スキャン。</strong> インストール済みの環境を読み取ります。古い PC の内容は一切変更されません。</button></li>
+            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>2. 選択。</strong> アプリとフォルダーにチェックを入れると、移行容量と除外される一時ファイル容量がリアルタイムに更新されます。</button></li>
+            <li><button type="button" data-demo-step="pair"><strong>3. ペアリング。</strong> 6 桁の使い捨てペアリングコードで、同じネットワーク上の 2 台の PC をつなぎます。</button></li>
+            <li><button type="button" data-demo-step="send"><strong>4. 送信。</strong> ファイルは暗号化されて PC 間で直接転送され、途中で接続が切れても続きから再開します。</button></li>
+            <li><button type="button" data-demo-step="done"><strong>5. 完了。</strong> 古い PC で送信完了を確認し、新しい PC ではアプリの導入と設定の配置が整います。</button></li>
           </ol>
           <p class="demo-tools">
             <span class="demo-timelapse" data-demo-timelapse aria-hidden="true" hidden></span>
-            <button class="demo-tool" type="button" data-demo-try-picking hidden>アプリを選んでみる</button>
+            <button class="demo-tool" type="button" data-demo-try-picking hidden>アプリ選択を試す</button>
             <button class="demo-tool" type="button" data-demo-resume-all hidden>デモを見続ける</button>
             <button class="demo-tool" type="button" data-demo-replay>もう一度再生</button>
           </p>
@@ -408,7 +408,7 @@
 
         <div class="demo-note">
           <p class="demo-note-title">ご自身の PC で KitFerry をお試しください。</p>
-          <p class="demo-note-body">この 5 画面は Arthur のサンプル PC（10 項目、5.3&nbsp;GB、49&nbsp;秒）の流れです。Windows&nbsp;10 &amp; 11 で、すべてのスキャンと 1 アプリの移行を無料で試せます。</p>
+          <p class="demo-note-body">この 5 画面は Arthur のサンプル PC（10 項目・5.3&nbsp;GB・49&nbsp;秒）の流れです。Windows&nbsp;10 &amp; 11 で全体の無料スキャンと 1 アプリの無料移行をお試しいただけます。</p>
           <div class="demo-note-actions">
             <button class="btn btn-secondary demo-note-copy" type="button" data-demo-copy><span class="btn-label">ダウンロードリンクをコピー</span></button>
             <a class="btn btn-primary demo-note-download" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download><span class="btn-label">Windows 版をダウンロード</span></a>
@@ -424,8 +424,8 @@
       <span id="workflow" class="anchor-compat" aria-hidden="true"></span>
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title" id="how-title">古い PC が動いても、壊れていても、離れていても。</h2>
-          <p class="section-lead">状況に合う方法を選べます。どの方法でも結果は同じです。アプリがクリーンに再インストールされ、設定が新しいユーザーフォルダーに収まり、完了レポートが残ります。</p>
+          <h2 class="section-title" id="how-title">起動する旧 PC、起動しない SSD、離れた場所への引越し。</h2>
+          <p class="section-lead">状況に合うルートを選べます。どの方法でも結果は同じです。アプリがクリーンに再導入され、新しいユーザーフォルダーへ設定が収まり、完了レポートが出力されます。</p>
         </header>
         <div class="channel-grid">
           <article class="channel-card">
@@ -443,8 +443,8 @@
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">同じネットワークで</h3>
-              <p class="step-desc">両方の PC で KitFerry を開き、古い PC に表示された <span class="nowrap">6 桁</span>のコードを新しい PC に入力します。ファイルは暗号化されて 2 台の間を直接流れます。接続が切れても、止まった位置から再開します。</p>
+              <h3 class="step-title">同じネットワークで直接転送</h3>
+              <p class="step-desc">両方の PC で KitFerry を開き、古い PC に表示された <span class="nowrap">6 桁</span>のペアリングコードを入力します。データは暗号化されて 2 台の間を直接流れ、通信が途切れても停止位置から再開します。</p>
             </div>
           </article>
 
@@ -468,12 +468,12 @@
                     <span class="route-lock"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="11" width="15" height="9.5" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>
                   </span>
                 </div>
-                <span class="route-caption">読み取り専用、BitLocker 回復キーで解除</span>
+                <span class="route-caption">読み取り専用・BitLocker 回復キー対応</span>
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">起動しないドライブから</h3>
-              <p class="step-desc">古いドライブを USB ケースに入れて接続します。<span class="nowrap">48 桁</span>の回復キーで BitLocker を解除し、アプリとフォルダーを選んでコピーします。読み取り専用で旧ドライブのデータは一切変更せず、読み取れなかったファイルは一覧で示します。</p>
+              <h3 class="step-title">起動しない PC のドライブから</h3>
+              <p class="step-desc">取り出した旧ドライブを USB 外付けケースやドックに入れて接続します。<span class="nowrap">48 桁</span>の回復キーで BitLocker を解除し、アプリとフォルダーを選んで復元できます。読み取り専用で、旧ドライブのデータは一切変更せず、読み取れなかったファイルがあれば完了時に一覧表示します。</p>
             </div>
           </article>
 
@@ -496,8 +496,8 @@
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">バックアップファイルで</h3>
-              <p class="step-desc">暗号化された .kitferry ファイルを 1 つ USB メモリに保存して持ち運び、新しい PC で開きます。2 台の間にネットワークは要りません。</p>
+              <h3 class="step-title">バックアップファイルで持ち運び</h3>
+              <p class="step-desc">暗号化された 1 つの .kitferry バックアップファイルを USB メモリや外付けドライブに保存し、新しい PC で開きます。2 台の PC を同じネットワークにつなぐ必要はありません。</p>
             </div>
           </article>
         </div>
@@ -508,8 +508,8 @@
     <section class="section section-dark" id="features" aria-labelledby="ledger-title">
       <div class="wrap sieve" id="sieve-ledger">
         <header class="sieve-stat">
-          <h2 class="sieve-title" id="ledger-title"><span class="sieve-line-move"><span data-ledger-move-total>5.3&nbsp;GB</span> を移行。</span> <span class="sieve-line-stay"><span data-ledger-stay-total>8.3&nbsp;GB</span> は残す。</span></h2>
-          <p class="section-lead">これらのアプリとフォルダーの合計 <span data-ledger-all-total>13.6&nbsp;GB</span> のうち、<span data-ledger-stay-share>61%</span> は一時ファイルとキャッシュです。ブラウザキャッシュ、旧グラフィックボード向けに作られたシェーダーキャッシュ、ログ、一時ファイル、<code class="mono-inline">node_modules</code> パッケージなどです。これらはアプリの実行時に再生成されるため、KitFerry は古い PC に残し、新しいドライブはクリーンな状態から始まります。</p>
+          <h2 class="sieve-title" id="ledger-title"><span class="sieve-line-move">移行するのは <span data-ledger-move-total>5.3&nbsp;GB</span>。</span> <span class="sieve-line-stay"><span data-ledger-stay-total>8.3&nbsp;GB</span> は残す。</span></h2>
+          <p class="section-lead">これらのアプリとフォルダーの合計 <span data-ledger-all-total>13.6&nbsp;GB</span> のうち、<span data-ledger-stay-share>61%</span> は一時ファイルとキャッシュです（ブラウザキャッシュ、旧グラフィックボード向けに生成されたシェーダーキャッシュ、ログ、一時ファイル、<code class="mono-inline">node_modules</code> パッケージなど）。アプリ起動時に自動で再生成されるデータは古い PC に残すため、新しいドライブをクリーンな状態から使い始められます。</p>
         </header>
 
         <div class="ledger">
@@ -518,7 +518,7 @@
             <span class="ledger-legend-item"><span class="ledger-swatch ledger-swatch-move" aria-hidden="true"></span>移行する</span>
             <span class="ledger-legend-item"><span class="ledger-swatch ledger-swatch-stay" aria-hidden="true"></span>古い PC に残す</span>
           </div>
-          <ul class="ledger-rows" aria-label="チェックを外すと、そのアプリの両方の数値が合計から除かれます">
+          <ul class="ledger-rows" aria-label="チェックを外すと合計容量と転送時間からそのアプリの数値が除外されます">
             <li class="ledger-row" data-item="google-chrome" data-move-bytes="614465536" data-stay-bytes="3649044480">
               <div class="ledger-line">
                 <label class="ledger-pick">
@@ -533,8 +533,8 @@
               </div>
               <div class="ledger-detail" id="ledger-more-google-chrome" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>Service Worker</code> <code>GrShaderCache</code> <code>DawnWebGPUCache</code> <code>component_crx_cache</code> <code>Crashpad</code></p>
-                <p>ブラウザキャッシュは閲覧するうちに再び溜まり、シェーダーキャッシュは旧グラフィックボード専用のデータです。</p>
-                <p>保存済みのパスワードと Cookie も残ります。新しい PC でもう一度サインインしてください。</p>
+                <p>ブラウザキャッシュは閲覧中に再取得され、シェーダーキャッシュは旧グラフィックボード固有のデータです。</p>
+                <p>保存済みパスワードと Cookie も旧 PC に残るため、新しい PC で再サインインしてください。</p>
               </div>
             </li>
             <li class="ledger-row" data-item="microsoft-edge" data-move-bytes="274726912" data-stay-bytes="1394606080">
@@ -551,8 +551,8 @@
               </div>
               <div class="ledger-detail" id="ledger-more-microsoft-edge" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>Service Worker</code> <code>ShaderCache</code> <code>Edge Shopping</code> <code>Crashpad</code></p>
-                <p>ブラウザキャッシュは閲覧するうちに再び溜まり、シェーダーキャッシュは旧グラフィックボード専用のデータです。</p>
-                <p>保存済みのパスワードと Cookie も残ります。新しい PC でもう一度サインインしてください。</p>
+                <p>ブラウザキャッシュは閲覧中に再取得され、シェーダーキャッシュは旧グラフィックボード固有のデータです。</p>
+                <p>保存済みパスワードと Cookie も旧 PC に残るため、新しい PC で再サインインしてください。</p>
               </div>
             </li>
             <li class="ledger-row" data-item="obs-studio" data-move-bytes="224395264" data-stay-bytes="39845888">
@@ -569,7 +569,7 @@
               </div>
               <div class="ledger-detail" id="ledger-more-obs-studio" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>logs</code> <code>crashes</code> <code>plugin_config_cache</code> <code>Cache</code></p>
-                <p>セッションログとクラッシュダンプは古い PC の記録です。新しい PC では OBS が新たに書き出します。</p>
+                <p>セッションログとクラッシュダンプは旧 PC の記録であり、新しい PC で OBS が新たに書き出します。</p>
               </div>
             </li>
             <li class="ledger-row" data-item="user-custom-fonts" data-move-bytes="195035136" data-stay-bytes="0">
@@ -599,7 +599,7 @@
               </div>
               <div class="ledger-detail" id="ledger-more-personal-desktop-documents" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>node_modules</code></p>
-                <p>node_modules は再取得できる Web 開発用パッケージです。npm のコマンド 1 つで入れ直せます。</p>
+                <p>node_modules は再構築可能な開発パッケージ群であり、npm のコマンド 1 つで再取得できます。</p>
               </div>
             </li>
             <li class="ledger-row" data-item="microsoft-outlook-office" data-move-bytes="1283457024" data-stay-bytes="48234496">
@@ -616,7 +616,7 @@
               </div>
               <div class="ledger-detail" id="ledger-more-microsoft-outlook-office" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>Temp</code> <code>Cache</code></p>
-                <p>Outlook の添付ファイルの一時コピーは、メールを開いたときに再作成されます。</p>
+                <p>Outlook の添付ファイル一時コピーはメールを開いたときに再生成されます。</p>
                 <p>新しい PC で一度サインインしてください。</p>
               </div>
             </li>
@@ -634,8 +634,8 @@
               </div>
               <div class="ledger-detail" id="ledger-more-intuit-quickbooks" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>Temp</code> <code>Logs</code></p>
-                <p>QuickBooks の作業用一時ファイルと診断ログは、初回起動時に再作成されます。</p>
-                <p>QuickBooks Desktop には自動インストーラーがありません。本体はご自身でインストールしてください。ファイルはすでに所定の場所にあります。</p>
+                <p>QuickBooks の一時ファイルと診断ログは初回起動時に再作成されます。</p>
+                <p>QuickBooks Desktop には自動インストーラーがないため、アプリ本体を手動でインストールしてください。会社ファイルはすでに所定の場所に配置されています。</p>
               </div>
             </li>
             <li class="ledger-row" data-item="mapped-network-drives" data-move-bytes="3072" data-stay-bytes="0">
@@ -665,7 +665,7 @@
               </div>
               <div class="ledger-detail" id="ledger-more-cursor-vscode" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>Cache</code> <code>CachedData</code> <code>CachedExtensionVSIXs</code> <code>Code Cache</code> <code>GPUCache</code> <code>logs</code> <code>workspaceStorage</code></p>
-                <p>ダウンロード済みの拡張機能インストーラーとフォルダーごとのエディター状態は、VS Code で初めてフォルダーを開いたときに再構築されます。</p>
+                <p>ダウンロード済みの拡張機能インストーラーやフォルダー別のエディタ状態は、VS Code で最初にフォルダーを開いた際に再構築されます。</p>
               </div>
             </li>
             <li class="ledger-row" data-item="longtail-slack" data-move-bytes="138412032" data-stay-bytes="1289748480">
@@ -682,20 +682,20 @@
               </div>
               <div class="ledger-detail" id="ledger-more-longtail-slack" hidden>
                 <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>CacheStorage</code> <code>DawnCache</code> <code>logs</code> <code>Crashpad</code></p>
-                <p>メッセージと画像は、サインイン後に Slack がサーバーから再ダウンロードします。</p>
+                <p>メッセージ履歴や画像はサインイン後に Slack のサーバーから再取得されます。</p>
                 <p>新しい PC で一度サインインしてください。</p>
               </div>
             </li>
           </ul>
           <div class="ledger-total-row">
-            <span><span class="ledger-tally">10 件中 <span data-ledger-count>10</span> 件を選択</span> <button class="ledger-reset-btn" id="ledger-reset" type="button" hidden>すべて選択</button></span>
+            <span><span class="ledger-tally">10 件中 <span data-ledger-count>10</span> 件選択中</span> <button class="ledger-reset-btn" id="ledger-reset" type="button" hidden>すべて選択</button></span>
             <span class="ledger-nums">移行 <b data-ledger-move-total>5.3&nbsp;GB</b> · 除外 <b data-ledger-stay-total>8.3&nbsp;GB</b></span>
           </div>
-          <p class="sieve-footnote">サンプル PC の数値です。スキャンするとご自身の PC の数値が表示されます。</p>
+          <p class="sieve-footnote">サンプル PC の数値です。無料スキャンを実行するとご自身の PC の実測値が表示されます。</p>
 
-          <div class="ledger-time" aria-label="ネットワーク経由の送信時間">
+          <div class="ledger-time" aria-label="ネットワーク経由の転送時間比較">
             <div class="ledger-time-row">
-              <span class="ledger-time-label">フォルダーを丸ごとコピー</span>
+              <span class="ledger-time-label">全フォルダーをそのままコピー</span>
               <span class="ledger-time-bar" aria-hidden="true"><span style="width: 100%"></span></span>
               <strong data-ledger-full-time>2&nbsp;分 7&nbsp;秒</strong>
             </div>
@@ -704,13 +704,13 @@
               <span class="ledger-time-bar" aria-hidden="true"><span data-ledger-kf-bar style="width: 38.76%"></span></span>
               <strong data-ledger-kf-time>49&nbsp;s</strong>
             </div>
-            <p class="ledger-assume">上でチェックしたアプリを、どちらもギガビット回線の実効速度 110&nbsp;MB/s で送った場合です。</p>
+            <p class="ledger-assume">上記で選択された項目を 1 ギガビット LAN 実効速度（110&nbsp;MB/s）で転送した場合の比較。</p>
           </div>
         </div>
 
         <div class="sieve-foot">
-          <p class="sieve-note">ブラウザに保存されたパスワードと Cookie も残ります。これらは古い PC の Windows アカウントでしか使えないため、再サインインが必要なブラウザとアプリをレポートに一覧表示します。</p>
-          <p class="sieve-cta"><span>無料スキャンで、PC 上のすべてのアプリについてこの内訳を確認できます。</span> <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a></p>
+          <p class="sieve-note">ブラウザに保存されたパスワードと Cookie も旧 PC に残します。これらは旧 PC の Windows アカウント環境下でのみ復号可能なため、完了レポートに再サインインが必要なブラウザとアプリを一覧表示します。</p>
+          <p class="sieve-cta"><span>無料スキャンで、お使いの PC にある全アプリの移行容量と除外容量を確認できます。</span> <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a></p>
         </div>
       </div>
     </section>
@@ -719,35 +719,35 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title section-title-quiet" id="compare-title">ドライブを丸ごとクローンしないのはなぜ？</h2>
-          <p class="section-lead">ディスククローンは古い Windows、旧機種用のドライバー、溜まった不要データまで新しい PC に持ち込みます。フォルダーを手作業でコピーすると、AppData やレジストリにある設定が漏れます。</p>
+          <h2 class="section-title section-title-quiet" id="compare-title">なぜドライブを丸ごとクローンしないのか？</h2>
+          <p class="section-lead">ディスククローンは古い Windows、旧機種用のドライバー、長年溜まった不要データまで新しい PC に持ち込んでしまいます。また、手動でのフォルダーコピーでは AppData やレジストリ内の設定が抜け落ちます。</p>
         </header>
         <div class="compare-scroll">
           <table class="compare">
             <caption class="visually-hidden">KitFerry、ディスククローン、手動ファイルコピーの比較</caption>
             <thead>
               <tr>
-                <th scope="col">新しい PC での結果</th>
+                <th scope="col">新しい PC での挙動</th>
                 <th scope="col" class="is-us">KitFerry</th>
                 <th scope="col">ディスククローン</th>
                 <th scope="col">手動コピー</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">新しい PC の Windows をクリーンに保つ</th><td class="is-us" data-label="KitFerry"><span class="yes">はい</span></td><td class="no" data-label="ディスククローン">いいえ</td><td data-label="手動コピー">はい</td></tr>
-              <tr><th scope="row">アプリの設定とプロファイル</th><td class="is-us" data-label="KitFerry"><span class="yes">はい</span></td><td data-label="ディスククローン">はい</td><td data-label="手動コピー">一部</td></tr>
-              <tr><th scope="row">キャッシュを古い PC に残す</th><td class="is-us" data-label="KitFerry"><span class="yes">はい</span></td><td class="no" data-label="ディスククローン">いいえ</td><td data-label="手動コピー">一部</td></tr>
-              <tr><th scope="row">対応アプリを自動で再インストール</th><td class="is-us" data-label="KitFerry"><span class="yes">はい、自動で</span></td><td class="no" data-label="ディスククローン">いいえ</td><td data-label="手動コピー">手作業</td></tr>
-              <tr><th scope="row">新しいユーザー名にパスを合わせる</th><td class="is-us" data-label="KitFerry"><span class="yes">はい</span></td><td class="no" data-label="ディスククローン">いいえ</td><td class="no" data-label="手動コピー">いいえ</td></tr>
-              <tr><th scope="row">古い PC が起動しない</th><td class="is-us" data-label="KitFerry"><span class="yes">USB ドックでドライブを読み取る</span></td><td data-label="ディスククローン"><span class="nowrap">ドライブが</span><span class="nowrap">読める場合のみ</span></td><td data-label="手動コピー">手作業</td></tr>
-              <tr><th scope="row">復元を元に戻す</th><td class="is-us" data-label="KitFerry"><span class="yes">はい、アプリ単位で</span></td><td class="no" data-label="ディスククローン">いいえ</td><td class="no" data-label="手動コピー">いいえ</td></tr>
-              <tr><th scope="row">顧客向け引き渡しレポート</th><td class="is-us" data-label="KitFerry"><span class="yes">はい、自店のロゴ入りで</span></td><td class="no" data-label="ディスククローン">いいえ</td><td class="no" data-label="手動コピー">いいえ</td></tr>
+              <tr><th scope="row">新しいハードウェアのクリーンな Windows</th><td class="is-us" data-label="KitFerry"><span class="yes">維持できる</span></td><td class="no" data-label="ディスククローン">不可（上書き）</td><td data-label="手動コピー">維持できる</td></tr>
+              <tr><th scope="row">アプリの設定とプロファイル</th><td class="is-us" data-label="KitFerry"><span class="yes">対応</span></td><td data-label="ディスククローン">対応</td><td data-label="手動コピー">一部のみ</td></tr>
+              <tr><th scope="row">キャッシュ・一時ファイルの除外</th><td class="is-us" data-label="KitFerry"><span class="yes">自動で除外</span></td><td class="no" data-label="ディスククローン">不可</td><td data-label="手動コピー">手動選別が必要</td></tr>
+              <tr><th scope="row">対応アプリの自動再インストール</th><td class="is-us" data-label="KitFerry"><span class="yes">自動で導入</span></td><td class="no" data-label="ディスククローン">不可</td><td data-label="手動コピー">すべて手動</td></tr>
+              <tr><th scope="row">新しいユーザー名へのパスマッピング</th><td class="is-us" data-label="KitFerry"><span class="yes">対応</span></td><td class="no" data-label="ディスククローン">不可</td><td class="no" data-label="手動コピー">不可</td></tr>
+              <tr><th scope="row">古い PC が起動しない場合</th><td class="is-us" data-label="KitFerry"><span class="yes">USB ドック経由で旧ドライブを直読</span></td><td data-label="ディスククローン"><span class="nowrap">ドライブ全体が</span><span class="nowrap">読める場合のみ</span></td><td data-label="手動コピー">すべて手動</td></tr>
+              <tr><th scope="row">復元後の取り消し（戻す）</th><td class="is-us" data-label="KitFerry"><span class="yes">アプリ単位で可能</span></td><td class="no" data-label="ディスククローン">不可</td><td class="no" data-label="手動コピー">不可</td></tr>
+              <tr><th scope="row">顧客向け引き渡しレポート</th><td class="is-us" data-label="KitFerry"><span class="yes">店舗ロゴ入りで出力可能</span></td><td class="no" data-label="ディスククローン">不可</td><td class="no" data-label="手動コピー">不可</td></tr>
             </tbody>
           </table>
         </div>
         <div class="compare-links">
           <a class="compare-deep-link" href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a>
-          <a class="compare-deep-link" href="./vs-pc-transfer-tools.html">KitFerry と PC 引越しソフトの違い</a>
+          <a class="compare-deep-link" href="./vs-pc-transfer-tools.html">KitFerry と従来の PC 引越しソフト比較</a>
           <a class="compare-deep-link" href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a>
         </div>
       </div>
@@ -758,32 +758,32 @@
     <section class="section" id="adapters" aria-labelledby="modules-title">
       <div class="wrap">
         <header class="section-head section-head-center">
-          <h2 class="section-title section-title-statement" id="modules-title">お使いのアプリは、すべて対象です。</h2>
-          <p class="section-lead">よく使われる約 70 のアプリとフォルダーには、設定の保存場所を把握した対応ルールがあります。それ以外のアプリも、無料スキャンが semantic 1:1 matching で PC 上の設定を見つけ、移行の前に検出内容を表示します。</p>
+          <h2 class="section-title section-title-statement" id="modules-title">お使いのアプリはすべて対象です。</h2>
+          <p class="section-lead">約 70 種類の主要アプリとフォルダーには、設定の保存場所を把握した対応ルールが用意されています。それ以外のあらゆるアプリも、無料スキャン時に semantic 1:1 matching で PC 内の設定を自動検出し、移行を実行する前に検出内容を確認できます。</p>
         </header>
       </div>
 
-      <div class="app-wall" id="app-wall" aria-label="KitFerry が移行するアプリ">
+      <div class="app-wall" id="app-wall" aria-label="KitFerry が移行できるアプリ">
         <!-- Row 1: Office, accounting and everyday apps -->
         <div class="marquee-viewport">
           <div class="marquee-track marquee-left" style="--marquee-duration: 54s;">
             <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-active="true" data-app-name="QuickBooks Desktop" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="ドキュメントとパブリックのドキュメントにある会社ファイル（.QBW、.TLG）と Attach フォルダー、最近使ったファイルの一覧。" data-skips="Temp、Logs" data-note="新しい PC で QuickBooks のライセンス入力を一度求められます。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/quickbooks.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>QuickBooks Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Classic Outlook" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves=".pst メールアーカイブ、署名、テンプレート、ユーザー辞書、オートコンプリートのリスト。" data-skips="Temp、Cache、メールサーバーから再構築される .ost ファイル" data-note="新しい PC で各メールアカウントに一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/outlook.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Classic Outlook</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Microsoft 365" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="Word と Office のテンプレート、ユーザー辞書、Excel の個人用マクロ ブック。" data-skips="Temp、Cache"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/word.svg" alt="" width="24" height="24"><img src="../assets/icons/excel.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft 365</strong></span></button>
+              <button class="marquee-app-card" type="button" data-active="true" data-app-name="QuickBooks Desktop" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="ドキュメントおよびパブリックのドキュメント内の会社ファイル（.QBW、.TLG）と Attach フォルダー、最近開いたファイル履歴。" data-skips="Temp、Logs" data-note="新しい PC で初回起動時に QuickBooks のライセンス認証が必要です。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/quickbooks.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>QuickBooks Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Classic Outlook" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves=".pst メールアーカイブ、署名、テンプレート、ユーザー辞書、オートコンプリート（宛先候補）リスト。" data-skips="Temp、Cache、およびメールサーバーから再同期される .ost ファイル" data-note="新しい PC で各メールアカウントに一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/outlook.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Classic Outlook</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Microsoft 365" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="Word・Office テンプレート、ユーザー辞書、Excel の個人用マクロ ブック。" data-skips="Temp、Cache"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/word.svg" alt="" width="24" height="24"><img src="../assets/icons/excel.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft 365</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="1Password" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/1password-v2.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/1password-v2-light.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>1Password</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Bitwarden" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/bitwarden-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Bitwarden</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Notion" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/notion.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Notion</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Obsidian" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obsidian.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Obsidian</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Adobe Acrobat Pro" data-rule="scan" data-status="スキャン時に自動検出"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/acrobat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Acrobat Pro</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Thunderbird" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="メールプロファイル、ローカルフォルダー、フィルター。" data-skips="ローカルの起動キャッシュとシェーダーキャッシュ" data-note="新しい PC で各メールアカウントに一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/thunderbird.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Thunderbird</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Thunderbird" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="メールプロファイル、ローカルフォルダー、メッセージフィルター。" data-skips="ローカル起動キャッシュおよびシェーダーキャッシュ" data-note="新しい PC で各メールアカウントに一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/thunderbird.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Thunderbird</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Drake Tax &amp; Lacerte" data-rule="scan" data-status="スキャン時に自動検出"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/drake-tax.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Drake Tax &amp; Lacerte</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Sage 50 Accounting" data-rule="scan" data-status="スキャン時に自動検出"><span class="app-icons" aria-hidden="true"><img class="icon-wide" src="../assets/icons/sage.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Sage 50 Accounting</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Zoom Workplace" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/zoom.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Zoom Workplace</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="VLC media player" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="プレーヤーの設定、ホットキー、ツールバーのレイアウト。" data-skips="アルバムアートのキャッシュ"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/vlcmediaplayer.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>VLC media player</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="KeePassXC" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="データベースの場所とブラウザ連携の設定。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/keepassxc.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>KeePassXC</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Claude Desktop" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="MCP サーバーの設定。拡張機能は設定画面から再インストールします。" data-skips="Logs"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/claude.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Claude Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="デスクトップと作業フォルダー" data-rule="files" data-status="対応ルールあり · アプリのインストール不要" data-moves="デスクトップとドキュメントに加え、ダウンロード、ピクチャ、追加した任意のフォルダー。" data-skips="node_modules、.venv、venv、__pycache__、thumbs.db、desktop.ini"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/user-folders.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>デスクトップと作業フォルダー</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="VLC media player" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="プレーヤー設定、ホットキー、ツールバーレイアウト。" data-skips="アルバムアートのキャッシュ"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/vlcmediaplayer.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>VLC media player</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="KeePassXC" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="データベース参照先とブラウザ連携設定。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/keepassxc.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>KeePassXC</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Claude Desktop" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="MCP サーバー設定。拡張機能は設定画面から再導入されます。" data-skips="Logs"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/claude.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Claude Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="デスクトップと作業フォルダー" data-rule="files" data-status="対応ルールあり · アプリのインストール不要" data-moves="デスクトップ、ドキュメント、ダウンロード、ピクチャ、および追加指定した任意のフォルダー。" data-skips="node_modules、.venv、venv、__pycache__、thumbs.db、desktop.ini"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/user-folders.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>デスクトップと作業フォルダー</strong></span></button>
             </div>
           </div>
         </div>
@@ -792,22 +792,22 @@
         <div class="marquee-viewport">
           <div class="marquee-track marquee-right" style="--marquee-duration: 60s;">
             <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-app-name="Google Chrome" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="すべてのプロファイル：ブックマーク、拡張機能、閲覧履歴、設定。" data-skips="Cache、Code Cache、GPUCache、Service Worker ほか 36 個のキャッシュフォルダー、保存済みのパスワードと Cookie" data-note="新しい PC でもう一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/chrome.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Google Chrome</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Microsoft Edge" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="ワークスペース、お気に入り、拡張機能、すべての閲覧プロファイル。" data-skips="Cache、Code Cache、GPUCache ほか 46 個のキャッシュフォルダー、保存済みのパスワードと Cookie" data-note="新しい PC でもう一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/microsoft-edge.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft Edge</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Mozilla Firefox" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="ブックマーク、閲覧履歴、アドオン、プロファイル。" data-skips="cache2、startupCache、shader-cache、Crash Reports、minidumps、保存済みのログイン情報と Cookie" data-note="新しい PC でもう一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/firefox.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Mozilla Firefox</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Brave Browser" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="すべてのプロファイル：ブックマーク、拡張機能、閲覧履歴、設定。" data-skips="Cache、Code Cache、GPUCache、GrShaderCache、ShaderCache、Snapshots、保存済みのパスワードと Cookie" data-note="新しい PC でもう一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/brave.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Brave Browser</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Vivaldi, Arc &amp; Opera" data-rule="mixed" data-status="Arc・Vivaldi：対応ルールあり · Opera：スキャン時に自動検出" data-moves="Vivaldi のプロファイル（メモとワークスペースを含む）、Arc の Spaces、サイドバー、プロファイル。" data-skips="Cache、Code Cache、GPUCache、Snapshots、保存済みのパスワードと Cookie" data-note="Arc と Vivaldi は Windows パッケージがあれば自動でインストールされ、Opera はスキャン時に自動検出されます。"><span class="app-icons app-icons-3" aria-hidden="true"><img src="../assets/icons/vivaldi.svg" alt="" width="24" height="24"><img src="../assets/icons/arc.svg" alt="" width="24" height="24"><img src="../assets/icons/opera.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Vivaldi, Arc &amp; Opera</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="OBS Studio" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="シーン、プロファイル、シーンが使うオーバーレイ素材。パスは新しい PC に合わせて更新します。" data-skips="logs、crashes、plugin_config_cache、Cache、バイナリプラグイン" data-note="シーンを開く前に、新しい PC にサードパーティ製の OBS プラグインを再インストールしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obs-app.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>OBS Studio</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Adobe Premiere Pro" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="プロファイル、プリセット、キーボードショートカット設定、LUT、モーショングラフィックステンプレート。" data-skips="Media Cache、Media Cache Files、Peak Files" data-note="新しい PC で Creative Cloud に一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img class="app-dark-badge" src="../assets/icons/adobe-premiere.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Premiere Pro</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="After Effects" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="環境設定、ワークスペース、出力テンプレート、ショートカット、プリセット、スクリプト。" data-skips="ディスクキャッシュとメディアキャッシュ" data-note="プロジェクトを開く前に、サードパーティ製プラグインをインストールしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/after-effects.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>After Effects</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Photoshop &amp; Lightroom" data-rule="mixed" data-status="Photoshop：対応ルールあり · Lightroom：スキャン時に自動検出" data-moves="Photoshop のアクション、ブラシ、グラデーション、ワークスペース、ショートカット。" data-skips="AutoRecover" data-note="Photoshop 本体はご自身でインストールしてください。Lightroom にはまだ事前定義ルールがないため、スキャン時に KitFerry が設定を検出します。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/photoshop.svg" alt="" width="24" height="24"><img src="../assets/icons/lightroom-classic.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Photoshop &amp; Lightroom</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Google Chrome" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="すべてのプロファイル：ブックマーク、拡張機能、閲覧履歴、設定。" data-skips="Cache、Code Cache、GPUCache、Service Worker ほか 36 種類のキャッシュフォルダー、および保存済みパスワードと Cookie" data-note="新しい PC で再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/chrome.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Google Chrome</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Microsoft Edge" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="ワークスペース、お気に入り、拡張機能、すべてのブラウジングプロファイル。" data-skips="Cache、Code Cache、GPUCache ほか 46 種類のキャッシュフォルダー、および保存済みパスワードと Cookie" data-note="新しい PC で再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/microsoft-edge.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft Edge</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Mozilla Firefox" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="ブックマーク、閲覧履歴、アドオン、プロファイル。" data-skips="cache2、startupCache、shader-cache、Crash Reports、minidumps、および保存済みログイン情報と Cookie" data-note="新しい PC で再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/firefox.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Mozilla Firefox</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Brave Browser" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="すべてのプロファイル：ブックマーク、拡張機能、閲覧履歴、設定。" data-skips="Cache、Code Cache、GPUCache、GrShaderCache、ShaderCache、Snapshots、および保存済みパスワードと Cookie" data-note="新しい PC で再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/brave.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Brave Browser</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Vivaldi, Arc &amp; Opera" data-rule="mixed" data-status="Arc・Vivaldi：対応ルールあり · Opera：スキャン時に自動検出" data-moves="Vivaldi のプロファイル（メモ・ワークスペース含む）、Arc の Space・サイドバー・プロファイル。" data-skips="Cache、Code Cache、GPUCache、Snapshots、および保存済みパスワードと Cookie" data-note="Arc と Vivaldi は Windows パッケージがあれば自動導入され、Opera はスキャン時に自動検出します。"><span class="app-icons app-icons-3" aria-hidden="true"><img src="../assets/icons/vivaldi.svg" alt="" width="24" height="24"><img src="../assets/icons/arc.svg" alt="" width="24" height="24"><img src="../assets/icons/opera.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Vivaldi, Arc &amp; Opera</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="OBS Studio" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="シーン、プロファイル、参照しているオーバーレイ素材ファイル（新しい PC 向けにパスを更新）。" data-skips="logs、crashes、plugin_config_cache、Cache、およびバイナリプラグイン本体" data-note="シーンを開く前に、サードパーティ製 OBS プラグインを新しい PC に再インストールしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obs-app.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>OBS Studio</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Adobe Premiere Pro" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="プロファイル、プリセット、キーボードショートカット、LUT、モーショングラフィックステンプレート。" data-skips="Media Cache、Media Cache Files、Peak Files" data-note="新しい PC で Creative Cloud に一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img class="app-dark-badge" src="../assets/icons/adobe-premiere.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Premiere Pro</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="After Effects" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="環境設定、ワークスペース、出力モジュールテンプレート、ショートカット、プリセット、スクリプト。" data-skips="ディスクキャッシュおよびメディアキャッシュ" data-note="プロジェクトを開く前にサードパーティ製プラグインをインストールしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/after-effects.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>After Effects</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Photoshop &amp; Lightroom" data-rule="mixed" data-status="Photoshop：対応ルールあり · Lightroom：スキャン時に自動検出" data-moves="Photoshop のアクション、ブラシ、グラデーション、ワークスペース、ショートカット。" data-skips="AutoRecover" data-note="Photoshop 本体は手動でインストールしてください。Lightroom はスキャン時に設定を自動検出します。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/photoshop.svg" alt="" width="24" height="24"><img src="../assets/icons/lightroom-classic.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Photoshop &amp; Lightroom</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="DaVinci Resolve" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="プロジェクトライブラリ、LUT、Fusion テンプレート、ショートカット、環境設定。" data-skips="CacheClip、.gallery、logs（レンダーキャッシュは新しい PC で再生成）"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/davinci-resolve-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>DaVinci Resolve</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Blender" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="スタートアップファイル、プリファレンス、アドオン。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/blender.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Blender</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="AutoCAD" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="ワークスペース（CUIx）、印刷スタイル（.ctb、.stb）、ユーザープロファイル。" data-note="古い PC を手放す前に、AutoCAD からサインアウトしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/autocad.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>AutoCAD</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="AutoCAD" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="ワークスペース（CUIx）、印刷スタイル（.ctb、.stb）、ユーザープロファイル。" data-note="古い PC を手放す前に AutoCAD からサインアウトしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/autocad.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>AutoCAD</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="GIMP" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="ブラシ、スクリプト、ツールプリセット、ショートカット。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/gimp.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>GIMP</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Ableton &amp; FL Studio" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="Ableton の User Library と環境設定、FL Studio のプリセットと設定。" data-skips="Ableton のデコードキャッシュ、FL Studio の自動保存バックアップ" data-note="セットを開く前に、プラグインとオーディオドライバーをインストールしてください。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/ableton.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/ableton-dark.svg" alt="" width="24" height="24"><img src="../assets/icons/fl-studio.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Ableton &amp; FL Studio</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Stream Deck &amp; Wave" data-rule="mixed" data-status="対応ルールあり · Stream Deck は自動でインストール" data-moves="ボタンのプロファイル、アイコンパック、プラグイン、Wave Link のミキサー設定。" data-skips="logs、Cache、Temp、TempState" data-note="Stream Deck は自動でインストールされ、Wave Link は Windows パッケージがあれば自動でインストールされます。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/elgato.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Stream Deck &amp; Wave</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Figma とプロ用フォント" data-rule="auto" data-status="対応ルールあり · Figma は自動でインストール" data-moves="Figma デスクトップの設定と、インストール済みのフォント（ご自身のアカウントに登録）。" data-skips="Cache、Code Cache、GPUCache、Figma のサインイン Cookie" data-note="新しい PC で Figma にもう一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/figma.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Figma とプロ用フォント</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Ableton &amp; FL Studio" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="Ableton の User Library と環境設定、FL Studio のプリセットと設定。" data-skips="Ableton のデコードキャッシュ、FL Studio の自動保存バックアップ" data-note="セットを開く前にプラグインとオーディオドライバーをインストールしてください。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/ableton.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/ableton-dark.svg" alt="" width="24" height="24"><img src="../assets/icons/fl-studio.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Ableton &amp; FL Studio</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Stream Deck &amp; Wave" data-rule="mixed" data-status="対応ルールあり · Stream Deck は自動でインストール" data-moves="ボタンプロファイル、アイコンパック、プラグイン、Wave Link ミキサー設定。" data-skips="logs、Cache、Temp、TempState" data-note="Stream Deck は自動でインストールされ、Wave Link は Windows パッケージがあれば自動導入されます。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/elgato.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Stream Deck &amp; Wave</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Figma &amp; フォント" data-rule="auto" data-status="対応ルールあり · Figma は自動でインストール" data-moves="Figma デスクトップ設定、およびアカウントに登録されたインストール済みフォント。" data-skips="Cache、Code Cache、GPUCache、および Figma のサインイン Cookie" data-note="新しい PC で Figma に再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/figma.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Figma &amp; フォント</strong></span></button>
             </div>
           </div>
         </div>
@@ -818,20 +818,20 @@
             <div class="marquee-group">
               <button class="marquee-app-card" type="button" data-app-name="Cursor" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="設定、キーバインド、スニペット、拡張機能。" data-skips="Cache、CachedData、CachedExtensionVSIXs、Code Cache、GPUCache、logs、workspaceStorage"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/cursor.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Cursor</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Visual Studio Code" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="設定、キーバインド、スニペット、拡張機能。" data-skips="Cache、CachedData、CachedExtensionVSIXs、Code Cache、GPUCache、logs、workspaceStorage"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/visual-studio-code.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Visual Studio Code</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="JetBrains IDEs" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="設定、キーマップ、コードスタイル、ライブテンプレート、カラースキーム。プラグインは Marketplace から再インストールします。" data-skips="インデックス、キャッシュ、ログ" data-note="先に同じバージョンの IDE をインストールし、一度起動してください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/jetbrains.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>JetBrains IDEs</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Docker Desktop" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="Docker Desktop の設定：リソース、WSL 連携、エンジンのオプション。" data-skips="Logs。イメージとボリュームはコピーされない WSL ディスク内にあるため、先に保存してください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/docker.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Docker Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Git &amp; OpenSSH" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="Git のユーザー情報、SSH 鍵とホストエイリアス、PowerShell プロファイル。" data-skips="cache、logs、known_hosts.old"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/git.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Git &amp; OpenSSH</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Terminal &amp; WSL" data-rule="mixed" data-status="対応ルールあり · Terminal は自動でインストール" data-moves="Windows Terminal のプロファイル、カラースキーム、キーバインド。" data-skips="TempState。実行中の WSL ディスクはコピーしません。エクスポートとインポートのコマンドを KitFerry が表示します。" data-note="WSL はエクスポートとインポートで移行します。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/windows-terminal.svg" alt="" width="24" height="24"><img src="../assets/icons/wsl.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Terminal &amp; WSL</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Postman &amp; Bruno" data-rule="catalog" data-status="スキャン時に自動検出 · Postman は自動でインストール" data-moves="KitFerry が Postman を自動でインストールし、スキャン時に semantic 1:1 matching で Postman と Bruno の設定を見つけ、移行の前に検出内容を表示します。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/postman.svg" alt="" width="24" height="24"><img src="../assets/icons/bruno.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Postman &amp; Bruno</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="FileZilla &amp; PuTTY" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="FileZilla のサイトマネージャーの接続先とレイアウト、PuTTY の保存済み SSH セッションと端末の外観。" data-skips="最近の接続履歴"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/filezilla.svg" alt="" width="24" height="24"><img src="../assets/icons/putty.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>FileZilla &amp; PuTTY</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Windsurf" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="設定、ショートカット、スニペット、MCP 設定、ルール、メモリー。" data-skips="CachedData、CachedExtensionVSIXs、logs、ワークスペースごとのキャッシュ"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/windsurf.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/windsurf-dark.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Windsurf</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="JetBrains IDEs" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="設定、キーマップ、コードスタイル、ライブテンプレート、カラースキーム。プラグインは Marketplace から再導入されます。" data-skips="インデックス、キャッシュ、ログ" data-note="先に同じバージョンの IDE をインストールし、一度起動してください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/jetbrains.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>JetBrains IDEs</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Docker Desktop" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="Docker Desktop 設定（リソース割り当て、WSL 連携、エンジン設定）。" data-skips="Logs。イメージとボリュームはそのままコピーされない WSL 仮想ディスク内にあるため、事前に保存してください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/docker.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Docker Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Git &amp; OpenSSH" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="Git ユーザー情報、SSH 鍵とホストエイリアス、PowerShell プロファイル。" data-skips="cache、logs、known_hosts.old"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/git.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Git &amp; OpenSSH</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Terminal &amp; WSL" data-rule="mixed" data-status="対応ルールあり · Windows Terminal は自動でインストール" data-moves="Windows Terminal のプロファイル、カラースキーム、キーバインド。" data-skips="TempState。稼働中の WSL 仮想ディスクは直接コピーせず、KitFerry がエクスポート・インポート用コマンドを案内します。" data-note="WSL はエクスポートとインポートで移行します。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/windows-terminal.svg" alt="" width="24" height="24"><img src="../assets/icons/wsl.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Terminal &amp; WSL</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Postman &amp; Bruno" data-rule="catalog" data-status="スキャン時に自動検出 · Postman は自動でインストール" data-moves="KitFerry が Postman を自動でインストールし、スキャン時に semantic 1:1 matching で Postman と Bruno の設定を検出して移行前に表示します。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/postman.svg" alt="" width="24" height="24"><img src="../assets/icons/bruno.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Postman &amp; Bruno</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="FileZilla &amp; PuTTY" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="FileZilla サイトマネージャーの接続先とレイアウト、PuTTY の保存済み SSH セッションと外観設定。" data-skips="最近の接続履歴"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/filezilla.svg" alt="" width="24" height="24"><img src="../assets/icons/putty.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>FileZilla &amp; PuTTY</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Windsurf" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="設定、ショートカット、スニペット、MCP 設定、ルール、メモリ。" data-skips="CachedData、CachedExtensionVSIXs、logs、ワークスペース別キャッシュ"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/windsurf.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/windsurf-dark.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Windsurf</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Slack" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/slack.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Slack</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Discord" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/discord.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Discord</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Telegram Desktop" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="サインイン済みのセッションとアプリの設定。" data-skips="ダウンロード済みのメディア、絵文字キャッシュ、一時ファイル、ログ"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/telegram.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Telegram Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="WeChat Desktop" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="サインイン済みの各アカウントのチャット履歴と受信ファイル。" data-skips="cache、temp" data-note="同じアカウントでサインインしてください。履歴は、それを作成したアカウントでのみ開けます。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wechat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>WeChat Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Steam とセーブデータ" data-rule="mixed" data-status="保存したゲーム：対応ルールあり · Steam：スキャン時に自動検出" data-moves="「保存したゲーム」フォルダー。" data-skips="Cache、Temp、Logs、CrashDumps、ShaderCache" data-note="Steam 本体にはまだ事前定義ルールがないため、スキャン時に KitFerry が設定を検出します。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/steam.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Steam とセーブデータ</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Tailscale と VPN" data-rule="catalog" data-status="スキャン時に自動検出 · Tailscale は自動でインストール" data-moves="KitFerry が Tailscale を自動でインストールし、スキャン時に semantic 1:1 matching で Tailscale やその他の VPN クライアントの設定を見つけ、移行の前に検出内容を表示します。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="app-ink" src="../assets/icons/tailscale.svg" alt="" width="24" height="24"><img class="app-ink" src="../assets/icons/wireguard.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Tailscale と VPN</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Wi-Fi とネットワークドライブ" data-rule="files" data-status="対応ルールあり · アプリのインストール不要" data-moves="保存済みの Wi-Fi ネットワークと、割り当て済みのネットワークドライブ文字。" data-note="Wi-Fi のパスワードは、チェックを入れた場合のみ移行します。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wifi-network.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Wi-Fi とネットワークドライブ</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Telegram Desktop" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="サインイン済みセッションとアプリ設定。" data-skips="ダウンロード済みメディア、絵文字キャッシュ、一時ファイル、ログ"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/telegram.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Telegram Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="WeChat Desktop" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="サインイン済みアカウントごとのチャット履歴と受信ファイル。" data-skips="cache、temp" data-note="同じアカウントでサインインしてください。履歴は作成したアカウントでのみ開けます。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wechat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>WeChat Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Steam &amp; セーブデータ" data-rule="mixed" data-status="保存したゲーム：対応ルールあり · Steam：スキャン時に自動検出" data-moves="Windows の「保存したゲーム（Saved Games）」フォルダー。" data-skips="Cache、Temp、Logs、CrashDumps、ShaderCache" data-note="Steam 本体はスキャン時に設定を自動検出します。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/steam.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Steam &amp; セーブデータ</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Tailscale &amp; VPN" data-rule="catalog" data-status="スキャン時に自動検出 · Tailscale は自動でインストール" data-moves="KitFerry が Tailscale を自動でインストールし、スキャン時に semantic 1:1 matching で Tailscale や各種 VPN クライアントの設定を検出して移行前に表示します。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="app-ink" src="../assets/icons/tailscale.svg" alt="" width="24" height="24"><img class="app-ink" src="../assets/icons/wireguard.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Tailscale &amp; VPN</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Wi-Fi とネットワークドライブ" data-rule="files" data-status="対応ルールあり · アプリのインストール不要" data-moves="保存済み Wi-Fi ネットワークと割り当て済みネットワークドライブ文字。" data-note="Wi-Fi パスワードはチェックを入れた場合のみ移行されます。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wifi-network.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Wi-Fi とネットワークドライブ</strong></span></button>
             </div>
           </div>
         </div>
@@ -843,10 +843,10 @@
           <div class="lookup-bar">
             <label class="module-search lookup-input" for="module-filter">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
-              <input id="module-filter" type="search" placeholder="AutoCAD など、アプリ名を入力…" autocomplete="off" spellcheck="false" aria-label="KitFerry にアプリの対応ルールがあるか確認" aria-describedby="module-inspector" aria-keyshortcuts="/">
+              <input id="module-filter" type="search" placeholder="AutoCAD など任意のアプリ名を入力…" autocomplete="off" spellcheck="false" aria-label="KitFerry に対応ルールがあるかアプリ名で確認" aria-describedby="module-inspector" aria-keyshortcuts="/">
               <kbd class="search-kbd" aria-hidden="true">/</kbd>
             </label>
-            <div class="lookup-samples" role="group" aria-label="アプリ名で試す">
+            <div class="lookup-samples" role="group" aria-label="アプリ名を試す">
               <span class="lookup-samples-label" aria-hidden="true">試す</span>
               <button class="lookup-sample" type="button" data-lookup-sample="QuickBooks">QuickBooks</button>
               <button class="lookup-sample" type="button" data-lookup-sample="AutoCAD">AutoCAD</button>
@@ -871,15 +871,15 @@
             </div>
             <div class="inspector-col inspector-col-moves">
               <span class="inspector-label" id="inspector-moves-label">移行する内容</span>
-              <span class="inspector-path" id="inspector-moves">ドキュメントとパブリックのドキュメントにある会社ファイル（.QBW、.TLG）と Attach フォルダー、最近使ったファイルの一覧。</span>
-              <span class="inspector-note" id="inspector-note">新しい PC で QuickBooks のライセンス入力を一度求められます。</span>
+              <span class="inspector-path" id="inspector-moves">ドキュメントおよびパブリックのドキュメント内の会社ファイル（.QBW、.TLG）と Attach フォルダー、最近開いたファイル履歴。</span>
+              <span class="inspector-note" id="inspector-note">新しい PC で初回起動時に QuickBooks のライセンス認証が必要です。</span>
             </div>
             <div class="inspector-col inspector-col-skips" id="inspector-skips-col">
               <span class="inspector-label">除外する内容</span>
               <span class="inspector-path inspector-path-skip" id="inspector-skips">Temp、Logs</span>
             </div>
             <div class="inspector-cta-col">
-              <a class="btn btn-secondary inspector-scan-btn" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">PC を無料でスキャン</span></a>
+              <a class="btn btn-secondary inspector-scan-btn" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料で PC をスキャン</span></a>
             </div>
           </div>
         </div>
@@ -890,24 +890,24 @@
     <section class="section" id="after" aria-labelledby="after-title">
       <div class="wrap after-layout">
         <div class="after-copy">
-          <h2 class="section-title section-title-quiet" id="after-title">うまく移らなかったアプリは、そのアプリだけ元に戻せます。</h2>
-          <p class="section-lead">すべての復元で、アプリごとに復元ポイントを残します。完了画面には、移行した項目、再サインインが必要なアプリ、残りの作業が表示されます。</p>
-          <div class="after-list" role="tablist" aria-label="移行後" aria-orientation="vertical">
-            <button class="after-item" type="button" role="tab" id="after-tab-undo" aria-selected="true" aria-controls="after-figure" data-after-shot="undo"><strong>1 つのアプリだけ戻す。</strong>「復元履歴」にすべての移行が記録されます。復元全体を取り消すことも、1 つのアプリだけ戻すこともできます。移行後に編集したファイルがあれば、変更する前に KitFerry が確認します。</button>
-            <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>再サインイン。</strong>保存済みのパスワードと Cookie は古い PC に残るため、再サインインが必要なアプリを完了画面に一覧表示します。Arthur の場合は Chrome、Edge、Outlook、Slack です。</button>
-            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>レポート。</strong>印刷するか PDF で保存できます。修理店は店舗ロゴ、チケット番号、QR コード付きのサポートリンクを追加でき、印刷版と PDF 版の下部には担当者と顧客の<span class="nowrap">署名欄</span>が入ります。</button>
+          <h2 class="section-title section-title-quiet" id="after-title">特定のアプリの調子が悪ければ、そのアプリだけ元に戻せます。</h2>
+          <p class="section-lead">すべての復元ではアプリごとに復元ポイントを作成します。完了画面には、移行された項目、再サインインが必要なアプリ、残りの作業が整理して表示されます。</p>
+          <div class="after-list" role="tablist" aria-label="移行完了後の機能" aria-orientation="vertical">
+            <button class="after-item" type="button" role="tab" id="after-tab-undo" aria-selected="true" aria-controls="after-figure" data-after-shot="undo"><strong>1 アプリだけ「戻す」。</strong> 「復元履歴」にすべての移行が記録されます。「この復元を元に戻す」で全体を取り消すことも、特定の 1 アプリだけを「戻す」ことも可能です。移行後に編集したファイルがある場合は、変更前に KitFerry が確認します。</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>再サインイン一覧。</strong> 保存済みパスワードと Cookie は古い PC に残るため、完了画面に再サインインが必要なアプリが一覧表示されます。Arthur の例では Chrome、Edge、Outlook、Slack が案内されます。</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>引き渡しレポート。</strong> 印刷または「PDF保存」に対応しています。PC 修理店では店舗ロゴ、チケット番号、サポートページへの QR コードを追加でき、印刷・PDF 版の下部には担当者と顧客双方の<span class="nowrap">署名欄</span>が付きます。</button>
           </div>
         </div>
         <figure class="after-shot" id="after-figure" role="tabpanel" aria-labelledby="after-tab-undo" data-shot="undo">
           <div class="after-window">
             <div class="after-bar"><img src="../assets/icons/kitferry.svg" alt="" width="14" height="14"><span data-after-caption>KitFerry · 復元が完了しました</span></div>
             <div class="after-view">
-              <img class="after-img" data-after-img="undo" src="../assets/screens/ja/app-complete-light.webp" data-screen-base="app-complete" alt="Arthur の新しい PC に表示された KitFerry の「復元が完了しました」画面：Microsoft Office &amp; Outlook、QuickBooks Desktop、Google Chrome、Microsoft Edge、OBS Studio がそれぞれ「戻す」ボタン付きで並び、一覧の下に「この復元を元に戻す」があります" width="1800" height="1200" loading="lazy" decoding="async">
-              <img class="after-img" data-after-img="report" src="../assets/screens/ja/report-handoff-light.webp" data-screen-base="report-handoff" alt="Northside PC Repair が作成した Arthur の引き渡しレポート（チケット 4819）：この PC に移行済みの 10 項目（5.3 GB）と、残りの作業（QuickBooks Desktop を手動でインストール、Chrome、Edge、Office と Outlook、Slack にサインイン）" width="2150" height="1550" loading="lazy" decoding="async">
+              <img class="after-img" data-after-img="undo" src="../assets/screens/ja/app-complete-light.webp" data-screen-base="app-complete" alt="Arthur の新しい PC 上の KitFerry「復元が完了しました」画面：Microsoft Office &amp; Outlook、QuickBooks Desktop、Google Chrome、Microsoft Edge、OBS Studio の各行に個別の「戻す」ボタンがあり、リスト下部に「この復元を元に戻す」を表示" width="1800" height="1200" loading="lazy" decoding="async">
+              <img class="after-img" data-after-img="report" src="../assets/screens/ja/report-handoff-light.webp" data-screen-base="report-handoff" alt="Northside PC Repair が発行した Arthur 向け引き渡しレポート（チケット #4819）：移行完了 10 件（5.3 GB）、残りの作業リストとして QuickBooks Desktop の手動インストール、および Chrome、Edge、Office &amp; Outlook、Slack への再サインインを記載" width="2150" height="1550" loading="lazy" decoding="async">
               <span class="after-mark" aria-hidden="true"></span>
             </div>
           </div>
-          <figcaption class="after-caption">サンプル PC で表示した KitFerry の実際の画面です。</figcaption>
+          <figcaption class="after-caption">サンプル PC 上で撮影した実際の KitFerry 画面。</figcaption>
         </figure>
       </div>
     </section>
@@ -916,25 +916,25 @@
     <section class="section section-band" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title section-title-quiet pricing-title" id="pricing-title"><span class="title-line">ご自身の PC には<span class="nowrap">買い切りで、</span></span><span class="title-line">修理店には月・四半期・年単位で。</span></h2>
+          <h2 class="section-title section-title-quiet pricing-title" id="pricing-title"><span class="title-line">ご自身の PC には<span class="nowrap">買い切りパス、</span></span><span class="title-line">修理店には月額・四半期・年額プラン。</span></h2>
         </header>
 
         <div class="audiences" id="who">
           <article class="audience-home" id="personal-pass-card" data-plan-card="personal_30d" aria-labelledby="home-plan-title">
             <div class="audience-home-head">
-              <h3 class="plan-name" id="home-plan-title">ご自身の PC 向け</h3>
+              <h3 class="plan-name" id="home-plan-title">個人向け 30日間パス</h3>
               <p class="plan-price-line"><span class="plan-price">$69</span><span class="plan-period">買い切り</span></p>
-              <p class="plan-billed-note">個人用パス · やり直し無制限</p>
+              <p class="plan-billed-note">個人用パス · 期間内のやり直し無制限</p>
             </div>
             <ul class="plan-features">
-              <li>初回の有効化から 30&nbsp;日間</li>
-              <li>ご自身の PC 最大 3 台</li>
-              <li>旧ドライブ・BitLocker からの復元</li>
-              <li>全アプリとユーザーフォルダー</li>
+              <li>初回有効化から 30&nbsp;日間有効</li>
+              <li>ご自身の PC 最大 3 台まで</li>
+              <li>旧ドライブ・BitLocker 読み取り復元</li>
+              <li>すべてのアプリとユーザーフォルダー</li>
             </ul>
             <div class="audience-home-cta">
               <a class="btn btn-primary" href="#download" data-checkout-plan="personal_30d" data-plan-label="個人向け 30日間パス（$69 USD）"><span class="btn-label">30日間パスを購入</span></a>
-              <p class="audience-note">まずは無料で、全項目のスキャンと 1 アプリの移行から。</p>
+              <p class="audience-note">まずは無料で全項目スキャンと 1 アプリの移行をお試しいただけます。</p>
             </div>
           </article>
 
@@ -942,17 +942,17 @@
             <div class="audience-shop-head">
               <div class="audience-shop-titlegroup">
                 <h3 class="audience-title">修理店・IT プロ版（Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro）</h3>
-                <p class="audience-sub">PC 修理店、社内 IT 部門、<span class="nowrap">複数台の PC</span> を使うスタジオ向け。</p>
+                <p class="audience-sub">PC 修理店、社内情シス・キッティング部門、<span class="nowrap">複数 PC</span> を運用するスタジオ向け。</p>
               </div>
-              <a class="inline-link audience-trial-link" href="#bench-trial"><span class="nowrap">7日間</span>無料のショップキーで試す</a>
+              <a class="inline-link audience-trial-link" href="#bench-trial"><span class="nowrap">7日間</span>無料ショップキーで現場の作業台でお試し</a>
             </div>
 
-            <ul class="shop-includes" aria-label="修理店・IT プロ版のすべてのプランに含まれる機能">
-              <li>作業台 3 台を同時利用</li>
-              <li>顧客 PC の台数無制限</li>
+            <ul class="shop-includes" aria-label="すべての修理店・IT プロ版プランに含まれる機能">
+              <li>作業台 3 台まで同時利用</li>
+              <li>顧客 PC の移行台数無制限</li>
               <li>ロゴ・チケット番号・QR 入りレポート</li>
-              <li>非識別化した共有用テンプレート</li>
-              <li>50&nbsp;GB の暗号化保管庫</li>
+              <li>非識別化済みの共有用テンプレート</li>
+              <li>50&nbsp;GB 暗号化クラウド保管庫</li>
             </ul>
 
             <div class="plans">
@@ -963,8 +963,8 @@
                   <p class="plan-billed-note">毎月請求 · いつでも解約可能</p>
                 </div>
                 <ul class="plan-features">
-                  <li>修理店・IT プロ版の作業台ライセンス一式</li>
-                  <li>繁忙期や 1 回限りのオフィス入れ替えに</li>
+                  <li>修理店・IT プロ版の全機能を利用可能</li>
+                  <li>繁忙期の増員や単発のオフィス入れ替えに最適</li>
                 </ul>
                 <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_monthly" data-plan-label="KitFerry Shop &amp; IT Pro（月額プラン、$79/月）"><span class="btn-label">月額プランを開始</span></a>
               </article>
@@ -973,11 +973,11 @@
                 <div class="plan-head">
                   <h4 class="plan-name">四半期プラン <span class="plan-flag">おすすめ</span></h4>
                   <p class="plan-price-line"><span class="plan-price">$149</span><span class="plan-period">/ 四半期</span></p>
-                  <p class="plan-billed-note">月あたり $49.67 · 月額より $88 お得</p>
+                  <p class="plan-billed-note">月あたり $49.67 · 月額比 $88 お得</p>
                 </div>
                 <ul class="plan-features">
-                  <li>90&nbsp;日間、顧客 PC を台数無制限で</li>
-                  <li>繁忙月も閑散月も定額で</li>
+                  <li>90&nbsp;日間すべての顧客 PC を移行</li>
+                  <li>繁忙月も閑散月も定額でカバー</li>
                 </ul>
                 <a class="btn btn-primary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_quarterly" data-plan-label="KitFerry Shop &amp; IT Pro（四半期プラン、$149/四半期）"><span class="btn-label">四半期プランを開始</span></a>
               </article>
@@ -986,11 +986,11 @@
                 <div class="plan-head">
                   <h4 class="plan-name">年額プラン</h4>
                   <p class="plan-price-line"><span class="plan-price">$369</span><span class="plan-period">/ 年</span></p>
-                  <p class="plan-billed-note">月あたり $30.75 · 月額より $579 お得</p>
+                  <p class="plan-billed-note">月あたり $30.75 · 月額比 $579 お得</p>
                 </div>
                 <ul class="plan-features">
-                  <li>通年稼働の作業台で月あたり最安</li>
-                  <li>社内 IT・MSP 向けの年 1 回の一括請求</li>
+                  <li>通年稼働する作業台で月あたり最安</li>
+                  <li>社内 IT 部門や MSP に適した一括請求</li>
                 </ul>
                 <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_annual" data-plan-label="KitFerry Shop &amp; IT Pro（年額プラン、$369/年）"><span class="btn-label">年額プランを開始</span></a>
               </article>
@@ -1004,18 +1004,18 @@
               <p class="plan-billed-note">月あたり $66.58 · 年一括請求</p>
             </div>
             <ul class="plan-features">
-              <li>全店舗で作業台 10 台を同時利用</li>
-              <li>店舗ごとのロゴをレポートに表示</li>
-              <li>コマンドラインの作業台ツール</li>
-              <li>250&nbsp;GB の暗号化クラウド保管庫</li>
+              <li>複数店舗で作業台 10 台まで同時利用</li>
+              <li>店舗ごとのロゴをレポートに設定</li>
+              <li>コマンドライン作業台ツール付属</li>
+              <li>250&nbsp;GB 暗号化クラウド保管庫</li>
             </ul>
             <div class="audience-home-cta">
               <a class="btn btn-secondary" href="#bench-trial" data-checkout-plan="multi_store_annual" data-plan-label="KitFerry Multi-Store（$799/年）"><span class="btn-label">多店舗版を開始</span></a>
-              <p class="audience-note">すべての店舗で顧客 PC の台数無制限。</p>
+              <p class="audience-note">すべての拠点で顧客 PC の移行台数無制限。</p>
             </div>
           </article>
         </div>
-        <p class="pricing-footnote">価格はすべて米ドル（USD）です。店舗向けプランはいつでも解約できます。<a class="inline-link" href="./refunds.html">複数アプリの移行前なら<span class="nowrap">14日間</span>返金可能</a></p>
+        <p class="pricing-footnote">表示価格はすべて米ドル（USD）です。法人・店舗向けプランはいつでも解約できます。<a class="inline-link" href="./refunds.html">複数アプリ移行前の未使用キーは <span class="nowrap">14日間</span>返金保証</a></p>
       </div>
     </section>
 
@@ -1023,8 +1023,8 @@
     <section class="section section-band" id="bench-trial" aria-labelledby="trial-title">
       <div class="wrap trial-layout">
         <div class="trial-copy">
-          <h2 class="section-title section-title-quiet" id="trial-title">作業台で試せる、<span class="nowrap">7日間</span>無料ショップキー。</h2>
-          <p class="section-lead">確認済みの PC 修理店と IT チームは、修理店・IT プロ版を 7&nbsp;日間無料で使えます。Web サイトまたは Google マップの掲載情報で店舗や IT 部門の実在を確認し、1 営業日以内にキーをメールでお送りします。</p>
+          <h2 class="section-title section-title-quiet" id="trial-title">作業台でお試しいただける<span class="nowrap">7日間</span>無料ショップキー。</h2>
+          <p class="section-lead">実在確認済みの PC 修理店や社内 IT チーム向けに、修理店・IT プロ版を 7&nbsp;日間無料で提供しています。Web サイトまたは Google マップの店舗情報を確認のうえ、1 営業日以内にメールでライセンスキーをお送りします。</p>
         </div>
 
         <div class="form-card">
@@ -1048,7 +1048,7 @@
               </label>
             </div>
             <div class="form-actions">
-              <span class="form-note">作業台 3 台まで。7 日目に課金はされません。</span>
+              <span class="form-note">作業台 3 台まで同時利用可能。7 日目終了時に自動課金されることはありません。</span>
               <button class="btn btn-primary" id="bench-trial-submit" type="submit"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></button>
             </div>
           </form>
@@ -1061,7 +1061,7 @@
       <div class="wrap-text faq-layout">
         <div class="faq-head">
           <h2 class="section-title section-title-quiet" id="faq-title">よくある質問</h2>
-          <p class="section-lead">その他のご質問は <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a> までお寄せください。</p>
+          <p class="section-lead">その他のご質問は <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a> までお気軽にお問い合わせください。</p>
         </div>
         <div class="faq-list">
           <details class="faq-item">
@@ -1069,70 +1069,70 @@
               <span>購入前に試せますか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>はい。PC をスキャンして、すべてのアプリ、フォルダー、容量を無料で確認できます。アプリ 1 件は実際に無料で移行できます。フォルダーや 2 件目以降のアプリの移行にはライセンスが必要です。確認済みの PC 修理店と IT チームは、修理店・IT プロ版を <span class="nowrap">7日間</span>試せるキーを申請できます。</p>
+            <p>はい。PC を無料でスキャンし、すべてのアプリ、フォルダー、容量を事前に確認できます。さらに、アプリ 1 件を実際に無料で移行できます。フォルダーや 2 件目以降のアプリ移行にはライセンスが必要です。また、確認済みの PC 修理店や IT 部門は <span class="nowrap">7日間</span>無料の修理店・IT プロ版キーを申請できます。</p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>新しい PC が届く前にパスを購入できますか？</span>
+              <span>新しい PC が届く前にパスを購入しておけますか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>はい。30&nbsp;日間の期間は KitFerry で初めてキーを有効化した時点から始まるため、未使用のキーに有効期限はありません。いつでも購入して、新しい PC で有効化できます。</p>
+            <p>はい。30&nbsp;日間の有効期間は KitFerry 内で最初にキーを有効化（アクティベート）した時点から開始されるため、未使用のキーに有効期限はありません。いつでも事前に購入し、新しい PC が届いてから有効化できます。</p>
           </details>
           <details class="faq-item">
             <summary>
               <span>移行されないものは何ですか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>ブラウザに保存されたパスワードと Cookie、古い PC に紐づいたライセンス（QuickBooks はライセンスの再入力を求めます）、ドライバー、Windows 本体です。再サインインが必要なアプリと、その他の残りの作業はレポートに一覧表示されます。</p>
+            <p>ブラウザに保存されたパスワードと Cookie、旧 PC のハードウェアに紐づいたライセンス（QuickBooks は新しい PC で再認証を求めます）、デバイスドライバー、および Windows 本体は移行されません。完了レポートに再サインインが必要なアプリや残りの作業がすべて一覧表示されます。</p>
           </details>
           <details class="faq-item">
             <summary>
               <span>2 台の PC を同時に起動しておく必要はありますか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>必要なのはネットワーク転送のときだけです。それ以外の場合は、古い PC でバックアップファイルを保存して新しい PC で開くか、古い PC のドライブを USB ケースに入れて読み取ります。</p>
+            <p>同時に起動するのはローカルネットワーク転送のときだけです。それ以外の場合は、古い PC で .kitferry バックアップファイルを保存して新しい PC で開くか、古い PC から取り出したドライブを USB ケースに入れて新しい PC で読み取れます。</p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>復元で問題が起きたらどうなりますか？</span>
+              <span>復元後に問題が起きた場合はどうなりますか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>すべての復元で復元ポイントを残します。「復元を取り消す」を使うと、復元で追加したものを削除し、置き換えたものを元に戻します。対象は復元全体でも 1 つのアプリでも選べます。移行後に編集したファイルがあれば、変更する前に KitFerry が確認します。</p>
+            <p>すべての復元では事前に復元ポイントが保存されます。「この復元を元に戻す」またはアプリごとの「戻す」を実行すると、追加したファイルを削除し、置き換えたファイルを元の状態に復旧します。移行後に編集したファイルがある場合は、上書き前に KitFerry が確認を求めます。</p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>プログラムはコピーされますか、再インストールされますか？</span>
+              <span>プログラムはそのままコピーされますか、それとも再インストールされますか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>再インストールされます。Windows パッケージ マネージャー（WinGet）のパッケージがあるアプリは新しい PC にクリーンインストールされ、そのあと設定とプロファイルが semantic 1:1 matching で移されます。QuickBooks Desktop のようにパッケージがないアプリは、ファイルを所定の場所に置いたうえで、手動でインストールするアプリとして一覧表示します。インストールに失敗した場合は、手動で実行するための正確なコマンドを KitFerry が表示します。</p>
+            <p>再インストールされます。Windows パッケージ マネージャー（WinGet）にパッケージがあるアプリは新しい PC にクリーンインストールされた後、semantic 1:1 matching によって設定やプロファイルが復元されます。QuickBooks Desktop など自動パッケージがないアプリは、データと設定を所定の場所へ配置したうえで手動導入リストに案内されます。自動インストールに失敗した場合は、手動実行用の正確なコマンドも表示されます。</p>
           </details>
           <details class="faq-item">
             <summary>
               <span>顧客の PC にライセンスキーは残りますか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>残りません。ライセンスファイルはお手元の USB メモリに置いたままです。ペアリング転送中、顧客の PC にはその作業限りの一時的な許可が与えられ、作業の終了とともに失効します。KitFerry が新しい PC に残すのはその復元の取り消し用コピーだけで、「復元履歴」から削除できます。</p>
+            <p>残りません。ライセンスファイルは作業者の USB メモリ内に留まります。ペアリング転送中、顧客の PC にはその作業限りの一時許可のみが付与され、完了と同時に終了します。新しい PC に残るのは復元取り消し用の復元ポイントのみで、「復元履歴」からいつでも削除できます。</p>
           </details>
           <details class="faq-item">
             <summary>
               <span>ブラウザのログイン状態は引き継がれますか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>Chrome と Edge は保存済みのパスワードと Cookie を古い PC の Windows アカウントにひも付けて保護しているため、コピーできません。KitFerry はプロファイル、ブックマーク、拡張機能、タブグループを移行し、再サインインが必要なブラウザを一覧表示します。</p>
+            <p>Chrome や Edge は保存済みパスワードと Cookie を旧 PC の Windows アカウントで暗号化しているため、別 PC へそのままコピーすることはできません。KitFerry はプロファイル、ブックマーク、拡張機能、タブグループを移行し、再サインインが必要なブラウザを完了レポートに一覧表示します。</p>
           </details>
           <details class="faq-item">
             <summary>
               <span>専門的な会計ソフトや CAD ソフトにも対応していますか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>よく使われる約 70 のアプリとフォルダーには対応ルールがあります。それ以外は、無料スキャンが <code class="mono-inline">AppData</code>、<code class="mono-inline">ProgramData</code>、レジストリから設定を探して semantic 1:1 matching で対応付け、見つかった内容を容量とともに移行前に表示します。</p>
+            <p>約 70 種類の主要アプリ・フォルダーには事前定義ルールが用意されています。それ以外のソフトについても、無料スキャンが <code class="mono-inline">AppData</code>、<code class="mono-inline">ProgramData</code>、レジストリから設定場所を探索し、semantic 1:1 matching でマッピングした検出内容と容量を移行前に提示します。</p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>解約と返金はどのような仕組みですか？</span>
+              <span>解約や返金の仕組みを教えてください。</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>KitFerry は Afterglow Interactive &amp; Technology Limited が提供するセルフサービス型のデスクトップソフトウェアです。店舗向けのサブスクリプションはいつでも解約できます。未使用のキー（<span class="nowrap">複数アプリ</span>の移行または顧客向け引き渡しレポートの作成前）と、解決できない技術的不具合は、<span class="nowrap">14&nbsp;日以内</span>であれば全額返金の対象です。詳しくは<a class="inline-link" href="./refunds.html">返金および解約ポリシー</a>のページをご覧ください。</p>
+            <p>KitFerry は Afterglow Interactive &amp; Technology Limited が提供するセルフサービス型のデスクトップソフトウェアです。店舗向けサブスクリプションはいつでも解約できます。未使用のキー（<span class="nowrap">複数アプリ</span>の本番移行または顧客引き渡しレポート生成前）や解決できない技術的不具合については、購入後 <span class="nowrap">14&nbsp;日以内</span>の全額返金に対応しています。詳細は<a class="inline-link" href="./refunds.html">返金および解約ポリシー</a>ページをご確認ください。</p>
           </details>
         </div>
       </div>
@@ -1173,12 +1173,12 @@
           </div>
 
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">まずは古い PC を無料でスキャン。</h2>
-            <p class="closing-desc">見つかった項目をすべて確認し、1 アプリを無料で移行できます。</p>
+            <h2 class="closing-title" id="closing-title">まずは古い PC の無料スキャンから。</h2>
+            <p class="closing-desc">検出されたすべての項目と容量を確認し、1 アプリを無料で移行できます。</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
             </div>
-            <p class="closing-shop"><a class="inline-link" href="#bench-trial">PC 修理店や IT 部門の方は、<span class="nowrap">7日間</span>無料ショップキーを申請</a></p>
+            <p class="closing-shop"><a class="inline-link" href="#bench-trial">PC 修理店・社内 IT 部門の方はこちら：<span class="nowrap">7日間</span>無料ショップキーを申請</a></p>
           </div>
         </div>
       </div>
@@ -1193,7 +1193,7 @@
     <div class="modal-body" id="modal-copy"></div>
     <div class="modal-foot">
       <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">キャンセル</span></button>
-      <a class="btn btn-primary" id="modal-primary-link" href="#bench-trial" autofocus><span class="btn-label">続ける</span></a>
+      <a class="btn btn-primary" id="modal-primary-link" href="#bench-trial" autofocus><span class="btn-label">次へ</span></a>
     </div>
   </dialog>
 
@@ -1205,7 +1205,7 @@
             <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">アプリ、設定、ファイルを新しい PC へ。</p>
+          <p class="footer-tagline">アプリ、設定、ファイルを新しい PC へクリーンに移行。</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">製品</h3>
@@ -1223,7 +1223,7 @@
             <li><a href="./quickbooks-outlook-migration.html">QuickBooks と従来の Outlook</a></li>
             <li><a href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a></li>
             <li><a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a></li>
-            <li><a href="./vs-pc-transfer-tools.html">KitFerry と PC 引越しソフトの違い</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry と従来の PC 引越しソフト比較</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -1235,15 +1235,15 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">法務</h3>
+          <h3 class="footer-col-title">法務・規約</h3>
           <ul class="footer-col-links">
             <li><a href="./terms.html">利用規約・EULA</a></li>
-            <li><a href="./privacy.html">プライバシー</a></li>
-            <li><a href="./refunds.html">返金・解約</a></li>
+            <li><a href="./privacy.html">プライバシーポリシー</a></li>
+            <li><a href="./refunds.html">返金および解約ポリシー</a></li>
           </ul>
         </div>
       </div>
-      <p class="footer-marks">記載のアプリ名とアイコンは各所有者の商標です。Windows Terminal アイコン © Microsoft, CC BY-ND 4.0.</p>
+      <p class="footer-marks">記載されているアプリ名およびアイコンは各所有者の商標です。Windows Terminal アイコン © Microsoft, CC BY-ND 4.0.</p>
       <nav class="footer-langs" aria-label="言語">
         <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
         <a data-lang-link="en" href="../index.html" hreflang="en" lang="en" translate="no">English</a>

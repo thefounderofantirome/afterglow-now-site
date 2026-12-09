@@ -50,7 +50,7 @@
           "softwareVersion": "1.1.0",
           "url": "https://kitferry.app/zh-tw/for-repair-shops.html",
           "image": "https://kitferry.app/assets/og/kitferry-og.png",
-          "description": "專為電腦維修門市、組裝商與 MSP 設計的換機移轉軟體。從技師的隨身碟執行，在客戶電腦之間移轉應用程式、設定與檔案，或從無法開機電腦的硬碟取出資料，並列印附門市圖示與工單編號的交付報告。",
+          "description": "專為電腦維修門市、組裝工作室與 MSP 設計的電腦換機移轉軟體。可直接從技師隨身碟執行，在客戶新舊電腦間移轉應用程式、設定與檔案，或從無法開機電腦的硬碟唯讀提取資料，透過語意 1:1 對應（semantic 1:1 matching）自動更新跨使用者路徑，並列印附門市圖示與工單編號的換機交付報告。",
           "offers": {
             "@type": "AggregateOffer",
             "lowPrice": "79",
@@ -79,7 +79,7 @@
             {
               "@type": "ListItem",
               "position": 2,
-              "name": "維修門市與 MSP",
+              "name": "電腦維修門市與 MSP",
               "item": "https://kitferry.app/zh-tw/for-repair-shops.html"
             }
           ]
@@ -90,18 +90,18 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "客戶電腦上會留下任何東西嗎？",
+              "name": "客戶的電腦上會留下任何授權檔案嗎？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "不會留下授權檔，也不會留下門市金鑰。從你的隨身碟執行可攜版 KitFerry，授權就只留在隨身碟上。配對傳輸期間，客戶電腦取得的許可會隨工單結束而失效。KitFerry 在新電腦上只會保留該次還原的復原備份，你可以在「還原紀錄」中將它刪除。"
+                "text": "不會留下任何授權檔或門市金鑰。從你的技師隨身碟執行可攜版 KitFerry 時，授權只會留在隨身碟上。配對移轉期間，客戶電腦僅會取得隨該次工單結束即失效的單次許可。KitFerry 留在新電腦上的只有該次還原的復原備份，你隨時可在「還原紀錄」中將其刪除。"
               }
             },
             {
               "@type": "Question",
-              "name": "如何取得免費 7 天的維修店與 IT 專業版金鑰？",
+              "name": "如何申請免費 7 天維修店與 IT 專業版試用金鑰？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "透過 7 天門市金鑰申請表送出你的門市或 IT 團隊名稱、公司電子郵件，以及官網或 Google 地圖商家頁面。我們確認商家資訊後，會在一個工作天內寄出可供 3 位技師使用的金鑰。第 7 天不會自動扣款。"
+                "text": "請透過7 天門市金鑰申請表單提交你的門市或 IT 團隊名稱、工作電子郵件，以及官方網站或 Google 地圖商家連結。我們核對商家資訊後，會在一個工作日內寄出支援 3 台技師工作台的試用金鑰。第 7 天到期絕不自動扣款。"
               }
             },
             {
@@ -109,15 +109,15 @@
               "name": "交付報告可以印上我們的門市圖示、工單編號與售後支援連結嗎？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "可以，所有門市方案都支援。填入門市名稱、門市圖示、工單編號與售後支援連結，報告就會印出該連結的 QR Code。報告列出已移轉的項目、略過的暫存檔，以及客戶還需自行完成的事項（例如登入 Chrome），並附技師與客戶的簽收欄。"
+                "text": "可以，所有門市商業方案皆內建此功能。填入你的門市名稱、門市圖示、工單編號與售後聯絡網址後，交付報告會自動印出對應的 QR Code。報告內會列出已移轉的項目、已略過的暫存檔，以及客戶仍需自行完成的操作（例如重新登入 Chrome），並附有技師與客戶雙簽名欄。"
               }
             },
             {
               "@type": "Question",
-              "name": "使用雲端保險庫時，客戶資料會存到哪裡？",
+              "name": "如果使用雲端空間，客戶資料會存放在哪裡？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "存進你的保險庫，上傳前已在你的工作台電腦上用保險庫密語加密。我們從不持有這組密語。區域網路傳輸、備份檔與舊硬碟複製完全不經過我們的伺服器。"
+                "text": "資料會存入你的專屬雲端工作區，且在上傳前已於你的維修工作台電腦上使用你設定的密語完成加密。我們從不持有該組密語。至於區域網路直傳、加密備份檔與舊硬碟外接盒提取，全程皆不會經過我們的伺服器。"
               }
             }
           ],
@@ -139,21 +139,21 @@
       <nav class="nav-links" aria-label="主選單">
         <a href="./index.html#how">運作方式</a>
         <a href="./index.html#adapters">支援軟體</a>
-        <a href="./index.html#compare">比較</a>
+        <a href="./index.html#compare">方案比較</a>
         <div class="nav-dropdown">
           <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
-            <span>指南</span>
+            <span>專題指南</span>
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html" aria-current="page"><strong>維修門市與 MSP</strong><span>從隨身碟執行，列印附門市圖示的報告</span></a>
-            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks 與傳統版 Outlook</strong><span>公司帳冊、附件與 .pst 郵件</span></a>
-            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>無法開機硬碟與 BitLocker 救援</strong><span>讀取無法開機電腦的硬碟</span></a>
-            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry 與硬碟對拷克隆比較</strong><span>何時該對拷，何時該用 KitFerry</span></a>
-            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry 與傳統換機軟體比較</strong><span>先全新安裝應用程式，再帶回你的設定</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html" aria-current="page"><strong>電腦維修門市與 MSP</strong><span>隨身碟免安裝即插即用，列印附門市圖示的交付報告</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks 與傳統版 Outlook</strong><span>公司帳冊、附件資料夾與 .pst 郵件封存檔</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>無法開機硬碟與 BitLocker 救援</strong><span>透過外接盒唯讀提取無法開機電腦的硬碟資料</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry 與硬碟對拷克隆比較</strong><span>何時適合硬碟對拷、何時該用 KitFerry 換機</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry 與傳統換機軟體比較</strong><span>於新電腦乾淨重裝軟體，再精準還原個人設定</span></a>
           </div>
         </div>
-        <a href="./index.html#pricing">價格</a>
+        <a href="./index.html#pricing">方案價格</a>
         <a href="#faq">常見問題</a>
       </nav>
       <div class="topbar-actions">
@@ -171,7 +171,7 @@
             <a class="lang-option" data-lang-link="es" href="../es/for-repair-shops.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">西班牙文</span></a>
           </div>
         </div>
-        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切換色彩主題">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切換淺色或深色外觀">
           <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -194,12 +194,12 @@
         <nav class="mobile-nav-links" aria-label="行動版導覽">
           <a href="./index.html#how">運作方式</a>
           <a href="./index.html#adapters">支援軟體</a>
-          <a href="./index.html#compare">比較</a>
-          <a href="./index.html#pricing">價格</a>
+          <a href="./index.html#compare">方案比較</a>
+          <a href="./index.html#pricing">方案價格</a>
           <a href="./index.html#bench-trial">門市金鑰</a>
           <a href="#faq">常見問題</a>
-          <span class="mobile-nav-group-label" aria-hidden="true">指南</span>
-          <a href="./for-repair-shops.html" aria-current="page">維修門市與 MSP</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">專題指南</span>
+          <a href="./for-repair-shops.html" aria-current="page">電腦維修門市與 MSP</a>
           <a href="./quickbooks-outlook-migration.html">QuickBooks 與傳統版 Outlook</a>
           <a href="./dead-drive-bitlocker-recovery.html">無法開機硬碟與 BitLocker 救援</a>
           <a href="./vs-disk-cloning.html">KitFerry 與硬碟對拷克隆比較</a>
@@ -227,28 +227,28 @@
       <div class="wrap">
         <div class="guide-hero-grid">
           <div>
-            <nav class="breadcrumb" aria-label="導覽路徑">
+            <nav class="breadcrumb" aria-label="麵包屑導覽">
               <a href="./index.html">KitFerry</a>
               <span aria-hidden="true">/</span>
-              <span>維修門市與 MSP</span>
+              <span>電腦維修門市與 MSP</span>
             </nav>
-            <h1 class="guide-title">一支<wbr>隨身碟，移轉<wbr>每台<wbr>客戶<wbr>電腦。</h1>
-            <p class="guide-lead">授權留在你的隨身碟上，客戶電腦不會留下任何金鑰或授權檔。用 6 位數配對碼連接新舊電腦，或用 USB 外接盒讀取舊硬碟。客戶取件時，列印一份交付報告，載明你的門市圖示、工單編號、已移轉的項目，以及客戶還需要重新登入的軟體。</p>
+            <h1 class="guide-title">一支<wbr>技師<wbr>隨身碟，完成<wbr>客戶<wbr>換機。</h1>
+            <p class="guide-lead">授權檔案只會留在你的隨身碟上，客戶電腦不會殘留任何金鑰或授權檔。你可以用 6 位數配對碼直接連線新舊電腦，或將舊硬碟裝入 USB 外接盒唯讀讀取。客戶取件時，直接列印附有門市圖示、工單編號、已移轉清單與待重新登入項目的換機交付報告。</p>
             <div class="hero-actions" id="download">
               <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申請 <span class="nowrap">7 天</span>門市金鑰</span></a>
-              <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載免費試用版</span></a>
+              <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免費下載試用</span></a>
             </div>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="../assets/screens/zh-TW/report-handoff-light.webp" width="2150" height="1550" alt="Northside PC Repair 為工單 #4819 開立的交付報告範例，附售後支援 QR Code：10 個項目已移轉到這台電腦（5.3 GB），以及後續待辦清單：自行安裝 QuickBooks Desktop，登入 Google Chrome、Microsoft Edge、Microsoft Office &amp; Outlook 與 Slack，並開啟傳統版 Outlook 使用已還原的郵件封存檔與自動完成清單。" loading="eager" fetchpriority="high">
+            <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="../assets/screens/zh-TW/report-handoff-light.webp" width="2150" height="1550" alt="Northside PC Repair 為工單 #4819 產生的換機交付報告範例，附售後支援 QR Code：此電腦已完成移轉 10 項（5.3 GB），並列出後續待辦清單：請自行安裝 QuickBooks Desktop，重新登入 Google Chrome、Microsoft Edge、Microsoft Office &amp; Outlook 與 Slack，並開啟傳統版 Outlook 檢視已還原的郵件封存檔與自動完成清單。" loading="eager" fetchpriority="high">
           </div>
         </div>
-        <aside class="geo-summary" aria-label="重點資訊">
+        <aside class="geo-summary" aria-label="重點規格">
           <dl class="geo-spec-grid">
-            <div><dt>同時作業的技師</dt><dd>3 位，多店連鎖版為 10 位</dd></div>
-            <div><dt>客戶電腦</dt><dd>不限台數</dd></div>
-            <div><dt>留在客戶電腦上的檔案</dt><dd>不留授權檔或金鑰</dd></div>
-            <div><dt>維修店與 IT 專業版試用</dt><dd>7&nbsp;天，免綁信用卡</dd></div>
+            <div><dt>同時在線技師工作台</dt><dd>3 台（多店連鎖版為 10 台）</dd></div>
+            <div><dt>客戶電腦台數</dt><dd>不限台數</dd></div>
+            <div><dt>客戶電腦殘留檔案</dt><dd>不留任何授權檔或金鑰</dd></div>
+            <div><dt>維修店與 IT 專業版免費試用</dt><dd>7&nbsp;天免費，免綁信用卡</dd></div>
           </dl>
         </aside>
       </div>
@@ -257,21 +257,21 @@
     <section class="section section-band" aria-labelledby="bench-workflow-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="bench-workflow-title">從收件<wbr>到交機</h2>
-          <p class="section-desc">無論客戶的舊電腦能否開機，每筆工單都從你的隨身碟執行。</p>
+          <h2 class="section-title" id="bench-workflow-title">從收件<wbr>檢測到完工<wbr>交機</h2>
+          <p class="section-desc">無論客戶的舊電腦能否正常開機，每一筆換機工單都能直接從你的技師隨身碟啟動執行。</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
-            <h3>授權<wbr>留在<wbr>你的<wbr>隨身<wbr>碟上</h3>
-            <p>從隨身碟執行可攜版 KitFerry。授權檔存放在隨身碟上，至少每 14&nbsp;天需要連網驗證一次。配對的客戶電腦只會取得該筆工單的單次許可，不會寫入任何金鑰或授權檔。</p>
+            <h3>授權只留在<wbr>你的<wbr>隨身<wbr>碟上</h3>
+            <p>直接從隨身碟執行可攜版 KitFerry。授權檔案存放在隨身碟內，每 14&nbsp;天僅需連網核驗一次。配對移轉期間，客戶電腦只會取得隨該筆工單結束即失效的單次許可，不會寫入任何金鑰或授權檔案。</p>
           </article>
           <article class="guide-card">
-            <h3>舊電腦<wbr>無法<wbr>開機時</h3>
-            <p>把舊硬碟裝進 USB 外接盒接上新電腦，再用 48 位數復原金鑰解鎖 BitLocker。KitFerry 只會讀取這顆硬碟，並列出所有無法讀取的檔案。</p>
+            <h3>遇到<wbr>無法<wbr>開機<wbr>的舊<wbr>電腦</h3>
+            <p>將舊硬碟裝入 USB 外接盒連接至新電腦，輸入 48 位數復原金鑰即可解鎖 BitLocker。KitFerry 全程僅對舊硬碟進行唯讀存取，並會在完成後列出任何因磁區異常而無法讀取的檔案。</p>
           </article>
           <article class="guide-card">
-            <h3>取件時的<wbr>交付<wbr>報告</h3>
-            <p>列印或另存成 PDF，印上你的門市圖示、工單編號，以及連到售後支援頁面的 QR Code。報告列出已移轉的項目、略過的暫存檔與隨附的廣告軟體，以及客戶還需自行完成的事項，並附技師與客戶的簽收欄。</p>
+            <h3>取件交機<wbr>專屬<wbr>交付<wbr>報告</h3>
+            <p>直接列印紙本或匯出 PDF 交付報告，印上你的門市圖示、工單編號與連往售後支援頁面的 QR Code。報告清楚列出已移轉項目、已略過的暫存檔與隨附廣告軟體，以及客戶取機後需自行完成的步驟，底部並附有技師與客戶雙簽名欄。</p>
           </article>
         </div>
       </div>
@@ -281,13 +281,13 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <h2 class="section-title" id="lan-vault-title">用 <span class="nowrap">6 位數</span>配對碼連接<wbr>兩台<wbr>電腦</h2>
-            <p class="section-desc">在同一網路（有線或 Wi-Fi）的兩台電腦上開啟 KitFerry，於新電腦輸入舊電腦顯示的 6 位數配對碼。傳輸全程加密，網路線鬆脫後會從中斷處接續。新電腦若還沒有 KitFerry，可從舊電腦顯示的區域網路位址下載。</p>
-            <p class="section-desc">把標準裝機環境存成不含密碼與登入資訊的雲端設定檔（分享範本），在任何一張工作台上套用到下一台電腦。</p>
+            <h2 class="section-title" id="lan-vault-title">輸入 <span class="nowrap">6 位數</span>配對碼，兩台<wbr>電腦<wbr>直接<wbr>對傳</h2>
+            <p class="section-desc">在連接同一有線網路或 Wi-Fi 的兩台電腦上開啟 KitFerry，於新電腦輸入舊電腦顯示的 6 位數配對碼即可開始。傳輸全程加密；即使網路線鬆脫中斷，接回後也會從停下的進度自動續傳。若新電腦尚未安裝 KitFerry，可直接開啟舊電腦畫面上顯示的區域網路位址下載可攜版。</p>
+            <p class="section-desc">你也可以將標準裝機環境儲存為不含密碼與登入狀態的雲端設定檔（分享範本），在任何一張維修工作台上快速套用到下一台新電腦。</p>
             <p class="guide-related">延伸閱讀：<a href="./vs-disk-cloning.html">KitFerry 與硬碟對拷克隆比較</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry 與傳統換機軟體比較</a></span></p>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-lan" data-screen-key="app-lan" src="../assets/screens/zh-TW/app-lan-light.webp" width="1640" height="1160" alt="KitFerry 在「裝機工作台版」授權下的「配對接收電腦」畫面，顯示 6 位數配對碼、「正等待接收電腦連線…」與「停止配對」。" decoding="async">
+            <img data-screen-base="app-lan" data-screen-key="app-lan" src="../assets/screens/zh-TW/app-lan-light.webp" width="1640" height="1160" alt="KitFerry 的「配對接收電腦」畫面，顯示 6 位數配對碼，以及「正等待接收電腦連線…」狀態。" decoding="async">
           </div>
         </div>
       </div>
@@ -296,11 +296,11 @@
     <section class="section section-band" aria-labelledby="bench-tiers-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="bench-tiers-title">$149 涵蓋 90&nbsp;天內的<wbr>每筆<wbr>工單</h2>
-          <p class="section-desc">維修店與 IT 專業版（Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro）每季 $149（折合每月 $49.67），不論移轉多少台客戶電腦都是同一價格。設定每月工單數與單件收費，即可算出每台電腦的軟體成本，再比較各商業方案。</p>
+          <h2 class="section-title" id="bench-tiers-title">$149 涵蓋 <span class="nowrap">90&nbsp;天</span>內所有換機工單</h2>
+          <p class="section-desc">維修店與 IT 專業版（Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro）每季固定收費 $149（折合每月 $49.67），不限移轉的客戶電腦台數。調整下方每月換機工單數與單件收費，即可試算每台電腦分攤的軟體成本，並比較各商業授權方案。</p>
         </header>
 
-        <div class="roi-card" style="margin-bottom: 32px;" aria-label="維修店與 IT 專業版每台客戶電腦的成本">
+        <div class="roi-card" style="margin-bottom: 32px;" aria-label="維修店與 IT 專業版每台客戶電腦分攤成本試算">
           <div class="roi-controls">
             <div class="roi-control-group">
               <div class="roi-control-head">
@@ -311,9 +311,9 @@
             </div>
             <div class="roi-control-group">
               <div class="roi-control-head">
-                <span>你的單件換機收費</span>
+                <span>你的單次換機服務收費</span>
               </div>
-              <div class="roi-rates" role="tablist" aria-label="單件換機收費">
+              <div class="roi-rates" role="tablist" aria-label="單次換機服務收費">
                 <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="149">$149 / 件</button>
                 <button type="button" role="tab" aria-selected="true" tabindex="0" data-roi-rate="199">$199 / 件</button>
                 <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="249">$249 / 件</button>
@@ -328,16 +328,16 @@
             </div>
             <div class="roi-breakdown">
               <div><span>每月換機服務營收</span><strong id="roi-revenue">每月 $3,582</strong></div>
-              <div><span>成本佔營收比例</span><strong id="roi-cost-pct">1.4%</strong></div>
+              <div><span>軟體成本佔營收比例</span><strong id="roi-cost-pct">1.4%</strong></div>
             </div>
           </div>
         </div>
 
-        <p class="section-desc" style="margin-bottom: 20px;">所有商業方案都不限客戶電腦台數，可透過區域網路、備份檔或舊硬碟移轉。</p>
+        <p class="section-desc" style="margin-bottom: 20px;">所有商業授權方案皆支援透過區域網路、加密備份檔或舊硬碟外接盒移轉不限台數的客戶電腦。</p>
 
         <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="bench-tiers-title" data-reveal>
           <table class="compare-table compare-table-2">
-            <caption class="visually-hidden">KitFerry 商業方案：維修店與 IT 專業版（月繳 $79、季繳 $149 或年繳 $369）與多店連鎖版（年繳 $799）</caption>
+            <caption class="visually-hidden">KitFerry 商業授權方案比較：維修店與 IT 專業版（月繳 $79、季繳 $149 或年繳 $369）與多店連鎖版（年繳 $799）</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -345,7 +345,7 @@
             </colgroup>
             <thead>
               <tr>
-                <th scope="col">方案</th>
+                <th scope="col">方案項目</th>
                 <th scope="col" class="cell-kf">維修店與 IT 專業版 · <span class="nowrap">$149&nbsp;/ 季</span></th>
                 <th scope="col">多店連鎖版 · <span class="nowrap">$799&nbsp;/ 年</span></th>
               </tr>
@@ -353,31 +353,31 @@
             <tbody>
               <tr>
                 <th scope="row">價格</th>
-                <td class="cell-kf" data-label="維修店與 IT 專業版">每季 $149（折合 $49.67/月）。另有月繳 $79 或年繳 $369。</td>
+                <td class="cell-kf" data-label="維修店與 IT 專業版">每季 $149（折合 $49.67/月）。另提供月繳 $79 或年繳 $369。</td>
                 <td data-label="多店連鎖版（Multi-Store）">每年 $799（折合 $66.58/月）</td>
               </tr>
               <tr>
-                <th scope="row">同時作業的技師</th>
+                <th scope="row">同時在線技師工作台</th>
                 <td class="cell-kf" data-label="維修店與 IT 專業版">3 台工作台同時在線</td>
                 <td data-label="多店連鎖版（Multi-Store）">跨分店 10 台工作台同時在線</td>
               </tr>
               <tr>
-                <th scope="row">交付報告</th>
-                <td class="cell-kf" data-label="維修店與 IT 專業版"><span>你的門市圖示、工單編號、售後支援 QR Code 與<span class="nowrap">簽收欄</span></span></td>
-                <td data-label="多店連鎖版（Multi-Store）"><span>各分店自己的門市圖示、工單編號、QR Code 與<span class="nowrap">簽收欄</span></span></td>
+                <th scope="row">換機交付報告</th>
+                <td class="cell-kf" data-label="維修店與 IT 專業版"><span>印上門市圖示、工單編號、售後支援 QR Code 與<span class="nowrap">雙簽名欄</span></span></td>
+                <td data-label="多店連鎖版（Multi-Store）"><span>各分店獨立顯示專屬門市圖示、工單編號、QR Code 與<span class="nowrap">雙簽名欄</span></span></td>
               </tr>
               <tr>
                 <th scope="row">共享裝機設定</th>
-                <td class="cell-kf" data-label="維修店與 IT 專業版">技師之間共享的去識別化雲端設定檔</td>
-                <td data-label="多店連鎖版（Multi-Store）">共享雲端設定檔，另附命令列工作台工具</td>
+                <td class="cell-kf" data-label="維修店與 IT 專業版">由門市技師共享的本地去識別化雲端設定檔</td>
+                <td data-label="多店連鎖版（Multi-Store）">共享本地去識別化雲端設定檔，另附命令列自動化工作台工具</td>
               </tr>
               <tr>
-                <th scope="row">加密雲端保險庫</th>
+                <th scope="row">加密雲端空間</th>
                 <td class="cell-kf" data-label="維修店與 IT 專業版">50&nbsp;GB</td>
                 <td data-label="多店連鎖版（Multi-Store）">250&nbsp;GB</td>
               </tr>
               <tr>
-                <th scope="row">試用與退款</th>
+                <th scope="row">免費試用與退款保障</th>
                 <td class="cell-kf" data-label="維修店與 IT 專業版"><span>免費試用 7&nbsp;天；尚未執行多軟體移轉前享 <span class="nowrap">14 天</span>退款保障</span></td>
                 <td data-label="多店連鎖版（Multi-Store）"><span>可先免費試用維修店與 IT 專業版 7&nbsp;天；尚未執行多軟體移轉前享 <span class="nowrap">14 天</span>退款保障</span></td>
               </tr>
@@ -390,26 +390,26 @@
     <section class="section section-faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
-          <h2 class="section-title section-title-quiet" id="faq-title">門市<wbr>常見<wbr>問題</h2>
-          <p class="section-desc">需要多店席次或組裝商批量授權？請來信 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>。</p>
+          <h2 class="section-title section-title-quiet" id="faq-title">門市與企業<wbr>常見<wbr>問題</h2>
+          <p class="section-desc">需要洽詢多店席次或組裝商大量授權？歡迎來信至 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>。</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>
-              <span>客戶電腦上會留下任何東西嗎？</span>
+              <span>客戶的電腦上會留下任何授權檔案嗎？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              不會留下授權檔，也不會留下門市金鑰。從你的隨身碟執行可攜版 KitFerry，授權就只留在隨身碟上。配對傳輸期間，客戶電腦取得的許可會隨工單結束而失效。KitFerry 在新電腦上只會保留該次還原的復原備份，你可以在「還原紀錄」中將它刪除。
+              不會留下任何授權檔或門市金鑰。從你的技師隨身碟執行可攜版 KitFerry 時，授權只會留在隨身碟上。配對移轉期間，客戶電腦僅會取得隨該次工單結束即失效的單次許可。KitFerry 留在新電腦上的只有該次還原的復原備份，你隨時可在「還原紀錄」中將其刪除。
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>如何取得免費 <span class="nowrap">7 天</span>的維修店與 IT 專業版金鑰？</span>
+              <span>如何申請免費 <span class="nowrap">7 天</span>維修店與 IT 專業版試用金鑰？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              透過 <a class="inline-link" href="./index.html#bench-trial"><span class="nowrap">7 天</span>門市金鑰申請表</a>送出你的門市或 IT 團隊名稱、公司電子郵件，以及官網或 Google 地圖商家頁面。我們確認商家資訊後，會在一個工作天內寄出可供 3 位技師使用的金鑰。第 7 天不會自動扣款。
+              請透過<a class="inline-link" href="./index.html#bench-trial"><span class="nowrap">7 天</span>門市金鑰申請表單</a>提交你的門市或 IT 團隊名稱、工作電子郵件，以及官方網站或 Google 地圖商家連結。我們核對商家資訊後，會在一個工作日內寄出支援 3 台技師工作台的試用金鑰。第 7 天到期絕不自動扣款。
             </p>
           </details>
           <details class="faq-item">
@@ -418,16 +418,16 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              可以，所有門市方案都支援。填入門市名稱、門市圖示、工單編號與售後支援連結，報告就會印出該連結的 QR Code。報告列出已移轉的項目、略過的暫存檔，以及客戶還需自行完成的事項（例如登入 Chrome），並附技師與客戶的簽收欄。
+              可以，所有門市商業方案皆內建此功能。填入你的門市名稱、門市圖示、工單編號與售後聯絡網址後，交付報告會自動印出對應的 QR Code。報告內會列出已移轉的項目、已略過的暫存檔，以及客戶仍需自行完成的操作（例如重新登入 Chrome），並附有技師與客戶雙簽名欄。
             </p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>使用雲端保險庫時，客戶資料會存到哪裡？</span>
+              <span>如果使用雲端空間，客戶資料會存放在哪裡？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              存進你的保險庫，上傳前已在你的工作台電腦上用保險庫密語加密。我們從不持有這組密語。區域網路傳輸、備份檔與舊硬碟複製完全不經過我們的伺服器。
+              資料會存入你的專屬雲端工作區，且在上傳前已於你的維修工作台電腦上使用你設定的密語完成加密。我們從不持有該組密語。至於區域網路直傳、加密備份檔與舊硬碟外接盒提取，全程皆不會經過我們的伺服器。
             </p>
           </details>
         </div>
@@ -460,10 +460,10 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">維修店與 IT 專業版<br>免費<wbr>試用 7&nbsp;天。</h2>
-            <p class="closing-desc">提供給經過核驗的電腦維修門市、組裝商與 IT 團隊：3&nbsp;台技師工作台、附門市圖示的交付報告，以及 50&nbsp;GB 加密雲端保險庫空間。</p>
+            <p class="closing-desc">專為經核驗的電腦維修門市、組裝商與企業 IT 團隊提供：3&nbsp;台技師工作台同時作業、附門市圖示的交付報告，以及 50&nbsp;GB 加密雲端空間。</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申請 <span class="nowrap">7 天</span>門市金鑰</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#pricing"><span class="btn-label">查看所有方案</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#pricing"><span class="btn-label">檢視所有方案</span></a>
             </div>
           </div>
         </div>
@@ -493,21 +493,21 @@
             <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20">
             <span>KitFerry</span>
           </a>
-          <p class="footer-tagline">將應用程式、設定與檔案移轉至全新電腦。</p>
+          <p class="footer-tagline">將應用程式、設定與檔案乾淨移轉至新電腦。</p>
         </div>
         <div class="footer-col">
           <h3 class="footer-col-title">產品</h3>
           <ul class="footer-col-links">
             <li><a href="./index.html#how">運作方式</a></li>
             <li><a href="./index.html#adapters">支援軟體</a></li>
-            <li><a href="./index.html#compare">比較</a></li>
-            <li><a href="./index.html#pricing">價格</a></li>
+            <li><a href="./index.html#compare">方案比較</a></li>
+            <li><a href="./index.html#pricing">方案價格</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">指南</h3>
+          <h3 class="footer-col-title">專題<wbr>指南</h3>
           <ul class="footer-col-links">
-            <li><a href="./for-repair-shops.html" aria-current="page">維修門市與 MSP</a></li>
+            <li><a href="./for-repair-shops.html" aria-current="page">電腦維修門市與 MSP</a></li>
             <li><a href="./quickbooks-outlook-migration.html">QuickBooks 與傳統版 Outlook</a></li>
             <li><a href="./dead-drive-bitlocker-recovery.html">無法開機硬碟與 BitLocker 救援</a></li>
             <li><a href="./vs-disk-cloning.html">KitFerry 與硬碟對拷克隆比較</a></li>
@@ -515,7 +515,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3 class="footer-col-title">支援</h3>
+          <h3 class="footer-col-title">支援<wbr>服務</h3>
           <ul class="footer-col-links">
             <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
             <li><a href="./index.html#bench-trial">門市金鑰</a></li>
