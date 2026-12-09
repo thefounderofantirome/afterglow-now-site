@@ -1,39 +1,696 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kitferry.app/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-cn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-tw/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/"/>
   </url>
   <url>
     <loc>https://kitferry.app/for-repair-shops.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/for-repair-shops.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-cn/for-repair-shops.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/for-repair-shops.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-tw/for-repair-shops.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/for-repair-shops.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ja/for-repair-shops.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/for-repair-shops.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ko/for-repair-shops.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/for-repair-shops.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/de/for-repair-shops.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/for-repair-shops.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/es/for-repair-shops.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/for-repair-shops.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/for-repair-shops.html"/>
   </url>
   <url>
     <loc>https://kitferry.app/quickbooks-outlook-migration.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-cn/quickbooks-outlook-migration.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-tw/quickbooks-outlook-migration.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ja/quickbooks-outlook-migration.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ko/quickbooks-outlook-migration.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/de/quickbooks-outlook-migration.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/es/quickbooks-outlook-migration.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/quickbooks-outlook-migration.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/quickbooks-outlook-migration.html"/>
   </url>
   <url>
     <loc>https://kitferry.app/dead-drive-bitlocker-recovery.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-tw/dead-drive-bitlocker-recovery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ja/dead-drive-bitlocker-recovery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ko/dead-drive-bitlocker-recovery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/de/dead-drive-bitlocker-recovery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/es/dead-drive-bitlocker-recovery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/dead-drive-bitlocker-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/dead-drive-bitlocker-recovery.html"/>
   </url>
   <url>
     <loc>https://kitferry.app/vs-disk-cloning.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-disk-cloning.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-cn/vs-disk-cloning.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-disk-cloning.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-tw/vs-disk-cloning.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-disk-cloning.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ja/vs-disk-cloning.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-disk-cloning.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ko/vs-disk-cloning.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-disk-cloning.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/de/vs-disk-cloning.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-disk-cloning.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/es/vs-disk-cloning.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-disk-cloning.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-disk-cloning.html"/>
   </url>
   <url>
     <loc>https://kitferry.app/vs-pc-transfer-tools.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
   </url>
   <url>
-    <loc>https://kitferry.app/terms.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://kitferry.app/zh-cn/vs-pc-transfer-tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-tw/vs-pc-transfer-tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ja/vs-pc-transfer-tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ko/vs-pc-transfer-tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/de/vs-pc-transfer-tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/es/vs-pc-transfer-tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-pc-transfer-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-pc-transfer-tools.html"/>
   </url>
   <url>
     <loc>https://kitferry.app/privacy.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-cn/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-tw/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ja/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ko/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/de/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/es/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/terms.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-cn/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/terms.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-tw/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/terms.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ja/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/terms.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ko/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/terms.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/de/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/terms.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/es/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/terms.html"/>
   </url>
   <url>
     <loc>https://kitferry.app/refunds.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/refunds.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-cn/refunds.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/refunds.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/zh-tw/refunds.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/refunds.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ja/refunds.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/refunds.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/ko/refunds.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/refunds.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/de/refunds.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/refunds.html"/>
+  </url>
+  <url>
+    <loc>https://kitferry.app/es/refunds.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kitferry.app/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kitferry.app/de/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kitferry.app/es/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kitferry.app/refunds.html"/>
   </url>
 </urlset>

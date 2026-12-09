@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clonar el disco o KitFerry: qué usar en un PC nuevo con Windows 11</title>
+  <meta name="description" content="Clona cuando pongas un SSD más grande en el mismo PC. Usa KitFerry como alternativa a clonar el disco duro cuando el PC es nuevo o el anterior no arranca: las apps se instalan limpias sobre el Windows del PC nuevo y sus ajustes y archivos se transfieren.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kitferry.app/es/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="en" href="https://kitferry.app/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-disk-cloning.html">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="Especificación técnica y comercial completa de KitFerry (llms-full.txt)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="Clonar el disco o KitFerry: qué usar en un PC nuevo con Windows 11">
+  <meta property="og:description" content="Un clon lleva al PC nuevo el Windows antiguo, sus controladores y sus cachés. KitFerry conserva el Windows del PC nuevo y transfiere apps, ajustes y archivos, incluso desde un disco que no arranca.">
+  <meta property="og:url" content="https://kitferry.app/es/vs-disk-cloning.html">
+  <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clonar el disco o KitFerry: cuándo usar cada uno">
+  <meta name="twitter:description" content="Clona para un SSD más grande en el mismo PC. Usa KitFerry para un PC nuevo o uno averiado: apps limpias, tus ajustes y las cachés fuera.">
+  <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://kitferry.app/es/vs-disk-cloning.html#article",
+          "headline": "Clonar el disco o KitFerry: cuándo usar cada uno",
+          "description": "Cuándo clonar un disco (Macrium Reflect, Clonezilla, Acronis) y cuándo transferir apps, ajustes y archivos con KitFerry: un PC nuevo con Windows 11 o un PC anterior que no arranca.",
+          "url": "https://kitferry.app/es/vs-disk-cloning.html",
+          "image": "https://kitferry.app/assets/og/kitferry-og.png",
+          "datePublished": "2026-11-30",
+          "dateModified": "2026-12-06",
+          "author": {
+            "@type": "Organization",
+            "name": "Afterglow Interactive & Technology Limited",
+            "url": "https://afterglow.now"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Afterglow Interactive & Technology Limited",
+            "url": "https://afterglow.now",
+            "email": "support@kitferry.app"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://kitferry.app/es/vs-disk-cloning.html",
+            "inLanguage": "es"
+          },
+          "inLanguage": "es"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kitferry.app/es/vs-disk-cloning.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://kitferry.app/es/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "KitFerry frente a clonar el disco",
+              "item": "https://kitferry.app/es/vs-disk-cloning.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kitferry.app/es/vs-disk-cloning.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Puede KitFerry sacar los datos de un PC que no arranca?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí. Saca el disco, conéctalo al PC nuevo con una carcasa o base USB y elige «Recibir en este PC» y después «Disco anterior». Si te la pide, desbloquea BitLocker con la clave de recuperación. KitFerry solo lee del disco anterior."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Por qué no clonar el disco anterior en un PC nuevo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Un clon reemplaza el Windows del PC nuevo por el antiguo, incluidos los controladores del hardware anterior. En un hardware distinto puede no arrancar (INACCESSIBLE_BOOT_DEVICE) o dejar la suspensión, el Wi-Fi y otros dispositivos sin los controladores correctos. KitFerry deja el Windows y los controladores del PC nuevo tal como vinieron."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo se tratan los archivos de QuickBooks y Outlook?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "KitFerry encuentra los archivos de empresa de QuickBooks (.QBW) con sus registros de transacciones y carpetas Attach, y los archivos .pst de Outlook. Comprueba cada archivo después de copiarlo y actualiza las rutas con coincidencia semántica 1:1 (semantic 1:1 matching) cuando cambia el nombre de usuario de Windows."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Puedo deshacer una migración sin formatear el PC nuevo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí. Deshaz una sola app o toda la restauración desde el Historial. Los archivos y ajustes vuelven a su estado anterior, Windows no se toca y las apps que instaló KitFerry siguen instaladas."
+              }
+            }
+          ],
+          "inLanguage": "es"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="Inicio de KitFerry">
+        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="./index.html#how">Cómo funciona</a>
+        <a href="./index.html#adapters">Apps</a>
+        <a href="./index.html#compare">Comparar</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>Guías</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>Talleres de reparación y MSP</strong><span>Úsalo desde un USB e imprime con tu logo</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks y Outlook clásico</strong><span>Archivos de empresa, adjuntos y correo .pst</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Disco averiado y BitLocker</strong><span>Lee el disco de un PC que no arranca</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html" aria-current="page"><strong>KitFerry frente a clonar el disco</strong><span>Cuándo clonar y cuándo usar KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry frente a asistentes de transferencia</strong><span>Instalación limpia de apps y después tus ajustes</span></a>
+          </div>
+        </div>
+        <a href="./index.html#pricing">Precios</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="nav-dropdown lang-switch">
+          <button class="nav-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Idioma">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div class="nav-popover lang-popover" id="lang-menu" hidden>
+            <a class="lang-option" data-lang-link="en" href="../vs-disk-cloning.html" hreflang="en"><span class="lang-tile" lang="en" translate="no" aria-hidden="true">Aa</span><span class="lang-name" lang="en" translate="no">English</span><span class="lang-exonym">Inglés</span></a>
+            <a class="lang-option" data-lang-link="zh-CN" href="../zh-cn/vs-disk-cloning.html" hreflang="zh-CN"><span class="lang-tile" lang="zh-CN" translate="no" aria-hidden="true">简</span><span class="lang-name" lang="zh-CN" translate="no">简体中文</span><span class="lang-exonym">Chino simplificado</span></a>
+            <a class="lang-option" data-lang-link="zh-TW" href="../zh-tw/vs-disk-cloning.html" hreflang="zh-TW"><span class="lang-tile" lang="zh-TW" translate="no" aria-hidden="true">繁</span><span class="lang-name" lang="zh-TW" translate="no">繁體中文</span><span class="lang-exonym">Chino tradicional</span></a>
+            <a class="lang-option" data-lang-link="ja" href="../ja/vs-disk-cloning.html" hreflang="ja"><span class="lang-tile" lang="ja" translate="no" aria-hidden="true">あ</span><span class="lang-name" lang="ja" translate="no">日本語</span><span class="lang-exonym">Japonés</span></a>
+            <a class="lang-option" data-lang-link="ko" href="../ko/vs-disk-cloning.html" hreflang="ko"><span class="lang-tile" lang="ko" translate="no" aria-hidden="true">한</span><span class="lang-name" lang="ko" translate="no">한국어</span><span class="lang-exonym">Coreano</span></a>
+            <a class="lang-option" data-lang-link="de" href="../de/vs-disk-cloning.html" hreflang="de"><span class="lang-tile" lang="de" translate="no" aria-hidden="true">Ä</span><span class="lang-name" lang="de" translate="no">Deutsch</span><span class="lang-exonym">Alemán</span></a>
+            <a class="lang-option" data-lang-link="es" href="../es/vs-disk-cloning.html" hreflang="es" aria-current="true"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">Español</span></a>
+          </div>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Cambiar tema de color">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">Clave de taller</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Descargar</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="Navegación móvil">
+          <a href="./index.html#how">Cómo funciona</a>
+          <a href="./index.html#adapters">Apps</a>
+          <a href="./index.html#compare">Comparar</a>
+          <a href="./index.html#pricing">Precios</a>
+          <a href="./index.html#bench-trial">Clave de taller</a>
+          <a href="#faq">Preguntas</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">Guías</span>
+          <a href="./for-repair-shops.html">Talleres de reparación y MSP</a>
+          <a href="./quickbooks-outlook-migration.html">QuickBooks y Outlook clásico</a>
+          <a href="./dead-drive-bitlocker-recovery.html">Disco averiado y BitLocker</a>
+          <a href="./vs-disk-cloning.html" aria-current="page">KitFerry frente a clonar el disco</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry frente a asistentes de transferencia</a>
+        </nav>
+        <span class="mobile-nav-group-label" aria-hidden="true">Idioma</span>
+        <nav class="mobile-nav-langs" aria-label="Idioma">
+          <a data-lang-link="en" href="../vs-disk-cloning.html" hreflang="en" lang="en" translate="no">English</a>
+          <a data-lang-link="zh-CN" href="../zh-cn/vs-disk-cloning.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+          <a data-lang-link="zh-TW" href="../zh-tw/vs-disk-cloning.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+          <a data-lang-link="ja" href="../ja/vs-disk-cloning.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+          <a data-lang-link="ko" href="../ko/vs-disk-cloning.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+          <a data-lang-link="de" href="../de/vs-disk-cloning.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+          <a data-lang-link="es" href="../es/vs-disk-cloning.html" hreflang="es" lang="es" translate="no" aria-current="true">Español</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Descargar prueba gratis</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>KitFerry frente a clonar el disco</span>
+            </nav>
+            <h1 class="guide-title">Clonar o KitFerry: cuándo usar cada uno.</h1>
+            <p class="guide-lead">Clona cuando pongas un SSD más grande en el mismo PC. Usa KitFerry cuando el PC en sí sea nuevo, o cuando el anterior no arranque.</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Descargar prueba gratis</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Obtener clave de taller de <span class="nowrap">7 días</span></span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/es/app-drive-light.webp" width="2400" height="1590" alt="KitFerry leyendo el disco anterior de un PC que no arranca, Arthur en D:\Users\Arthur, con un aviso de que el disco original queda intacto: Google Chrome, Microsoft Edge y OBS Studio marcados, Firefox sin marcar y 10 elegidos, 5.3 GB." loading="eager" fetchpriority="high">
+          </div>
+        </div>
+        <aside class="geo-summary" aria-label="Datos clave">
+          <dl class="geo-spec-grid">
+            <div><dt>Mismo PC, SSD más grande</dt><dd>Clona el disco</dd></div>
+            <div><dt>PC nuevo</dt><dd>Usa KitFerry</dd></div>
+            <div><dt>El PC anterior no arranca</dt><dd>Usa KitFerry y una base USB</dd></div>
+            <div><dt>Deshacer con KitFerry</dt><dd>Por app, sin formatear</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="clone-matrix-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="clone-matrix-title">KitFerry, un clon de disco o una copia de carpetas</h2>
+          <p class="section-desc">Cómo resuelve cada método el paso a un PC nuevo con Windows 11. Macrium Reflect, Clonezilla y Acronis son herramientas de clonación de disco.</p>
+        </header>
+        <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="clone-matrix-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">Paso a un PC nuevo con Windows 11 con KitFerry, un clon de disco o una copia manual de carpetas</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Paso a un PC nuevo</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
+                <th scope="col">Clonación de disco</th>
+                <th scope="col">Copia manual de carpetas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Windows del PC nuevo</th>
+                <td class="cell-kf" data-label="KitFerry">Se queda tal como vino</td>
+                <td data-label="Clonación de disco">Reemplazado por el Windows del disco antiguo</td>
+                <td data-label="Copia manual de carpetas">Se queda tal como vino</td>
+              </tr>
+              <tr>
+                <th scope="row">Hardware distinto</th>
+                <td class="cell-kf" data-label="KitFerry">Apps y ajustes; se mantienen los controladores de fábrica</td>
+                <td data-label="Clonación de disco">Arrastra controladores antiguos de chipset y de filtro</td>
+                <td data-label="Copia manual de carpetas">Pasan los archivos; los ajustes se quedan</td>
+              </tr>
+              <tr>
+                <th scope="row">Carpetas de caché</th>
+                <td class="cell-kf" data-label="KitFerry">Se quedan; ves el tamaño antes</td>
+                <td data-label="Clonación de disco">Copiadas sector a sector</td>
+                <td data-label="Copia manual de carpetas">Se copian si no las limpias a mano</td>
+              </tr>
+              <tr>
+                <th scope="row">Apps instaladas</th>
+                <td class="cell-kf" data-label="KitFerry">Instalación limpia automática si hay paquete de Windows, y después los ajustes</td>
+                <td data-label="Clonación de disco">Copia el Program Files antiguo</td>
+                <td data-label="Copia manual de carpetas">Descargar e instalar cada app</td>
+              </tr>
+              <tr>
+                <th scope="row">Otro nombre de usuario de Windows</th>
+                <td class="cell-kf" data-label="KitFerry">Rutas actualizadas con coincidencia semántica 1:1 (semantic 1:1 matching)</td>
+                <td data-label="Clonación de disco">Mantiene la cuenta antigua</td>
+                <td data-label="Copia manual de carpetas">Se rompen las rutas fijas de C:\Users</td>
+              </tr>
+              <tr>
+                <th scope="row">El PC anterior no arranca</th>
+                <td class="cell-kf" data-label="KitFerry">Lee el disco en una base USB</td>
+                <td data-label="Clonación de disco">Solo si el disco aún se lee, y arrastra el Windows dañado</td>
+                <td data-label="Copia manual de carpetas">A mano, sin los ajustes del registro</td>
+              </tr>
+              <tr>
+                <th scope="row">Deshacer tras migrar</th>
+                <td class="cell-kf" data-label="KitFerry">Por app, desde el Historial</td>
+                <td data-label="Clonación de disco">Restaurar la imagen de todo el disco</td>
+                <td data-label="Copia manual de carpetas">Borrar archivos a mano</td>
+              </tr>
+              <tr>
+                <th scope="row">Comprobante para el cliente</th>
+                <td class="cell-kf" data-label="KitFerry">Informe imprimible</td>
+                <td data-label="Clonación de disco">Solo el registro del clon</td>
+                <td data-label="Copia manual de carpetas">Ninguno</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="breakdown-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="breakdown-title">El PC nuevo conserva su propio Windows</h2>
+          <p class="section-desc">Parte del Windows que venía con el PC nuevo y después pasa apps, ajustes y archivos.</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>Controladores para este hardware</h3>
+            <p>Un PC nuevo sale de fábrica con los controladores de su chipset, almacenamiento y gestión de energía. KitFerry no los toca e instala automáticamente versiones actuales de tus apps cuando existe un paquete de Windows.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Las cachés se quedan en el disco anterior</h3>
+            <p>Un clon copia byte a byte las cachés del navegador y de la gráfica, la caché de medios de Premiere y la carpeta <code class="mono-inline">CachedData</code> de VS Code. KitFerry deja atrás más de 40 carpetas de caché conocidas, y el análisis te muestra cuánto ocupan en tu PC antes de copiar.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Cuando el PC anterior no arranca</h3>
+            <p>Clonar un disco que no arranca le pasa el mismo problema al PC nuevo. KitFerry lee el disco anterior en una base USB, desbloquea BitLocker con la clave de recuperación y copia solo las carpetas de usuario y los ajustes de las apps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="use-case-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <h2 class="section-title" id="use-case-title">Cuándo conviene clonar</h2>
+            <p class="section-desc">¿Vas a pasar un SSD sano de 512&nbsp;GB a uno de 2&nbsp;TB en el mismo portátil? Macrium Reflect o Clonezilla lo hacen rápido. Para un PC nuevo, un PC de escritorio con Windows 10 que vas a retirar o una placa base averiada, empieza desde un Windows limpio y trae solo lo que usas.</p>
+            <p class="guide-related">Relacionado: <a href="./vs-pc-transfer-tools.html">KitFerry frente a asistentes de transferencia</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">Talleres de reparación y MSP</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./index.html#pricing">Precios</a></span></p>
+          </div>
+          <article class="guide-card">
+            <h3>Qué lee KitFerry de un disco anterior</h3>
+            <p>Conéctalo con cualquier carcasa o base USB, sin archivo intermedio. KitFerry lee las carpetas de usuario, el registro anterior, los archivos de empresa de QuickBooks, los archivos <code class="mono-inline">.pst</code> de Outlook, los perfiles de navegador, las escenas de OBS, las extensiones de VS Code y las fuentes instaladas, y no escribe nada en el disco.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap-text faq-layout">
+        <div class="faq-head" data-reveal>
+          <h2 class="section-title section-title-quiet" id="faq-title">Preguntas sobre clonación y <span class="nowrap">disco anterior</span></h2>
+          <p class="section-desc">¿Necesitas ayuda con una distribución de particiones concreta? Escribe a <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>¿Puede KitFerry sacar los datos de un PC que no arranca?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Sí. Saca el disco, conéctalo al PC nuevo con una carcasa o base USB y elige «Recibir en este PC» y después «Disco anterior». Si te la pide, desbloquea BitLocker con la clave de recuperación. KitFerry solo lee del disco anterior.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>¿Por qué no clonar el disco anterior en un PC nuevo?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Un clon reemplaza el Windows del PC nuevo por el antiguo, incluidos los controladores del hardware anterior. En un hardware distinto puede no arrancar (<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>) o dejar la suspensión, el Wi-Fi y otros dispositivos sin los controladores correctos. KitFerry deja el Windows y los controladores del PC nuevo tal como vinieron.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>¿Cómo se tratan los archivos de QuickBooks y Outlook?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              KitFerry encuentra los archivos de empresa de QuickBooks (<code class="mono-inline">.QBW</code>) con sus registros de transacciones y carpetas Attach, y los archivos <code class="mono-inline">.pst</code> de Outlook. Comprueba cada archivo después de copiarlo y actualiza las rutas con coincidencia semántica 1:1 (semantic 1:1 matching) cuando cambia el nombre de usuario de Windows.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>¿Puedo deshacer una migración sin formatear el PC nuevo?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Sí. Deshaz una sola app o toda la restauración desde el Historial. Los archivos y ajustes vuelven a su estado anterior, Windows no se toca y las apps que instaló KitFerry siguen instaladas.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+                </span>
+                <span class="bridge-label">PC anterior o su disco</span>
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse"></span></span>
+              <div class="bridge-hub bridge-vessel">
+                <img src="../assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse bridge-pulse-delay"></span></span>
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">PC nuevo</span>
+              </div>
+            </div>
+          </div>
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">Analiza gratis tu PC anterior.</h2>
+            <p class="closing-desc">Revisa cada app que encuentra KitFerry y cuánta caché se queda atrás antes de pagar. Puedes transferir una app de verdad sin coste. Los talleres de reparación y los equipos de IT pueden pedir una clave de Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro de <span class="nowrap">7 días</span>.</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Descargar prueba gratis</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Obtener clave de taller de <span class="nowrap">7 días</span></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
+        <button class="btn btn-ghost" type="button" data-close-modal aria-label="Cerrar ventana"><span class="btn-label">Cerrar</span></button>
+      </div>
+      <div class="modal-body" id="modal-copy"></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">Cancelar</span></button>
+        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">Continuar</span></a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="Inicio de KitFerry">
+            <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">Transfiere apps, ajustes y archivos a un PC nuevo.</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Producto</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">Cómo funciona</a></li>
+            <li><a href="./index.html#adapters">Apps</a></li>
+            <li><a href="./index.html#compare">Comparar</a></li>
+            <li><a href="./index.html#pricing">Precios</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Guías</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html">Talleres de reparación y MSP</a></li>
+            <li><a href="./quickbooks-outlook-migration.html">QuickBooks y Outlook clásico</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">Disco averiado y BitLocker</a></li>
+            <li><a href="./vs-disk-cloning.html" aria-current="page">KitFerry frente a clonar el disco</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry frente a asistentes de transferencia</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Soporte</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
+            <li><a href="./index.html#bench-trial">Clave de taller</a></li>
+            <li><a href="./index.html#faq">Preguntas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">Términos y CLUF</a></li>
+            <li><a href="./privacy.html">Privacidad</a></li>
+            <li><a href="./refunds.html">Reembolsos y cancelación</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer-langs" aria-label="Idioma">
+        <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <a data-lang-link="en" href="../vs-disk-cloning.html" hreflang="en" lang="en" translate="no">English</a>
+        <a data-lang-link="zh-CN" href="../zh-cn/vs-disk-cloning.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+        <a data-lang-link="zh-TW" href="../zh-tw/vs-disk-cloning.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+        <a data-lang-link="ja" href="../ja/vs-disk-cloning.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+        <a data-lang-link="ko" href="../ko/vs-disk-cloning.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+        <a data-lang-link="de" href="../de/vs-disk-cloning.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+        <a data-lang-link="es" href="../es/vs-disk-cloning.html" hreflang="es" lang="es" translate="no" aria-current="true">Español</a>
+      </nav>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/i18n/es.js"></script>
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

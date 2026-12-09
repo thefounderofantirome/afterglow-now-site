@@ -14,6 +14,56 @@ const header = document.querySelector(".site-header");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointerQuery = window.matchMedia("(pointer: fine)");
 
+// Localized pages sit one folder down (data-site-root="../") and name their language in <html lang>.
+const SITE_ROOT = document.documentElement.dataset.siteRoot || "./";
+const PAGE_LANG = document.documentElement.lang || "en";
+const LOCALE = (() => {
+  try {
+    return Intl.getCanonicalLocales(PAGE_LANG)[0] || "en";
+  } catch {
+    return "en";
+  }
+})();
+
+// Run-time copy comes from assets/i18n/<lang>.js (built from docs/site-i18n/<lang>/app-js-strings.json), loaded before
+// this module. {name} takes vars.name; a key holding one/other forms picks its form by vars.count.
+const STRINGS = window.KITFERRY_I18N && typeof window.KITFERRY_I18N === "object" ? window.KITFERRY_I18N : null;
+if (!STRINGS) console.warn("KitFerry site: window.KITFERRY_I18N is missing; load assets/i18n/<lang>.js before app.js.");
+const pluralRules = new Intl.PluralRules(LOCALE);
+const missingStrings = new Set();
+
+function copyAt(key) {
+  return key.split(".").reduce((node, part) => (node && typeof node === "object" ? node[part] : undefined), STRINGS);
+}
+
+function t(key, vars = {}) {
+  let value = copyAt(key);
+  if (value && typeof value === "object" && "count" in vars) {
+    value = value[pluralRules.select(Number(vars.count))] ?? value.other;
+  }
+  if (typeof value !== "string") {
+    if (STRINGS && !missingStrings.has(key)) {
+      missingStrings.add(key);
+      console.warn(`KitFerry site: no "${key}" in window.KITFERRY_I18N.`);
+    }
+    return "";
+  }
+  return value.replace(/\{(\w+)\}/g, (match, name) => (vars[name] === undefined || vars[name] === null ? match : String(vars[name])));
+}
+
+// The Spanish edition is written for every Spanish-speaking market and prints dollars the Latin American way ($30.75).
+const NUMBER_LOCALE = PAGE_LANG === "es" ? "es-419" : LOCALE;
+const formatNumber = (value, digits = 0) =>
+  new Intl.NumberFormat(NUMBER_LOCALE, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value);
+const formatPercent = (share, digits = 0) =>
+  new Intl.NumberFormat(NUMBER_LOCALE, { style: "percent", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(share);
+
+// English screens sit in assets/screens/; every other language keeps the same file names in assets/screens/<lang>/.
+function screenSrc(base, theme) {
+  const folder = PAGE_LANG === "en" ? "" : `${PAGE_LANG}/`;
+  return `${SITE_ROOT}assets/screens/${folder}${base}-${theme}.webp`;
+}
+
 // Detect macOS once across the entire site, and only route generic download CTAs to macOS when a Mac build URL is published.
 const onMac = (() => {
   const uad = navigator.userAgentData?.platform || "";
@@ -40,7 +90,7 @@ if (useMacDownload) {
   document.querySelectorAll('[data-download-kind="windowsInstallerUrl"]').forEach((link) => {
     link.setAttribute("data-download-kind", "macUniversalUrl");
     if (link.hasAttribute("data-demo-download") && link.querySelector(".btn-label")) {
-      setButtonLabel(link, "Download for macOS");
+      setButtonLabel(link, t("downloadForMac"));
     }
   });
 }
@@ -184,6 +234,83 @@ document.querySelectorAll(".nav-dropdown").forEach((dropdown) => {
   });
 });
 
+// Languages. A choice made in the language menu or footer is remembered; a visitor whose browser (or earlier choice)
+// asks for another edition is offered it once, in that edition's own language, and a dismissal is remembered too.
+const SITE_LANGS = ["en", "zh-CN", "zh-TW", "ja", "ko", "de", "es"];
+const LANG_CHOICE_KEY = "kitferry-site-lang";
+const LANG_OFFER_KEY = "kitferry-site-lang-offer";
+
+function readStored(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStored(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Storage can be off in private modes; the offer simply returns next visit.
+  }
+}
+
+function siteLangFor(tag) {
+  const lower = String(tag || "").toLowerCase();
+  if (/^zh-(?:tw|hk|mo|hant)/.test(lower)) return "zh-TW";
+  if (lower.startsWith("zh")) return "zh-CN";
+  return SITE_LANGS.find((code) => code === lower.split("-")[0]) || null;
+}
+
+document.querySelectorAll("a[data-lang-link]").forEach((link) => {
+  link.addEventListener("click", () => writeStored(LANG_CHOICE_KEY, link.getAttribute("data-lang-link") || ""));
+});
+
+(() => {
+  const offers = window.KITFERRY_LANGUAGE_OFFERS;
+  if (!offers || typeof offers !== "object") return;
+  const chosen = readStored(LANG_CHOICE_KEY);
+  const asked = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]).map(siteLangFor);
+  const wanted = SITE_LANGS.includes(chosen) ? chosen : asked.find(Boolean);
+  const offer = wanted && offers[wanted];
+  const target = wanted ? document.querySelector(`a[data-lang-link="${wanted}"]`) : null;
+  if (!offer || !target || wanted === PAGE_LANG || readStored(LANG_OFFER_KEY) === `${PAGE_LANG}>${wanted}`) return;
+
+  const bar = document.createElement("aside");
+  bar.className = "lang-offer";
+  bar.lang = wanted;
+  bar.setAttribute("aria-label", offer.text);
+  const icon = document.querySelector(".footer-langs-icon")?.cloneNode(true);
+  if (icon) {
+    icon.setAttribute("class", "lang-offer-icon");
+    bar.append(icon);
+  }
+  const text = document.createElement("p");
+  text.className = "lang-offer-text";
+  text.textContent = offer.text;
+  const action = document.createElement("a");
+  action.className = "lang-offer-action";
+  action.href = target.getAttribute("href") || "#";
+  action.hreflang = wanted;
+  action.textContent = offer.action;
+  action.addEventListener("click", () => writeStored(LANG_CHOICE_KEY, wanted));
+  const close = document.createElement("button");
+  close.className = "lang-offer-close";
+  close.type = "button";
+  close.setAttribute("aria-label", offer.close);
+  close.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  close.addEventListener("click", () => {
+    writeStored(LANG_OFFER_KEY, `${PAGE_LANG}>${wanted}`);
+    bar.dataset.shown = "false";
+    window.setTimeout(() => bar.remove(), 260);
+  });
+  bar.append(text, action, close);
+  document.body.append(bar);
+  // After the hero has entered, so the offer never competes with the first read.
+  window.setTimeout(() => requestAnimationFrame(() => (bar.dataset.shown = "true")), 1400);
+})();
+
 // Reusable ARIA tablist keyboard navigation helper
 function bindTablistKeyboard(tabs, onActivate) {
   tabs.forEach((tab, idx) => {
@@ -204,32 +331,13 @@ function bindTablistKeyboard(tabs, onActivate) {
 }
 
 // Screen map for 2.5x Retina real desktop & handoff report captures (WebP)
+const heroCopy = (key) => ({ title: t(`heroScreens.${key}.title`), alt: t(`heroScreens.${key}.alt`) });
 const HERO_SCREENS = {
-  selection: {
-    base: "app-selection",
-    title: "KitFerry · Choose what to move",
-    alt: "KitFerry's Choose what to move screen for Arthur: Google Chrome and Microsoft Edge ticked, Firefox left unticked, Microsoft Office & Outlook and QuickBooks Desktop ticked, and 10 selected, 5.3 GB, with 8.3 GB of temporary files left out."
-  },
-  drive: {
-    base: "app-drive",
-    title: "KitFerry · Receive from old drive",
-    alt: "KitFerry on the new PC reading Arthur's old drive at D:\\Users\\Arthur: Google Chrome, Microsoft Edge and OBS Studio ticked, Firefox left unticked, 10 selected, 5.3 GB, and a note that the original drive stays untouched."
-  },
-  lan: {
-    base: "app-lan",
-    title: "KitFerry · Pair the receiving PC",
-    alt: "KitFerry's Pair the receiving PC screen: pairing code 482 915 for 10 selected, 5.3 GB, 6 apps that install automatically, and Waiting for the receiving PC."
-  },
-  cloud: {
-    base: "app-cloud",
-    title: "KitFerry · Cloud profiles",
-    alt: "KitFerry's Cloud profiles connected to Northside PC Repair Vault: Arthur's saved setup, Ticket #4819 · ARTHUR-OLD, version 2 with 10 items and 5.3 GB, Firefox left out, ready to apply."
-  },
-  "report-handoff": {
-    base: "report-handoff",
-    title: "Northside PC Repair · Migration handoff report",
-    alt: "Northside PC Repair's handoff report for ticket #4819, with a support QR code: 10 items now on this PC, 5.3 GB, and a Still to do list: install QuickBooks Desktop yourself, and sign in to Google Chrome, Microsoft Edge, Microsoft Office & Outlook and Slack."
-  }
+  selection: { base: "app-selection", ...heroCopy("selection") },
+  drive: { base: "app-drive", ...heroCopy("drive") },
+  lan: { base: "app-lan", ...heroCopy("lan") },
+  cloud: { base: "app-cloud", ...heroCopy("cloud") },
+  "report-handoff": { base: "report-handoff", ...heroCopy("report-handoff") }
 };
 
 function resolveHeroScreen(key) {
@@ -262,14 +370,14 @@ function syncRetinaImagesForTheme(theme) {
   if (front) {
     const key = front.getAttribute("data-screen-current") || "selection";
     const info = resolveHeroScreen(key);
-    const src = `./assets/screens/${info.base}-${theme}.webp`;
+    const src = screenSrc(info.base, theme);
     front.src = src;
     if (back) back.src = src;
   }
   document.querySelectorAll("img[data-screen-base], img[data-screen-key]").forEach((img) => {
     const base = img.getAttribute("data-screen-base") || img.getAttribute("data-screen-key");
     if (base) {
-      img.src = `./assets/screens/${base}-${theme}.webp`;
+      img.src = screenSrc(base, theme);
     }
   });
 }
@@ -327,11 +435,11 @@ if (demoRoot) {
 
   // Five rail steps over the app's six: Choose spans selection through Send choice, Pair lands right on the 6-digit code.
   const RAIL = [
-    { seek: "scan", still: "scan", alt: "KitFerry on Arthur's old PC, checking each installed app" },
-    { seek: "choose", still: "choose", alt: "KitFerry on Arthur's old PC with 10 apps and folders chosen, 5.3 GB to move" },
-    { seek: "pair", still: "pair", alt: "KitFerry on Arthur's old PC showing the pairing code 482 915" },
-    { seek: "transfer", still: "transfer", alt: "KitFerry sending Arthur's apps and folders to the new PC" },
-    { seek: "done", still: "done", alt: "KitFerry on Arthur's old PC after the move: 1 transfer completed, verified" }
+    { seek: "scan", still: "scan", alt: t("railStillsAlt.scan") },
+    { seek: "choose", still: "choose", alt: t("railStillsAlt.choose") },
+    { seek: "pair", still: "pair", alt: t("railStillsAlt.pair") },
+    { seek: "transfer", still: "transfer", alt: t("railStillsAlt.transfer") },
+    { seek: "done", still: "done", alt: t("railStillsAlt.done") }
   ];
   const RAIL_OF = { scan: 0, choose: 1, send: 1, pair: 2, transfer: 3, done: 4 };
   const stepTimes = { scan: 0, choose: 1200, send: 6800, pair: 9000, transfer: 13500, done: 23700 };
@@ -408,7 +516,7 @@ if (demoRoot) {
     const factor = Math.max(1, ...wins.map((w) => w.timelapse || 1));
     const show = mode === "live" && factor > 1 && !anyVisitor() && active() && !gatePausedAutoplay;
     if (show) {
-      timelapseBadge.textContent = `Time-lapse ${factor}\u00d7`;
+      timelapseBadge.textContent = t("timelapseBadge", { factor });
       timelapseBadge.hidden = false;
     } else {
       timelapseBadge.hidden = true;
@@ -529,7 +637,7 @@ if (demoRoot) {
     const theme = getEffectiveTheme();
     const base = `demo-${win.role}-${stepName}`;
     win.poster.setAttribute("data-screen-base", base);
-    win.poster.src = `./assets/screens/${base}-${theme}.webp`;
+    win.poster.src = screenSrc(base, theme);
   }
 
   function setWindowSeeking(win, on) {
@@ -554,7 +662,7 @@ if (demoRoot) {
       if (win.frame || !win.view) return;
       const frame = document.createElement("iframe");
       frame.className = "demo-frame";
-      frame.title = win.role === "sender" ? "KitFerry on Arthur's old PC" : "KitFerry on Arthur's new PC";
+      frame.title = t(win.role === "sender" ? "demoFrameTitles.sender" : "demoFrameTitles.receiver");
       frame.width = "960";
       frame.height = "624";
       frame.inert = true;
@@ -723,45 +831,36 @@ if (demoRoot) {
     const count = Number(selection?.count) || 0;
     if (!count) return "";
     const isShareable = selection?.mode === "studio_template";
-    const meta = selection?.size
-      ? ` (${unbreak(selection.size)}${isShareable ? " \u00b7 Shareable" : ""})`
-      : isShareable
-        ? " (Shareable)"
-        : "";
-    return count === 1
-      ? `1 item${meta} ticked on this example PC.`
-      : `${count} items${meta} ticked on this example PC.`;
+    const details = [selection?.size ? unbreak(selection.size) : "", isShareable ? t("demoReadyLine.shareableTag") : ""]
+      .filter(Boolean)
+      .join(" \u00b7 ");
+    const meta = details ? t("demoReadyLine.meta", { details }) : "";
+    return t("demoReadyLine", { count, meta });
   }
 
+  // Intents the app sends, to their copy under demoGate in the strings file; anything else gets demoGate.default.
+  const GATE_COPY = {
+    startPairing: "startPairing",
+    exportBackup: "exportBackup",
+    receiveFromPC: "receiveFromPC",
+    chooseDrive: "chooseDrive",
+    unlockBitLockerDrive: "chooseDrive",
+    chooseBackup: "chooseBackup",
+    addCustomFolder: "addCustomFolder",
+    rescan: "rescan",
+    viewReport: "viewReport",
+    saveReportPdf: "viewReport",
+    closeSourceApps: "closeSourceApps",
+    rollbackItem: "rollbackItem"
+  };
+
   function gateCopy(intent, selection) {
-    const ready = readyLine(selection || latestSelection);
-    const say = (title, body) => ({ title, body: body.trim() });
-    switch (intent) {
-      case "startPairing":
-        return say("Pairing needs KitFerry on both PCs.", `${ready} Install KitFerry on your old PC and new PC; the old one shows a 6-digit code you type on the new one.`);
-      case "exportBackup":
-        return say("Saving a backup runs on your old PC.", `${ready} Install KitFerry on your old PC to save your own apps and folders into one encrypted .kitferry file for a USB stick.`);
-      case "receiveFromPC":
-        return say("Receiving needs KitFerry on both PCs.", `${readyLine(latestSelection)} Install KitFerry on both PCs, open Receive on the new one, and type the 6-digit code.`);
-      case "chooseDrive":
-      case "unlockBitLockerDrive":
-        return say("Reading an old drive runs on your own PC.", "Install KitFerry on the new PC, connect the old drive by USB, and pick it under Old drive. KitFerry reads the drive without writing to it, BitLocker included.");
-      case "chooseBackup":
-        return say("Opening a backup needs your own .kitferry file.", "Install KitFerry on your old PC to save an encrypted .kitferry file, carry it over, and open it in KitFerry on the new PC.");
-      case "addCustomFolder":
-        return say("Adding a folder picks from your own disk.", "Install KitFerry on your old PC to pick any folder on your drive and include it with your apps.");
-      case "rescan":
-        return say("Scanning reads your own disk.", "Install KitFerry to run the free scan and see every app and folder on your PC, with sizes, before anything moves.");
-      case "viewReport":
-      case "saveReportPdf":
-        return say("Reports come from a finished move on your PC.", "The report lists what moved, which apps to sign in to again, and anything still to do.");
-      case "closeSourceApps":
-        return say("Closing apps happens on your own PC.", "Before a real move, KitFerry lists the apps still holding files open and closes them when you say so.");
-      case "rollbackItem":
-        return say("Undo needs a finished move on your PC.", "Every restore keeps a restore point for each app, so you can undo just that one.");
-      default:
-        return say("This step needs KitFerry on your PC.", `${ready} Install KitFerry and this step runs for real.`);
-    }
+    const key = Object.hasOwn(GATE_COPY, intent) ? GATE_COPY[intent] : "default";
+    const ready = readyLine(key === "receiveFromPC" ? latestSelection : selection || latestSelection);
+    return {
+      title: t(`demoGate.${key}.title`),
+      body: t(`demoGate.${key}.body`, { ready }).trim()
+    };
   }
 
   function resetGateDownloadButton() {
@@ -770,7 +869,7 @@ if (demoRoot) {
     dl.setAttribute("href", "#download");
     dl.setAttribute("data-download-kind", useMacDownload ? "macUniversalUrl" : "windowsInstallerUrl");
     dl.removeAttribute("data-demo-mailto-ready");
-    setButtonLabel(dl, useMacDownload ? "Download for macOS" : "Download for Windows");
+    setButtonLabel(dl, t(useMacDownload ? "downloadForMac" : "downloadForWindows"));
   }
 
   let gateTrackRaf = 0;
@@ -1069,7 +1168,7 @@ if (demoRoot) {
     const base = stillBaseFor(step.still);
     if (sender.poster) {
       sender.poster.setAttribute("data-screen-base", base);
-      sender.poster.src = `./assets/screens/${base}-${theme}.webp`;
+      sender.poster.src = screenSrc(base, theme);
       sender.poster.alt = step.alt;
     }
     setRail(stillIndex);
@@ -1078,7 +1177,7 @@ if (demoRoot) {
       syncStillsTimer();
     }
     const next = RAIL[(stillIndex + 1) % RAIL.length];
-    new Image().src = `./assets/screens/${stillBaseFor(next.still)}-${theme}.webp`;
+    new Image().src = screenSrc(stillBaseFor(next.still), theme);
   }
 
   function syncStillsTimer() {
@@ -1127,11 +1226,11 @@ if (demoRoot) {
       } catch {
         copied = false;
       }
-      setButtonLabel(copyBtn, copied ? "Link copied" : url);
-      if (copyStatus) copyStatus.textContent = copied ? "Download link copied" : "";
+      setButtonLabel(copyBtn, copied ? t("demoCopyLink.copiedBtn") : url);
+      if (copyStatus) copyStatus.textContent = copied ? t("demoCopyLink.copiedStatus") : "";
       window.clearTimeout(copyTimer);
       copyTimer = window.setTimeout(() => {
-        setButtonLabel(copyBtn, "Copy download link");
+        setButtonLabel(copyBtn, t("demoCopyLink.copy"));
         if (copyStatus) copyStatus.textContent = "";
       }, copied ? 2400 : 8000);
     });
@@ -1236,11 +1335,16 @@ if (sieveLedger) {
     }
     return `${bytes}\u00a0B`;
   };
+  // Whatever the language's template, a number never wraps away from the unit after it.
   const formatSeconds = (seconds) => {
     const s = Math.round(seconds);
-    if (s < 60) return `${s}\u00a0s`;
     const rest = s % 60;
-    return rest ? `${Math.floor(s / 60)}\u00a0min ${rest}\u00a0s` : `${s / 60}\u00a0min`;
+    const text = s < 60
+      ? t("ledger.seconds", { s })
+      : rest
+        ? t("ledger.minSec", { m: Math.floor(s / 60), s: rest })
+        : t("ledger.minOnly", { m: s / 60 });
+    return text.replace(/(\d) /g, "$1\u00a0");
   };
   const setText = (el, text) => {
     if (el && el.textContent !== text) el.textContent = text;
@@ -1274,7 +1378,7 @@ if (sieveLedger) {
     moveTotals.forEach((el) => setText(el, formatBytes(move)));
     stayTotals.forEach((el) => setText(el, formatBytes(stay)));
     setText(allTotal, formatBytes(total));
-    setText(stayShare, `${total ? Math.round((stay / total) * 100) : 0}%`);
+    setText(stayShare, formatPercent(total ? stay / total : 0));
     setText(countEl, String(ticked));
     setText(fullTime, formatSeconds(total / bytesPerSecond));
     setText(kfTime, formatSeconds(move / bytesPerSecond));
@@ -1389,7 +1493,7 @@ if (sieveLedger) {
   });
 
   // The HTML already carries the dataset's numbers for no-JS readers; the JSON keeps them in step if it is rebuilt.
-  fetch("./assets/example-pc.json")
+  fetch(`${SITE_ROOT}assets/example-pc.json`)
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
       if (!data || !Array.isArray(data.items)) return;
@@ -1400,7 +1504,7 @@ if (sieveLedger) {
         row.dataset.moveBytes = String(item.moveBytes);
         row.dataset.stayBytes = String(item.leftOutBytes);
         setText(row.querySelector("[data-ledger-row-move]"), String(item.moveSize).replace(/ /g, "\u00a0"));
-        setText(row.querySelector("[data-ledger-row-stay]"), item.leftOutBytes > 0 ? String(item.leftOutSize).replace(/ /g, "\u00a0") : "nothing");
+        setText(row.querySelector("[data-ledger-row-stay]"), item.leftOutBytes > 0 ? String(item.leftOutSize).replace(/ /g, "\u00a0") : t("ledger.nothing"));
       });
       paintBars();
       syncLedger();
@@ -1461,89 +1565,87 @@ if (appWall) {
   const skipsEl = document.getElementById("inspector-skips");
 
   const STATUS = {
-    auto: "Ready rule · installs automatically",
-    autoWhenMatched: "Ready rule · installs when a Windows package exists",
-    manual: "Ready rule · install the app yourself",
-    files: "Ready rule · nothing to install",
-    catalog: "Mapped on scan · installs automatically",
-    scan: "Mapped when you scan"
+    auto: t("adapters.status.auto"),
+    autoWhenMatched: t("adapters.status.autoWhenMatched"),
+    manual: t("adapters.status.manual"),
+    files: t("adapters.status.files"),
+    catalog: t("adapters.status.catalog"),
+    scan: t("adapters.status.scan")
   };
 
   // Ready rules with no card on the wall: built-in adapters (src/adapters/registry.mjs) and curated recipes
-  // (src/server/brain/seedRecipes.json). [name, other names, state, what moves, what stays, optional customStatus]
-  const MORE_RULES = [
-    ["7-Zip", ["7zip"], "autoWhenMatched", "File manager and context-menu settings.", ""],
-    ["Notepad++", [], "auto", "Preferences, recent files, shortcuts, macros and unsaved tabs.", ""],
-    ["foobar2000", [], "autoWhenMatched", "Layout, components, playlists and DSP presets.", ""],
-    ["Audacity", [], "auto", "Preferences, audio device choice and macros. Plugins reinstall from the list it gives you.", "Recovery scratch audio"],
-    ["REAPER", [], "autoWhenMatched", "Settings, VST paths, actions, keymaps, FX chains and track templates.", ""],
-    ["Inkscape", [], "autoWhenMatched", "Preferences, export paths, extensions and shortcuts.", ""],
-    ["Everything", ["voidtools"], "auto", "Search preferences, bookmarks and filters.", "Its index, which rebuilds on the new PC"],
-    ["ShareX", [], "autoWhenMatched", "Workflows, capture folder and hotkeys.", "Uploader sign-ins"],
-    ["PowerToys", [], "autoWhenMatched", "FancyZones layouts, Keyboard Manager remaps and PowerToys Run settings.", ""],
-    ["WinSCP", [], "autoWhenMatched", "Saved sessions and preferences.", ""],
-    ["Voicemeeter", [], "autoWhenMatched", "Strip routing, macro buttons and saved profiles.", ""],
-    ["Logitech G HUB", ["G HUB", "GHUB", "Logitech"], "auto", "Device DPI, lighting and macro profiles.", "GPU shader cache and the account sign-in"],
-    ["AutoHotkey", ["AHK"], "autoWhenMatched", "Your scripts, the Lib folder and scripts that start with Windows.", ""],
-    ["Ditto", [], "autoWhenMatched", "Clipboard history, groups, pinned clips and hotkeys.", ""],
-    ["CapCut", [], "auto", "Draft projects, with media paths updated for the new PC.", "Render, preview and proxy caches"],
-    ["Zen Browser", ["Zen"], "autoWhenMatched", "Every profile: bookmarks, workspaces, containers, settings and extensions.", "Disk and startup cache, plus saved passwords and cookies"],
-    ["Dia", ["Dia Browser"], "autoWhenMatched", "Every profile: bookmarks, preferences and history.", "Cache, Code Cache, GPUCache, plus saved passwords and cookies"],
-    ["Affinity", ["Affinity Photo", "Affinity Designer", "Affinity Publisher"], "autoWhenMatched", "Brushes, macros, assets, LUTs, studio presets and shortcuts.", "Autosave scratch files, crash reports"],
-    ["Streamer.bot", [], "manual", "Actions, triggers, OBS WebSocket rules and backups.", "Logs"],
-    ["VTube Studio", [], "manual", "Calibration, hotkeys, tracking presets and model bindings.", "Logs"],
-    ["Waves Central", ["Waves"], "manual", "Preferences and plugin presets.", "The license file, which you return to the Waves cloud first"],
-    ["iLok License Manager", ["iLok", "PACE"], "autoWhenMatched", "Nothing: iLok activations belong to the old PC, so the rule reminds you to activate again.", "The machine-bound activation"],
-    ["Codex", ["OpenAI Codex"], "manual", "Configuration, sign-in session and custom skills.", "Temp files, logs, local backups and worktrees"],
-    ["Microsoft Sticky Notes", ["Sticky Notes"], "manual", "Your pinned notes.", ""],
-    ["WhatsApp Desktop", ["WhatsApp"], "manual", "Its app settings. You link WhatsApp again on the new PC.", "Cache, Logs, Temp, Media, CrashDumps"],
-    ["iTerm2, Ghostty & Warp", ["iTerm", "Ghostty", "Warp"], "manual", "Color schemes, keybindings and profiles, on a Mac.", "Cache, logs, Crash Reports"],
-    ["AdsPower, DICloak & Dolphin", ["Dolphin Anty", "antidetect"], "mixed", "Local workspace profiles, proxy settings and extension packs.", "Browser cache folders", "Ready rule · AdsPower installs automatically; install DICloak and Dolphin yourself"],
-    ["LocalLow app data", ["LocalLow", "Unity"], "files", "Unity and VR saves, Java and peripheral app settings.", "Temp, Cache, CrashDumps, Logs and other cache folders"]
-  ];
-
-  // Other names visitors type for the apps on the wall.
-  const ALIASES = {
-    "QuickBooks Desktop": ["QuickBooks", "Intuit", "QuickBooks Pro", "QuickBooks Premier"],
-    "Classic Outlook": ["Outlook"],
-    "Microsoft 365": ["Office", "Word", "Excel", "PowerPoint", "Microsoft Word", "Microsoft Excel"],
-    "VLC media player": ["VLC"],
-    "KeePassXC": ["KeePass"],
-    "Claude Desktop": ["Claude"],
-    "FileZilla & PuTTY": ["FileZilla", "PuTTY", "SSH", "FTP"],
-    "Desktop & Work Folders": ["Documents", "Downloads", "Pictures"],
-    "Google Chrome": ["Chrome"],
-    "Microsoft Edge": ["Edge"],
-    "Mozilla Firefox": ["Firefox"],
-    "Brave Browser": ["Brave"],
-    "Adobe Premiere Pro": ["Premiere"],
-    "DaVinci Resolve": ["Resolve"],
-    "Ableton & FL Studio": ["Ableton Live", "FL"],
-    "Stream Deck & Wave": ["Elgato", "Wave Link"],
-    "Figma & Pro Fonts": ["Fonts"],
-    "Visual Studio Code": ["VS Code", "VSCode"],
-    "JetBrains IDEs": ["IntelliJ", "PyCharm", "WebStorm", "Rider", "GoLand", "CLion", "PhpStorm", "DataGrip"],
-    "Git & OpenSSH": ["SSH"],
-    "Terminal & WSL": ["Windows Terminal"],
-    "Telegram Desktop": ["Telegram"],
-    "WeChat Desktop": ["WeChat", "Weixin"],
-    "Steam & Saves": ["Saved Games"],
-    "Tailscale & VPNs": ["WireGuard", "VPN"],
-    "Wi-Fi & Network Drives": ["WiFi", "Network drives", "Mapped drives"],
-    "Sage 50 Accounting": ["Peachtree"],
-    "Adobe Acrobat Pro": ["Acrobat"],
-    "Zoom Workplace": ["Zoom"]
+  // (src/server/brain/seedRecipes.json). Their copy is adapters.moreRules in the strings file; the other names visitors
+  // type are keyed here by each rule's name there, a product name that reads the same in every language.
+  const moreRules = copyAt("adapters.moreRules");
+  if (STRINGS && !Array.isArray(moreRules)) console.warn('KitFerry site: no "adapters.moreRules" in window.KITFERRY_I18N.');
+  const MORE_RULES = Array.isArray(moreRules) ? moreRules.filter((rule) => rule && typeof rule.name === "string") : [];
+  const MORE_RULE_ALIASES = {
+    "7-Zip": ["7zip"],
+    Everything: ["voidtools"],
+    "Logitech G HUB": ["G HUB", "GHUB", "Logitech"],
+    AutoHotkey: ["AHK"],
+    "Zen Browser": ["Zen"],
+    Dia: ["Dia Browser"],
+    Affinity: ["Affinity Photo", "Affinity Designer", "Affinity Publisher"],
+    "Waves Central": ["Waves"],
+    "iLok License Manager": ["iLok", "PACE"],
+    Codex: ["OpenAI Codex"],
+    "Microsoft Sticky Notes": ["Sticky Notes"],
+    "WhatsApp Desktop": ["WhatsApp"],
+    "iTerm2, Ghostty & Warp": ["iTerm", "Ghostty", "Warp"],
+    "AdsPower, DICloak & Dolphin": ["Dolphin Anty", "antidetect"],
+    "LocalLow app data": ["LocalLow", "Unity"]
   };
 
-  const norm = (text) => String(text || "").toLowerCase().replace(/[^a-z0-9+]+/g, "");
-  const namesOf = (name, extra = []) => [name, ...name.split(/\s*(?:,|&)\s*/), ...extra].map(norm).filter(Boolean);
+  // Other names visitors type for the apps on the wall, keyed by each card's first icon file: localized pages translate
+  // a card's name but never its icon. Each list starts with the card's English name.
+  const ALIASES = {
+    quickbooks: ["QuickBooks Desktop", "QuickBooks", "Intuit", "QuickBooks Pro", "QuickBooks Premier"],
+    outlook: ["Classic Outlook", "Outlook"],
+    word: ["Microsoft 365", "Office", "Word", "Excel", "PowerPoint", "Microsoft Word", "Microsoft Excel"],
+    acrobat: ["Adobe Acrobat Pro", "Acrobat"],
+    "drake-tax": ["Drake Tax & Lacerte"],
+    sage: ["Sage 50 Accounting", "Peachtree"],
+    zoom: ["Zoom Workplace", "Zoom"],
+    vlcmediaplayer: ["VLC media player", "VLC"],
+    keepassxc: ["KeePassXC", "KeePass"],
+    claude: ["Claude Desktop", "Claude"],
+    "user-folders": ["Desktop & Work Folders", "Documents", "Downloads", "Pictures"],
+    chrome: ["Google Chrome", "Chrome"],
+    "microsoft-edge": ["Microsoft Edge", "Edge"],
+    firefox: ["Mozilla Firefox", "Firefox"],
+    brave: ["Brave Browser", "Brave"],
+    vivaldi: ["Vivaldi, Arc & Opera"],
+    "adobe-premiere": ["Adobe Premiere Pro", "Premiere"],
+    photoshop: ["Photoshop & Lightroom"],
+    "davinci-resolve-app": ["DaVinci Resolve", "Resolve"],
+    ableton: ["Ableton & FL Studio", "Ableton Live", "FL"],
+    elgato: ["Stream Deck & Wave", "Elgato", "Wave Link"],
+    figma: ["Figma & Pro Fonts", "Fonts"],
+    "visual-studio-code": ["Visual Studio Code", "VS Code", "VSCode"],
+    jetbrains: ["JetBrains IDEs", "IntelliJ", "PyCharm", "WebStorm", "Rider", "GoLand", "CLion", "PhpStorm", "DataGrip"],
+    git: ["Git & OpenSSH", "SSH"],
+    "windows-terminal": ["Terminal & WSL", "Windows Terminal"],
+    postman: ["Postman & Bruno"],
+    filezilla: ["FileZilla & PuTTY", "FileZilla", "PuTTY", "SSH", "FTP"],
+    telegram: ["Telegram Desktop", "Telegram"],
+    wechat: ["WeChat Desktop", "WeChat", "Weixin"],
+    steam: ["Steam & Saves", "Saved Games"],
+    tailscale: ["Tailscale & VPNs", "WireGuard", "VPN"],
+    "wifi-network": ["Wi-Fi & Network Drives", "WiFi", "Network drives", "Mapped drives"]
+  };
+
+  const iconOf = (card) =>
+    (card.querySelector(".app-icons img")?.getAttribute("src") || "").split("/").pop().replace(/\.[a-z0-9]+$/i, "");
+  const norm = (text) => String(text || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}+]+/gu, "");
+  const namesOf = (names) => names.flatMap((name) => [name, ...name.split(/\s*[,&\u3001\uff0c]\s*/)]).map(norm).filter(Boolean);
 
   const entries = [
     ...primaryCards.map((card) => {
       const name = card.getAttribute("data-app-name") || "";
       return {
         name,
-        keys: namesOf(name, ALIASES[name]),
+        keys: namesOf([name, ...(ALIASES[iconOf(card)] || [])]),
         rule: card.getAttribute("data-rule") || "scan",
         status: card.getAttribute("data-status") || "",
         moves: card.getAttribute("data-moves") || "",
@@ -1552,8 +1654,8 @@ if (appWall) {
         card
       };
     }),
-    ...MORE_RULES.map(([name, extra, rule, moves, skips, customStatus = ""]) => ({
-      name, keys: namesOf(name, extra), rule, status: customStatus || STATUS[rule], moves, skips, note: "", card: null
+    ...MORE_RULES.map(({ name, rule = "scan", moves = "", skips = "", customStatus = "" }) => ({
+      name, keys: namesOf([name, ...(MORE_RULE_ALIASES[name] || [])]), rule, status: customStatus || STATUS[rule], moves, skips, note: "", card: null
     }))
   ];
 
@@ -1597,13 +1699,13 @@ if (appWall) {
       installEl.textContent = sentence(rest.join(" · "));
       installEl.hidden = rest.length === 0;
     }
-    if (movesLabel) movesLabel.textContent = listed ? "Moves" : "How it moves";
+    if (movesLabel) movesLabel.textContent = t(listed ? "adapters.movesLabel.listed" : "adapters.movesLabel.unlisted");
     if (movesEl) {
       movesEl.textContent = listed
         ? entry.moves
         : isCatalog
-          ? entry.moves || `KitFerry installs ${name} automatically and finds its settings in your user folders and the registry with semantic 1:1 matching, showing what it found before anything moves.`
-          : `No ready rule yet. The free scan checks your user folders and the registry for ${name} settings, and you review what it found before anything moves.`;
+          ? entry.moves || t("adapters.catalogFallback", { name })
+          : t("adapters.scanFallback", { name });
     }
     if (noteEl) {
       noteEl.textContent = listed ? entry.note : "";
@@ -1630,17 +1732,19 @@ if (appWall) {
   }
 
   // Whole names first, then a typed word or the start of a name, then a longer known name inside what was typed.
+  // Two Han, kana or Hangul characters already name an app; Latin needs three before a prefix counts.
   function find(typed) {
     const q = norm(typed);
     if (!q) return null;
     const words = String(typed).split(/\s+/).map(norm).filter(Boolean);
+    const prefixMin = /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]/u.test(q) ? 2 : 3;
     let best = null;
     let bestScore = 0;
     for (const entry of entries) {
       for (const key of entry.keys) {
         let score = 0;
         if (key === q) score = 3;
-        else if (words.includes(key) || (q.length >= 3 && key.startsWith(q))) score = 2;
+        else if (words.includes(key) || (q.length >= prefixMin && key.startsWith(q))) score = 2;
         else if (key.length >= 5 && q.includes(key)) score = 1;
         if (score > bestScore) {
           best = entry;
@@ -1804,9 +1908,9 @@ if (afterFigure) {
   let markSwitchTimer = 0;
   let markSwitchRaf = 0;
   const CAPTIONS = {
-    undo: "KitFerry · Restore complete",
-    signin: "Handoff report · Still to do",
-    report: "Handoff report · Ticket #4819"
+    undo: t("afterCaptions.undo"),
+    signin: t("afterCaptions.signin"),
+    report: t("afterCaptions.report")
   };
   if (afterMark) afterMark.dataset.mark = afterFigure.dataset.shot || "undo";
   const selectShot = (tab, focus = false) => {
@@ -1879,15 +1983,15 @@ if (roiJobsInput) {
     const rate = getActiveRate();
     const monthlyCost = 149 / 3;
     const revenue = jobs * rate;
-    const pct = `${((monthlyCost / revenue) * 100).toFixed(1)}%`;
-    const perPc = `$${(monthlyCost / jobs).toFixed(2)} / PC`;
+    const pct = formatPercent(monthlyCost / revenue, 1);
+    const perPc = t("roiCalculator.perPc", { cost: formatNumber(monthlyCost / jobs, 2) });
     const fillPct = `${Math.max(0, Math.min(100, ((jobs - min) / Math.max(1, max - min)) * 100)).toFixed(1)}%`;
     roiJobsInput.style.setProperty("--fill", fillPct);
 
-    if (roiJobsVal) roiJobsVal.textContent = `${jobs} PCs / month`;
+    if (roiJobsVal) roiJobsVal.textContent = t("roiCalculator.pcsPerMonth", { jobs: formatNumber(jobs) });
     if (roiCostPerPc) roiCostPerPc.textContent = perPc;
-    if (roiMetricCaption) roiMetricCaption.textContent = `Shop & IT Pro ($149 / qtr) across ${jobs} jobs/mo`;
-    if (roiRevenue) roiRevenue.textContent = `$${revenue.toLocaleString("en-US")} / mo`;
+    if (roiMetricCaption) roiMetricCaption.textContent = t("roiCalculator.caption", { jobs: formatNumber(jobs) });
+    if (roiRevenue) roiRevenue.textContent = t("roiCalculator.revenuePerMo", { revenue: formatNumber(revenue) });
     if (roiCostPct) roiCostPct.textContent = pct;
   };
 
@@ -1984,7 +2088,7 @@ document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
       return;
     }
     e.preventDefault();
-    const label = btn.getAttribute("data-plan-label") || "KitFerry License";
+    const label = btn.getAttribute("data-plan-label") || t("modals.defaultPlanLabel");
     if (basePlan !== "personal_30d") {
       const trialSection = document.getElementById("bench-trial");
       if (trialSection) {
@@ -1994,12 +2098,12 @@ document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
         return;
       }
     }
-    const subject = encodeURIComponent(`Purchase ${label}`);
+    const subject = encodeURIComponent(t("modals.purchaseSubject", { label }));
     openModal({
       title: label,
-      copy: "Online card checkout is opening soon. Email us for a payment link, or start with the free trial to scan your PC and move one app.",
+      copy: t("modals.checkoutOpeningSoon"),
       href: `mailto:${cfg.salesEmail || "support@kitferry.app"}?subject=${subject}`,
-      ctaLabel: "Email for a payment link"
+      ctaLabel: t("modals.emailForPaymentLink")
     });
   });
 });
@@ -2016,10 +2120,11 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
     }
     const ver = cfg.productVersion || "1.1.0";
     const isMac = kind === "macUniversalUrl";
-    const platformLabel = isMac ? "macOS" : "Windows 10 & 11";
+    const platform = t(isMac ? "modals.platformMac" : "modals.platformWindows");
     const email = cfg.supportEmail || "support@kitferry.app";
-    const subject = encodeURIComponent(`KitFerry v${ver} for ${platformLabel} installer link`);
+    const subject = encodeURIComponent(t("modals.installerSubject", { ver, platform }));
     const mailtoHref = `mailto:${email}?subject=${subject}`;
+    const installerTitle = t("modals.installerModalTitle", { ver, platform });
 
     // Inside #product ([data-demo]), never open the page <dialog> over the demo stage; resolve in place.
     const inDemo = btn.closest("[data-demo]");
@@ -2028,34 +2133,34 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
       e.preventDefault();
       const gateEl = btn.closest(".demo-gate");
       const noteEl = btn.closest(".demo-note");
-      const downloadCopy = `The public download link is being published. Email ${email} for the current ${platformLabel} installer link.`;
+      const downloadCopy = t("modals.downloadPublishingShort", { email, platform });
       if (gateEl) {
         const titleEl = gateEl.querySelector(".demo-gate-title");
         const bodyEl = gateEl.querySelector(".demo-gate-body");
-        if (titleEl) titleEl.textContent = `KitFerry v${ver} for ${platformLabel}`;
+        if (titleEl) titleEl.textContent = installerTitle;
         if (bodyEl) bodyEl.textContent = downloadCopy;
         btn.setAttribute("href", mailtoHref);
         btn.setAttribute("data-demo-mailto-ready", "true");
-        setButtonLabel(btn, "Email for installer link");
+        setButtonLabel(btn, t("modals.emailForInstallerLink"));
         return;
       }
       if (noteEl) {
         const titleEl = noteEl.querySelector(".demo-note-title");
         const bodyEl = noteEl.querySelector(".demo-note-body");
-        if (titleEl) titleEl.textContent = `KitFerry v${ver} for ${platformLabel}`;
+        if (titleEl) titleEl.textContent = installerTitle;
         if (bodyEl) bodyEl.textContent = downloadCopy;
         btn.setAttribute("href", mailtoHref);
         btn.setAttribute("data-demo-mailto-ready", "true");
-        setButtonLabel(btn, "Email for installer link");
+        setButtonLabel(btn, t("modals.emailForInstallerLink"));
         return;
       }
       // Title-bar "Get KitFerry" link opens the in-window overlay card cleanly instead of silently triggering mailto:.
       if (typeof openDemoDownloadGate === "function") {
         const opened = openDemoDownloadGate(btn.closest("[data-demo-win]"), {
-          title: `KitFerry v${ver} for ${platformLabel}`,
+          title: installerTitle,
           body: downloadCopy,
           href: mailtoHref,
-          ctaLabel: "Email for installer link"
+          ctaLabel: t("modals.emailForInstallerLink")
         });
         if (opened) return;
       }
@@ -2066,12 +2171,10 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
     e.preventDefault();
     const hasShopForm = Boolean(document.getElementById("bench-trial"));
     openModal({
-      title: `KitFerry v${ver} for ${platformLabel}`,
-      copy: hasShopForm
-        ? `The public download link is being published. Email ${email} for the current ${platformLabel} installer link, or use the 7-day shop key form below if you run a repair shop.`
-        : `The public download link is being published. Email ${email} for the current ${platformLabel} installer link.`,
+      title: installerTitle,
+      copy: t(hasShopForm ? "modals.downloadPublishingWithShop" : "modals.downloadPublishingShort", { email, platform }),
       href: mailtoHref,
-      ctaLabel: "Email for installer link"
+      ctaLabel: t("modals.emailForInstallerLink")
     });
   });
 });
@@ -2094,17 +2197,22 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
     };
 
     const openPrefilledBenchMail = (autoLaunch) => {
-      const subject = encodeURIComponent(`7-day shop key request: ${payload.shopName}`);
+      const subject = encodeURIComponent(t("benchTrial.mailSubject", { shopName: payload.shopName }));
       const body = encodeURIComponent(
-        `Shop or IT Team Name: ${payload.shopName}\nWork Email: ${payload.contactEmail}\nWebsite / Google Maps: ${payload.websiteOrMapsUrl}\nMonthly Migrations: ${payload.monthlyMigrations}`
+        t("benchTrial.mailBody", {
+          shopName: payload.shopName,
+          email: payload.contactEmail,
+          url: payload.websiteOrMapsUrl,
+          migrations: payload.monthlyMigrations
+        })
       );
       const mailtoHref = `mailto:${cfg.salesEmail || "support@kitferry.app"}?subject=${subject}&body=${body}`;
       trialNoticeText.innerHTML = "";
       const span = document.createElement("span");
-      span.textContent = "Email draft ready: ";
+      span.textContent = t("benchTrial.emailDraftReady");
       const link = document.createElement("a");
       link.href = mailtoHref;
-      link.textContent = `Send request to ${cfg.salesEmail || "support@kitferry.app"}`;
+      link.textContent = t("benchTrial.sendRequestTo", { email: cfg.salesEmail || "support@kitferry.app" });
       link.className = "inline-link";
       trialNoticeText.append(span, link);
       trialNotice.hidden = false;
@@ -2120,7 +2228,7 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
     }
 
     trialSubmit.disabled = true;
-    setButtonLabel(trialSubmit, "Submitting...");
+    setButtonLabel(trialSubmit, t("benchTrial.submitting"));
     trialNotice.hidden = true;
 
     try {
@@ -2132,17 +2240,18 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(data.error || "Please check your shop name, email, and website or Google Maps URL.");
+        throw new Error(data.error || t("benchTrial.validationError"));
       }
-      trialNoticeText.textContent =
-        `Request received (${data.requestId || "logged"}). Once we confirm your listing, we will email your 7-day Shop & IT Pro key to ${payload.contactEmail}.`;
+      trialNoticeText.textContent = data.requestId
+        ? t("benchTrial.requestReceived", { requestId: data.requestId, email: payload.contactEmail })
+        : t("benchTrial.requestReceivedNoId", { email: payload.contactEmail });
       trialNotice.hidden = false;
       trialForm.reset();
     } catch {
       openPrefilledBenchMail(false);
     } finally {
       trialSubmit.disabled = false;
-      setButtonLabel(trialSubmit, "Request 7-day shop key");
+      setButtonLabel(trialSubmit, t("benchTrial.requestBtn"));
     }
   });
 }
@@ -2179,7 +2288,7 @@ if (orbitStage) {
   const showTooltip = (app, tile) => {
     if (!tooltip) return;
     hoveredTile = tile;
-    tooltip.textContent = `${app.dataset.name || ""} — ${app.dataset.size || ""}`;
+    tooltip.textContent = t("orbitTooltip", { name: app.dataset.name || "", size: app.dataset.size || "" });
     tooltip.hidden = false;
     window.cancelAnimationFrame(tooltipRaf);
     updateTooltipPosition();

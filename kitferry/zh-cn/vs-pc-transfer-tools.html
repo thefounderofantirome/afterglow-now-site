@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KitFerry 对比传统换机工具与手动复制：Windows 11 换机</title>
+  <meta name="description" content="传统换机工具会从旧电脑照搬 Program Files 和注册表项。KitFerry 先安装应用的当前版本，再把设置复制到新的用户文件夹。免费扫描，免费迁移 1 款应用。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kitferry.app/zh-cn/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="en" href="https://kitferry.app/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-pc-transfer-tools.html">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 完整技术与商业规范（llms-full.txt）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="KitFerry 对比传统换机工具与手动复制：Windows 11 换机">
+  <meta property="og:description" content="有 Windows 安装包的应用自动全新安装，设置通过 semantic 1:1 matching（语义 1:1 匹配）迁移，打开中的数据库安全复制，在你自己的网络里用 6 位配对码连接，每个应用都能单独撤销。">
+  <meta property="og:url" content="https://kitferry.app/zh-cn/vs-pc-transfer-tools.html">
+  <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KitFerry 对比传统换机工具与手动复制：Windows 11 换机">
+  <meta name="twitter:description" content="先全新安装应用，再带上它们的设置：浏览器配置文件、QuickBooks、Outlook 和创作环境迁入 Windows 11。">
+  <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../assets/fonts/noto-sans-sc-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://kitferry.app/zh-cn/vs-pc-transfer-tools.html",
+          "name": "KitFerry 对比传统换机工具与手动复制：Windows 11 换机",
+          "description": "KitFerry 与传统换机工具及手动复制的对比：有 Windows 安装包的应用自动全新安装，设置通过 semantic 1:1 matching（语义 1:1 匹配）迁移，打开中的数据库安全复制，局域网内用 6 位配对码连接，每个应用都能单独撤销。",
+          "url": "https://kitferry.app/zh-cn/vs-pc-transfer-tools.html",
+          "datePublished": "2026-11-30",
+          "dateModified": "2026-12-09",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Afterglow Interactive & Technology Limited",
+            "url": "https://afterglow.now",
+            "email": "support@kitferry.app"
+          },
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kitferry.app/zh-cn/vs-pc-transfer-tools.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://kitferry.app/zh-cn/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "KitFerry 与换机工具对比",
+              "item": "https://kitferry.app/zh-cn/vs-pc-transfer-tools.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kitferry.app/zh-cn/vs-pc-transfer-tools.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "为什么不直接把 C:\\Program Files 复制到新电脑？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "安装程序会向 Windows 注册服务、运行库和应用包。复制过来的 Program Files 文件夹没有这些注册信息，还会带上旧的 DLL。先全新安装，再还原用户设置，就能避开这些问题。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "新电脑上的 Windows 用户名不一样怎么办？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "新电脑上的 Windows 用户文件夹名常常不一样，例如 C:\\Users\\david 和 C:\\Users\\dave_。KitFerry 通过 semantic 1:1 matching（语义 1:1 匹配）对应新旧用户文件夹，并更新应用设置、OBS 场景集合和工作区文件中的路径。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "传输中途 Wi-Fi 断了或笔记本休眠了怎么办？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "传输会从最后一个完整到达的数据块继续，不用从头开始，你的授权也不受影响。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "$69 个人通行证会自动续费吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不会。一次性支付 $69，可在你自己的最多 3 台电脑上使用 30 天，不限重试次数，包含旧硬盘与 BitLocker 提取，没有订阅。30 天从你首次激活授权码时开始计算，所以可以在新电脑到手前提前购买。购买前，可以先免费扫描全部内容，并免费真实迁移 1 款应用。"
+              }
+            }
+          ],
+          "inLanguage": "zh-CN"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="KitFerry 首页">
+        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="./index.html#how">迁移方式</a>
+        <a href="./index.html#adapters">支持应用</a>
+        <a href="./index.html#compare">对比</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>指南</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>维修店与 IT 运维</strong><span>从 U 盘运行，打印带门店图标的报告</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks 与经典版 Outlook</strong><span>公司账套、附件和 .pst 邮件</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>不开机旧硬盘与 BitLocker 提取</strong><span>读取无法开机电脑的硬盘</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry 与硬盘克隆对比</strong><span>什么时候该克隆，什么时候该用 KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html" aria-current="page"><strong>KitFerry 与换机工具对比</strong><span>先全新安装应用，再迁移你的设置</span></a>
+          </div>
+        </div>
+        <a href="./index.html#pricing">定价</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="nav-dropdown lang-switch">
+          <button class="nav-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="语言">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div class="nav-popover lang-popover" id="lang-menu" hidden>
+            <a class="lang-option" data-lang-link="en" href="../vs-pc-transfer-tools.html" hreflang="en"><span class="lang-tile" lang="en" translate="no" aria-hidden="true">Aa</span><span class="lang-name" lang="en" translate="no">English</span><span class="lang-exonym">英语</span></a>
+            <a class="lang-option" data-lang-link="zh-CN" href="../zh-cn/vs-pc-transfer-tools.html" hreflang="zh-CN" aria-current="true"><span class="lang-tile" lang="zh-CN" translate="no" aria-hidden="true">简</span><span class="lang-name" lang="zh-CN" translate="no">简体中文</span><span class="lang-exonym">简体中文</span></a>
+            <a class="lang-option" data-lang-link="zh-TW" href="../zh-tw/vs-pc-transfer-tools.html" hreflang="zh-TW"><span class="lang-tile" lang="zh-TW" translate="no" aria-hidden="true">繁</span><span class="lang-name" lang="zh-TW" translate="no">繁體中文</span><span class="lang-exonym">繁体中文</span></a>
+            <a class="lang-option" data-lang-link="ja" href="../ja/vs-pc-transfer-tools.html" hreflang="ja"><span class="lang-tile" lang="ja" translate="no" aria-hidden="true">あ</span><span class="lang-name" lang="ja" translate="no">日本語</span><span class="lang-exonym">日语</span></a>
+            <a class="lang-option" data-lang-link="ko" href="../ko/vs-pc-transfer-tools.html" hreflang="ko"><span class="lang-tile" lang="ko" translate="no" aria-hidden="true">한</span><span class="lang-name" lang="ko" translate="no">한국어</span><span class="lang-exonym">韩语</span></a>
+            <a class="lang-option" data-lang-link="de" href="../de/vs-pc-transfer-tools.html" hreflang="de"><span class="lang-tile" lang="de" translate="no" aria-hidden="true">Ä</span><span class="lang-name" lang="de" translate="no">Deutsch</span><span class="lang-exonym">德语</span></a>
+            <a class="lang-option" data-lang-link="es" href="../es/vs-pc-transfer-tools.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">西班牙语</span></a>
+          </div>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换颜色主题">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">门店试用码</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="移动端导航">
+          <a href="./index.html#how">迁移方式</a>
+          <a href="./index.html#adapters">支持应用</a>
+          <a href="./index.html#compare">对比</a>
+          <a href="./index.html#pricing">定价</a>
+          <a href="./index.html#bench-trial">门店试用码</a>
+          <a href="#faq">常见问题</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">指南</span>
+          <a href="./for-repair-shops.html">维修店与 IT 运维</a>
+          <a href="./quickbooks-outlook-migration.html">QuickBooks 与经典版 Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html">不开机旧硬盘与 BitLocker 提取</a>
+          <a href="./vs-disk-cloning.html">KitFerry 与硬盘克隆对比</a>
+          <a href="./vs-pc-transfer-tools.html" aria-current="page">KitFerry 与换机工具对比</a>
+        </nav>
+        <span class="mobile-nav-group-label" aria-hidden="true">语言</span>
+        <nav class="mobile-nav-langs" aria-label="语言">
+          <a data-lang-link="en" href="../vs-pc-transfer-tools.html" hreflang="en" lang="en" translate="no">English</a>
+          <a data-lang-link="zh-CN" href="../zh-cn/vs-pc-transfer-tools.html" hreflang="zh-CN" lang="zh-CN" translate="no" aria-current="true">简体中文</a>
+          <a data-lang-link="zh-TW" href="../zh-tw/vs-pc-transfer-tools.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+          <a data-lang-link="ja" href="../ja/vs-pc-transfer-tools.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+          <a data-lang-link="ko" href="../ko/vs-pc-transfer-tools.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+          <a data-lang-link="de" href="../de/vs-pc-transfer-tools.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+          <a data-lang-link="es" href="../es/vs-pc-transfer-tools.html" hreflang="es" lang="es" translate="no">Español</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="面包屑导航">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>KitFerry 与换机工具对比</span>
+            </nav>
+            <h1 class="guide-title">先全新<wbr>安装<wbr>应用，再带上<wbr>它们的设置。</h1>
+            <p class="guide-lead">传统换机工具会从旧电脑照搬 <code class="mono-inline">C:\Program Files</code> 和注册表项。有 Windows 安装包时，KitFerry 会自动安装每个应用的当前版本，再把设置复制到新的用户文件夹。</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7 天</span>门店试用码</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-receive-install" data-screen-key="app-receive-install" src="../assets/screens/zh-CN/app-receive-install-light.webp" width="2400" height="1550" alt="新电脑上的 KitFerry 正在全新安装受支持的应用，随后把 Arthur 的设置还原到新的用户文件夹。" loading="eager" fetchpriority="high">
+          </div>
+        </div>
+        <aside class="geo-summary" aria-label="要点">
+          <dl class="geo-spec-grid">
+            <div><dt>支持应用</dt><dd>先安装，再还原设置</dd></div>
+            <div><dt>用户名变了</dt><dd>路径自动更新</dd></div>
+            <div><dt>连接中断</dt><dd>自动续传</dd></div>
+            <div><dt>免费试用</dt><dd>免费扫描，迁移 1&nbsp;个应用</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="mover-matrix-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="mover-matrix-title">KitFerry、换机<wbr>向导<wbr>还是 U 盘复制</h2>
+          <p class="section-desc">每种方式如何把应用和设置迁到 Windows 11。</p>
+        </header>
+        <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="mover-matrix-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">用 KitFerry、传统换机向导或 U 盘手动复制迁移应用和设置的对比</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">迁移内容</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
+                <th scope="col">传统换机向导</th>
+                <th scope="col">U 盘手动复制</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">新电脑上的应用</th>
+                <td class="cell-kf" data-label="KitFerry">先全新安装，再还原设置</td>
+                <td data-label="传统换机向导">照搬旧的 Program Files 和注册表项</td>
+                <td data-label="U 盘手动复制">逐个下载并配置应用</td>
+              </tr>
+              <tr>
+                <th scope="row">Windows 用户名不同</th>
+                <td class="cell-kf" data-label="KitFerry">用语义 1:1 匹配（semantic 1:1 matching）更新路径</td>
+                <td data-label="传统换机向导">路径可能仍指向旧用户名</td>
+                <td data-label="U 盘手动复制">场景、笔记库和最近文件失效</td>
+              </tr>
+              <tr>
+                <th scope="row">缓存文件夹</th>
+                <td class="cell-kf" data-label="KitFerry">略过 40 多种已知缓存文件夹</td>
+                <td data-label="传统换机向导">随 AppData 一起复制</td>
+                <td data-label="U 盘手动复制">随 AppData 一起复制</td>
+              </tr>
+              <tr>
+                <th scope="row">两台电脑如何配对</th>
+                <td class="cell-kf" data-label="KitFerry">6 位配对码，加密传输</td>
+                <td data-label="传统换机向导">视工具而定，需专用线缆或产品密钥</td>
+                <td data-label="U 盘手动复制">移动硬盘</td>
+              </tr>
+              <tr>
+                <th scope="row">连接中断</th>
+                <td class="cell-kf" data-label="KitFerry">从中断处继续</td>
+                <td data-label="传统换机向导">视工具而定</td>
+                <td data-label="U 盘手动复制">手动比对文件夹</td>
+              </tr>
+              <tr>
+                <th scope="row">浏览器密码与 Cookie</th>
+                <td class="cell-kf" data-label="KitFerry">迁移配置文件；报告列出需要重新登录的浏览器</td>
+                <td data-label="传统换机向导">复制新电脑无法读取的加密文件</td>
+                <td data-label="U 盘手动复制">手动导出书签</td>
+              </tr>
+              <tr>
+                <th scope="row">付费前</th>
+                <td class="cell-kf" data-label="KitFerry">免费扫描，免费迁移 1 款应用</td>
+                <td data-label="传统换机向导">视工具而定</td>
+                <td data-label="U 盘手动复制">免费，但要花几小时配置</td>
+              </tr>
+              <tr>
+                <th scope="row">撤销</th>
+                <td class="cell-kf" data-label="KitFerry">按应用或整次还原撤销</td>
+                <td data-label="传统换机向导">部分工具支持整体回滚</td>
+                <td data-label="U 盘手动复制">手动删除文件</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="arch-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="arch-title">应用和设置<wbr>分开<wbr>迁移</h2>
+          <p class="section-desc">KitFerry 安装每个应用、还原它的设置、安全复制打开中的数据库，并保留撤销的途径。</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>先全新<wbr>安装，再还原<wbr>设置</h3>
+            <p>有 Windows 安装包的受支持应用会自动全新安装。随后 KitFerry 还原它们的 AppData 文件夹和注册表设置，并通过 semantic 1:1 matching（语义 1:1 匹配）让路径跟随变更后的用户名。</p>
+          </article>
+          <article class="guide-card">
+            <h3>打开<wbr>中的<wbr>数据库安全<wbr>复制</h3>
+            <p>应用还在写入时直接复制它的数据库，可能损坏浏览器历史记录或应用数据。KitFerry 会为每个数据库生成一致性快照，并从 Windows 卷影副本复制应用正打开的文件。</p>
+          </article>
+          <article class="guide-card">
+            <h3>任意<wbr>应用<wbr>都能<wbr>撤销</h3>
+            <p>每次还原在改动现有文件前，都会为每个应用保存一个撤销点。哪个应用迁过来不对，就单独回滚它，或撤销整次还原，无需重装 Windows。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="protocol-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <h2 class="section-title" id="protocol-title">电脑<wbr>之间<wbr>直接<wbr>传输</h2>
+            <p class="section-desc">在同一网络中用 6 位配对码连接新旧电脑，或把加密的 <code class="mono-inline">.kitferry</code> 备份文件存到 U 盘。文件直接在你的电脑之间传输，不经过任何云存储。</p>
+            <p class="section-desc">Chrome 和 Edge 会把保存的密码和 Cookie 锁定在旧电脑的 Windows 账户上，无法直接复制。KitFerry 迁移配置文件、书签、扩展和标签页分组，保存的密码和 Cookie 留在旧电脑上，报告会列出需要重新登录的浏览器。</p>
+            <p class="guide-related">相关阅读：<a href="./vs-disk-cloning.html">KitFerry 与硬盘克隆对比</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">维修店与 IT 运维</a></span></p>
+          </div>
+          <article class="guide-card">
+            <h3>付费前先<wbr>免费<wbr>迁移 1 款应用</h3>
+            <p>免费扫描，并免费真实迁移 1 款应用，无需绑卡。其余内容使用 <strong>$69 个人通行证</strong>：从首次激活起 30&nbsp;天有效，最多用于你自己的 3&nbsp;台电脑，包含旧硬盘与 BitLocker 提取，不会自动续费。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap-text faq-layout">
+        <div class="faq-head" data-reveal>
+          <h2 class="section-title section-title-quiet" id="faq-title">换机<wbr>传输<wbr>常见<wbr>问题</h2>
+          <p class="section-desc">想了解某款应用的迁移细节？请联系 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>。</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>为什么不直接把 C:\Program Files 复制到新电脑？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              安装程序会向 Windows 注册服务、运行库和应用包。复制过来的 Program Files 文件夹没有这些注册信息，还会带上旧的 DLL。先全新安装，再还原用户设置，就能避开这些问题。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>新电脑上的 Windows 用户名不一样怎么办？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              新电脑上的 Windows 用户文件夹名常常不一样，例如 <code class="mono-inline">C:\Users\david</code> 和 <code class="mono-inline">C:\Users\dave_</code>。KitFerry 通过 semantic 1:1 matching（语义 1:1 匹配）对应新旧用户文件夹，并更新应用设置、OBS 场景集合和工作区文件中的路径。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>传输中途 Wi-Fi 断了或笔记本休眠了怎么办？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              传输会从最后一个完整到达的数据块继续，不用从头开始，你的授权也不受影响。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>$69 个人通行证会自动续费吗？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              不会。一次性支付 $69，可在你自己的最多 3 台电脑上使用 30&nbsp;天，不限重试次数，包含旧硬盘与 BitLocker 提取，没有订阅。30&nbsp;天从你首次激活授权码时开始计算，所以可以在新电脑到手前提前购买。购买前，可以先免费扫描全部内容，并免费真实迁移 1 款应用。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+                </span>
+                <span class="bridge-label">Windows 10 电脑</span>
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse"></span></span>
+              <div class="bridge-hub bridge-vessel">
+                <img src="../assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse bridge-pulse-delay"></span></span>
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">Windows 11 电脑</span>
+              </div>
+            </div>
+          </div>
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">在新<wbr>电脑上免费<wbr>迁移 1 款应用。</h2>
+            <p class="closing-desc">购买前，在你自己的电脑上试迁一个 Chrome 配置文件、OBS 场景、VS Code 设置或 QuickBooks 公司账套。</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7 天</span>门店试用码</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
+        <button class="btn btn-ghost" type="button" data-close-modal aria-label="关闭对话框"><span class="btn-label">关闭</span></button>
+      </div>
+      <div class="modal-body" id="modal-copy"></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">取消</span></button>
+        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">继续</span></a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="KitFerry 首页">
+            <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">把应用、设置和文件迁移到全新电脑。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">产品</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">迁移方式</a></li>
+            <li><a href="./index.html#adapters">支持应用</a></li>
+            <li><a href="./index.html#compare">对比</a></li>
+            <li><a href="./index.html#pricing">定价</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">指南</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html">维修店与 IT 运维</a></li>
+            <li><a href="./quickbooks-outlook-migration.html">QuickBooks 与经典版 Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">不开机旧硬盘与 BitLocker 提取</a></li>
+            <li><a href="./vs-disk-cloning.html">KitFerry 与硬盘克隆对比</a></li>
+            <li><a href="./vs-pc-transfer-tools.html" aria-current="page">KitFerry 与换机工具对比</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">支持</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
+            <li><a href="./index.html#bench-trial">门店试用码</a></li>
+            <li><a href="./index.html#faq">常见问题</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">法律<wbr>条款</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">服务条款与许可协议</a></li>
+            <li><a href="./privacy.html">隐私政策</a></li>
+            <li><a href="./refunds.html">退款与取消</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer-langs" aria-label="语言">
+        <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <a data-lang-link="en" href="../vs-pc-transfer-tools.html" hreflang="en" lang="en" translate="no">English</a>
+        <a data-lang-link="zh-CN" href="../zh-cn/vs-pc-transfer-tools.html" hreflang="zh-CN" lang="zh-CN" translate="no" aria-current="true">简体中文</a>
+        <a data-lang-link="zh-TW" href="../zh-tw/vs-pc-transfer-tools.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+        <a data-lang-link="ja" href="../ja/vs-pc-transfer-tools.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+        <a data-lang-link="ko" href="../ko/vs-pc-transfer-tools.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+        <a data-lang-link="de" href="../de/vs-pc-transfer-tools.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+        <a data-lang-link="es" href="../es/vs-pc-transfer-tools.html" hreflang="es" lang="es" translate="no">Español</a>
+      </nav>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/i18n/zh-CN.js"></script>
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

@@ -54,6 +54,17 @@ For the full single-file reference (what each app rule moves and leaves behind, 
 - [Privacy Policy](https://kitferry.app/privacy.html)
 - [Refund & Cancellation Policy](https://kitferry.app/refunds.html)
 
+## Localized editions
+
+Every page of this site is published in seven languages with the same content, prices and rules. Each edition has its own summary:
+
+- [简体中文 (Simplified Chinese)](https://kitferry.app/zh-cn/llms.txt): https://kitferry.app/zh-cn/
+- [繁體中文 (Traditional Chinese)](https://kitferry.app/zh-tw/llms.txt): https://kitferry.app/zh-tw/
+- [日本語 (Japanese)](https://kitferry.app/ja/llms.txt): https://kitferry.app/ja/
+- [한국어 (Korean)](https://kitferry.app/ko/llms.txt): https://kitferry.app/ko/
+- [Deutsch (German)](https://kitferry.app/de/llms.txt): https://kitferry.app/de/
+- [Español (Spanish)](https://kitferry.app/es/llms.txt): https://kitferry.app/es/
+
 ## Publisher & support
 
 - **Publisher**: Afterglow Interactive & Technology Limited (Hong Kong Company No. `80289030`, D-U-N-S `374225078`)

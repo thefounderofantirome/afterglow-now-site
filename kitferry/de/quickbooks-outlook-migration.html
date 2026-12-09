@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="de" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickBooks Desktop &amp; Outlook auf einen neuen Windows-11-PC umziehen · KitFerry</title>
+  <meta name="description" content="QuickBooks-Desktop-Firmendateien samt Anhängen sowie Outlook-.pst-Mails, Signaturen, Vorlagen und AutoVervollständigen auf einen neuen Windows-11-PC umziehen, auch bei geöffneten Apps. Pfade folgen einem geänderten Windows-Benutzernamen.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kitferry.app/de/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="en" href="https://kitferry.app/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="de" href="https://kitferry.app/de/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="es" href="https://kitferry.app/es/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="x-default" href="https://kitferry.app/quickbooks-outlook-migration.html">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry: vollständige technische und kaufmännische Spezifikation (llms-full.txt)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="QuickBooks Desktop &amp; Outlook auf einen neuen Windows-11-PC umziehen">
+  <meta property="og:description" content="KitFerry kopiert QuickBooks-Firmendateien samt Attach-Ordnern sowie Outlook-.pst-Archive, Signaturen und AutoVervollständigen und warnt dich, wenn auf dem neuen PC nur die neue Outlook-App installiert ist.">
+  <meta property="og:url" content="https://kitferry.app/de/quickbooks-outlook-migration.html">
+  <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QuickBooks Desktop &amp; Outlook auf einen neuen Windows-11-PC umziehen">
+  <meta name="twitter:description" content="Firmendateien, Anhänge, .pst-Mails, Signaturen und AutoVervollständigen auf Windows 11 umgezogen, mit einem Bericht, wo noch eine Lizenz oder ein Passwort fehlt.">
+  <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "HowTo",
+          "@id": "https://kitferry.app/de/quickbooks-outlook-migration.html#howto",
+          "name": "So ziehst du QuickBooks Desktop und Outlook auf einen neuen Windows-11-PC um",
+          "description": "QuickBooks-Desktop-Firmendateien, Transaktionsprotokolle und Anhangsordner sowie Outlook-.pst-Archive, Signaturen und AutoVervollständigen mit KitFerry auf einen neuen Windows-11-PC umziehen.",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Alten PC scannen",
+              "text": "Öffne KitFerry auf dem alten PC oder schließ sein Laufwerk per USB-Dock an den neuen PC an. Der Scan findet QuickBooks-Firmendateien in „Dokumente“ und „Öffentliche Dokumente“ samt den Attach-Ordnern daneben sowie Outlook-.pst-Archive, Signaturen, Vorlagen und AutoVervollständigen."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Inhalte auswählen",
+              "text": "Hake QuickBooks Desktop und Microsoft Office & Outlook an. Dateien, die die Apps noch geöffnet halten, werden aus einer Windows-Schattenkopie kopiert; was dann noch gesperrt ist, wird aufgelistet, damit du die App schließen und erneut kopieren kannst. Der Offline-Cache (.ost) von Outlook bleibt zurück, weil Outlook ihn neu vom Mailserver lädt."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Auf den neuen PC umziehen",
+              "text": "Kopple beide PCs per 6-stelligem Code oder bring eine .kitferry Backup-Datei auf einem USB-Laufwerk mit. Microsoft 365 wird, wo verfügbar, automatisch neu installiert (zum Aktivieren anmelden); QuickBooks installierst du selbst und gibst die Lizenz ein, wenn es danach fragt. Pfade folgen dem neuen Windows-Benutzernamen per semantischem 1:1-Abgleich (semantic 1:1 matching), und der Bericht listet, was noch zu tun ist."
+            }
+          ],
+          "inLanguage": "de"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kitferry.app/de/quickbooks-outlook-migration.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://kitferry.app/de/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "QuickBooks & klassisches Outlook",
+              "item": "https://kitferry.app/de/quickbooks-outlook-migration.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kitferry.app/de/quickbooks-outlook-migration.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Was ist, wenn Outlook oder QuickBooks noch eine Datei geöffnet hat?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "KitFerry kopiert geöffnete Dateien aus einer Windows-Schattenkopie, du musst also nichts zwangsweise schließen. Ist eine Datei trotzdem gesperrt, steht sie in der Zusammenfassung; schließ dann die App und kopiere erneut."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Warum öffnen sich meine .pst-Dateien auf dem neuen PC nicht?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Viele neue Windows-11-PCs haben nur die neue Outlook-App, die klassische Outlook-Profile und die alte AutoVervollständigen-Liste ignoriert. KitFerry prüft den neuen PC vor dem Umzug und warnt dich, wenn das klassische Outlook fehlt, damit du es zuerst installieren kannst."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Kommen Anhänge und Transaktionsprotokolle mit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ja. KitFerry kopiert die QuickBooks-Ordner in „Dokumente“ und „Öffentliche Dokumente“ vollständig, sodass Firmendateien (.QBW), Transaktionsprotokolle (.TLG) und der Attach-Ordner daneben gemeinsam umziehen. Die Liste der zuletzt geöffneten Firmen wird per semantischem 1:1-Abgleich (semantic 1:1 matching) an den neuen Windows-Benutzernamen angepasst. Liegen Firmendateien woanders, füge diesen Ordner vor dem Kopieren über „Ordner hinzufügen“ hinzu."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Fragen QuickBooks und Outlook erneut nach Passwörtern?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ja, einmal. QuickBooks fragt auf dem neuen PC nach seiner Lizenz und Outlook nach dem Passwort jedes Mailkontos, weil Windows gespeicherte Passwörter an den alten PC bindet. Der Bericht listet beides auf. Firmendateien, .pst-Archive, Signaturen und Einstellungen kommen unverändert an."
+              }
+            }
+          ],
+          "inLanguage": "de"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="KitFerry Startseite">
+        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22" decoding="async">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="./index.html#how">Ablauf</a>
+        <a href="./index.html#adapters">Apps</a>
+        <a href="./index.html#compare">Vergleich</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>Ratgeber</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC-Werkstätten &amp; Systemhäuser</strong><span>Vom USB-Stick starten, Berichte mit deinem Logo drucken</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html" aria-current="page"><strong>QuickBooks &amp; klassisches Outlook</strong><span>Firmendateien, Anhänge und .pst-Mails</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>Defekter PC &amp; BitLocker-Laufwerk</strong><span>Das Laufwerk eines PCs auslesen, der nicht startet</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry vs. Festplatte klonen</strong><span>Wann Klonen passt und wann KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry vs. PC-Umzugstools</strong><span>Frische App-Installation, dann deine Einstellungen</span></a>
+          </div>
+        </div>
+        <a href="./index.html#pricing">Preise</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="nav-dropdown lang-switch">
+          <button class="nav-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Sprache">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div class="nav-popover lang-popover" id="lang-menu" hidden>
+            <a class="lang-option" data-lang-link="en" href="../quickbooks-outlook-migration.html" hreflang="en"><span class="lang-tile" lang="en" translate="no" aria-hidden="true">Aa</span><span class="lang-name" lang="en" translate="no">English</span><span class="lang-exonym">Englisch</span></a>
+            <a class="lang-option" data-lang-link="zh-CN" href="../zh-cn/quickbooks-outlook-migration.html" hreflang="zh-CN"><span class="lang-tile" lang="zh-CN" translate="no" aria-hidden="true">简</span><span class="lang-name" lang="zh-CN" translate="no">简体中文</span><span class="lang-exonym">Vereinfachtes Chinesisch</span></a>
+            <a class="lang-option" data-lang-link="zh-TW" href="../zh-tw/quickbooks-outlook-migration.html" hreflang="zh-TW"><span class="lang-tile" lang="zh-TW" translate="no" aria-hidden="true">繁</span><span class="lang-name" lang="zh-TW" translate="no">繁體中文</span><span class="lang-exonym">Traditionelles Chinesisch</span></a>
+            <a class="lang-option" data-lang-link="ja" href="../ja/quickbooks-outlook-migration.html" hreflang="ja"><span class="lang-tile" lang="ja" translate="no" aria-hidden="true">あ</span><span class="lang-name" lang="ja" translate="no">日本語</span><span class="lang-exonym">Japanisch</span></a>
+            <a class="lang-option" data-lang-link="ko" href="../ko/quickbooks-outlook-migration.html" hreflang="ko"><span class="lang-tile" lang="ko" translate="no" aria-hidden="true">한</span><span class="lang-name" lang="ko" translate="no">한국어</span><span class="lang-exonym">Koreanisch</span></a>
+            <a class="lang-option" data-lang-link="de" href="../de/quickbooks-outlook-migration.html" hreflang="de" aria-current="true"><span class="lang-tile" lang="de" translate="no" aria-hidden="true">Ä</span><span class="lang-name" lang="de" translate="no">Deutsch</span><span class="lang-exonym">Deutsch</span></a>
+            <a class="lang-option" data-lang-link="es" href="../es/quickbooks-outlook-migration.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">Spanisch</span></a>
+          </div>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Farbschema wechseln">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">Werkstatt-Key</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="Navigationsmenü öffnen" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+          <a href="./index.html#how">Ablauf</a>
+          <a href="./index.html#adapters">Apps</a>
+          <a href="./index.html#compare">Vergleich</a>
+          <a href="./index.html#pricing">Preise</a>
+          <a href="./index.html#bench-trial">Werkstatt-Key</a>
+          <a href="#faq">FAQ</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">Ratgeber</span>
+          <a href="./for-repair-shops.html">PC-Werkstätten &amp; Systemhäuser</a>
+          <a href="./quickbooks-outlook-migration.html" aria-current="page">QuickBooks &amp; klassisches Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html">Defekter PC &amp; BitLocker-Laufwerk</a>
+          <a href="./vs-disk-cloning.html">KitFerry vs. Festplatte klonen</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry vs. PC-Umzugstools</a>
+        </nav>
+        <span class="mobile-nav-group-label" aria-hidden="true">Sprache</span>
+        <nav class="mobile-nav-langs" aria-label="Sprache">
+          <a data-lang-link="en" href="../quickbooks-outlook-migration.html" hreflang="en" lang="en" translate="no">English</a>
+          <a data-lang-link="zh-CN" href="../zh-cn/quickbooks-outlook-migration.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+          <a data-lang-link="zh-TW" href="../zh-tw/quickbooks-outlook-migration.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+          <a data-lang-link="ja" href="../ja/quickbooks-outlook-migration.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+          <a data-lang-link="ko" href="../ko/quickbooks-outlook-migration.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+          <a data-lang-link="de" href="../de/quickbooks-outlook-migration.html" hreflang="de" lang="de" translate="no" aria-current="true">Deutsch</a>
+          <a data-lang-link="es" href="../es/quickbooks-outlook-migration.html" hreflang="es" lang="es" translate="no">Español</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="Pfadnavigation">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>QuickBooks &amp; klassisches Outlook</span>
+            </nav>
+            <h1 class="guide-title">QuickBooks und Outlook auf Windows 11 umziehen.</h1>
+            <p class="guide-lead">KitFerry kopiert QuickBooks-Firmendateien samt Anhängen sowie Outlook-<code class="mono-inline">.pst</code>-Archive, Signaturen, Vorlagen und AutoVervollständigen, auch während die Apps geöffnet sind. Was dann noch gesperrt ist, wird aufgelistet, damit du die App schließen und erneut kopieren kannst.</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span> holen</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-selection-office" data-screen-key="app-selection-office" src="../assets/screens/de/app-selection-office-light.webp" width="2400" height="1550" alt="KitFerry-Ansicht „Inhalte auswählen“ mit Fokus auf „Büro &amp; Finanzen“: Desktop &amp; Dokumente, Microsoft Office &amp; Outlook (1.2 GB) und QuickBooks Desktop (968 MB) angehakt, temporäre Dateien ausgelassen." decoding="async" fetchpriority="high">
+          </div>
+        </div>
+        <aside class="geo-summary" aria-label="Eckdaten">
+          <dl class="geo-spec-grid">
+            <div><dt>Wird übertragen</dt><dd>Firmendateien und E-Mails</dd></div>
+            <div><dt>Bleibt zurück</dt><dd>Outlooks .ost-Cache</dd></div>
+            <div><dt>Fragt am neuen PC erneut</dt><dd>Lizenz und Passwörter</dd></div>
+            <div><dt>Kostenlos testen</dt><dd>Gratis-Scan, 1&nbsp;App umziehen</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="qb-matrix-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="qb-matrix-title">KitFerry, manuelle Kopie oder OneDrive</h2>
+          <p class="section-lead section-desc">Was mit jedem Teil eines Buchhaltungs-PCs bei jeder Methode passiert.</p>
+        </header>
+        <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="qb-matrix-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">Umzug von QuickBooks Desktop und Outlook mit KitFerry, manueller USB-Kopie und OneDrive-Sicherung</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Buchhaltungs- und Maildaten</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
+                <th scope="col">Manuell per USB</th>
+                <th scope="col">OneDrive-Sicherung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">QuickBooks-Dateien in „Öffentliche Dokumente“</th>
+                <td class="cell-kf" data-label="KitFerry">Vom Scan gefunden</td>
+                <td data-label="Manuell per USB">Außerhalb von „Dokumente“ leicht übersehen</td>
+                <td class="no" data-label="OneDrive-Sicherung">Außerhalb der Ordner, die OneDrive sichert</td>
+              </tr>
+              <tr>
+                <th scope="row">Transaktionsprotokolle und Attach-Ordner</th>
+                <td class="cell-kf" data-label="KitFerry">Ziehen mit der Firmendatei um</td>
+                <td data-label="Manuell per USB">Nur wenn du den ganzen Ordner kopierst</td>
+                <td class="no" data-label="OneDrive-Sicherung">Nur in einem synchronisierten Ordner gesichert</td>
+              </tr>
+              <tr>
+                <th scope="row">In QuickBooks oder Outlook geöffnete Dateien</th>
+                <td class="cell-kf" data-label="KitFerry">Aus einer Schattenkopie kopiert</td>
+                <td data-label="Manuell per USB">Datei-Explorer bricht ab: Datei in Verwendung</td>
+                <td class="no" data-label="OneDrive-Sicherung">Keine Synchronisierung, solange die Datei offen ist</td>
+              </tr>
+              <tr>
+                <th scope="row">Outlook-Signaturen und AutoVervollständigen</th>
+                <td class="cell-kf" data-label="KitFerry">In die passenden AppData-Ordner wiederhergestellt</td>
+                <td data-label="Manuell per USB">Versteckt in AppData</td>
+                <td class="no" data-label="OneDrive-Sicherung">AppData wird nicht gesichert</td>
+              </tr>
+              <tr>
+                <th scope="row">Neuer PC hat nur das neue Outlook</th>
+                <td class="cell-kf" data-label="KitFerry">Warnung vor dem Umzug</td>
+                <td data-label="Manuell per USB">Fällt erst auf, wenn die .pst-Dateien fehlen</td>
+                <td class="no" data-label="OneDrive-Sicherung">Keine Prüfung</td>
+              </tr>
+              <tr>
+                <th scope="row">Anderer Windows-Benutzername</th>
+                <td class="cell-kf" data-label="KitFerry">Pfade per semantic 1:1 matching angepasst</td>
+                <td data-label="Manuell per USB">Verweise auf letzte Firmen und .pst brechen</td>
+                <td class="no" data-label="OneDrive-Sicherung">Lokale Pfade brechen</td>
+              </tr>
+              <tr>
+                <th scope="row">Datenmenge</th>
+                <td class="cell-kf" data-label="KitFerry">Keine Grenze per Netzwerk oder Backup-Datei</td>
+                <td data-label="Manuell per USB">Begrenzt durch das USB-Laufwerk</td>
+                <td class="no" data-label="OneDrive-Sicherung">Begrenzt durch deinen OneDrive-Speicher</td>
+              </tr>
+              <tr>
+                <th scope="row">Nachweis des Umzugs</th>
+                <td class="cell-kf" data-label="KitFerry">Druckbarer Bericht</td>
+                <td data-label="Manuell per USB">Fehlt</td>
+                <td class="no" data-label="OneDrive-Sicherung">Fehlt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="artifacts-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="artifacts-title">Was eine Ordnerkopie übersieht</h2>
+          <p class="section-lead section-desc">Wer nur „Dokumente“ kopiert, lässt den gemeinsamen QuickBooks-Ordner in „Öffentliche Dokumente“ aus, ebenso die Outlook-Signaturen und AutoVervollständigen in AppData und jede Datei, die eine App gerade geöffnet hält.</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>QuickBooks-Firmendateien</h3>
+            <p>KitFerry kopiert die QuickBooks-Ordner in „Dokumente“ und „Öffentliche Dokumente“ vollständig: Firmendateien (<code class="mono-inline">.QBW</code>), Transaktionsprotokolle (<code class="mono-inline">.TLG</code>) und den <code class="mono-inline">Attach</code>-Ordner daneben. Die Liste der zuletzt geöffneten Firmen folgt dem neuen Windows-Benutzernamen. Installiere QuickBooks auf dem neuen PC selbst und deaktiviere die Lizenz auf dem alten PC, bevor du ihn ausmusterst.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Outlook-Mails und Signaturen</h3>
+            <p>Lokale <code class="mono-inline">.pst</code>-Archive, HTML-Signaturen, Vorlagen, benutzerdefinierte Wörterbücher und die AutoVervollständigen-Liste ziehen mit dem klassischen Outlook-Profil um. Der Offline-Cache (<code class="mono-inline">.ost</code>) bleibt zurück; Outlook lädt ihn neu vom Mailserver.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Geöffnete Dateien und das neue Outlook</h3>
+            <p>Dateien, die QuickBooks oder Outlook geöffnet halten, kopiert KitFerry aus einer Windows-Schattenkopie. Vor dem Umzug prüft KitFerry den neuen PC. Hat er nur die neue Outlook-App, sagt dir KitFerry, dass du das klassische Outlook installieren sollst, damit sich deine <code class="mono-inline">.pst</code>-Dateien und AutoVervollständigen öffnen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="workflow-split-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <h2 class="section-title" id="workflow-split-title">Ob der alte PC startet oder nicht</h2>
+            <p class="section-lead section-desc">Startet der alte PC noch, koppelst du ihn per 6-stelligem Code mit dem neuen und kopierst über das Netzwerk. Startet er nicht mehr, steckst du sein Laufwerk am neuen PC in ein USB-Dock und wählst „Altes Laufwerk“. KitFerry liest nur von diesem Laufwerk.</p>
+            <p class="guide-related">Siehe auch: <a href="./dead-drive-bitlocker-recovery.html">Defekter PC &amp; BitLocker-Laufwerk</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC-Werkstätten &amp; Systemhäuser</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry vs. Festplatte klonen</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry vs. PC-Umzugstools</a></span></p>
+          </div>
+          <article class="guide-card">
+            <h3>Drei Schritte am Umstellungstag</h3>
+            <ol class="guide-checklist guide-steps">
+              <li><strong>Zuerst scannen.</strong> Sieh jede Firmendatei und jedes <code class="mono-inline">.pst</code>-Archiv samt Größe, bevor du den neuen PC anfasst. Der Scan ist kostenlos.</li>
+              <li><strong>Umziehen.</strong> Microsoft 365 wird, wo verfügbar, automatisch neu installiert (zum Aktivieren anmelden); QuickBooks installierst du selbst. Pfade folgen dem neuen Windows-Benutzernamen.</li>
+              <li><strong>Übergeben.</strong> Drucke den Bericht: was umgezogen ist, was ausgelassen wurde und welche Lizenzen und Passwörter neu einzugeben sind.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap-text faq-layout">
+        <div class="faq-head" data-reveal>
+          <h2 class="section-title section-title-quiet" id="faq-title">Fragen zu QuickBooks &amp; Outlook</h2>
+          <p class="section-lead section-desc">Du stellst mehrere Arbeitsplätze um? Schreib an <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>Was ist, wenn Outlook oder QuickBooks noch eine Datei geöffnet hat?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              KitFerry kopiert geöffnete Dateien aus einer Windows-Schattenkopie, du musst also nichts zwangsweise schließen. Ist eine Datei trotzdem gesperrt, steht sie in der Zusammenfassung; schließ dann die App und kopiere erneut.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Warum öffnen sich meine .pst-Dateien auf dem neuen PC nicht?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Viele neue Windows-11-PCs haben nur die neue Outlook-App, die klassische Outlook-Profile und die alte AutoVervollständigen-Liste ignoriert. KitFerry prüft den neuen PC vor dem Umzug und warnt dich, wenn das klassische Outlook fehlt, damit du es zuerst installieren kannst.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Kommen Anhänge und Transaktionsprotokolle mit?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Ja. KitFerry kopiert die QuickBooks-Ordner in „Dokumente“ und „Öffentliche Dokumente“ vollständig, sodass Firmendateien (<code class="mono-inline">.QBW</code>), Transaktionsprotokolle (<code class="mono-inline">.TLG</code>) und der <code class="mono-inline">Attach</code>-Ordner daneben gemeinsam umziehen. Die Liste der zuletzt geöffneten Firmen wird per semantischem 1:1-Abgleich (semantic 1:1 matching) an den neuen Windows-Benutzernamen angepasst. Liegen Firmendateien woanders, füge diesen Ordner vor dem Kopieren über „Ordner hinzufügen“ hinzu.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Fragen QuickBooks und Outlook erneut nach Passwörtern?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Ja, einmal. QuickBooks fragt auf dem neuen PC nach seiner Lizenz und Outlook nach dem Passwort jedes Mailkontos, weil Windows gespeicherte Passwörter an den alten PC bindet. Der Bericht listet beides auf. Firmendateien, <code class="mono-inline">.pst</code>-Archive, Signaturen und Einstellungen kommen unverändert an.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+                </span>
+                <span class="bridge-label">Alter Büro-PC</span>
+              </div>
+              <span class="bridge-track">
+                <span class="bridge-pulse"></span>
+              </span>
+              <div class="bridge-hub bridge-vessel">
+                <img src="../assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+              <span class="bridge-track">
+                <span class="bridge-pulse bridge-pulse-delay"></span>
+              </span>
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">Neuer PC</span>
+              </div>
+            </div>
+          </div>
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">Scanne deine QuickBooks- und Outlook-Dateien kostenlos.</h2>
+            <p class="closing-desc">Sieh jede Firmendatei und jedes .pst-Archiv, das der Scan findet, samt Größe. Der Scan ist kostenlos, und eine App ziehst du vollständig und kostenlos um.</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span> holen</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
+      <button class="btn btn-ghost" type="button" data-close-modal aria-label="Dialog schließen"><span class="btn-label">Schließen</span></button>
+    </div>
+    <div class="modal-body" id="modal-copy"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">Abbrechen</span></button>
+      <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">Weiter</span></a>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="KitFerry Startseite">
+            <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20" decoding="async">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">Apps, Einstellungen und Dateien auf einen neuen PC umziehen.</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Produkt</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">Ablauf</a></li>
+            <li><a href="./index.html#adapters">Apps</a></li>
+            <li><a href="./index.html#compare">Vergleich</a></li>
+            <li><a href="./index.html#pricing">Preise</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Ratgeber</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html">PC-Werkstätten &amp; Systemhäuser</a></li>
+            <li><a href="./quickbooks-outlook-migration.html" aria-current="page">QuickBooks &amp; klassisches Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">Defekter PC &amp; BitLocker-Laufwerk</a></li>
+            <li><a href="./vs-disk-cloning.html">KitFerry vs. Festplatte klonen</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry vs. PC-Umzugstools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Support</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
+            <li><a href="./index.html#bench-trial">Werkstatt-Key</a></li>
+            <li><a href="./index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">Rechtliches</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">AGB</a></li>
+            <li><a href="./privacy.html">Datenschutz</a></li>
+            <li><a href="./refunds.html">Erstattung &amp; Kündigung</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer-langs" aria-label="Sprache">
+        <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <a data-lang-link="en" href="../quickbooks-outlook-migration.html" hreflang="en" lang="en" translate="no">English</a>
+        <a data-lang-link="zh-CN" href="../zh-cn/quickbooks-outlook-migration.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+        <a data-lang-link="zh-TW" href="../zh-tw/quickbooks-outlook-migration.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+        <a data-lang-link="ja" href="../ja/quickbooks-outlook-migration.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+        <a data-lang-link="ko" href="../ko/quickbooks-outlook-migration.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+        <a data-lang-link="de" href="../de/quickbooks-outlook-migration.html" hreflang="de" lang="de" translate="no" aria-current="true">Deutsch</a>
+        <a data-lang-link="es" href="../es/quickbooks-outlook-migration.html" hreflang="es" lang="es" translate="no">Español</a>
+      </nav>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/i18n/de.js"></script>
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

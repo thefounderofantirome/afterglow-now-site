@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ja" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickBooks Desktop と Outlook を新しい Windows 11 PC へ移行 · KitFerry</title>
+  <meta name="description" content="QuickBooks Desktop の会社ファイルと添付ファイル、Outlook の .pst メール、署名、テンプレート、オートコンプリートを、アプリを開いたままでも新しい Windows 11 PC へ移行できます。Windows のユーザー名が変わっても、パスは新しいユーザー名に追従します。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kitferry.app/ja/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="en" href="https://kitferry.app/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="de" href="https://kitferry.app/de/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="es" href="https://kitferry.app/es/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="x-default" href="https://kitferry.app/quickbooks-outlook-migration.html">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 技術・商用仕様の全文（llms-full.txt）">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="QuickBooks Desktop と Outlook を新しい Windows 11 PC へ移行">
+  <meta property="og:description" content="KitFerry は QuickBooks の会社ファイルと Attach フォルダー、Outlook の .pst アーカイブ、署名、オートコンプリートをコピーし、新しい PC に「新しい Outlook」アプリしかない場合は事前に知らせます。">
+  <meta property="og:url" content="https://kitferry.app/ja/quickbooks-outlook-migration.html">
+  <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QuickBooks Desktop と Outlook を新しい Windows 11 PC へ移行">
+  <meta name="twitter:description" content="会社ファイル、添付ファイル、.pst メール、署名、オートコンプリートを Windows 11 へ移行。ライセンスやパスワードの再入力が必要なものはレポートで確認できます。">
+  <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../assets/fonts/noto-sans-jp-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "HowTo",
+          "@id": "https://kitferry.app/ja/quickbooks-outlook-migration.html#howto",
+          "name": "QuickBooks Desktop と Outlook を新しい Windows 11 PC へ移行する方法",
+          "description": "KitFerry で QuickBooks Desktop の会社ファイル、トランザクションログ、添付フォルダー、Outlook の .pst アーカイブ、署名、オートコンプリートを新しい Windows 11 PC へ移行します。",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "古い PC をスキャン",
+              "text": "古い PC で KitFerry を開くか、古い PC のドライブを USB ドックで新しい PC に接続します。スキャンで、ドキュメントとパブリックのドキュメントにある QuickBooks の会社ファイルと同じ場所の Attach フォルダー、Outlook の .pst アーカイブ、署名、テンプレート、オートコンプリートが見つかります。"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "移行する項目を選択",
+              "text": "QuickBooks Desktop と Microsoft Office & Outlook にチェックを入れます。アプリが開いたままのファイルは Windows のシャドウ コピーからコピーし、それでもロックされているファイルは一覧に表示されるので、アプリを閉じてからもう一度コピーできます。Outlook のオフライン .ost キャッシュは、Outlook がメールサーバーから再ダウンロードするため移行しません。"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "新しい PC へ移行",
+              "text": "6 桁のコードで 2 台の PC をペアリングするか、.kitferry バックアップファイルを USB ドライブで運びます。Microsoft 365 は利用可能な場合に自動で再インストールされます（サインインでライセンス認証）。QuickBooks はご自身でインストールし、求められたらライセンスを入力してください。パスは semantic 1:1 matching で新しい Windows ユーザー名に追従し、残りの作業はレポートに記載されます。"
+            }
+          ],
+          "inLanguage": "ja"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kitferry.app/ja/quickbooks-outlook-migration.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://kitferry.app/ja/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "QuickBooks と従来の Outlook",
+              "item": "https://kitferry.app/ja/quickbooks-outlook-migration.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kitferry.app/ja/quickbooks-outlook-migration.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Outlook や QuickBooks がファイルを開いたままだとどうなりますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "KitFerry は開いているファイルを Windows のシャドウ コピーからコピーするため、アプリを強制終了する必要はありません。それでもロックされたままのファイルはサマリーに表示されます。アプリを閉じてからもう一度コピーしてください。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "新しい PC で .pst ファイルが開けないのはなぜですか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "新しい Windows 11 PC の多くには「新しい Outlook」アプリしか入っておらず、従来の Outlook のプロファイルや以前のオートコンプリートの一覧を読み込みません。KitFerry は移行前に新しい PC を確認し、従来の Outlook がなければ警告するので、先にインストールできます。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "添付ファイルとトランザクションログも移行されますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "はい。KitFerry はドキュメントとパブリックのドキュメントにある QuickBooks フォルダーを丸ごとコピーするため、会社ファイル（.QBW）、トランザクションログ（.TLG）、同じ場所にある Attach フォルダーが一緒に移行されます。最近使った会社ファイルの一覧は semantic 1:1 matching で新しい Windows ユーザー名に合わせて更新されます。会社ファイルを別の場所に保存している場合は、コピーする前にそのフォルダーを「フォルダ追加」で加えてください。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "QuickBooks と Outlook でパスワードの再入力は必要ですか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "はい、一度だけ必要です。Windows は保存済みのパスワードを古い PC にひも付けているため、新しい PC では QuickBooks がライセンスを、Outlook が各メールアカウントのパスワードを求めます。どちらもレポートに記載されます。会社ファイル、.pst アーカイブ、署名、設定はそのまま引き継がれます。"
+              }
+            }
+          ],
+          "inLanguage": "ja"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="KitFerry ホーム">
+        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22" decoding="async">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="メイン">
+        <a href="./index.html#how">移行方法</a>
+        <a href="./index.html#adapters">対応アプリ</a>
+        <a href="./index.html#compare">比較</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>ガイド</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC 修理店・MSP 向け</strong><span>USB メモリから実行し、自店のロゴ入りレポートを印刷</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html" aria-current="page"><strong>QuickBooks と従来の Outlook</strong><span>会社ファイル、添付ファイル、.pst メール</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>起動しない PC・BitLocker 復元</strong><span>起動しない PC のドライブを読み取る</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry とディスククローンの違い</strong><span>クローンが向く場面と KitFerry が向く場面</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry と PC 引越しソフトの違い</strong><span>アプリをクリーンに入れ直してから設定を復元</span></a>
+          </div>
+        </div>
+        <a href="./index.html#pricing">料金</a>
+        <a href="#faq">よくある質問</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="nav-dropdown lang-switch">
+          <button class="nav-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="言語">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div class="nav-popover lang-popover" id="lang-menu" hidden>
+            <a class="lang-option" data-lang-link="en" href="../quickbooks-outlook-migration.html" hreflang="en"><span class="lang-tile" lang="en" translate="no" aria-hidden="true">Aa</span><span class="lang-name" lang="en" translate="no">English</span><span class="lang-exonym">英語</span></a>
+            <a class="lang-option" data-lang-link="zh-CN" href="../zh-cn/quickbooks-outlook-migration.html" hreflang="zh-CN"><span class="lang-tile" lang="zh-CN" translate="no" aria-hidden="true">简</span><span class="lang-name" lang="zh-CN" translate="no">简体中文</span><span class="lang-exonym">中国語（簡体字）</span></a>
+            <a class="lang-option" data-lang-link="zh-TW" href="../zh-tw/quickbooks-outlook-migration.html" hreflang="zh-TW"><span class="lang-tile" lang="zh-TW" translate="no" aria-hidden="true">繁</span><span class="lang-name" lang="zh-TW" translate="no">繁體中文</span><span class="lang-exonym">中国語（繁体字）</span></a>
+            <a class="lang-option" data-lang-link="ja" href="../ja/quickbooks-outlook-migration.html" hreflang="ja" aria-current="true"><span class="lang-tile" lang="ja" translate="no" aria-hidden="true">あ</span><span class="lang-name" lang="ja" translate="no">日本語</span><span class="lang-exonym">日本語</span></a>
+            <a class="lang-option" data-lang-link="ko" href="../ko/quickbooks-outlook-migration.html" hreflang="ko"><span class="lang-tile" lang="ko" translate="no" aria-hidden="true">한</span><span class="lang-name" lang="ko" translate="no">한국어</span><span class="lang-exonym">韓国語</span></a>
+            <a class="lang-option" data-lang-link="de" href="../de/quickbooks-outlook-migration.html" hreflang="de"><span class="lang-tile" lang="de" translate="no" aria-hidden="true">Ä</span><span class="lang-name" lang="de" translate="no">Deutsch</span><span class="lang-exonym">ドイツ語</span></a>
+            <a class="lang-option" data-lang-link="es" href="../es/quickbooks-outlook-migration.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">スペイン語</span></a>
+          </div>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="カラーテーマを切り替え">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">ショップキー</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">ダウンロード</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="ナビゲーションメニューを開く" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="モバイルナビゲーション">
+          <a href="./index.html#how">移行方法</a>
+          <a href="./index.html#adapters">対応アプリ</a>
+          <a href="./index.html#compare">比較</a>
+          <a href="./index.html#pricing">料金</a>
+          <a href="./index.html#bench-trial">ショップキー</a>
+          <a href="#faq">よくある質問</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">ガイド</span>
+          <a href="./for-repair-shops.html">PC 修理店・MSP 向け</a>
+          <a href="./quickbooks-outlook-migration.html" aria-current="page">QuickBooks と従来の Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a>
+          <a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry と PC 引越しソフトの違い</a>
+        </nav>
+        <span class="mobile-nav-group-label" aria-hidden="true">言語</span>
+        <nav class="mobile-nav-langs" aria-label="言語">
+          <a data-lang-link="en" href="../quickbooks-outlook-migration.html" hreflang="en" lang="en" translate="no">English</a>
+          <a data-lang-link="zh-CN" href="../zh-cn/quickbooks-outlook-migration.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+          <a data-lang-link="zh-TW" href="../zh-tw/quickbooks-outlook-migration.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+          <a data-lang-link="ja" href="../ja/quickbooks-outlook-migration.html" hreflang="ja" lang="ja" translate="no" aria-current="true">日本語</a>
+          <a data-lang-link="ko" href="../ko/quickbooks-outlook-migration.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+          <a data-lang-link="de" href="../de/quickbooks-outlook-migration.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+          <a data-lang-link="es" href="../es/quickbooks-outlook-migration.html" hreflang="es" lang="es" translate="no">Español</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="パンくずリスト">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>QuickBooks と従来の Outlook</span>
+            </nav>
+            <h1 class="guide-title">QuickBooks と Outlook を Windows 11 へ移行。</h1>
+            <p class="guide-lead">KitFerry は QuickBooks の会社ファイルと添付ファイル、Outlook の <code class="mono-inline">.pst</code> アーカイブ、署名、テンプレート、オートコンプリートを、アプリを開いたままでもコピーします。ロックされたままのファイルは一覧に表示されるので、アプリを閉じてからもう一度コピーできます。</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-selection-office" data-screen-key="app-selection-office" src="../assets/screens/ja/app-selection-office-light.webp" width="2400" height="1550" alt="KitFerry の「移行する項目を選択」画面（オフィス・会計）。デスクトップ・ドキュメント、Microsoft Office &amp; Outlook（1.2 GB）、QuickBooks Desktop（968 MB）にチェックが入り、一時ファイルは除外されています。" decoding="async" fetchpriority="high">
+          </div>
+        </div>
+        <aside class="geo-summary" aria-label="要点">
+          <dl class="geo-spec-grid">
+            <div><dt>移行する内容</dt><dd>会社ファイルとメール</dd></div>
+            <div><dt>移行しないもの</dt><dd>Outlook の .ost キャッシュ</dd></div>
+            <div><dt>新しい PC で再入力</dt><dd>ライセンスとパスワード</dd></div>
+            <div><dt>無料のお試し</dt><dd>スキャン無料、1&nbsp;アプリまで移行無料</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="qb-matrix-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="qb-matrix-title">KitFerry、手動コピー、OneDrive を比較</h2>
+          <p class="section-lead section-desc">経理用 PC の各データが、方法ごとにどう扱われるかをまとめました。</p>
+        </header>
+        <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="qb-matrix-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">QuickBooks Desktop と Outlook の移行：KitFerry、USB 手動コピー、OneDrive バックアップの比較</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">会計・メールのデータ</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
+                <th scope="col">USB で手動コピー</th>
+                <th scope="col">OneDrive バックアップ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">パブリックのドキュメントにある QuickBooks ファイル</th>
+                <td class="cell-kf" data-label="KitFerry">スキャンで検出</td>
+                <td data-label="USB で手動コピー">ドキュメント外なので見落としやすい</td>
+                <td class="no" data-label="OneDrive バックアップ">OneDrive のバックアップ対象外</td>
+              </tr>
+              <tr>
+                <th scope="row">トランザクションログと Attach フォルダー</th>
+                <td class="cell-kf" data-label="KitFerry">会社ファイルと一緒に移行</td>
+                <td data-label="USB で手動コピー">フォルダーごとコピーした場合のみ移行</td>
+                <td class="no" data-label="OneDrive バックアップ">同期フォルダー内にある場合のみバックアップ</td>
+              </tr>
+              <tr>
+                <th scope="row">QuickBooks や Outlook で開いているファイル</th>
+                <td class="cell-kf" data-label="KitFerry">シャドウ コピーからコピー</td>
+                <td data-label="USB で手動コピー">エクスプローラーが「使用中」で停止</td>
+                <td class="no" data-label="OneDrive バックアップ">開いている間は同期できない</td>
+              </tr>
+              <tr>
+                <th scope="row">Outlook の署名とオートコンプリート</th>
+                <td class="cell-kf" data-label="KitFerry">対応する AppData フォルダーへ復元</td>
+                <td data-label="USB で手動コピー">AppData 内に隠れている</td>
+                <td class="no" data-label="OneDrive バックアップ">AppData はバックアップ対象外</td>
+              </tr>
+              <tr>
+                <th scope="row">新しい PC に「新しい Outlook」しかない</th>
+                <td class="cell-kf" data-label="KitFerry">移行前に警告</td>
+                <td data-label="USB で手動コピー">.pst が表示されないときに気づく</td>
+                <td class="no" data-label="OneDrive バックアップ">確認なし</td>
+              </tr>
+              <tr>
+                <th scope="row">Windows ユーザー名の変更</th>
+                <td class="cell-kf" data-label="KitFerry">semantic 1:1 matching でパスを更新</td>
+                <td data-label="USB で手動コピー">最近使った会社ファイルと .pst のリンクが切れる</td>
+                <td class="no" data-label="OneDrive バックアップ">ローカルパスのリンクが切れる</td>
+              </tr>
+              <tr>
+                <th scope="row">容量</th>
+                <td class="cell-kf" data-label="KitFerry">ネットワーク転送・バックアップファイルとも上限なし</td>
+                <td data-label="USB で手動コピー">USB ドライブの容量まで</td>
+                <td class="no" data-label="OneDrive バックアップ">OneDrive の容量まで</td>
+              </tr>
+              <tr>
+                <th scope="row">移行の記録</th>
+                <td class="cell-kf" data-label="KitFerry">印刷できるレポート</td>
+                <td data-label="USB で手動コピー">なし</td>
+                <td class="no" data-label="OneDrive バックアップ">なし</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="artifacts-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="artifacts-title">フォルダーコピーで漏れるファイル</h2>
+          <p class="section-lead section-desc">ドキュメントをコピーするだけでは、パブリックのドキュメントにある共有 QuickBooks フォルダー、AppData 内の Outlook の署名とオートコンプリート、アプリが開いているファイルが漏れます。</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>QuickBooks の会社ファイル</h3>
+            <p>KitFerry はドキュメントとパブリックのドキュメントにある QuickBooks フォルダーを丸ごとコピーします。会社ファイル（<code class="mono-inline">.QBW</code>）、トランザクションログ（<code class="mono-inline">.TLG</code>）、同じ場所にある <code class="mono-inline">Attach</code> フォルダーも一緒です。最近使った会社ファイルの一覧は新しい Windows ユーザー名に合わせて更新されます。QuickBooks 本体は新しい PC にご自身でインストールし、古い PC を手放す前にそちらのライセンス認証を解除してください。</p>
+          </article>
+          <article class="guide-card">
+            <h3>Outlook のメールと署名</h3>
+            <p>ローカルの <code class="mono-inline">.pst</code> アーカイブ、HTML 署名、テンプレート、ユーザー辞書、オートコンプリートの一覧を、従来の Outlook のプロファイルと一緒に移行します。オフラインの <code class="mono-inline">.ost</code> キャッシュは移行しません。Outlook がメールサーバーから再ダウンロードします。</p>
+          </article>
+          <article class="guide-card">
+            <h3>使用中のファイルと「新しい Outlook」</h3>
+            <p>QuickBooks や Outlook が開いているファイルは、Windows のシャドウ コピーからコピーします。移行前に KitFerry が新しい PC を確認し、「新しい Outlook」アプリしかない場合は、<code class="mono-inline">.pst</code> ファイルとオートコンプリートを開けるよう従来の Outlook のインストールを案内します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="workflow-split-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <h2 class="section-title" id="workflow-split-title">古い PC が起動してもしなくても</h2>
+            <p class="section-lead section-desc">古い PC が起動するなら、6 桁のコードで新しい PC とペアリングしてネットワーク経由でコピーします。起動しない場合は、ドライブを新しい PC の USB ドックに入れて旧ドライブから復元します。KitFerry はそのドライブを読み取るだけです。</p>
+            <p class="guide-related">関連ガイド：<a href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC 修理店・MSP 向け</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry と PC 引越しソフトの違い</a></span></p>
+          </div>
+          <article class="guide-card">
+            <h3>切り替え当日の 3 ステップ</h3>
+            <ol class="guide-checklist guide-steps">
+              <li><strong>まずスキャン。</strong>新しい PC に手を付ける前に、すべての会社ファイルと <code class="mono-inline">.pst</code> アーカイブを容量付きで確認します。スキャンは無料です。</li>
+              <li><strong>移行。</strong>Microsoft 365 は利用可能な場合に自動で再インストールされます（サインインでライセンス認証）。QuickBooks はご自身でインストールしてください。パスは新しい Windows ユーザー名に追従します。</li>
+              <li><strong>引き渡し。</strong>移行した項目、除外した項目、再入力が必要なライセンスとパスワードを記載したレポートを印刷します。</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap-text faq-layout">
+        <div class="faq-head" data-reveal>
+          <h2 class="section-title section-title-quiet" id="faq-title">QuickBooks と Outlook に関する質問</h2>
+          <p class="section-lead section-desc">複数のデスクで一斉に切り替える場合は、<a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a> までメールでご相談ください。</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>Outlook や QuickBooks がファイルを開いたままだとどうなりますか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              KitFerry は開いているファイルを Windows のシャドウ コピーからコピーするため、アプリを強制終了する必要はありません。それでもロックされたままのファイルはサマリーに表示されます。アプリを閉じてからもう一度コピーしてください。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>新しい PC で .pst ファイルが開けないのはなぜですか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              新しい Windows 11 PC の多くには「新しい Outlook」アプリしか入っておらず、従来の Outlook のプロファイルや以前のオートコンプリートの一覧を読み込みません。KitFerry は移行前に新しい PC を確認し、従来の Outlook がなければ警告するので、先にインストールできます。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>添付ファイルとトランザクションログも移行されますか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              はい。KitFerry はドキュメントとパブリックのドキュメントにある QuickBooks フォルダーを丸ごとコピーするため、会社ファイル（<code class="mono-inline">.QBW</code>）、トランザクションログ（<code class="mono-inline">.TLG</code>）、同じ場所にある <code class="mono-inline">Attach</code> フォルダーが一緒に移行されます。最近使った会社ファイルの一覧は semantic 1:1 matching で新しい Windows ユーザー名に合わせて更新されます。会社ファイルを別の場所に保存している場合は、コピーする前にそのフォルダーを「フォルダ追加」で加えてください。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>QuickBooks と Outlook でパスワードの再入力は必要ですか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              はい、一度だけ必要です。Windows は保存済みのパスワードを古い PC にひも付けているため、新しい PC では QuickBooks がライセンスを、Outlook が各メールアカウントのパスワードを求めます。どちらもレポートに記載されます。会社ファイル、<code class="mono-inline">.pst</code> アーカイブ、署名、設定はそのまま引き継がれます。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+                </span>
+                <span class="bridge-label">古いオフィス PC</span>
+              </div>
+              <span class="bridge-track">
+                <span class="bridge-pulse"></span>
+              </span>
+              <div class="bridge-hub bridge-vessel">
+                <img src="../assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+              <span class="bridge-track">
+                <span class="bridge-pulse bridge-pulse-delay"></span>
+              </span>
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">新しい PC</span>
+              </div>
+            </div>
+          </div>
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">QuickBooks と Outlook のファイルを無料でスキャン。</h2>
+            <p class="closing-desc">スキャンで見つかったすべての会社ファイルと .pst アーカイブを容量付きで確認できます。スキャンは無料で、1 アプリは実際に無料で移行できます。</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
+      <button class="btn btn-ghost" type="button" data-close-modal aria-label="ダイアログを閉じる"><span class="btn-label">閉じる</span></button>
+    </div>
+    <div class="modal-body" id="modal-copy"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">キャンセル</span></button>
+      <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">続ける</span></a>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="KitFerry ホーム">
+            <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20" decoding="async">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">アプリ、設定、ファイルを新しい PC へ。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">製品</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">移行方法</a></li>
+            <li><a href="./index.html#adapters">対応アプリ</a></li>
+            <li><a href="./index.html#compare">比較</a></li>
+            <li><a href="./index.html#pricing">料金</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">ガイド</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html">PC 修理店・MSP 向け</a></li>
+            <li><a href="./quickbooks-outlook-migration.html" aria-current="page">QuickBooks と従来の Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a></li>
+            <li><a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry と PC 引越しソフトの違い</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">サポート</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
+            <li><a href="./index.html#bench-trial">ショップキー</a></li>
+            <li><a href="./index.html#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">法務</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">利用規約・EULA</a></li>
+            <li><a href="./privacy.html">プライバシー</a></li>
+            <li><a href="./refunds.html">返金・解約</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer-langs" aria-label="言語">
+        <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <a data-lang-link="en" href="../quickbooks-outlook-migration.html" hreflang="en" lang="en" translate="no">English</a>
+        <a data-lang-link="zh-CN" href="../zh-cn/quickbooks-outlook-migration.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+        <a data-lang-link="zh-TW" href="../zh-tw/quickbooks-outlook-migration.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+        <a data-lang-link="ja" href="../ja/quickbooks-outlook-migration.html" hreflang="ja" lang="ja" translate="no" aria-current="true">日本語</a>
+        <a data-lang-link="ko" href="../ko/quickbooks-outlook-migration.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+        <a data-lang-link="de" href="../de/quickbooks-outlook-migration.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+        <a data-lang-link="es" href="../es/quickbooks-outlook-migration.html" hreflang="es" lang="es" translate="no">Español</a>
+      </nav>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/i18n/ja.js"></script>
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

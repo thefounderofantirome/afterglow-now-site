@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电脑维修店与 MSP 换机迁移软件 · KitFerry</title>
+  <meta name="description" content="一支 U 盘完成客户换机：用 6 位配对码连接新旧电脑，或用硬盘盒读取不开机电脑的硬盘，完工后打印带门店图标和工单号的交付报告。Shop &amp; IT Pro 每季 $149，可免费试用 7 天。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kitferry.app/zh-cn/for-repair-shops.html">
+  <link rel="alternate" hreflang="en" href="https://kitferry.app/for-repair-shops.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/for-repair-shops.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/for-repair-shops.html">
+  <link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/for-repair-shops.html">
+  <link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/for-repair-shops.html">
+  <link rel="alternate" hreflang="de" href="https://kitferry.app/de/for-repair-shops.html">
+  <link rel="alternate" hreflang="es" href="https://kitferry.app/es/for-repair-shops.html">
+  <link rel="alternate" hreflang="x-default" href="https://kitferry.app/for-repair-shops.html">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 完整技术与商业规范（llms-full.txt）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="面向电脑维修店与 MSP 的 KitFerry">
+  <meta property="og:description" content="在每台客户电脑上直接从你的 U 盘运行 KitFerry。授权只留在 U 盘上，每单完工都会生成一份带门店图标、工单号和售后二维码的交付报告。">
+  <meta property="og:url" content="https://kitferry.app/zh-cn/for-repair-shops.html">
+  <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="面向电脑维修店与 MSP 的 KitFerry">
+  <meta name="twitter:description" content="一支 U 盘完成客户换机，交机时附上带门店图标的交付报告。Shop &amp; IT Pro 免费试用 7 天，无需绑卡。">
+  <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../assets/fonts/noto-sans-sc-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://kitferry.app/zh-cn/for-repair-shops.html#software",
+          "name": "KitFerry",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Windows 10, Windows 11",
+          "softwareVersion": "1.1.0",
+          "url": "https://kitferry.app/zh-cn/for-repair-shops.html",
+          "image": "https://kitferry.app/assets/og/kitferry-og.png",
+          "description": "面向电脑维修店、装机商和 MSP 的换机迁移软件。直接从技师 U 盘运行，在客户的新旧电脑之间迁移应用、设置和文件，也能从不开机电脑的硬盘中提取，并打印带门店图标和工单号的交付报告。",
+          "offers": {
+            "@type": "AggregateOffer",
+            "lowPrice": "79",
+            "highPrice": "799",
+            "priceCurrency": "USD",
+            "offerCount": "4"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Afterglow Interactive & Technology Limited",
+            "url": "https://afterglow.now",
+            "email": "support@kitferry.app"
+          },
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kitferry.app/zh-cn/for-repair-shops.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://kitferry.app/zh-cn/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "维修店与 IT 运维",
+              "item": "https://kitferry.app/zh-cn/for-repair-shops.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kitferry.app/zh-cn/for-repair-shops.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "客户电脑上会留下什么吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不会留下授权文件，也不会留下门店密钥。从你的 U 盘运行便携版 KitFerry，授权就只留在 U 盘上。配对传输期间，客户电脑获得的许可随工单结束而失效。KitFerry 在新电脑上只保留本次还原的撤销副本，你可以在“还原历史”中删除它。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如何领取免费的 7 天 Shop & IT Pro 试用码？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "通过 7 天门店试用码申请表提交你的门店或 IT 团队名称、工作邮箱，以及官网或 Google 地图商家页面。我们核实后会在 1 个工作日内发来支持 3 台技师工作台的试用码。第 7 天到期不会扣费。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "交付报告能印上我们的门店图标、工单号和售后链接吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "可以，所有门店方案都支持。填入门店名称、图标、工单号和售后链接，报告会为该链接印出二维码。报告列出已迁移的内容、略过的临时文件，以及客户还需要做的事（例如登录 Chrome），并留有你和客户的签字栏。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "使用云端保险库时，客户数据存到哪里？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "存进你们自己的保险库。上传前，数据已在你的工作台电脑上用保险库口令加密，我们从不持有这个口令。局域网传输、备份文件和旧硬盘复制完全不经过我们的服务器。"
+              }
+            }
+          ],
+          "inLanguage": "zh-CN"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="KitFerry 首页">
+        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="./index.html#how">迁移方式</a>
+        <a href="./index.html#adapters">支持应用</a>
+        <a href="./index.html#compare">对比</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>指南</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html" aria-current="page"><strong>维修店与 IT 运维</strong><span>从 U 盘运行，打印带门店图标的报告</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks 与经典版 Outlook</strong><span>公司账套、附件和 .pst 邮件</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>不开机旧硬盘与 BitLocker 提取</strong><span>读取无法开机电脑的硬盘</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry 与硬盘克隆对比</strong><span>什么时候该克隆，什么时候该用 KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry 与换机工具对比</strong><span>先全新安装应用，再迁移你的设置</span></a>
+          </div>
+        </div>
+        <a href="./index.html#pricing">定价</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="nav-dropdown lang-switch">
+          <button class="nav-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="语言">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div class="nav-popover lang-popover" id="lang-menu" hidden>
+            <a class="lang-option" data-lang-link="en" href="../for-repair-shops.html" hreflang="en"><span class="lang-tile" lang="en" translate="no" aria-hidden="true">Aa</span><span class="lang-name" lang="en" translate="no">English</span><span class="lang-exonym">英语</span></a>
+            <a class="lang-option" data-lang-link="zh-CN" href="../zh-cn/for-repair-shops.html" hreflang="zh-CN" aria-current="true"><span class="lang-tile" lang="zh-CN" translate="no" aria-hidden="true">简</span><span class="lang-name" lang="zh-CN" translate="no">简体中文</span><span class="lang-exonym">简体中文</span></a>
+            <a class="lang-option" data-lang-link="zh-TW" href="../zh-tw/for-repair-shops.html" hreflang="zh-TW"><span class="lang-tile" lang="zh-TW" translate="no" aria-hidden="true">繁</span><span class="lang-name" lang="zh-TW" translate="no">繁體中文</span><span class="lang-exonym">繁体中文</span></a>
+            <a class="lang-option" data-lang-link="ja" href="../ja/for-repair-shops.html" hreflang="ja"><span class="lang-tile" lang="ja" translate="no" aria-hidden="true">あ</span><span class="lang-name" lang="ja" translate="no">日本語</span><span class="lang-exonym">日语</span></a>
+            <a class="lang-option" data-lang-link="ko" href="../ko/for-repair-shops.html" hreflang="ko"><span class="lang-tile" lang="ko" translate="no" aria-hidden="true">한</span><span class="lang-name" lang="ko" translate="no">한국어</span><span class="lang-exonym">韩语</span></a>
+            <a class="lang-option" data-lang-link="de" href="../de/for-repair-shops.html" hreflang="de"><span class="lang-tile" lang="de" translate="no" aria-hidden="true">Ä</span><span class="lang-name" lang="de" translate="no">Deutsch</span><span class="lang-exonym">德语</span></a>
+            <a class="lang-option" data-lang-link="es" href="../es/for-repair-shops.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">西班牙语</span></a>
+          </div>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换颜色主题">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">门店试用码</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="移动端导航">
+          <a href="./index.html#how">迁移方式</a>
+          <a href="./index.html#adapters">支持应用</a>
+          <a href="./index.html#compare">对比</a>
+          <a href="./index.html#pricing">定价</a>
+          <a href="./index.html#bench-trial">门店试用码</a>
+          <a href="#faq">常见问题</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">指南</span>
+          <a href="./for-repair-shops.html" aria-current="page">维修店与 IT 运维</a>
+          <a href="./quickbooks-outlook-migration.html">QuickBooks 与经典版 Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html">不开机旧硬盘与 BitLocker 提取</a>
+          <a href="./vs-disk-cloning.html">KitFerry 与硬盘克隆对比</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry 与换机工具对比</a>
+        </nav>
+        <span class="mobile-nav-group-label" aria-hidden="true">语言</span>
+        <nav class="mobile-nav-langs" aria-label="语言">
+          <a data-lang-link="en" href="../for-repair-shops.html" hreflang="en" lang="en" translate="no">English</a>
+          <a data-lang-link="zh-CN" href="../zh-cn/for-repair-shops.html" hreflang="zh-CN" lang="zh-CN" translate="no" aria-current="true">简体中文</a>
+          <a data-lang-link="zh-TW" href="../zh-tw/for-repair-shops.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+          <a data-lang-link="ja" href="../ja/for-repair-shops.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+          <a data-lang-link="ko" href="../ko/for-repair-shops.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+          <a data-lang-link="de" href="../de/for-repair-shops.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+          <a data-lang-link="es" href="../es/for-repair-shops.html" hreflang="es" lang="es" translate="no">Español</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7 天</span>门店试用码</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="面包屑导航">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>维修店与 IT 运维</span>
+            </nav>
+            <h1 class="guide-title">一支 U 盘，完成<wbr>客户<wbr>电脑<wbr>换机。</h1>
+            <p class="guide-lead">授权留在 U 盘上，客户电脑上不会留下任何密钥或授权文件。用 6 位配对码连接新旧电脑，或把旧硬盘装进 USB 硬盘盒读取。客户取机时，打印一份交付报告，列出你的门店图标、工单号、已迁移的内容，以及客户还需要重新登录的软件。</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7 天</span>门店试用码</span></a>
+              <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="../assets/screens/zh-CN/report-handoff-light.webp" width="2150" height="1550" alt="Northside PC Repair 为工单 #4819 出具的交付报告示例，附售后二维码：10 项内容已迁移到这台电脑，共 5.3 GB；“待确认与后续步骤”清单：自行安装 QuickBooks Desktop，登录 Google Chrome、Microsoft Edge、Microsoft Office &amp; Outlook 和 Slack，并打开经典版 Outlook 以加载还原的邮件归档和自动完成列表。" loading="eager" fetchpriority="high">
+          </div>
+        </div>
+        <aside class="geo-summary" aria-label="要点">
+          <dl class="geo-spec-grid">
+            <div><dt>同时在线技师台数</dt><dd>3 台，多店连锁版 10 台</dd></div>
+            <div><dt>客户电脑</dt><dd>不限台数</dd></div>
+            <div><dt>留在客户电脑上</dt><dd>无授权文件，无密钥</dd></div>
+            <div><dt>Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro 试用</dt><dd>7&nbsp;天，无需绑卡</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="bench-workflow-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="bench-workflow-title">从收机到取机</h2>
+          <p class="section-desc">不管客户的旧电脑还能不能开机，每一单都从你的 U 盘运行。</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>授权<wbr>留在<wbr>你的 U 盘上</h3>
+            <p>从 U 盘运行便携版 KitFerry。授权文件存放在 U 盘里，至少每 14&nbsp;天需要联网验证一次。配对的客户电脑只获得这一单的使用许可，不会写入任何密钥或授权文件。</p>
+          </article>
+          <article class="guide-card">
+            <h3>旧电脑<wbr>无法<wbr>开机时</h3>
+            <p>把它的硬盘装进 USB 硬盘盒接到新电脑，用 48 位恢复密钥解锁 BitLocker。KitFerry 对这块硬盘只读不写，读不出的文件会逐一列出。</p>
+          </article>
+          <article class="guide-card">
+            <h3>取机时的<wbr>交付<wbr>报告</h3>
+            <p>打印或保存为 PDF，带有你的门店图标、工单号和指向售后页面的二维码。报告列出已迁移的内容、略过的临时文件和预装捆绑软件，以及客户还需要做的事，并留有你和客户的签字栏。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="lan-vault-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <h2 class="section-title" id="lan-vault-title">用 <span class="nowrap">6 位</span>配对码<wbr>连接<wbr>两台<wbr>电脑</h2>
+            <p class="section-desc">两台电脑接入同一网络（有线或 Wi-Fi），都打开 KitFerry，在新电脑上输入旧电脑显示的 6 位配对码。传输全程加密，网线松脱后会从中断处继续。新电脑还没装 KitFerry 时，可以从旧电脑显示的局域网地址下载。</p>
+            <p class="section-desc">把标准装机配置保存为云端档案（不含密码和登录状态），在任意一台工作台上应用到下一台电脑。</p>
+            <p class="guide-related">相关阅读：<a href="./vs-disk-cloning.html">KitFerry 与硬盘克隆对比</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry 与换机工具对比</a></span></p>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-lan" data-screen-key="app-lan" src="../assets/screens/zh-CN/app-lan-light.webp" width="1640" height="1160" alt="KitFerry 在“装机工作台版”授权下的“配对接收电脑”界面：显示 6 位配对码、“等待接收电脑连接…”和“停止配对”。" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="bench-tiers-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="bench-tiers-title">$149 覆盖 90&nbsp;天内的所有<wbr>工单</h2>
+          <p class="section-desc">Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro 每季 $149（折合每月 $49.67），迁移多少台客户电脑都是这个价。设置每月工单量和每单收费，看看每台电脑分摊的软件成本，再对比各商业方案。</p>
+        </header>
+
+        <div class="roi-card" style="margin-bottom: 32px;" aria-label="Shop &amp; IT Pro 每台客户电脑的软件成本">
+          <div class="roi-controls">
+            <div class="roi-control-group">
+              <div class="roi-control-head">
+                <label for="roi-jobs">每月换机工单量</label>
+                <span id="roi-jobs-val">18 台 / 月</span>
+              </div>
+              <input id="roi-jobs" type="range" min="2" max="80" step="1" value="18">
+            </div>
+            <div class="roi-control-group">
+              <div class="roi-control-head">
+                <span>你每单的换机收费</span>
+              </div>
+              <div class="roi-rates" role="tablist" aria-label="每单换机收费">
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="149">$149 / 单</button>
+                <button type="button" role="tab" aria-selected="true" tabindex="0" data-roi-rate="199">$199 / 单</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="249">$249 / 单</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-roi-rate="349">$349 / 单</button>
+              </div>
+            </div>
+          </div>
+          <div class="roi-results" aria-live="polite">
+            <div>
+              <div class="roi-big-metric" id="roi-cost-per-pc">$2.76 / 台</div>
+              <p class="roi-metric-caption" id="roi-metric-caption">Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro（$149 / 季）按每月 18 单分摊</p>
+            </div>
+            <div class="roi-breakdown">
+              <div><span>每月换机营收</span><strong id="roi-revenue">$3,582 / 月</strong></div>
+              <div><span>占营收比例</span><strong id="roi-cost-pct">1.4%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="section-desc" style="margin-bottom: 20px;">所有商业方案均不限客户电脑台数，局域网、备份文件和旧硬盘三种方式都可用。</p>
+
+        <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="bench-tiers-title" data-reveal>
+          <table class="compare-table compare-table-2">
+            <caption class="visually-hidden">KitFerry 商业方案：Shop &amp; IT Pro（每月 $79、每季 $149 或每年 $369）与多店连锁版（Multi-Store，每年 $799）</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">方案</th>
+                <th scope="col" class="cell-kf">Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro · <span class="nowrap">$149&nbsp;/ 季</span></th>
+                <th scope="col">多店连锁版（Multi-Store）· <span class="nowrap">$799&nbsp;/ 年</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">价格</th>
+                <td class="cell-kf" data-label="Shop &amp; IT Pro">每季 $149（折合 $49.67/月）。也可月付 $79 或年付 $369。</td>
+                <td data-label="多店连锁版（Multi-Store）">每年 $799（折合 $66.58/月）</td>
+              </tr>
+              <tr>
+                <th scope="row">同时在线技师台数</th>
+                <td class="cell-kf" data-label="Shop &amp; IT Pro">3 台工作台同时在线</td>
+                <td data-label="多店连锁版（Multi-Store）">跨门店 10 台工作台同时在线</td>
+              </tr>
+              <tr>
+                <th scope="row">交付报告</th>
+                <td class="cell-kf" data-label="Shop &amp; IT Pro"><span>你的门店图标、工单号、售后二维码和签字栏</span></td>
+                <td data-label="多店连锁版（Multi-Store）"><span>每家门店各自的图标、工单号、二维码和签字栏</span></td>
+              </tr>
+              <tr>
+                <th scope="row">共享装机配置</th>
+                <td class="cell-kf" data-label="Shop &amp; IT Pro">技师之间共享的去标识化云端档案</td>
+                <td data-label="多店连锁版（Multi-Store）">共享云端档案，另含命令行工作台工具</td>
+              </tr>
+              <tr>
+                <th scope="row">加密云端保险库</th>
+                <td class="cell-kf" data-label="Shop &amp; IT Pro">50&nbsp;GB</td>
+                <td data-label="多店连锁版（Multi-Store）">250&nbsp;GB</td>
+              </tr>
+              <tr>
+                <th scope="row">试用与退款</th>
+                <td class="cell-kf" data-label="Shop &amp; IT Pro"><span>免费试用 7&nbsp;天；未执行多应用正式迁移前享 <span class="nowrap">14 天</span>全额退款</span></td>
+                <td data-label="多店连锁版（Multi-Store）"><span>可先免费试用 Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro 7&nbsp;天；未执行多应用正式迁移前享 <span class="nowrap">14 天</span>全额退款</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap-text faq-layout">
+        <div class="faq-head" data-reveal>
+          <h2 class="section-title section-title-quiet" id="faq-title">门店<wbr>常见<wbr>问题</h2>
+          <p class="section-desc">需要多店席位或整机厂批量方案？请发邮件至 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>。</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>客户电脑上会留下什么吗？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              不会留下授权文件，也不会留下门店密钥。从你的 U 盘运行便携版 KitFerry，授权就只留在 U 盘上。配对传输期间，客户电脑获得的许可随工单结束而失效。KitFerry 在新电脑上只保留本次还原的撤销副本，你可以在“还原历史”中删除它。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>如何领取免费的 <span class="nowrap">7 天</span> Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro 试用码？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              通过 <a class="inline-link" href="./index.html#bench-trial"><span class="nowrap">7 天</span>门店试用码申请表</a>提交你的门店或 IT 团队名称、工作邮箱，以及官网或 Google 地图商家页面。我们核实后会在 1 个工作日内发来支持 3 台技师工作台的试用码。第 7 天到期不会扣费。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>交付报告能印上我们的门店图标、工单号和售后链接吗？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              可以，所有门店方案都支持。填入门店名称、图标、工单号和售后链接，报告会为该链接印出二维码。报告列出已迁移的内容、略过的临时文件，以及客户还需要做的事（例如登录 Chrome），并留有你和客户的签字栏。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>使用云端保险库时，客户数据存到哪里？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              存进你们自己的保险库。上传前，数据已在你的工作台电脑上用保险库口令加密，我们从不持有这个口令。局域网传输、备份文件和旧硬盘复制完全不经过我们的服务器。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+                </span>
+                <span class="bridge-label">旧电脑或其硬盘</span>
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse"></span></span>
+              <div class="bridge-hub bridge-vessel">
+                <img src="../assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse bridge-pulse-delay"></span></span>
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">新电脑与交付报告</span>
+              </div>
+            </div>
+          </div>
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro<br> 免费<wbr>试用 7&nbsp;天。</h2>
+            <p class="closing-desc">面向通过核验的电脑维修店、装机商和 IT 团队：3&nbsp;台技师工作台、带门店图标的交付报告，以及 50&nbsp;GB 加密保险库空间。</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7 天</span>门店试用码</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#pricing"><span class="btn-label">查看全部方案</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
+        <button class="btn btn-ghost" type="button" data-close-modal aria-label="关闭对话框"><span class="btn-label">关闭</span></button>
+      </div>
+      <div class="modal-body" id="modal-copy"></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">取消</span></button>
+        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">继续</span></a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="KitFerry 首页">
+            <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">把应用、设置和文件迁移到全新电脑。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">产品</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">迁移方式</a></li>
+            <li><a href="./index.html#adapters">支持应用</a></li>
+            <li><a href="./index.html#compare">对比</a></li>
+            <li><a href="./index.html#pricing">定价</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">指南</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html" aria-current="page">维修店与 IT 运维</a></li>
+            <li><a href="./quickbooks-outlook-migration.html">QuickBooks 与经典版 Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">不开机旧硬盘与 BitLocker 提取</a></li>
+            <li><a href="./vs-disk-cloning.html">KitFerry 与硬盘克隆对比</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry 与换机工具对比</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">支持</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
+            <li><a href="./index.html#bench-trial">门店试用码</a></li>
+            <li><a href="./index.html#faq">常见问题</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">法律<wbr>条款</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">服务条款与许可协议</a></li>
+            <li><a href="./privacy.html">隐私政策</a></li>
+            <li><a href="./refunds.html">退款与取消</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer-langs" aria-label="语言">
+        <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <a data-lang-link="en" href="../for-repair-shops.html" hreflang="en" lang="en" translate="no">English</a>
+        <a data-lang-link="zh-CN" href="../zh-cn/for-repair-shops.html" hreflang="zh-CN" lang="zh-CN" translate="no" aria-current="true">简体中文</a>
+        <a data-lang-link="zh-TW" href="../zh-tw/for-repair-shops.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+        <a data-lang-link="ja" href="../ja/for-repair-shops.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+        <a data-lang-link="ko" href="../ko/for-repair-shops.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+        <a data-lang-link="de" href="../de/for-repair-shops.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+        <a data-lang-link="es" href="../es/for-repair-shops.html" hreflang="es" lang="es" translate="no">Español</a>
+      </nav>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/i18n/zh-CN.js"></script>
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

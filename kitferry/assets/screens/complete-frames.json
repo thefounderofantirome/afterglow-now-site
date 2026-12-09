@@ -1,0 +1,114 @@
+{
+  "en": {
+    "sectionTop": 48,
+    "mark": {
+      "left": 696,
+      "top": 220,
+      "width": 52,
+      "height": 32
+    },
+    "firstAppRowTop": 136,
+    "signin": {
+      "left": 175,
+      "top": 462,
+      "width": 512,
+      "height": 39
+    }
+  },
+  "zh-CN": {
+    "sectionTop": 48,
+    "mark": {
+      "left": 701,
+      "top": 223,
+      "width": 47,
+      "height": 32
+    },
+    "firstAppRowTop": 138,
+    "signin": {
+      "left": 175,
+      "top": 462,
+      "width": 485,
+      "height": 39
+    }
+  },
+  "zh-TW": {
+    "sectionTop": 48,
+    "mark": {
+      "left": 701,
+      "top": 223,
+      "width": 47,
+      "height": 32
+    },
+    "firstAppRowTop": 138,
+    "signin": {
+      "left": 175,
+      "top": 462,
+      "width": 485,
+      "height": 39
+    }
+  },
+  "ja": {
+    "sectionTop": 48,
+    "mark": {
+      "left": 701,
+      "top": 240,
+      "width": 47,
+      "height": 32
+    },
+    "firstAppRowTop": 138,
+    "signin": {
+      "left": 175,
+      "top": 462,
+      "width": 531,
+      "height": 39
+    }
+  },
+  "ko": {
+    "sectionTop": 48,
+    "mark": {
+      "left": 680,
+      "top": 223,
+      "width": 67,
+      "height": 32
+    },
+    "firstAppRowTop": 138,
+    "signin": {
+      "left": 175,
+      "top": 462,
+      "width": 479,
+      "height": 39
+    }
+  },
+  "de": {
+    "sectionTop": 48,
+    "mark": {
+      "left": 658,
+      "top": 237,
+      "width": 90,
+      "height": 32
+    },
+    "firstAppRowTop": 136,
+    "signin": {
+      "left": 175,
+      "top": 485,
+      "width": 539,
+      "height": 39
+    }
+  },
+  "es": {
+    "sectionTop": 48,
+    "mark": {
+      "left": 672,
+      "top": 220,
+      "width": 76,
+      "height": 32
+    },
+    "firstAppRowTop": 136,
+    "signin": {
+      "left": 175,
+      "top": 462,
+      "width": 536,
+      "height": 39
+    }
+  }
+}

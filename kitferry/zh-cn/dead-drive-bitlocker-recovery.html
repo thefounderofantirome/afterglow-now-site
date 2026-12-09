@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从不开机电脑或 BitLocker 硬盘恢复应用与文件 · KitFerry</title>
+  <meta name="description" content="把旧硬盘装进 USB 硬盘盒，用 48 位恢复密钥解锁 BitLocker，再把应用、设置、QuickBooks 和 Outlook 复制到 Windows 11 新电脑。KitFerry 对旧硬盘只读不写。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="en" href="https://kitferry.app/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="de" href="https://kitferry.app/de/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="es" href="https://kitferry.app/es/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="x-default" href="https://kitferry.app/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 完整技术与商业规范（llms-full.txt）">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="从不开机电脑或 BitLocker 硬盘恢复应用与文件">
+  <meta property="og:description" content="把不开机电脑的硬盘接上硬盘盒，用恢复密钥解锁 BitLocker，将应用、设置和文件复制到 Windows 11 新电脑。旧硬盘上不会写入任何数据。">
+  <meta property="og:url" content="https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html">
+  <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="从不开机电脑或 BitLocker 硬盘恢复应用与文件">
+  <meta name="twitter:description" content="用 USB 硬盘盒读取旧硬盘、解锁 BitLocker，直接把应用和设置还原到 Windows 11，中间不用先打包。">
+  <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../assets/fonts/noto-sans-sc-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "HowTo",
+          "@id": "https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html#howto",
+          "name": "如何把不开机电脑里的应用和文件恢复到 Windows 11 新电脑",
+          "description": "用 USB 硬盘盒读取不开机电脑的硬盘，解锁 BitLocker，再用 KitFerry 把应用、设置、QuickBooks、Outlook 和浏览器配置文件复制到 Windows 11 新电脑。",
+          "supply": [
+            {
+              "@type": "HowToSupply",
+              "name": "适配旧 NVMe 或 SATA 硬盘的 USB 硬盘盒或硬盘底座"
+            },
+            {
+              "@type": "HowToSupply",
+              "name": "48 位 BitLocker 恢复密钥（如果硬盘已加密）"
+            }
+          ],
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "连接旧硬盘",
+              "text": "从不开机的电脑中取出 NVMe 或 SATA 硬盘，用 USB 硬盘盒或硬盘底座连接到 Windows 11 新电脑。"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "解锁并扫描",
+              "text": "在 KitFerry 中选择“在此电脑接收”，再选择“旧硬盘”。如果硬盘启用了 BitLocker，输入它的 48 位恢复密钥。KitFerry 读取用户文件夹和旧 Windows 注册表，不向硬盘写入任何内容。"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "选择并还原",
+              "text": "勾选要带过来的应用和文件夹，点击“还原到此电脑”。临时文件留在旧硬盘上；有 Windows 安装包的受支持应用会自动全新安装；路径通过 semantic 1:1 matching（语义 1:1 匹配）跟随新的 Windows 用户名。"
+            }
+          ],
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://kitferry.app/zh-cn/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "不开机旧硬盘与 BitLocker 提取",
+              "item": "https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "KitFerry 会向旧硬盘写入数据吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不会。KitFerry 只从旧硬盘读取，读取注册表文件前也会先复制一份。硬盘保持原样，仍可作为备份。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "硬盘启用了 BitLocker 加密怎么办？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "很多笔记本上的 Windows 11 会自动开启设备加密。可以登录机主的 Microsoft 账户（aka.ms/myrecoverykey）获取 48 位恢复密钥，或向所在单位的 IT 管理员索取，然后在 KitFerry 中输入以解锁硬盘。每个加密卷需要各自的密钥。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "为什么不直接用文件资源管理器打开旧用户文件夹？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "文件资源管理器会请求权限，点击“继续”后会改动旧硬盘上该文件夹的权限。它也看不到存在注册表里的设置。KitFerry 读取用户文件夹、AppData 和旧注册表时不会改动任何权限。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "硬盘有部分区域读不出来怎么办？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "KitFerry 会继续复制。读不出的文件会被跳过，复制结束时统一列出。同一文件夹内出现 3 次读取错误后，会跳过该文件夹的剩余部分，避免故障区域拖住整个复制过程。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "需要先腾出空间存放打包文件吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不需要。KitFerry 直接从硬盘盒中的硬盘复制到新电脑上的目标位置，只需为所选内容留出空间。"
+              }
+            }
+          ],
+          "inLanguage": "zh-CN"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="KitFerry 首页">
+        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22" decoding="async">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="./index.html#how">迁移方式</a>
+        <a href="./index.html#adapters">支持应用</a>
+        <a href="./index.html#compare">对比</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>指南</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>维修店与 IT 运维</strong><span>从 U 盘运行，打印带门店图标的报告</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks 与经典版 Outlook</strong><span>公司账套、附件和 .pst 邮件</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>不开机旧硬盘与 BitLocker 提取</strong><span>读取无法开机电脑的硬盘</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry 与硬盘克隆对比</strong><span>什么时候该克隆，什么时候该用 KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry 与换机工具对比</strong><span>先全新安装应用，再迁移你的设置</span></a>
+          </div>
+        </div>
+        <a href="./index.html#pricing">定价</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="nav-dropdown lang-switch">
+          <button class="nav-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="语言">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div class="nav-popover lang-popover" id="lang-menu" hidden>
+            <a class="lang-option" data-lang-link="en" href="../dead-drive-bitlocker-recovery.html" hreflang="en"><span class="lang-tile" lang="en" translate="no" aria-hidden="true">Aa</span><span class="lang-name" lang="en" translate="no">English</span><span class="lang-exonym">英语</span></a>
+            <a class="lang-option" data-lang-link="zh-CN" href="../zh-cn/dead-drive-bitlocker-recovery.html" hreflang="zh-CN" aria-current="true"><span class="lang-tile" lang="zh-CN" translate="no" aria-hidden="true">简</span><span class="lang-name" lang="zh-CN" translate="no">简体中文</span><span class="lang-exonym">简体中文</span></a>
+            <a class="lang-option" data-lang-link="zh-TW" href="../zh-tw/dead-drive-bitlocker-recovery.html" hreflang="zh-TW"><span class="lang-tile" lang="zh-TW" translate="no" aria-hidden="true">繁</span><span class="lang-name" lang="zh-TW" translate="no">繁體中文</span><span class="lang-exonym">繁体中文</span></a>
+            <a class="lang-option" data-lang-link="ja" href="../ja/dead-drive-bitlocker-recovery.html" hreflang="ja"><span class="lang-tile" lang="ja" translate="no" aria-hidden="true">あ</span><span class="lang-name" lang="ja" translate="no">日本語</span><span class="lang-exonym">日语</span></a>
+            <a class="lang-option" data-lang-link="ko" href="../ko/dead-drive-bitlocker-recovery.html" hreflang="ko"><span class="lang-tile" lang="ko" translate="no" aria-hidden="true">한</span><span class="lang-name" lang="ko" translate="no">한국어</span><span class="lang-exonym">韩语</span></a>
+            <a class="lang-option" data-lang-link="de" href="../de/dead-drive-bitlocker-recovery.html" hreflang="de"><span class="lang-tile" lang="de" translate="no" aria-hidden="true">Ä</span><span class="lang-name" lang="de" translate="no">Deutsch</span><span class="lang-exonym">德语</span></a>
+            <a class="lang-option" data-lang-link="es" href="../es/dead-drive-bitlocker-recovery.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">西班牙语</span></a>
+          </div>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换颜色主题">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">门店试用码</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="移动端导航">
+          <a href="./index.html#how">迁移方式</a>
+          <a href="./index.html#adapters">支持应用</a>
+          <a href="./index.html#compare">对比</a>
+          <a href="./index.html#pricing">定价</a>
+          <a href="./index.html#bench-trial">门店试用码</a>
+          <a href="#faq">常见问题</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">指南</span>
+          <a href="./for-repair-shops.html">维修店与 IT 运维</a>
+          <a href="./quickbooks-outlook-migration.html">QuickBooks 与经典版 Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html" aria-current="page">不开机旧硬盘与 BitLocker 提取</a>
+          <a href="./vs-disk-cloning.html">KitFerry 与硬盘克隆对比</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry 与换机工具对比</a>
+        </nav>
+        <span class="mobile-nav-group-label" aria-hidden="true">语言</span>
+        <nav class="mobile-nav-langs" aria-label="语言">
+          <a data-lang-link="en" href="../dead-drive-bitlocker-recovery.html" hreflang="en" lang="en" translate="no">English</a>
+          <a data-lang-link="zh-CN" href="../zh-cn/dead-drive-bitlocker-recovery.html" hreflang="zh-CN" lang="zh-CN" translate="no" aria-current="true">简体中文</a>
+          <a data-lang-link="zh-TW" href="../zh-tw/dead-drive-bitlocker-recovery.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+          <a data-lang-link="ja" href="../ja/dead-drive-bitlocker-recovery.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+          <a data-lang-link="ko" href="../ko/dead-drive-bitlocker-recovery.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+          <a data-lang-link="de" href="../de/dead-drive-bitlocker-recovery.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+          <a data-lang-link="es" href="../es/dead-drive-bitlocker-recovery.html" hreflang="es" lang="es" translate="no">Español</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="面包屑导航">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>不开机旧硬盘与 BitLocker 提取</span>
+            </nav>
+            <h1 class="guide-title">从开<wbr>不了<wbr>机的<wbr>电脑里取出<wbr>应用和文件。</h1>
+            <p class="guide-lead">把旧硬盘装进 USB 硬盘盒接到新电脑，用恢复密钥解锁 BitLocker，再选择要带过来的内容。KitFerry 对旧硬盘只读不写，直接复制到新电脑，不需要额外空间存放打包文件。</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7 天</span>门店试用码</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-bitlocker" data-screen-key="app-bitlocker" src="../assets/screens/zh-CN/app-bitlocker-light.webp" width="2400" height="1550" alt="KitFerry 从旧硬盘接收的界面：显示磁盘 D: 的 48 位 BitLocker 恢复密钥解锁区，主按钮为“只读解锁”。" decoding="async" fetchpriority="high">
+          </div>
+        </div>
+        <aside class="geo-summary" aria-label="要点">
+          <dl class="geo-spec-grid">
+            <div><dt>硬盘类型</dt><dd>NVMe 或 SATA，接硬盘盒</dd></div>
+            <div><dt>加密</dt><dd>BitLocker 恢复密钥</dd></div>
+            <div><dt>旧硬盘</dt><dd>只读</dd></div>
+            <div><dt>免费试用</dt><dd>免费扫描，迁移 1&nbsp;个应用</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="forensics-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="forensics-title">旧硬盘<span class="nowrap">全程<wbr>只读</span></h2>
+          <p class="section-lead section-desc">在文件资源管理器里直接拖拽 <code class="mono-inline">D:\Users</code>，会改动旧文件夹的权限，还会漏掉所有存在注册表里的设置。</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>BitLocker 解锁</h3>
+            <p>很多笔记本上的 Windows 11 会自动开启设备加密，机主可能并不知道硬盘已加密。在 KitFerry 中输入 48 位恢复密钥即可；每个加密卷需要各自的密钥。</p>
+          </article>
+          <article class="guide-card">
+            <h3>先复制，再读取注册表</h3>
+            <p>KitFerry 会先复制 <code class="mono-inline">NTUSER.DAT</code> 和 <code class="mono-inline">SOFTWARE</code> 配置单元再读取，从中得知装过哪些应用、设置存在哪里、映射过哪些网络驱动器，全程不向旧硬盘写入。</p>
+          </article>
+          <article class="guide-card">
+            <h3>无需<wbr>中间<wbr>打包</h3>
+            <p>文件从硬盘盒直接复制到新电脑上的目标位置，只需为所选内容留出空间。路径通过 semantic 1:1 matching（语义 1:1 匹配）跟随新的 Windows 用户名。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rescue-matrix-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="rescue-matrix-title">KitFerry、文件<wbr>资源<wbr>管理器还是<wbr>硬盘<wbr>克隆</h2>
+          <p class="section-lead section-desc">电脑开不了机、机主已经换了 Windows 11 新电脑时，每种方法会怎样处理旧硬盘。</p>
+        </header>
+        <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="rescue-matrix-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">处理不开机电脑的硬盘：KitFerry 旧硬盘模式、文件资源管理器复制与硬盘克隆对比</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">维修台实操</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
+                <th scope="col">文件资源管理器复制</th>
+                <th scope="col">硬盘克隆</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">旧硬盘</th>
+                <td class="cell-kf" data-label="KitFerry">只读</td>
+                <td class="no" data-label="文件资源管理器复制">点击“继续”后权限被改动</td>
+                <td data-label="硬盘克隆">读取旧盘，但会覆盖新电脑的 Windows</td>
+              </tr>
+              <tr>
+                <th scope="row">BitLocker</th>
+                <td class="cell-kf" data-label="KitFerry">在 KitFerry 中用恢复密钥解锁</td>
+                <td data-label="文件资源管理器复制">Windows 逐个磁盘索要密钥</td>
+                <td class="no" data-label="硬盘克隆">需先在 Windows 中解锁</td>
+              </tr>
+              <tr>
+                <th scope="row">注册表中的设置</th>
+                <td class="cell-kf" data-label="KitFerry">从旧注册表读取</td>
+                <td class="no" data-label="文件资源管理器复制">文件资源管理器中看不到</td>
+                <td data-label="硬盘克隆">随旧 Windows 一起复制</td>
+              </tr>
+              <tr>
+                <th scope="row">旧 Windows 无法启动</th>
+                <td class="cell-kf" data-label="KitFerry">应用和文件迁入新电脑自带的 Windows</td>
+                <td data-label="文件资源管理器复制">只有文件；应用需手动重新配置</td>
+                <td class="no" data-label="硬盘克隆">新电脑也装上同样坏掉的 Windows</td>
+              </tr>
+              <tr>
+                <th scope="row">Application Data 等循环文件夹</th>
+                <td class="cell-kf" data-label="KitFerry">安全跳过</td>
+                <td class="no" data-label="文件资源管理器复制">报“拒绝访问”和“路径过长”错误</td>
+                <td data-label="硬盘克隆">原样复制</td>
+              </tr>
+              <tr>
+                <th scope="row">缓存与临时文件</th>
+                <td class="cell-kf" data-label="KitFerry">自动略过，复制前显示大小</td>
+                <td data-label="文件资源管理器复制">和其他文件一起复制</td>
+                <td class="no" data-label="硬盘克隆">和其他文件一起复制</td>
+              </tr>
+              <tr>
+                <th scope="row">新电脑上的应用</th>
+                <td class="cell-kf" data-label="KitFerry">有 Windows 安装包时自动全新安装，再迁移设置</td>
+                <td class="no" data-label="文件资源管理器复制">每个应用都要手动安装和配置</td>
+                <td data-label="硬盘克隆">旧驱动和应用文件一并带来</td>
+              </tr>
+              <tr>
+                <th scope="row">撤销与记录</th>
+                <td class="cell-kf" data-label="KitFerry">按应用撤销，可打印报告</td>
+                <td class="no" data-label="文件资源管理器复制">无</td>
+                <td class="no" data-label="硬盘克隆">无</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="bitlocker-split-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <h2 class="section-title" id="bitlocker-split-title">需要<wbr>提前<wbr>准备<wbr>什么</h2>
+            <p class="section-lead section-desc">趁机主还在柜台，请对方用手机登录 <code class="mono-inline">aka.ms/myrecoverykey</code>，读出 <span class="nowrap">48 位</span>恢复密钥。然后把硬盘装进硬盘盒，运行免费扫描，报价前就能看到哪些内容可以恢复。</p>
+            <p class="guide-related">相关阅读：<a href="./quickbooks-outlook-migration.html">QuickBooks 与经典版 Outlook</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry 与硬盘克隆对比</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry 与换机工具对比</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">维修店与 IT 运维</a></span></p>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/zh-CN/app-drive-light.webp" width="2400" height="1590" alt="新电脑上的 KitFerry 以只读方式读取 Arthur 已解锁的旧硬盘（D:\Users\Arthur）：已勾选 Google Chrome、Microsoft Edge 和 OBS Studio，已略过 8.3 GB 临时文件，已选 10 项 · 5.3 GB，等待还原。" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap-text faq-layout">
+        <div class="faq-head" data-reveal>
+          <h2 class="section-title section-title-quiet" id="faq-title">旧硬盘与 BitLocker 常见<wbr>问题</h2>
+          <p class="section-lead section-desc">某块硬盘处理不了？请发邮件至 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>。</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>KitFerry 会向旧硬盘写入数据吗？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              不会。KitFerry 只从旧硬盘读取，读取注册表文件前也会先复制一份。硬盘保持原样，仍可作为备份。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>硬盘启用了 BitLocker 加密怎么办？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              很多笔记本上的 Windows 11 会自动开启设备加密。可以登录机主的 Microsoft 账户（<code class="mono-inline">aka.ms/myrecoverykey</code>）获取 48 位恢复密钥，或向所在单位的 IT 管理员索取，然后在 KitFerry 中输入以解锁硬盘。每个加密卷需要各自的密钥。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>为什么不直接用文件资源管理器打开旧用户文件夹？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              文件资源管理器会请求权限，点击“继续”后会改动旧硬盘上该文件夹的权限。它也看不到存在注册表里的设置。KitFerry 读取用户文件夹、AppData 和旧注册表时不会改动任何权限。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>硬盘有部分区域读不出来怎么办？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              KitFerry 会继续复制。读不出的文件会被跳过，复制结束时统一列出。同一文件夹内出现 3 次读取错误后，会跳过该文件夹的剩余部分，避免故障区域拖住整个复制过程。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>需要先腾出空间存放打包文件吗？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              不需要。KitFerry 直接从硬盘盒中的硬盘复制到新电脑上的目标位置，只需为所选内容留出空间。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 12h.01M10 12h.01M15 12h3"></path></svg>
+                </span>
+                <span class="bridge-label">旧硬盘</span>
+              </div>
+              <span class="bridge-track">
+                <span class="bridge-pulse"></span>
+              </span>
+              <div class="bridge-hub bridge-vessel">
+                <img src="../assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+              <span class="bridge-track">
+                <span class="bridge-pulse bridge-pulse-delay"></span>
+              </span>
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">新电脑</span>
+              </div>
+            </div>
+          </div>
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">免费<wbr>扫描旧硬盘。</h2>
+            <p class="closing-desc">付费前，先看到 KitFerry 能恢复的每个应用和文件夹及其大小。扫描免费，还可以免费真实迁移 1 款应用。维修店和 IT 团队可以领取 <span class="nowrap">7 天</span> Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro 试用码。</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7 天</span>门店试用码</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
+      <button class="btn btn-ghost" type="button" data-close-modal aria-label="关闭对话框"><span class="btn-label">关闭</span></button>
+    </div>
+    <div class="modal-body" id="modal-copy"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">取消</span></button>
+      <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">继续</span></a>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="KitFerry 首页">
+            <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20" decoding="async">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">把应用、设置和文件迁移到全新电脑。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">产品</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">迁移方式</a></li>
+            <li><a href="./index.html#adapters">支持应用</a></li>
+            <li><a href="./index.html#compare">对比</a></li>
+            <li><a href="./index.html#pricing">定价</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">指南</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html">维修店与 IT 运维</a></li>
+            <li><a href="./quickbooks-outlook-migration.html">QuickBooks 与经典版 Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html" aria-current="page">不开机旧硬盘与 BitLocker 提取</a></li>
+            <li><a href="./vs-disk-cloning.html">KitFerry 与硬盘克隆对比</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry 与换机工具对比</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">支持</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
+            <li><a href="./index.html#bench-trial">门店试用码</a></li>
+            <li><a href="./index.html#faq">常见问题</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">法律<wbr>条款</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">服务条款与许可协议</a></li>
+            <li><a href="./privacy.html">隐私政策</a></li>
+            <li><a href="./refunds.html">退款与取消</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer-langs" aria-label="语言">
+        <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <a data-lang-link="en" href="../dead-drive-bitlocker-recovery.html" hreflang="en" lang="en" translate="no">English</a>
+        <a data-lang-link="zh-CN" href="../zh-cn/dead-drive-bitlocker-recovery.html" hreflang="zh-CN" lang="zh-CN" translate="no" aria-current="true">简体中文</a>
+        <a data-lang-link="zh-TW" href="../zh-tw/dead-drive-bitlocker-recovery.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+        <a data-lang-link="ja" href="../ja/dead-drive-bitlocker-recovery.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+        <a data-lang-link="ko" href="../ko/dead-drive-bitlocker-recovery.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+        <a data-lang-link="de" href="../de/dead-drive-bitlocker-recovery.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+        <a data-lang-link="es" href="../es/dead-drive-bitlocker-recovery.html" hreflang="es" lang="es" translate="no">Español</a>
+      </nav>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/i18n/zh-CN.js"></script>
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

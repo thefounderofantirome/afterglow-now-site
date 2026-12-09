@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows 11 換新電腦：KitFerry 與傳統換機軟體、手動複製比較</title>
+  <meta name="description" content="舊式換機軟體會從舊電腦複製 Program Files 與登錄機碼。KitFerry 先安裝應用程式的最新版本，再把設定複製到新的使用者資料夾。免費掃描，免費移轉 1 款應用程式。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kitferry.app/zh-tw/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="en" href="https://kitferry.app/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-pc-transfer-tools.html">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 完整技術與商業規格（llms-full.txt）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="Windows 11 換新電腦：KitFerry 與傳統換機軟體、手動複製比較">
+  <meta property="og:description" content="有 Windows 套件時自動全新安裝應用程式，透過語意 1:1 對應（semantic 1:1 matching）移轉設定，安全複製開啟中的資料庫，在你自己的網路上用 6 位數配對碼連線，並可按應用程式復原。">
+  <meta property="og:url" content="https://kitferry.app/zh-tw/vs-pc-transfer-tools.html">
+  <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Windows 11 換新電腦：KitFerry 與傳統換機軟體、手動複製比較">
+  <meta name="twitter:description" content="先全新安裝應用程式，再帶回設定：瀏覽器設定檔、QuickBooks、Outlook 與創作環境一起移轉到 Windows 11。">
+  <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../assets/fonts/noto-sans-tc-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://kitferry.app/zh-tw/vs-pc-transfer-tools.html",
+          "name": "Windows 11 換新電腦：KitFerry 與傳統換機軟體、手動複製比較",
+          "description": "KitFerry 與舊式換機軟體及手動複製的比較：有 Windows 套件時自動全新安裝應用程式、透過語意 1:1 對應（semantic 1:1 matching）移轉設定、安全複製開啟中的資料庫、在區域網路上用 6 位數配對碼連線，並可按應用程式復原。",
+          "url": "https://kitferry.app/zh-tw/vs-pc-transfer-tools.html",
+          "datePublished": "2026-11-30",
+          "dateModified": "2026-12-09",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Afterglow Interactive & Technology Limited",
+            "url": "https://afterglow.now",
+            "email": "support@kitferry.app"
+          },
+          "inLanguage": "zh-TW"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kitferry.app/zh-tw/vs-pc-transfer-tools.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://kitferry.app/zh-tw/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "KitFerry 與傳統換機軟體比較",
+              "item": "https://kitferry.app/zh-tw/vs-pc-transfer-tools.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kitferry.app/zh-tw/vs-pc-transfer-tools.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "為什麼不直接把 C:\\Program Files 複製到新電腦？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "安裝程式會向 Windows 註冊服務、執行階段與應用程式套件。複製過去的 Program Files 資料夾沒有這些註冊，還會帶上舊的 DLL。先全新安裝，再還原使用者的設定，就能避開這些問題。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "新電腦上的 Windows 使用者名稱不一樣怎麼辦？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Windows 在新電腦上常會用不同的名稱建立使用者資料夾，例如 C:\\Users\\david 與 C:\\Users\\dave_。KitFerry 會透過語意 1:1 對應（semantic 1:1 matching）配對新舊使用者資料夾，並更新應用程式設定、OBS 場景集合與工作區檔案中的路徑。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "傳輸到一半 Wi-Fi 斷線或筆電進入睡眠怎麼辦？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "傳輸會從最後一個完整送達的區塊接續，不必從頭開始，你的授權也不受影響。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "$69 個人 30 天換機通行證會自動續費嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不會。只需一次付清 $69，可在最多 3 台你自己的電腦上使用 30 天，不限重試次數，包含舊硬碟與 BitLocker 救援，沒有訂閱。30 天從你第一次啟用金鑰時才開始計算，所以可以在新電腦到貨前先買。購買前，可以先免費掃描全部內容，並免費實際移轉 1 款應用程式。"
+              }
+            }
+          ],
+          "inLanguage": "zh-TW"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="KitFerry 首頁">
+        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="主選單">
+        <a href="./index.html#how">運作方式</a>
+        <a href="./index.html#adapters">支援軟體</a>
+        <a href="./index.html#compare">比較</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>指南</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>維修門市與 MSP</strong><span>從隨身碟執行，列印附門市圖示的報告</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks 與傳統版 Outlook</strong><span>公司帳冊、附件與 .pst 郵件</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>無法開機硬碟與 BitLocker 救援</strong><span>讀取無法開機電腦的硬碟</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry 與硬碟對拷克隆比較</strong><span>何時該對拷，何時該用 KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html" aria-current="page"><strong>KitFerry 與傳統換機軟體比較</strong><span>先全新安裝應用程式，再帶回你的設定</span></a>
+          </div>
+        </div>
+        <a href="./index.html#pricing">價格</a>
+        <a href="#faq">常見問題</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="nav-dropdown lang-switch">
+          <button class="nav-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="語言">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div class="nav-popover lang-popover" id="lang-menu" hidden>
+            <a class="lang-option" data-lang-link="en" href="../vs-pc-transfer-tools.html" hreflang="en"><span class="lang-tile" lang="en" translate="no" aria-hidden="true">Aa</span><span class="lang-name" lang="en" translate="no">English</span><span class="lang-exonym">英文</span></a>
+            <a class="lang-option" data-lang-link="zh-CN" href="../zh-cn/vs-pc-transfer-tools.html" hreflang="zh-CN"><span class="lang-tile" lang="zh-CN" translate="no" aria-hidden="true">简</span><span class="lang-name" lang="zh-CN" translate="no">简体中文</span><span class="lang-exonym">簡體中文</span></a>
+            <a class="lang-option" data-lang-link="zh-TW" href="../zh-tw/vs-pc-transfer-tools.html" hreflang="zh-TW" aria-current="true"><span class="lang-tile" lang="zh-TW" translate="no" aria-hidden="true">繁</span><span class="lang-name" lang="zh-TW" translate="no">繁體中文</span><span class="lang-exonym">繁體中文</span></a>
+            <a class="lang-option" data-lang-link="ja" href="../ja/vs-pc-transfer-tools.html" hreflang="ja"><span class="lang-tile" lang="ja" translate="no" aria-hidden="true">あ</span><span class="lang-name" lang="ja" translate="no">日本語</span><span class="lang-exonym">日文</span></a>
+            <a class="lang-option" data-lang-link="ko" href="../ko/vs-pc-transfer-tools.html" hreflang="ko"><span class="lang-tile" lang="ko" translate="no" aria-hidden="true">한</span><span class="lang-name" lang="ko" translate="no">한국어</span><span class="lang-exonym">韓文</span></a>
+            <a class="lang-option" data-lang-link="de" href="../de/vs-pc-transfer-tools.html" hreflang="de"><span class="lang-tile" lang="de" translate="no" aria-hidden="true">Ä</span><span class="lang-name" lang="de" translate="no">Deutsch</span><span class="lang-exonym">德文</span></a>
+            <a class="lang-option" data-lang-link="es" href="../es/vs-pc-transfer-tools.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">西班牙文</span></a>
+          </div>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切換色彩主題">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">門市金鑰</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="行動版導覽">
+          <a href="./index.html#how">運作方式</a>
+          <a href="./index.html#adapters">支援軟體</a>
+          <a href="./index.html#compare">比較</a>
+          <a href="./index.html#pricing">價格</a>
+          <a href="./index.html#bench-trial">門市金鑰</a>
+          <a href="#faq">常見問題</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">指南</span>
+          <a href="./for-repair-shops.html">維修門市與 MSP</a>
+          <a href="./quickbooks-outlook-migration.html">QuickBooks 與傳統版 Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html">無法開機硬碟與 BitLocker 救援</a>
+          <a href="./vs-disk-cloning.html">KitFerry 與硬碟對拷克隆比較</a>
+          <a href="./vs-pc-transfer-tools.html" aria-current="page">KitFerry 與傳統換機軟體比較</a>
+        </nav>
+        <span class="mobile-nav-group-label" aria-hidden="true">語言</span>
+        <nav class="mobile-nav-langs" aria-label="語言">
+          <a data-lang-link="en" href="../vs-pc-transfer-tools.html" hreflang="en" lang="en" translate="no">English</a>
+          <a data-lang-link="zh-CN" href="../zh-cn/vs-pc-transfer-tools.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+          <a data-lang-link="zh-TW" href="../zh-tw/vs-pc-transfer-tools.html" hreflang="zh-TW" lang="zh-TW" translate="no" aria-current="true">繁體中文</a>
+          <a data-lang-link="ja" href="../ja/vs-pc-transfer-tools.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+          <a data-lang-link="ko" href="../ko/vs-pc-transfer-tools.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+          <a data-lang-link="de" href="../de/vs-pc-transfer-tools.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+          <a data-lang-link="es" href="../es/vs-pc-transfer-tools.html" hreflang="es" lang="es" translate="no">Español</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載免費試用版</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="導覽路徑">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>KitFerry 與傳統換機軟體比較</span>
+            </nav>
+            <h1 class="guide-title">先全新<wbr>安裝<wbr>應用程式，再帶回<wbr>設定。</h1>
+            <p class="guide-lead">舊式換機軟體會從舊電腦複製 <code class="mono-inline">C:\Program Files</code> 與登錄機碼。KitFerry 會在有 Windows 套件時自動安裝每款應用程式的最新版本，再把設定複製到新的使用者資料夾。</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載免費試用版</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申請 <span class="nowrap">7 天</span>門市金鑰</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-receive-install" data-screen-key="app-receive-install" src="../assets/screens/zh-TW/app-receive-install-light.webp" width="2400" height="1550" alt="新電腦上的 KitFerry 正在全新安裝支援的應用程式，接著會把 Arthur 的設定還原到新的使用者資料夾。" loading="eager" fetchpriority="high">
+          </div>
+        </div>
+        <aside class="geo-summary" aria-label="重點資訊">
+          <dl class="geo-spec-grid">
+            <div><dt>支援軟體</dt><dd>全新安裝，再還原設定</dd></div>
+            <div><dt>使用者名稱不同</dt><dd>路徑自動更新</dd></div>
+            <div><dt>連線中斷</dt><dd>自動接續</dd></div>
+            <div><dt>免費試用</dt><dd>免費掃描，免費移轉 1&nbsp;款應用程式</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="mover-matrix-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="mover-matrix-title">KitFerry、換機<wbr>精靈或隨身碟複製</h2>
+          <p class="section-desc">每種方式如何把應用程式與設定移到 Windows 11。</p>
+        </header>
+        <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="mover-matrix-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">以 KitFerry、舊式換機精靈或隨身碟手動複製移轉應用程式與設定</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">移轉項目</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
+                <th scope="col">舊式換機精靈</th>
+                <th scope="col">隨身碟手動複製</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">新電腦上的應用程式</th>
+                <td class="cell-kf" data-label="KitFerry">先全新安裝，再還原設定</td>
+                <td data-label="舊式換機精靈">複製舊的 Program Files 與登錄機碼</td>
+                <td data-label="隨身碟手動複製">逐一下載並設定每款應用程式</td>
+              </tr>
+              <tr>
+                <th scope="row">Windows 使用者名稱不同</th>
+                <td class="cell-kf" data-label="KitFerry">透過語意 1:1 對應（semantic 1:1 matching）更新路徑</td>
+                <td data-label="舊式換機精靈">路徑可能仍指向舊名稱</td>
+                <td data-label="隨身碟手動複製">場景、筆記庫與最近開啟的檔案失效</td>
+              </tr>
+              <tr>
+                <th scope="row">快取資料夾</th>
+                <td class="cell-kf" data-label="KitFerry">略過超過 40 種已知快取資料夾</td>
+                <td data-label="舊式換機精靈">隨 AppData 一起複製</td>
+                <td data-label="隨身碟手動複製">隨 AppData 一起複製</td>
+              </tr>
+              <tr>
+                <th scope="row">兩台電腦的配對</th>
+                <td class="cell-kf" data-label="KitFerry">6 位數配對碼，加密傳輸</td>
+                <td data-label="舊式換機精靈">視工具而定，需傳輸線或產品金鑰</td>
+                <td data-label="隨身碟手動複製">外接硬碟</td>
+              </tr>
+              <tr>
+                <th scope="row">連線中斷</th>
+                <td class="cell-kf" data-label="KitFerry">從中斷處接續</td>
+                <td data-label="舊式換機精靈">視工具而定</td>
+                <td data-label="隨身碟手動複製">手動比對資料夾</td>
+              </tr>
+              <tr>
+                <th scope="row">瀏覽器密碼與 Cookie</th>
+                <td class="cell-kf" data-label="KitFerry">設定檔移轉；報告列出需重新登入的瀏覽器</td>
+                <td data-label="舊式換機精靈">複製新電腦無法解讀的加密檔案</td>
+                <td data-label="隨身碟手動複製">手動匯出書籤</td>
+              </tr>
+              <tr>
+                <th scope="row">付費前</th>
+                <td class="cell-kf" data-label="KitFerry">免費掃描，免費移轉 1 款應用程式</td>
+                <td data-label="舊式換機精靈">視工具而定</td>
+                <td data-label="隨身碟手動複製">免費，外加數小時的設定工作</td>
+              </tr>
+              <tr>
+                <th scope="row">復原</th>
+                <td class="cell-kf" data-label="KitFerry">按應用程式或整次還原復原</td>
+                <td data-label="舊式換機精靈">整批復原（若有提供）</td>
+                <td data-label="隨身碟手動複製">手動刪除檔案</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="arch-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="arch-title">應用程式與設定<wbr>分開<wbr>處理</h2>
+          <p class="section-desc">KitFerry 會安裝每款應用程式、還原設定、安全複製開啟中的資料庫，並保留復原的方法。</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>先全新<wbr>安裝，再還原<wbr>設定</h3>
+            <p>有 Windows 套件的支援應用程式會自動全新安裝。接著 KitFerry 還原其 AppData 資料夾與登錄檔設定，並透過語意 1:1 對應（semantic 1:1 matching）讓路徑跟著變更後的使用者名稱更新。</p>
+          </article>
+          <article class="guide-card">
+            <h3>安全<wbr>複製<wbr>開啟<wbr>中的<wbr>資料庫</h3>
+            <p>在應用程式還在寫入時直接複製它的資料庫，可能損壞瀏覽器紀錄或應用程式資料。KitFerry 會為每個資料庫建立一致的快照，並從 Windows 磁碟區陰影複製讀取被程式開啟中的檔案。</p>
+          </article>
+          <article class="guide-card">
+            <h3>任一<wbr>應用程式<wbr>都能<wbr>復原</h3>
+            <p>每次還原在更動現有檔案前，都會為每款應用程式儲存還原點。若有項目移轉後不對，可以只復原那一款應用程式或整次還原，不必重灌 Windows。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="protocol-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <h2 class="section-title" id="protocol-title">電腦對電腦<wbr>直接<wbr>傳輸</h2>
+            <p class="section-desc">在同一網路上用 6 位數配對碼連接新舊電腦，或把 <code class="mono-inline">.kitferry</code> 加密備份檔存到隨身碟。檔案直接在你的電腦之間傳輸，從不經過雲端儲存空間。</p>
+            <p class="section-desc">Chrome 與 Edge 會把已儲存的密碼與 Cookie 鎖定在舊電腦的 Windows 帳戶上，無法複製。KitFerry 會移轉設定檔、書籤、擴充功能與分頁群組，已儲存的密碼與 Cookie 留在舊電腦，報告會列出需要重新登入的瀏覽器。</p>
+            <p class="guide-related">延伸閱讀：<a href="./vs-disk-cloning.html">KitFerry 與硬碟對拷克隆比較</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">維修門市與 MSP</a></span></p>
+          </div>
+          <article class="guide-card">
+            <h3>付費前免費<wbr>移轉 1 款應用程式</h3>
+            <p>免費掃描並實際移轉 1 款應用程式，免綁信用卡。其餘項目需要 <strong>$69 個人 30 天換機通行證</strong>：自首次啟用起算 30&nbsp;天，最多 3&nbsp;台你自己的電腦，包含舊硬碟與 BitLocker 救援。不會自動續費。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap-text faq-layout">
+        <div class="faq-head" data-reveal>
+          <h2 class="section-title section-title-quiet" id="faq-title">換機<wbr>常見<wbr>問題</h2>
+          <p class="section-desc">想問某款應用程式的移轉細節？請來信 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>。</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>為什麼不直接把 C:\Program Files 複製到新電腦？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              安裝程式會向 Windows 註冊服務、執行階段與應用程式套件。複製過去的 Program Files 資料夾沒有這些註冊，還會帶上舊的 DLL。先全新安裝，再還原使用者的設定，就能避開這些問題。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>新電腦上的 Windows 使用者名稱不一樣怎麼辦？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              Windows 在新電腦上常會用不同的名稱建立使用者資料夾，例如 <code class="mono-inline">C:\Users\david</code> 與 <code class="mono-inline">C:\Users\dave_</code>。KitFerry 會透過語意 1:1 對應（semantic 1:1 matching）配對新舊使用者資料夾，並更新應用程式設定、OBS 場景集合與工作區檔案中的路徑。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>傳輸到一半 Wi-Fi 斷線或筆電進入睡眠怎麼辦？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              傳輸會從最後一個完整送達的區塊接續，不必從頭開始，你的授權也不受影響。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>$69 個人 30 天換機通行證會自動續費嗎？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              不會。只需一次付清 $69，可在最多 3 台你自己的電腦上使用 30&nbsp;天，不限重試次數，包含舊硬碟與 BitLocker 救援，沒有訂閱。30&nbsp;天從你第一次啟用金鑰時才開始計算，所以可以在新電腦到貨前先買。購買前，可以先免費掃描全部內容，並免費實際移轉 1 款應用程式。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+                </span>
+                <span class="bridge-label">Windows 10 電腦</span>
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse"></span></span>
+              <div class="bridge-hub bridge-vessel">
+                <img src="../assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse bridge-pulse-delay"></span></span>
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">Windows 11 電腦</span>
+              </div>
+            </div>
+          </div>
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">在新<wbr>電腦上免費<wbr>移轉 1 款應用程式。</h2>
+            <p class="closing-desc">購買前，先在你自己的電腦上確認 Chrome 設定檔、OBS 場景、VS Code 設定或 QuickBooks 公司帳冊的移轉結果。</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載免費試用版</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申請 <span class="nowrap">7 天</span>門市金鑰</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
+        <button class="btn btn-ghost" type="button" data-close-modal aria-label="關閉對話框"><span class="btn-label">關閉</span></button>
+      </div>
+      <div class="modal-body" id="modal-copy"></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">取消</span></button>
+        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">繼續</span></a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="KitFerry 首頁">
+            <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">將應用程式、設定與檔案移轉至全新電腦。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">產品</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">運作方式</a></li>
+            <li><a href="./index.html#adapters">支援軟體</a></li>
+            <li><a href="./index.html#compare">比較</a></li>
+            <li><a href="./index.html#pricing">價格</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">指南</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html">維修門市與 MSP</a></li>
+            <li><a href="./quickbooks-outlook-migration.html">QuickBooks 與傳統版 Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">無法開機硬碟與 BitLocker 救援</a></li>
+            <li><a href="./vs-disk-cloning.html">KitFerry 與硬碟對拷克隆比較</a></li>
+            <li><a href="./vs-pc-transfer-tools.html" aria-current="page">KitFerry 與傳統換機軟體比較</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">支援</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
+            <li><a href="./index.html#bench-trial">門市金鑰</a></li>
+            <li><a href="./index.html#faq">常見問題</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">法律<wbr>條款</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">服務條款與 EULA</a></li>
+            <li><a href="./privacy.html">隱私權政策</a></li>
+            <li><a href="./refunds.html">退款與取消訂閱</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer-langs" aria-label="語言">
+        <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <a data-lang-link="en" href="../vs-pc-transfer-tools.html" hreflang="en" lang="en" translate="no">English</a>
+        <a data-lang-link="zh-CN" href="../zh-cn/vs-pc-transfer-tools.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+        <a data-lang-link="zh-TW" href="../zh-tw/vs-pc-transfer-tools.html" hreflang="zh-TW" lang="zh-TW" translate="no" aria-current="true">繁體中文</a>
+        <a data-lang-link="ja" href="../ja/vs-pc-transfer-tools.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+        <a data-lang-link="ko" href="../ko/vs-pc-transfer-tools.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+        <a data-lang-link="de" href="../de/vs-pc-transfer-tools.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+        <a data-lang-link="es" href="../es/vs-pc-transfer-tools.html" hreflang="es" lang="es" translate="no">Español</a>
+      </nav>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/i18n/zh-TW.js"></script>
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ja" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ディスククローンと KitFerry の違い：新しい Windows 11 PC ではどちらを使うか</title>
+  <meta name="description" content="同じ PC で大容量の SSD に換装するならクローン。PC が新しいときや古い PC が起動しないときは KitFerry を使います。アプリは新しい PC の Windows にクリーンインストールされ、設定とファイルが移行されます。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kitferry.app/ja/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="en" href="https://kitferry.app/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-disk-cloning.html">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 技術・商用仕様の全文（llms-full.txt）">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="ディスククローンと KitFerry の違い：新しい Windows 11 PC ではどちらを使うか">
+  <meta property="og:description" content="クローンは古い Windows とそのドライバー、キャッシュまで新しい PC に持ち込みます。KitFerry は新しい PC の Windows をそのまま使い、起動しないドライブからでもアプリ、設定、ファイルを移行します。">
+  <meta property="og:url" content="https://kitferry.app/ja/vs-disk-cloning.html">
+  <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ディスククローンと KitFerry の使い分け">
+  <meta name="twitter:description" content="同じ PC での SSD 換装にはクローン。新しい PC や起動しない PC には KitFerry：アプリはクリーンに入れ直し、設定は引き継ぎ、キャッシュは置いていきます。">
+  <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../assets/fonts/noto-sans-jp-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://kitferry.app/ja/vs-disk-cloning.html#article",
+          "headline": "ディスククローンと KitFerry の使い分け",
+          "description": "ドライブをクローンすべき場面（Macrium Reflect、Clonezilla、Acronis）と、KitFerry でアプリ、設定、ファイルを移すべき場面（新しい Windows 11 PC、起動しない古い PC）の解説。",
+          "url": "https://kitferry.app/ja/vs-disk-cloning.html",
+          "image": "https://kitferry.app/assets/og/kitferry-og.png",
+          "datePublished": "2026-11-30",
+          "dateModified": "2026-12-06",
+          "author": {
+            "@type": "Organization",
+            "name": "Afterglow Interactive & Technology Limited",
+            "url": "https://afterglow.now"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Afterglow Interactive & Technology Limited",
+            "url": "https://afterglow.now",
+            "email": "support@kitferry.app"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://kitferry.app/ja/vs-disk-cloning.html",
+            "inLanguage": "ja"
+          },
+          "inLanguage": "ja"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kitferry.app/ja/vs-disk-cloning.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://kitferry.app/ja/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "KitFerry とディスククローンの違い",
+              "item": "https://kitferry.app/ja/vs-disk-cloning.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kitferry.app/ja/vs-disk-cloning.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "起動しない PC からでも KitFerry でデータを取り出せますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "はい。ドライブを取り出して USB ケースまたはドックで新しい PC に接続し、「この PC で受信」、続いて「旧ドライブ」を選びます。求められたら回復キーで BitLocker を解除してください。KitFerry は旧ドライブを読み取るだけです。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "旧ドライブを新しい PC にクローンしないのはなぜですか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "クローンは新しい PC の Windows を、古いハードウェア用のドライバーごと古い Windows に置き換えます。ハードウェアが異なると起動できなくなったり（INACCESSIBLE_BOOT_DEVICE）、スリープや Wi-Fi などのデバイスに合ったドライバーがない状態になったりします。KitFerry は新しい PC の Windows とドライバーを出荷時のまま残します。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "QuickBooks と Outlook のファイルはどう扱われますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "KitFerry は QuickBooks の会社ファイル（.QBW）とそのトランザクションログ、Attach フォルダー、Outlook の .pst アーカイブを検出します。コピー後に各ファイルを確認し、Windows ユーザー名が変わる場合は semantic 1:1 matching でパスを更新します。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "新しい PC を初期化せずに移行を元に戻せますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "はい。「復元履歴」から、1 つのアプリだけ、または復元全体を元に戻せます。ファイルと設定は元の状態に戻り、Windows 自体には触れず、KitFerry がインストールしたアプリはそのまま残ります。"
+              }
+            }
+          ],
+          "inLanguage": "ja"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="KitFerry ホーム">
+        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="メイン">
+        <a href="./index.html#how">移行方法</a>
+        <a href="./index.html#adapters">対応アプリ</a>
+        <a href="./index.html#compare">比較</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>ガイド</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC 修理店・MSP 向け</strong><span>USB メモリから実行し、自店のロゴ入りレポートを印刷</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks と従来の Outlook</strong><span>会社ファイル、添付ファイル、.pst メール</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>起動しない PC・BitLocker 復元</strong><span>起動しない PC のドライブを読み取る</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html" aria-current="page"><strong>KitFerry とディスククローンの違い</strong><span>クローンが向く場面と KitFerry が向く場面</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry と PC 引越しソフトの違い</strong><span>アプリをクリーンに入れ直してから設定を復元</span></a>
+          </div>
+        </div>
+        <a href="./index.html#pricing">料金</a>
+        <a href="#faq">よくある質問</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="nav-dropdown lang-switch">
+          <button class="nav-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="言語">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div class="nav-popover lang-popover" id="lang-menu" hidden>
+            <a class="lang-option" data-lang-link="en" href="../vs-disk-cloning.html" hreflang="en"><span class="lang-tile" lang="en" translate="no" aria-hidden="true">Aa</span><span class="lang-name" lang="en" translate="no">English</span><span class="lang-exonym">英語</span></a>
+            <a class="lang-option" data-lang-link="zh-CN" href="../zh-cn/vs-disk-cloning.html" hreflang="zh-CN"><span class="lang-tile" lang="zh-CN" translate="no" aria-hidden="true">简</span><span class="lang-name" lang="zh-CN" translate="no">简体中文</span><span class="lang-exonym">中国語（簡体字）</span></a>
+            <a class="lang-option" data-lang-link="zh-TW" href="../zh-tw/vs-disk-cloning.html" hreflang="zh-TW"><span class="lang-tile" lang="zh-TW" translate="no" aria-hidden="true">繁</span><span class="lang-name" lang="zh-TW" translate="no">繁體中文</span><span class="lang-exonym">中国語（繁体字）</span></a>
+            <a class="lang-option" data-lang-link="ja" href="../ja/vs-disk-cloning.html" hreflang="ja" aria-current="true"><span class="lang-tile" lang="ja" translate="no" aria-hidden="true">あ</span><span class="lang-name" lang="ja" translate="no">日本語</span><span class="lang-exonym">日本語</span></a>
+            <a class="lang-option" data-lang-link="ko" href="../ko/vs-disk-cloning.html" hreflang="ko"><span class="lang-tile" lang="ko" translate="no" aria-hidden="true">한</span><span class="lang-name" lang="ko" translate="no">한국어</span><span class="lang-exonym">韓国語</span></a>
+            <a class="lang-option" data-lang-link="de" href="../de/vs-disk-cloning.html" hreflang="de"><span class="lang-tile" lang="de" translate="no" aria-hidden="true">Ä</span><span class="lang-name" lang="de" translate="no">Deutsch</span><span class="lang-exonym">ドイツ語</span></a>
+            <a class="lang-option" data-lang-link="es" href="../es/vs-disk-cloning.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">スペイン語</span></a>
+          </div>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="カラーテーマを切り替え">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">ショップキー</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">ダウンロード</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="ナビゲーションメニューを開く" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="モバイルナビゲーション">
+          <a href="./index.html#how">移行方法</a>
+          <a href="./index.html#adapters">対応アプリ</a>
+          <a href="./index.html#compare">比較</a>
+          <a href="./index.html#pricing">料金</a>
+          <a href="./index.html#bench-trial">ショップキー</a>
+          <a href="#faq">よくある質問</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">ガイド</span>
+          <a href="./for-repair-shops.html">PC 修理店・MSP 向け</a>
+          <a href="./quickbooks-outlook-migration.html">QuickBooks と従来の Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a>
+          <a href="./vs-disk-cloning.html" aria-current="page">KitFerry とディスククローンの違い</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry と PC 引越しソフトの違い</a>
+        </nav>
+        <span class="mobile-nav-group-label" aria-hidden="true">言語</span>
+        <nav class="mobile-nav-langs" aria-label="言語">
+          <a data-lang-link="en" href="../vs-disk-cloning.html" hreflang="en" lang="en" translate="no">English</a>
+          <a data-lang-link="zh-CN" href="../zh-cn/vs-disk-cloning.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+          <a data-lang-link="zh-TW" href="../zh-tw/vs-disk-cloning.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+          <a data-lang-link="ja" href="../ja/vs-disk-cloning.html" hreflang="ja" lang="ja" translate="no" aria-current="true">日本語</a>
+          <a data-lang-link="ko" href="../ko/vs-disk-cloning.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+          <a data-lang-link="de" href="../de/vs-disk-cloning.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+          <a data-lang-link="es" href="../es/vs-disk-cloning.html" hreflang="es" lang="es" translate="no">Español</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="パンくずリスト">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>KitFerry とディスククローンの違い</span>
+            </nav>
+            <h1 class="guide-title">クローンと KitFerry の使い分け。</h1>
+            <p class="guide-lead">同じ PC で大容量の SSD に換装するならクローン。PC 自体が新しいときや、古い PC が起動しないときは KitFerry を使います。</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/ja/app-drive-light.webp" width="2400" height="1590" alt="起動しない PC の旧ドライブ（Arthur、D:\Users\Arthur）を読み取る KitFerry。「読み取り専用で、旧ドライブのデータは一切変更しません」の表示があり、Google Chrome、Microsoft Edge、OBS Studio にチェック、Firefox は未選択、10 件選択 · 5.3 GB。" loading="eager" fetchpriority="high">
+          </div>
+        </div>
+        <aside class="geo-summary" aria-label="要点">
+          <dl class="geo-spec-grid">
+            <div><dt>同じ PC で SSD を大容量に</dt><dd>ドライブをクローン</dd></div>
+            <div><dt>新しい PC</dt><dd>KitFerry を使う</dd></div>
+            <div><dt>古い PC が起動しない</dt><dd>KitFerry と USB ドックを使う</dd></div>
+            <div><dt>KitFerry で元に戻す</dt><dd>アプリ単位、初期化不要</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="clone-matrix-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="clone-matrix-title">KitFerry、ディスククローン、フォルダーコピーを比較</h2>
+          <p class="section-desc">新しい Windows 11 PC への移行で、それぞれの方法が何をするかの比較です。Macrium Reflect、Clonezilla、Acronis はディスククローンツールです。</p>
+        </header>
+        <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="clone-matrix-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">新しい Windows 11 PC への移行：KitFerry、ディスククローン、手動フォルダーコピーの比較</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">新しい PC への移行</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
+                <th scope="col">ディスククローン</th>
+                <th scope="col">手動フォルダーコピー</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">新しい PC の Windows</th>
+                <td class="cell-kf" data-label="KitFerry">出荷時のまま維持</td>
+                <td data-label="ディスククローン">旧ドライブの Windows に置き換わる</td>
+                <td data-label="手動フォルダーコピー">出荷時のまま維持</td>
+              </tr>
+              <tr>
+                <th scope="row">異なるハードウェア</th>
+                <td class="cell-kf" data-label="KitFerry">アプリと設定のみ。ドライバーは新しい PC の出荷時のまま</td>
+                <td data-label="ディスククローン">古いチップセットやフィルタードライバーを持ち込む</td>
+                <td data-label="手動フォルダーコピー">ファイルのみ移行、設定は移らない</td>
+              </tr>
+              <tr>
+                <th scope="row">キャッシュフォルダー</th>
+                <td class="cell-kf" data-label="KitFerry">除外、容量は事前に表示</td>
+                <td data-label="ディスククローン">セクター単位でコピー</td>
+                <td data-label="手動フォルダーコピー">手で除かない限りコピー</td>
+              </tr>
+              <tr>
+                <th scope="row">インストール済みアプリ</th>
+                <td class="cell-kf" data-label="KitFerry">Windows パッケージがあれば自動でクリーンインストールし、そのあと設定を復元</td>
+                <td data-label="ディスククローン">古い Program Files をコピー</td>
+                <td data-label="手動フォルダーコピー">アプリを 1 つずつダウンロードしてインストール</td>
+              </tr>
+              <tr>
+                <th scope="row">Windows ユーザー名の変更</th>
+                <td class="cell-kf" data-label="KitFerry">semantic 1:1 matching でパスを更新</td>
+                <td data-label="ディスククローン">古いアカウントのまま</td>
+                <td data-label="手動フォルダーコピー">C:\Users を直接指すパスが切れる</td>
+              </tr>
+              <tr>
+                <th scope="row">古い PC が起動しない</th>
+                <td class="cell-kf" data-label="KitFerry">USB ドックでドライブを読み取る</td>
+                <td data-label="ディスククローン">ドライブが読める場合のみ。壊れた Windows も一緒に複製</td>
+                <td data-label="手動フォルダーコピー">手作業。レジストリの設定は移らない</td>
+              </tr>
+              <tr>
+                <th scope="row">移行後に元に戻す</th>
+                <td class="cell-kf" data-label="KitFerry">「復元履歴」からアプリ単位で</td>
+                <td data-label="ディスククローン">ドライブ全体をイメージから書き戻す</td>
+                <td data-label="手動フォルダーコピー">手作業でファイルを削除</td>
+              </tr>
+              <tr>
+                <th scope="row">顧客向けの記録</th>
+                <td class="cell-kf" data-label="KitFerry">印刷できるレポート</td>
+                <td data-label="ディスククローン">クローンのログのみ</td>
+                <td data-label="手動フォルダーコピー">なし</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="breakdown-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="breakdown-title">新しい PC の Windows はそのまま</h2>
+          <p class="section-desc">新しい PC に入っていた Windows から始めて、アプリ、設定、ファイルを移します。</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>このハードウェア用のドライバー</h3>
+            <p>新しい PC には、そのチップセット、ストレージ、電源管理用のドライバーが入っています。KitFerry はそれらに手を付けず、Windows パッケージがあるアプリは最新版を自動でインストールします。</p>
+          </article>
+          <article class="guide-card">
+            <h3>キャッシュは旧ドライブに置いていく</h3>
+            <p>クローンは、ブラウザやグラフィックスのキャッシュ、Premiere のメディアキャッシュ、VS Code の <code class="mono-inline">CachedData</code> まで 1 バイト残さずコピーします。KitFerry は 40 種類以上の既知のキャッシュフォルダーを除外し、その容量がお使いの PC でどれだけあるかをコピー前のスキャンで表示します。</p>
+          </article>
+          <article class="guide-card">
+            <h3>古い PC が起動しないとき</h3>
+            <p>起動しないドライブをクローンすると、新しい PC も同じ問題を抱えます。KitFerry は USB ドックで旧ドライブを読み取り、回復キーで BitLocker を解除して、ユーザーフォルダーとアプリの設定だけをコピーします。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="use-case-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <h2 class="section-title" id="use-case-title">クローンが向いている場面</h2>
+            <p class="section-desc">同じノート PC で、正常な 512&nbsp;GB の SSD を 2&nbsp;TB の SSD に換装するなら、Macrium Reflect や Clonezilla で手早く済みます。新しい PC、入れ替える Windows 10 デスクトップ、マザーボードが故障した PC の場合は、クリーンな Windows から始めて、使っているものだけを移しましょう。</p>
+            <p class="guide-related">関連ガイド：<a href="./vs-pc-transfer-tools.html">KitFerry と PC 引越しソフトの違い</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC 修理店・MSP 向け</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./index.html#pricing">料金</a></span></p>
+          </div>
+          <article class="guide-card">
+            <h3>KitFerry が旧ドライブから読み取るもの</h3>
+            <p>市販の USB ケースやドックで接続するだけで、間にアーカイブファイルは作りません。KitFerry はユーザーフォルダー、古いレジストリ、QuickBooks の会社ファイル、Outlook の <code class="mono-inline">.pst</code> アーカイブ、ブラウザプロファイル、OBS のシーン、VS Code の拡張機能、インストール済みフォントを読み取り、ドライブには何も書き込みません。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap-text faq-layout">
+        <div class="faq-head" data-reveal>
+          <h2 class="section-title section-title-quiet" id="faq-title">クローンと<span class="nowrap">旧ドライブ</span>に関する質問</h2>
+          <p class="section-desc">特定のドライブ構成についてのご相談は、<a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a> までメールでお寄せください。</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>起動しない PC からでも KitFerry でデータを取り出せますか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              はい。ドライブを取り出して USB ケースまたはドックで新しい PC に接続し、「この PC で受信」、続いて「旧ドライブ」を選びます。求められたら回復キーで BitLocker を解除してください。KitFerry は旧ドライブを読み取るだけです。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>旧ドライブを新しい PC にクローンしないのはなぜですか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              クローンは新しい PC の Windows を、古いハードウェア用のドライバーごと古い Windows に置き換えます。ハードウェアが異なると起動できなくなったり（<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>）、スリープや Wi-Fi などのデバイスに合ったドライバーがない状態になったりします。KitFerry は新しい PC の Windows とドライバーを出荷時のまま残します。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>QuickBooks と Outlook のファイルはどう扱われますか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              KitFerry は QuickBooks の会社ファイル（<code class="mono-inline">.QBW</code>）とそのトランザクションログ、Attach フォルダー、Outlook の <code class="mono-inline">.pst</code> アーカイブを検出します。コピー後に各ファイルを確認し、Windows ユーザー名が変わる場合は semantic 1:1 matching でパスを更新します。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>新しい PC を初期化せずに移行を元に戻せますか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              はい。「復元履歴」から、1 つのアプリだけ、または復元全体を元に戻せます。ファイルと設定は元の状態に戻り、Windows 自体には触れず、KitFerry がインストールしたアプリはそのまま残ります。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+                </span>
+                <span class="bridge-label">古い PC またはそのドライブ</span>
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse"></span></span>
+              <div class="bridge-hub bridge-vessel">
+                <img src="../assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse bridge-pulse-delay"></span></span>
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">新しい PC</span>
+              </div>
+            </div>
+          </div>
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">古い PC を無料でスキャン。</h2>
+            <p class="closing-desc">お支払いの前に、KitFerry が見つけたすべてのアプリと、除外されるキャッシュの容量を確認できます。1 アプリは実際に無料で移行できます。PC 修理店や IT チームは <span class="nowrap">7日間</span>無料の Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro キーを申請できます。</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
+        <button class="btn btn-ghost" type="button" data-close-modal aria-label="ダイアログを閉じる"><span class="btn-label">閉じる</span></button>
+      </div>
+      <div class="modal-body" id="modal-copy"></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">キャンセル</span></button>
+        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">続ける</span></a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="KitFerry ホーム">
+            <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">アプリ、設定、ファイルを新しい PC へ。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">製品</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">移行方法</a></li>
+            <li><a href="./index.html#adapters">対応アプリ</a></li>
+            <li><a href="./index.html#compare">比較</a></li>
+            <li><a href="./index.html#pricing">料金</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">ガイド</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html">PC 修理店・MSP 向け</a></li>
+            <li><a href="./quickbooks-outlook-migration.html">QuickBooks と従来の Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a></li>
+            <li><a href="./vs-disk-cloning.html" aria-current="page">KitFerry とディスククローンの違い</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry と PC 引越しソフトの違い</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">サポート</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
+            <li><a href="./index.html#bench-trial">ショップキー</a></li>
+            <li><a href="./index.html#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">法務</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">利用規約・EULA</a></li>
+            <li><a href="./privacy.html">プライバシー</a></li>
+            <li><a href="./refunds.html">返金・解約</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer-langs" aria-label="言語">
+        <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <a data-lang-link="en" href="../vs-disk-cloning.html" hreflang="en" lang="en" translate="no">English</a>
+        <a data-lang-link="zh-CN" href="../zh-cn/vs-disk-cloning.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+        <a data-lang-link="zh-TW" href="../zh-tw/vs-disk-cloning.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+        <a data-lang-link="ja" href="../ja/vs-disk-cloning.html" hreflang="ja" lang="ja" translate="no" aria-current="true">日本語</a>
+        <a data-lang-link="ko" href="../ko/vs-disk-cloning.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+        <a data-lang-link="de" href="../de/vs-disk-cloning.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+        <a data-lang-link="es" href="../es/vs-disk-cloning.html" hreflang="es" lang="es" translate="no">Español</a>
+      </nav>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/i18n/ja.js"></script>
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

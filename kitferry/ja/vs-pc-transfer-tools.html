@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KitFerry と従来のパソコン引越しソフト・手動コピーの比較（Windows 11）</title>
+  <meta name="description" content="従来の引越しソフトは、古い PC の Program Files とレジストリキーをコピーします。KitFerry はアプリの最新版をインストールしてから、その設定を新しいユーザーフォルダーへコピーします。スキャンは無料、1 アプリの移行も無料です。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kitferry.app/ja/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="en" href="https://kitferry.app/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-pc-transfer-tools.html">
+  <link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-pc-transfer-tools.html">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 技術・商用仕様の全文（llms-full.txt）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="KitFerry と従来のパソコン引越しソフト・手動コピーの比較（Windows 11）">
+  <meta property="og:description" content="Windows パッケージがあるアプリの自動クリーンインストール、semantic 1:1 matching による設定の移行、使用中データベースの安全なコピー、手元のネットワークでの 6 桁ペアリング、アプリごとの「戻す」。">
+  <meta property="og:url" content="https://kitferry.app/ja/vs-pc-transfer-tools.html">
+  <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KitFerry と従来のパソコン引越しソフト・手動コピーの比較（Windows 11）">
+  <meta name="twitter:description" content="アプリはクリーンに入れ直し、設定を移す。ブラウザプロファイル、QuickBooks、Outlook、制作環境を Windows 11 へ移行します。">
+  <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../assets/fonts/noto-sans-jp-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://kitferry.app/ja/vs-pc-transfer-tools.html",
+          "name": "KitFerry と従来のパソコン引越しソフト・手動コピーの比較（Windows 11）",
+          "description": "KitFerry と従来の PC 引越しソフトや手動コピーとの比較：Windows パッケージがあるアプリの自動クリーンインストール、semantic 1:1 matching による設定の移行、使用中データベースの安全なコピー、ローカルネットワークでの 6 桁ペアリング、アプリごとの「戻す」。",
+          "url": "https://kitferry.app/ja/vs-pc-transfer-tools.html",
+          "datePublished": "2026-11-30",
+          "dateModified": "2026-12-09",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Afterglow Interactive & Technology Limited",
+            "url": "https://afterglow.now",
+            "email": "support@kitferry.app"
+          },
+          "inLanguage": "ja"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kitferry.app/ja/vs-pc-transfer-tools.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://kitferry.app/ja/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "KitFerry と PC 引越しソフトの違い",
+              "item": "https://kitferry.app/ja/vs-pc-transfer-tools.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kitferry.app/ja/vs-pc-transfer-tools.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "C:\\Program Files を新しい PC にコピーしないのはなぜですか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "インストーラーは、サービス、ランタイム、アプリパッケージを Windows に登録します。コピーした Program Files フォルダーにはその登録がなく、古い DLL も持ち込みます。クリーンインストールしてからユーザーの設定を復元すれば、この問題を避けられます。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "新しい PC で Windows のユーザー名が違う場合はどうなりますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "新しい PC では、Windows がユーザーフォルダーに別の名前を付けることがよくあります（例：C:\\Users\\david と C:\\Users\\dave_）。KitFerry は semantic 1:1 matching で新旧のユーザーフォルダーを対応付け、アプリの設定、OBS のシーンコレクション、ワークスペースファイル内のパスを更新します。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "転送中に Wi-Fi が切れたり、ノート PC がスリープしたりしたらどうなりますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "転送は、正しく届いた最後のデータから再開します。最初からやり直す必要はなく、ライセンスにも影響しません。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "$69 の個人向けパスは自動更新されますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "いいえ。$69 の 1 回払いで、ご自身の PC 3 台まで 30 日間使えます。やり直しは無制限、旧ドライブと BitLocker からの復元も含まれ、定期課金もありません。30 日間は最初にキーを有効化した時点から始まるので、新しい PC が届く前に購入しておけます。購入前に、すべてを無料でスキャンし、1 アプリを実際に無料で移行できます。"
+              }
+            }
+          ],
+          "inLanguage": "ja"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="KitFerry ホーム">
+        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="メイン">
+        <a href="./index.html#how">移行方法</a>
+        <a href="./index.html#adapters">対応アプリ</a>
+        <a href="./index.html#compare">比較</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>ガイド</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC 修理店・MSP 向け</strong><span>USB メモリから実行し、自店のロゴ入りレポートを印刷</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks と従来の Outlook</strong><span>会社ファイル、添付ファイル、.pst メール</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>起動しない PC・BitLocker 復元</strong><span>起動しない PC のドライブを読み取る</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry とディスククローンの違い</strong><span>クローンが向く場面と KitFerry が向く場面</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html" aria-current="page"><strong>KitFerry と PC 引越しソフトの違い</strong><span>アプリをクリーンに入れ直してから設定を復元</span></a>
+          </div>
+        </div>
+        <a href="./index.html#pricing">料金</a>
+        <a href="#faq">よくある質問</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="nav-dropdown lang-switch">
+          <button class="nav-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="言語">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div class="nav-popover lang-popover" id="lang-menu" hidden>
+            <a class="lang-option" data-lang-link="en" href="../vs-pc-transfer-tools.html" hreflang="en"><span class="lang-tile" lang="en" translate="no" aria-hidden="true">Aa</span><span class="lang-name" lang="en" translate="no">English</span><span class="lang-exonym">英語</span></a>
+            <a class="lang-option" data-lang-link="zh-CN" href="../zh-cn/vs-pc-transfer-tools.html" hreflang="zh-CN"><span class="lang-tile" lang="zh-CN" translate="no" aria-hidden="true">简</span><span class="lang-name" lang="zh-CN" translate="no">简体中文</span><span class="lang-exonym">中国語（簡体字）</span></a>
+            <a class="lang-option" data-lang-link="zh-TW" href="../zh-tw/vs-pc-transfer-tools.html" hreflang="zh-TW"><span class="lang-tile" lang="zh-TW" translate="no" aria-hidden="true">繁</span><span class="lang-name" lang="zh-TW" translate="no">繁體中文</span><span class="lang-exonym">中国語（繁体字）</span></a>
+            <a class="lang-option" data-lang-link="ja" href="../ja/vs-pc-transfer-tools.html" hreflang="ja" aria-current="true"><span class="lang-tile" lang="ja" translate="no" aria-hidden="true">あ</span><span class="lang-name" lang="ja" translate="no">日本語</span><span class="lang-exonym">日本語</span></a>
+            <a class="lang-option" data-lang-link="ko" href="../ko/vs-pc-transfer-tools.html" hreflang="ko"><span class="lang-tile" lang="ko" translate="no" aria-hidden="true">한</span><span class="lang-name" lang="ko" translate="no">한국어</span><span class="lang-exonym">韓国語</span></a>
+            <a class="lang-option" data-lang-link="de" href="../de/vs-pc-transfer-tools.html" hreflang="de"><span class="lang-tile" lang="de" translate="no" aria-hidden="true">Ä</span><span class="lang-name" lang="de" translate="no">Deutsch</span><span class="lang-exonym">ドイツ語</span></a>
+            <a class="lang-option" data-lang-link="es" href="../es/vs-pc-transfer-tools.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">スペイン語</span></a>
+          </div>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="カラーテーマを切り替え">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">ショップキー</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">ダウンロード</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="ナビゲーションメニューを開く" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="モバイルナビゲーション">
+          <a href="./index.html#how">移行方法</a>
+          <a href="./index.html#adapters">対応アプリ</a>
+          <a href="./index.html#compare">比較</a>
+          <a href="./index.html#pricing">料金</a>
+          <a href="./index.html#bench-trial">ショップキー</a>
+          <a href="#faq">よくある質問</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">ガイド</span>
+          <a href="./for-repair-shops.html">PC 修理店・MSP 向け</a>
+          <a href="./quickbooks-outlook-migration.html">QuickBooks と従来の Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a>
+          <a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a>
+          <a href="./vs-pc-transfer-tools.html" aria-current="page">KitFerry と PC 引越しソフトの違い</a>
+        </nav>
+        <span class="mobile-nav-group-label" aria-hidden="true">言語</span>
+        <nav class="mobile-nav-langs" aria-label="言語">
+          <a data-lang-link="en" href="../vs-pc-transfer-tools.html" hreflang="en" lang="en" translate="no">English</a>
+          <a data-lang-link="zh-CN" href="../zh-cn/vs-pc-transfer-tools.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+          <a data-lang-link="zh-TW" href="../zh-tw/vs-pc-transfer-tools.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+          <a data-lang-link="ja" href="../ja/vs-pc-transfer-tools.html" hreflang="ja" lang="ja" translate="no" aria-current="true">日本語</a>
+          <a data-lang-link="ko" href="../ko/vs-pc-transfer-tools.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+          <a data-lang-link="de" href="../de/vs-pc-transfer-tools.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+          <a data-lang-link="es" href="../es/vs-pc-transfer-tools.html" hreflang="es" lang="es" translate="no">Español</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="パンくずリスト">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>KitFerry と PC 引越しソフトの違い</span>
+            </nav>
+            <h1 class="guide-title">アプリは入れ直し、設定を引き継ぐ。</h1>
+            <p class="guide-lead">従来の引越しソフトは、古い PC の <code class="mono-inline">C:\Program Files</code> とレジストリキーをコピーします。KitFerry は Windows パッケージがあるアプリの最新版を自動でインストールし、そのあと設定を新しいユーザーフォルダーへコピーします。</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-receive-install" data-screen-key="app-receive-install" src="../assets/screens/ja/app-receive-install-light.webp" width="2400" height="1550" alt="新しい PC 上の KitFerry が、Arthur の設定を新しいユーザーフォルダーへ復元する前に、対応アプリの最新版をインストールしている画面。" loading="eager" fetchpriority="high">
+          </div>
+        </div>
+        <aside class="geo-summary" aria-label="要点">
+          <dl class="geo-spec-grid">
+            <div><dt>対応アプリ</dt><dd>入れ直してから設定を復元</dd></div>
+            <div><dt>ユーザー名の変更</dt><dd>パスを更新</dd></div>
+            <div><dt>接続が切れたとき</dt><dd>途中から再開</dd></div>
+            <div><dt>無料のお試し</dt><dd>スキャン無料、1&nbsp;アプリまで移行無料</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="mover-matrix-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="mover-matrix-title">KitFerry、引越しウィザード、USB コピーを比較</h2>
+          <p class="section-desc">Windows 11 へアプリと設定を移す方法ごとの違いです。</p>
+        </header>
+        <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="mover-matrix-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">アプリと設定の移行：KitFerry、従来の PC 引越しウィザード、USB 手動コピーの比較</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">移行する内容</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
+                <th scope="col">従来の引越しウィザード</th>
+                <th scope="col">USB で手動コピー</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">新しい PC のアプリ</th>
+                <td class="cell-kf" data-label="KitFerry">クリーンインストール後に設定を復元</td>
+                <td data-label="従来の引越しウィザード">古い Program Files とレジストリキーをコピー</td>
+                <td data-label="USB で手動コピー">アプリを 1 つずつダウンロードして設定</td>
+              </tr>
+              <tr>
+                <th scope="row">Windows ユーザー名の変更</th>
+                <td class="cell-kf" data-label="KitFerry">semantic 1:1 matching でパスを更新</td>
+                <td data-label="従来の引越しウィザード">パスが旧ユーザー名を指したままのことがある</td>
+                <td data-label="USB で手動コピー">シーン、保管庫、最近使ったファイルのリンクが切れる</td>
+              </tr>
+              <tr>
+                <th scope="row">キャッシュフォルダー</th>
+                <td class="cell-kf" data-label="KitFerry">40 種類以上の既知のキャッシュフォルダーを除外</td>
+                <td data-label="従来の引越しウィザード">AppData ごとコピー</td>
+                <td data-label="USB で手動コピー">AppData ごとコピー</td>
+              </tr>
+              <tr>
+                <th scope="row">2 台の PC の接続</th>
+                <td class="cell-kf" data-label="KitFerry">6 桁のコード、暗号化転送</td>
+                <td data-label="従来の引越しウィザード">ツールによりケーブルまたはプロダクトキー</td>
+                <td data-label="USB で手動コピー">外付けドライブ</td>
+              </tr>
+              <tr>
+                <th scope="row">接続が切れたとき</th>
+                <td class="cell-kf" data-label="KitFerry">止まった位置から再開</td>
+                <td data-label="従来の引越しウィザード">ツールによる</td>
+                <td data-label="USB で手動コピー">フォルダーを手作業で比較</td>
+              </tr>
+              <tr>
+                <th scope="row">ブラウザのパスワードと Cookie</th>
+                <td class="cell-kf" data-label="KitFerry">プロファイルは移行。再サインインが必要なブラウザをレポートに記載</td>
+                <td data-label="従来の引越しウィザード">新しい PC で読めない暗号化ファイルをコピー</td>
+                <td data-label="USB で手動コピー">ブックマークを手動でエクスポート</td>
+              </tr>
+              <tr>
+                <th scope="row">購入前のお試し</th>
+                <td class="cell-kf" data-label="KitFerry">スキャン無料、1 アプリの移行も無料</td>
+                <td data-label="従来の引越しウィザード">ツールによる</td>
+                <td data-label="USB で手動コピー">無料。設定に数時間かかる</td>
+              </tr>
+              <tr>
+                <th scope="row">元に戻す</th>
+                <td class="cell-kf" data-label="KitFerry">アプリ単位または復元全体</td>
+                <td data-label="従来の引越しウィザード">移行全体（対応製品のみ）</td>
+                <td data-label="USB で手動コピー">手作業でファイルを削除</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="arch-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="arch-title">アプリと設定は別々に移行</h2>
+          <p class="section-desc">KitFerry はアプリをインストールし、設定を復元し、使用中のデータベースを安全にコピーして、元に戻す手段を残します。</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>クリーンインストール後に設定を復元</h3>
+            <p>Windows パッケージがある対応アプリは、自動でクリーンインストールされます。そのあと KitFerry が AppData フォルダーとレジストリの設定を復元し、semantic 1:1 matching でユーザー名が変わってもパスが追従するようにします。</p>
+          </article>
+          <article class="guide-card">
+            <h3>使用中のデータベースも安全にコピー</h3>
+            <p>アプリが書き込み中のデータベースをそのままコピーすると、ブラウザの履歴やアプリのデータが壊れることがあります。KitFerry はデータベースごとに整合性のあるスナップショットを取り、アプリが開いているファイルは Windows のシャドウ コピーからコピーします。</p>
+          </article>
+          <article class="guide-card">
+            <h3>どのアプリも個別に戻せる</h3>
+            <p>どの復元でも、既存のファイルに手を加える前にアプリごとの復元ポイントを保存します。うまく移行できなかったものがあれば、Windows を初期化せずに、そのアプリだけ、または復元全体を元に戻せます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="protocol-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <h2 class="section-title" id="protocol-title">PC から PC へ直接</h2>
+            <p class="section-desc">同じネットワーク上の新旧の PC を 6 桁のコードでペアリングするか、暗号化された <code class="mono-inline">.kitferry</code> バックアップファイルを USB ドライブに保存します。ファイルはお使いの PC 間を直接移動し、クラウドストレージを経由しません。</p>
+            <p class="section-desc">Chrome と Edge は保存済みのパスワードと Cookie を古い PC の Windows アカウントにひも付けているため、コピーできません。KitFerry はプロファイル、ブックマーク、拡張機能、タブグループを移行し、保存済みのパスワードと Cookie は古い PC に残します。再サインインが必要なブラウザはレポートに記載されます。</p>
+            <p class="guide-related">関連ガイド：<a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC 修理店・MSP 向け</a></span></p>
+          </div>
+          <article class="guide-card">
+            <h3>購入前に 1 アプリを無料で移行</h3>
+            <p>カード登録なしで無料スキャンし、1 アプリを実際に移行できます。それ以外の移行には <strong>$69 の個人向けパス</strong>が必要です。初回の有効化から 30&nbsp;日間、ご自身の PC 3&nbsp;台まで使え、旧ドライブと BitLocker からの復元も含まれます。自動更新はありません。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap-text faq-layout">
+        <div class="faq-head" data-reveal>
+          <h2 class="section-title section-title-quiet" id="faq-title">移行に関する質問</h2>
+          <p class="section-desc">特定のアプリについてのご質問は、<a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a> までお寄せください。</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>C:\Program Files を新しい PC にコピーしないのはなぜですか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              インストーラーは、サービス、ランタイム、アプリパッケージを Windows に登録します。コピーした Program Files フォルダーにはその登録がなく、古い DLL も持ち込みます。クリーンインストールしてからユーザーの設定を復元すれば、この問題を避けられます。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>新しい PC で Windows のユーザー名が違う場合はどうなりますか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              新しい PC では、Windows がユーザーフォルダーに別の名前を付けることがよくあります（例：<code class="mono-inline">C:\Users\david</code> と <code class="mono-inline">C:\Users\dave_</code>）。KitFerry は semantic 1:1 matching で新旧のユーザーフォルダーを対応付け、アプリの設定、OBS のシーンコレクション、ワークスペースファイル内のパスを更新します。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>転送中に Wi-Fi が切れたり、ノート PC がスリープしたりしたらどうなりますか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              転送は、正しく届いた最後のデータから再開します。最初からやり直す必要はなく、ライセンスにも影響しません。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>$69 の個人向けパスは自動更新されますか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              いいえ。$69 の 1 回払いで、ご自身の PC 3 台まで 30&nbsp;日間使えます。やり直しは無制限、旧ドライブと BitLocker からの復元も含まれ、定期課金もありません。30&nbsp;日間は最初にキーを有効化した時点から始まるので、新しい PC が届く前に購入しておけます。購入前に、すべてを無料でスキャンし、1 アプリを実際に無料で移行できます。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+                </span>
+                <span class="bridge-label">Windows 10 PC</span>
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse"></span></span>
+              <div class="bridge-hub bridge-vessel">
+                <img src="../assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse bridge-pulse-delay"></span></span>
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">Windows 11 PC</span>
+              </div>
+            </div>
+          </div>
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">新しい PC で、1 アプリを無料で移行。</h2>
+            <p class="closing-desc">購入前に、Chrome のプロファイル、OBS のシーン、VS Code の設定、QuickBooks の会社ファイルなどを、ご自身の PC で確かめられます。</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
+        <button class="btn btn-ghost" type="button" data-close-modal aria-label="ダイアログを閉じる"><span class="btn-label">閉じる</span></button>
+      </div>
+      <div class="modal-body" id="modal-copy"></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">キャンセル</span></button>
+        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">続ける</span></a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="KitFerry ホーム">
+            <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">アプリ、設定、ファイルを新しい PC へ。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">製品</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">移行方法</a></li>
+            <li><a href="./index.html#adapters">対応アプリ</a></li>
+            <li><a href="./index.html#compare">比較</a></li>
+            <li><a href="./index.html#pricing">料金</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">ガイド</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html">PC 修理店・MSP 向け</a></li>
+            <li><a href="./quickbooks-outlook-migration.html">QuickBooks と従来の Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a></li>
+            <li><a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a></li>
+            <li><a href="./vs-pc-transfer-tools.html" aria-current="page">KitFerry と PC 引越しソフトの違い</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">サポート</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
+            <li><a href="./index.html#bench-trial">ショップキー</a></li>
+            <li><a href="./index.html#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">法務</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">利用規約・EULA</a></li>
+            <li><a href="./privacy.html">プライバシー</a></li>
+            <li><a href="./refunds.html">返金・解約</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer-langs" aria-label="言語">
+        <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <a data-lang-link="en" href="../vs-pc-transfer-tools.html" hreflang="en" lang="en" translate="no">English</a>
+        <a data-lang-link="zh-CN" href="../zh-cn/vs-pc-transfer-tools.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+        <a data-lang-link="zh-TW" href="../zh-tw/vs-pc-transfer-tools.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+        <a data-lang-link="ja" href="../ja/vs-pc-transfer-tools.html" hreflang="ja" lang="ja" translate="no" aria-current="true">日本語</a>
+        <a data-lang-link="ko" href="../ko/vs-pc-transfer-tools.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+        <a data-lang-link="de" href="../de/vs-pc-transfer-tools.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+        <a data-lang-link="es" href="../es/vs-pc-transfer-tools.html" hreflang="es" lang="es" translate="no">Español</a>
+      </nav>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/i18n/ja.js"></script>
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

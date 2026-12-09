@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ja" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>起動しない PC や BitLocker ドライブからアプリとファイルを救出 · KitFerry</title>
+  <meta name="description" content="旧ドライブを USB ドックに入れ、48 桁の回復キーで BitLocker を解除し、アプリ、設定、QuickBooks、Outlook を新しい Windows 11 PC へコピーします。KitFerry は旧ドライブを読み取るだけです。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kitferry.app/ja/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="en" href="https://kitferry.app/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="de" href="https://kitferry.app/de/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="es" href="https://kitferry.app/es/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" hreflang="x-default" href="https://kitferry.app/dead-drive-bitlocker-recovery.html">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 技術・商用仕様の全文（llms-full.txt）">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="起動しない PC や BitLocker ドライブからアプリとファイルを救出">
+  <meta property="og:description" content="起動しない PC のドライブを USB ドックに接続し、回復キーで BitLocker を解除して、アプリ、設定、ファイルを新しい Windows 11 PC へコピーします。旧ドライブには何も書き込みません。">
+  <meta property="og:url" content="https://kitferry.app/ja/dead-drive-bitlocker-recovery.html">
+  <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="起動しない PC や BitLocker ドライブからアプリとファイルを救出">
+  <meta name="twitter:description" content="USB ドックで旧ドライブを読み取り、BitLocker を解除して、中間アーカイブなしでアプリと設定を Windows 11 へ復元します。">
+  <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../assets/fonts/noto-sans-jp-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "HowTo",
+          "@id": "https://kitferry.app/ja/dead-drive-bitlocker-recovery.html#howto",
+          "name": "起動しない PC から新しい Windows 11 PC へアプリとファイルを救出する方法",
+          "description": "KitFerry で、起動しない PC のドライブを USB ドックで読み取り、BitLocker を解除して、アプリ、設定、QuickBooks、Outlook、ブラウザプロファイルを新しい Windows 11 PC へコピーします。",
+          "supply": [
+            {
+              "@type": "HowToSupply",
+              "name": "古い NVMe または SATA ドライブ用の USB ケースまたはドック"
+            },
+            {
+              "@type": "HowToSupply",
+              "name": "48 桁の BitLocker 回復キー（ドライブが暗号化されている場合）"
+            }
+          ],
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "旧ドライブを接続",
+              "text": "起動しない PC から NVMe または SATA ドライブを取り出し、USB ケースまたはドックで新しい Windows 11 PC に接続します。"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "解除してスキャン",
+              "text": "KitFerry で「この PC で受信」、続いて「旧ドライブ」を選びます。ドライブが BitLocker で暗号化されている場合は、48 桁の回復キーを入力します。KitFerry はドライブに書き込まずに、ユーザーフォルダーと古い Windows のレジストリを読み取ります。"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "選んで復元",
+              "text": "移行するアプリとフォルダーにチェックを入れ、「この PC へ復元」を選びます。一時ファイルは移行せず、Windows パッケージがある対応アプリは自動でクリーンインストールされ、パスは semantic 1:1 matching で新しい Windows ユーザー名に追従します。"
+            }
+          ],
+          "inLanguage": "ja"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kitferry.app/ja/dead-drive-bitlocker-recovery.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://kitferry.app/ja/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "起動しない PC・BitLocker 復元",
+              "item": "https://kitferry.app/ja/dead-drive-bitlocker-recovery.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kitferry.app/ja/dead-drive-bitlocker-recovery.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "KitFerry は旧ドライブに何か書き込みますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "いいえ。KitFerry は読み取るだけで、レジストリファイルもコピーしてから読み取ります。ドライブは元の状態のまま残り、バックアップとして使えます。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "ドライブが BitLocker で暗号化されている場合はどうすればよいですか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "多くのノート PC では、Windows 11 がデバイスの暗号化を自動で有効にします。持ち主の Microsoft アカウント（aka.ms/myrecoverykey）または組織の IT 管理者から 48 桁の回復キーを入手し、KitFerry に入力してドライブを解除してください。暗号化されたボリュームごとに、それぞれのキーが必要です。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "エクスプローラーで古いユーザーフォルダーを開くのはなぜ避けるべきですか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "エクスプローラーはアクセス許可を求め、「続行」を押すと旧ドライブ上のフォルダーのアクセス許可を変更します。レジストリにある設定も表示できません。KitFerry はアクセス許可を変えずに、ユーザーフォルダー、AppData、古いレジストリを読み取ります。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "ドライブの一部が読み取れない場合はどうなりますか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "KitFerry はコピーを続けます。読み取れないファイルはスキップし、コピー完了時に一覧で示します。1 つのフォルダーで読み取りエラーが 3 回起きると、そのフォルダーの残りをスキップし、傷んだ領域でコピーが止まらないようにします。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "先にアーカイブ用の空き容量が必要ですか？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "いいえ。KitFerry はドックにつないだドライブから新しい PC の所定の場所へ直接コピーするため、必要な空き容量は選んだ分だけです。"
+              }
+            }
+          ],
+          "inLanguage": "ja"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="KitFerry ホーム">
+        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22" decoding="async">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="メイン">
+        <a href="./index.html#how">移行方法</a>
+        <a href="./index.html#adapters">対応アプリ</a>
+        <a href="./index.html#compare">比較</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>ガイド</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>PC 修理店・MSP 向け</strong><span>USB メモリから実行し、自店のロゴ入りレポートを印刷</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks と従来の Outlook</strong><span>会社ファイル、添付ファイル、.pst メール</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>起動しない PC・BitLocker 復元</strong><span>起動しない PC のドライブを読み取る</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry とディスククローンの違い</strong><span>クローンが向く場面と KitFerry が向く場面</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry と PC 引越しソフトの違い</strong><span>アプリをクリーンに入れ直してから設定を復元</span></a>
+          </div>
+        </div>
+        <a href="./index.html#pricing">料金</a>
+        <a href="#faq">よくある質問</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="nav-dropdown lang-switch">
+          <button class="nav-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="言語">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div class="nav-popover lang-popover" id="lang-menu" hidden>
+            <a class="lang-option" data-lang-link="en" href="../dead-drive-bitlocker-recovery.html" hreflang="en"><span class="lang-tile" lang="en" translate="no" aria-hidden="true">Aa</span><span class="lang-name" lang="en" translate="no">English</span><span class="lang-exonym">英語</span></a>
+            <a class="lang-option" data-lang-link="zh-CN" href="../zh-cn/dead-drive-bitlocker-recovery.html" hreflang="zh-CN"><span class="lang-tile" lang="zh-CN" translate="no" aria-hidden="true">简</span><span class="lang-name" lang="zh-CN" translate="no">简体中文</span><span class="lang-exonym">中国語（簡体字）</span></a>
+            <a class="lang-option" data-lang-link="zh-TW" href="../zh-tw/dead-drive-bitlocker-recovery.html" hreflang="zh-TW"><span class="lang-tile" lang="zh-TW" translate="no" aria-hidden="true">繁</span><span class="lang-name" lang="zh-TW" translate="no">繁體中文</span><span class="lang-exonym">中国語（繁体字）</span></a>
+            <a class="lang-option" data-lang-link="ja" href="../ja/dead-drive-bitlocker-recovery.html" hreflang="ja" aria-current="true"><span class="lang-tile" lang="ja" translate="no" aria-hidden="true">あ</span><span class="lang-name" lang="ja" translate="no">日本語</span><span class="lang-exonym">日本語</span></a>
+            <a class="lang-option" data-lang-link="ko" href="../ko/dead-drive-bitlocker-recovery.html" hreflang="ko"><span class="lang-tile" lang="ko" translate="no" aria-hidden="true">한</span><span class="lang-name" lang="ko" translate="no">한국어</span><span class="lang-exonym">韓国語</span></a>
+            <a class="lang-option" data-lang-link="de" href="../de/dead-drive-bitlocker-recovery.html" hreflang="de"><span class="lang-tile" lang="de" translate="no" aria-hidden="true">Ä</span><span class="lang-name" lang="de" translate="no">Deutsch</span><span class="lang-exonym">ドイツ語</span></a>
+            <a class="lang-option" data-lang-link="es" href="../es/dead-drive-bitlocker-recovery.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">スペイン語</span></a>
+          </div>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="カラーテーマを切り替え">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">ショップキー</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">ダウンロード</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="ナビゲーションメニューを開く" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="モバイルナビゲーション">
+          <a href="./index.html#how">移行方法</a>
+          <a href="./index.html#adapters">対応アプリ</a>
+          <a href="./index.html#compare">比較</a>
+          <a href="./index.html#pricing">料金</a>
+          <a href="./index.html#bench-trial">ショップキー</a>
+          <a href="#faq">よくある質問</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">ガイド</span>
+          <a href="./for-repair-shops.html">PC 修理店・MSP 向け</a>
+          <a href="./quickbooks-outlook-migration.html">QuickBooks と従来の Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html" aria-current="page">起動しない PC・BitLocker 復元</a>
+          <a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry と PC 引越しソフトの違い</a>
+        </nav>
+        <span class="mobile-nav-group-label" aria-hidden="true">言語</span>
+        <nav class="mobile-nav-langs" aria-label="言語">
+          <a data-lang-link="en" href="../dead-drive-bitlocker-recovery.html" hreflang="en" lang="en" translate="no">English</a>
+          <a data-lang-link="zh-CN" href="../zh-cn/dead-drive-bitlocker-recovery.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+          <a data-lang-link="zh-TW" href="../zh-tw/dead-drive-bitlocker-recovery.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+          <a data-lang-link="ja" href="../ja/dead-drive-bitlocker-recovery.html" hreflang="ja" lang="ja" translate="no" aria-current="true">日本語</a>
+          <a data-lang-link="ko" href="../ko/dead-drive-bitlocker-recovery.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+          <a data-lang-link="de" href="../de/dead-drive-bitlocker-recovery.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+          <a data-lang-link="es" href="../es/dead-drive-bitlocker-recovery.html" hreflang="es" lang="es" translate="no">Español</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="パンくずリスト">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>起動しない PC・BitLocker 復元</span>
+            </nav>
+            <h1 class="guide-title">起動しない PC から、アプリとファイルを取り出す。</h1>
+            <p class="guide-lead">旧ドライブを新しい PC の USB ドックに入れ、回復キーで BitLocker を解除して、移行する項目を選びます。KitFerry は旧ドライブを読み取るだけで、新しい PC へ直接コピーするため、アーカイブ用の空き容量は要りません。</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-bitlocker" data-screen-key="app-bitlocker" src="../assets/screens/ja/app-bitlocker-light.webp" width="2400" height="1550" alt="KitFerry の旧ドライブからの受信画面。ドライブ D: 用の 48 桁の BitLocker 回復キー入力欄と、メインボタンの「読み取り専用で解除」。" decoding="async" fetchpriority="high">
+          </div>
+        </div>
+        <aside class="geo-summary" aria-label="要点">
+          <dl class="geo-spec-grid">
+            <div><dt>対応ドライブ</dt><dd>ドックに入れた NVMe または SATA</dd></div>
+            <div><dt>暗号化</dt><dd>BitLocker 回復キー</dd></div>
+            <div><dt>旧ドライブ</dt><dd>読み取り専用</dd></div>
+            <div><dt>無料のお試し</dt><dd>スキャン無料、1&nbsp;アプリまで移行無料</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="forensics-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="forensics-title">旧ドライブは<span class="nowrap">読み取り専用</span></h2>
+          <p class="section-lead section-desc">エクスプローラーで <code class="mono-inline">D:\Users</code> をドラッグしてコピーすると、旧ドライブ側のフォルダーのアクセス許可が変わり、レジストリにある設定はすべて漏れます。</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>BitLocker の解除</h3>
+            <p>多くのノート PC では Windows 11 がデバイスの暗号化を自動で有効にするため、持ち主がドライブのロックに気づいていないことがあります。48 桁の回復キーを KitFerry に入力してください。暗号化されたボリュームごとに、それぞれのキーが必要です。</p>
+          </article>
+          <article class="guide-card">
+            <h3>レジストリはコピーから読み取り</h3>
+            <p>KitFerry は <code class="mono-inline">NTUSER.DAT</code> と <code class="mono-inline">SOFTWARE</code> ハイブをコピーしてから読み取ります。旧ドライブに書き込むことなく、インストールされていたアプリ、その設定の保存場所、割り当てられていたネットワークドライブを把握できます。</p>
+          </article>
+          <article class="guide-card">
+            <h3>中間アーカイブなし</h3>
+            <p>ファイルはドックから新しい PC の所定の場所へ直接コピーされるため、必要な空き容量は選んだ分だけです。パスは semantic 1:1 matching で新しい Windows ユーザー名に追従します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rescue-matrix-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="rescue-matrix-title">KitFerry、エクスプローラー、ディスククローンを比較</h2>
+          <p class="section-lead section-desc">起動しない PC のドライブから、持ち主の新しい Windows 11 PC へ移す場合の、方法ごとの違いです。</p>
+        </header>
+        <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="rescue-matrix-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">起動しない PC のドライブに対する、KitFerry の旧ドライブモード、エクスプローラーでのコピー、ディスククローンの比較</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">作業台での扱い</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
+                <th scope="col">エクスプローラーでコピー</th>
+                <th scope="col">ディスククローン</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">旧ドライブ</th>
+                <td class="cell-kf" data-label="KitFerry">読み取り専用</td>
+                <td class="no" data-label="エクスプローラーでコピー">「続行」を押すとアクセス許可が変わる</td>
+                <td data-label="ディスククローン">読み取る。新しい PC の Windows は上書きされる</td>
+              </tr>
+              <tr>
+                <th scope="row">BitLocker</th>
+                <td class="cell-kf" data-label="KitFerry">KitFerry で回復キーを入力して解除</td>
+                <td data-label="エクスプローラーでコピー">ドライブごとに Windows がキーを要求</td>
+                <td class="no" data-label="ディスククローン">先に Windows で解除が必要</td>
+              </tr>
+              <tr>
+                <th scope="row">レジストリ内の設定</th>
+                <td class="cell-kf" data-label="KitFerry">古いレジストリから読み取り</td>
+                <td class="no" data-label="エクスプローラーでコピー">エクスプローラーでは見えない</td>
+                <td data-label="ディスククローン">古い Windows ごとコピー</td>
+              </tr>
+              <tr>
+                <th scope="row">古い Windows が起動しない</th>
+                <td class="cell-kf" data-label="KitFerry">アプリとファイルを新しい PC の Windows へ移行</td>
+                <td data-label="エクスプローラーでコピー">ファイルのみ。アプリは手動で再設定</td>
+                <td class="no" data-label="ディスククローン">新しい PC に同じ壊れた Windows が入る</td>
+              </tr>
+              <tr>
+                <th scope="row">Application Data などのループするフォルダー</th>
+                <td class="cell-kf" data-label="KitFerry">安全にスキップ</td>
+                <td class="no" data-label="エクスプローラーでコピー">アクセス拒否やパスが長すぎるエラー</td>
+                <td data-label="ディスククローン">そのままコピー</td>
+              </tr>
+              <tr>
+                <th scope="row">キャッシュと一時ファイル</th>
+                <td class="cell-kf" data-label="KitFerry">除外。コピー前に容量を表示</td>
+                <td data-label="エクスプローラーでコピー">ほかのファイルと一緒にコピー</td>
+                <td class="no" data-label="ディスククローン">ほかのファイルと一緒にコピー</td>
+              </tr>
+              <tr>
+                <th scope="row">新しい PC のアプリ</th>
+                <td class="cell-kf" data-label="KitFerry">Windows パッケージがあれば自動でクリーンインストールし、そのあと設定を復元</td>
+                <td class="no" data-label="エクスプローラーでコピー">アプリごとに手動でインストールと設定</td>
+                <td data-label="ディスククローン">古いドライバーやアプリのファイルも持ち込む</td>
+              </tr>
+              <tr>
+                <th scope="row">元に戻す・作業記録</th>
+                <td class="cell-kf" data-label="KitFerry">アプリ単位の「戻す」、印刷できるレポート</td>
+                <td class="no" data-label="エクスプローラーでコピー">なし</td>
+                <td class="no" data-label="ディスククローン">なし</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="bitlocker-split-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <h2 class="section-title" id="bitlocker-split-title">用意しておくもの</h2>
+            <p class="section-lead section-desc">持ち主がまだカウンターにいるうちに、スマートフォンで <code class="mono-inline">aka.ms/myrecoverykey</code> にサインインしてもらい、<span class="nowrap">48 桁</span>のキーを読み上げてもらいます。そのあとドライブをドックに入れて無料スキャンを実行すれば、見積もりの前に救出できる内容を確認できます。</p>
+            <p class="guide-related">関連ガイド：<a href="./quickbooks-outlook-migration.html">QuickBooks と従来の Outlook</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry と PC 引越しソフトの違い</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC 修理店・MSP 向け</a></span></p>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/ja/app-drive-light.webp" width="2400" height="1590" alt="新しい PC 上の KitFerry が、解除済みの Arthur のドライブ（D:\Users\Arthur）を読み取り専用で読み取っている画面。Google Chrome、Microsoft Edge、OBS Studio にチェックが入り、一時ファイル 8.3 GB を除外、10 件選択 · 5.3 GB を復元できる状態。" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap-text faq-layout">
+        <div class="faq-head" data-reveal>
+          <h2 class="section-title section-title-quiet" id="faq-title"><span class="nowrap">旧ドライブ</span>と BitLocker に関する質問</h2>
+          <p class="section-lead section-desc">特定のドライブでお困りの場合は、<a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a> までメールでご連絡ください。</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>KitFerry は旧ドライブに何か書き込みますか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              いいえ。KitFerry は読み取るだけで、レジストリファイルもコピーしてから読み取ります。ドライブは元の状態のまま残り、バックアップとして使えます。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>ドライブが BitLocker で暗号化されている場合はどうすればよいですか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              多くのノート PC では、Windows 11 がデバイスの暗号化を自動で有効にします。持ち主の Microsoft アカウント（<code class="mono-inline">aka.ms/myrecoverykey</code>）または組織の IT 管理者から 48 桁の回復キーを入手し、KitFerry に入力してドライブを解除してください。暗号化されたボリュームごとに、それぞれのキーが必要です。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>エクスプローラーで古いユーザーフォルダーを開くのはなぜ避けるべきですか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              エクスプローラーはアクセス許可を求め、「続行」を押すと旧ドライブ上のフォルダーのアクセス許可を変更します。レジストリにある設定も表示できません。KitFerry はアクセス許可を変えずに、ユーザーフォルダー、AppData、古いレジストリを読み取ります。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>ドライブの一部が読み取れない場合はどうなりますか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              KitFerry はコピーを続けます。読み取れないファイルはスキップし、コピー完了時に一覧で示します。1 つのフォルダーで読み取りエラーが 3 回起きると、そのフォルダーの残りをスキップし、傷んだ領域でコピーが止まらないようにします。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>先にアーカイブ用の空き容量が必要ですか？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              いいえ。KitFerry はドックにつないだドライブから新しい PC の所定の場所へ直接コピーするため、必要な空き容量は選んだ分だけです。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 12h.01M10 12h.01M15 12h3"></path></svg>
+                </span>
+                <span class="bridge-label">旧ドライブ</span>
+              </div>
+              <span class="bridge-track">
+                <span class="bridge-pulse"></span>
+              </span>
+              <div class="bridge-hub bridge-vessel">
+                <img src="../assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+              <span class="bridge-track">
+                <span class="bridge-pulse bridge-pulse-delay"></span>
+              </span>
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">新しい PC</span>
+              </div>
+            </div>
+          </div>
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">旧ドライブを無料でスキャン。</h2>
+            <p class="closing-desc">お支払いの前に、KitFerry が救出できるすべてのアプリとフォルダーを容量付きで確認できます。スキャンは無料で、1 アプリは実際に無料で移行できます。PC 修理店や IT チームは <span class="nowrap">7日間</span>無料の Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro キーを申請できます。</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
+      <button class="btn btn-ghost" type="button" data-close-modal aria-label="ダイアログを閉じる"><span class="btn-label">閉じる</span></button>
+    </div>
+    <div class="modal-body" id="modal-copy"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">キャンセル</span></button>
+      <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">続ける</span></a>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="KitFerry ホーム">
+            <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20" decoding="async">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">アプリ、設定、ファイルを新しい PC へ。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">製品</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">移行方法</a></li>
+            <li><a href="./index.html#adapters">対応アプリ</a></li>
+            <li><a href="./index.html#compare">比較</a></li>
+            <li><a href="./index.html#pricing">料金</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">ガイド</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html">PC 修理店・MSP 向け</a></li>
+            <li><a href="./quickbooks-outlook-migration.html">QuickBooks と従来の Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html" aria-current="page">起動しない PC・BitLocker 復元</a></li>
+            <li><a href="./vs-disk-cloning.html">KitFerry とディスククローンの違い</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry と PC 引越しソフトの違い</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">サポート</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
+            <li><a href="./index.html#bench-trial">ショップキー</a></li>
+            <li><a href="./index.html#faq">よくある質問</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">法務</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">利用規約・EULA</a></li>
+            <li><a href="./privacy.html">プライバシー</a></li>
+            <li><a href="./refunds.html">返金・解約</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer-langs" aria-label="言語">
+        <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <a data-lang-link="en" href="../dead-drive-bitlocker-recovery.html" hreflang="en" lang="en" translate="no">English</a>
+        <a data-lang-link="zh-CN" href="../zh-cn/dead-drive-bitlocker-recovery.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+        <a data-lang-link="zh-TW" href="../zh-tw/dead-drive-bitlocker-recovery.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+        <a data-lang-link="ja" href="../ja/dead-drive-bitlocker-recovery.html" hreflang="ja" lang="ja" translate="no" aria-current="true">日本語</a>
+        <a data-lang-link="ko" href="../ko/dead-drive-bitlocker-recovery.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+        <a data-lang-link="de" href="../de/dead-drive-bitlocker-recovery.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+        <a data-lang-link="es" href="../es/dead-drive-bitlocker-recovery.html" hreflang="es" lang="es" translate="no">Español</a>
+      </nav>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/i18n/ja.js"></script>
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

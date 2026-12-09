@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>将 QuickBooks Desktop 与 Outlook 迁移到 Windows 11 新电脑 · KitFerry</title>
+  <meta name="description" content="把 QuickBooks Desktop 公司账套及附件，以及 Outlook .pst 邮件、签名、模板和自动完成列表迁移到 Windows 11 新电脑，软件开着也能复制。Windows 用户名变了，路径也会跟着更新。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="en" href="https://kitferry.app/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="de" href="https://kitferry.app/de/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="es" href="https://kitferry.app/es/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="x-default" href="https://kitferry.app/quickbooks-outlook-migration.html">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 完整技术与商业规范（llms-full.txt）">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="将 QuickBooks Desktop 与 Outlook 迁移到 Windows 11 新电脑">
+  <meta property="og:description" content="KitFerry 复制 QuickBooks 公司账套及其 Attach 附件文件夹，以及 Outlook .pst 归档、签名和自动完成列表；新电脑只有新版 Outlook 时会提前提醒你。">
+  <meta property="og:url" content="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html">
+  <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="将 QuickBooks Desktop 与 Outlook 迁移到 Windows 11 新电脑">
+  <meta name="twitter:description" content="公司账套、附件、.pst 邮件、签名和自动完成列表迁入 Windows 11，并附一份报告，列出还需要重新输入的授权和密码。">
+  <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../assets/fonts/noto-sans-sc-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "HowTo",
+          "@id": "https://kitferry.app/zh-cn/quickbooks-outlook-migration.html#howto",
+          "name": "如何将 QuickBooks Desktop 与 Outlook 迁移到 Windows 11 新电脑",
+          "description": "用 KitFerry 把 QuickBooks Desktop 公司账套、事务日志和附件文件夹，以及 Outlook .pst 归档、签名和自动完成列表迁移到 Windows 11 新电脑。",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "扫描旧电脑",
+              "text": "在旧电脑上打开 KitFerry，或用 USB 硬盘盒把它的硬盘接到新电脑。扫描会找到“文档”和“公用文档”中的 QuickBooks 公司账套及同级的 Attach 文件夹，以及 Outlook .pst 归档、签名、模板和自动完成列表。"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "选择要迁移的内容",
+              "text": "勾选 QuickBooks Desktop 和 Microsoft Office & Outlook。软件仍打开着的文件会从 Windows 卷影副本复制；仍被锁定的文件会单独列出，关闭软件后再复制一次即可。Outlook 的离线 .ost 缓存留在旧电脑上，因为 Outlook 会从邮件服务器重新下载。"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "迁移到新电脑",
+              "text": "用 6 位配对码连接两台电脑，或用 U 盘带上 .kitferry 备份文件。有安装包时 Microsoft 365 会自动重新安装（登录后激活）；QuickBooks 需自行安装，并在提示时输入授权。路径通过 semantic 1:1 matching（语义 1:1 匹配）跟随新的 Windows 用户名，报告会列出还需要你处理的事项。"
+            }
+          ],
+          "inLanguage": "zh-CN"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kitferry.app/zh-cn/quickbooks-outlook-migration.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://kitferry.app/zh-cn/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "QuickBooks 与经典版 Outlook",
+              "item": "https://kitferry.app/zh-cn/quickbooks-outlook-migration.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kitferry.app/zh-cn/quickbooks-outlook-migration.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Outlook 或 QuickBooks 还开着文件怎么办？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "KitFerry 会从 Windows 卷影副本复制打开中的文件，不需要强行关闭任何程序。如果某个文件仍被锁定，完成摘要会列出它；关闭软件后再复制一次即可。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "为什么 .pst 文件在新电脑上打不开？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "很多 Windows 11 新电脑只预装了新版 Outlook 应用，它不读取经典版 Outlook 的配置文件和原来的自动完成列表。KitFerry 会在迁移前检查新电脑，缺少经典版 Outlook 时会提醒你，方便你先装好。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "附件和事务日志会一起迁过去吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "会。KitFerry 会完整复制“文档”和“公用文档”中的 QuickBooks 文件夹，因此公司账套（.QBW）、事务日志（.TLG）和同级的 Attach 文件夹会一起迁移。最近打开的公司列表会通过 semantic 1:1 matching（语义 1:1 匹配）更新为新的 Windows 用户名。如果公司账套放在其他位置，复制前把那个文件夹添加进来即可。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "QuickBooks 和 Outlook 会再次要求输入密码吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "会，只需一次。QuickBooks 会在新电脑上要求输入授权，Outlook 会要求输入每个邮箱账户的密码，因为 Windows 把保存的密码绑定在旧电脑上。报告会列出这两项。公司账套、.pst 归档、签名和设置都会原样迁到新电脑。"
+              }
+            }
+          ],
+          "inLanguage": "zh-CN"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="KitFerry 首页">
+        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22" decoding="async">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="./index.html#how">迁移方式</a>
+        <a href="./index.html#adapters">支持应用</a>
+        <a href="./index.html#compare">对比</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>指南</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>维修店与 IT 运维</strong><span>从 U 盘运行，打印带门店图标的报告</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html" aria-current="page"><strong>QuickBooks 与经典版 Outlook</strong><span>公司账套、附件和 .pst 邮件</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>不开机旧硬盘与 BitLocker 提取</strong><span>读取无法开机电脑的硬盘</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry 与硬盘克隆对比</strong><span>什么时候该克隆，什么时候该用 KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry 与换机工具对比</strong><span>先全新安装应用，再迁移你的设置</span></a>
+          </div>
+        </div>
+        <a href="./index.html#pricing">定价</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="nav-dropdown lang-switch">
+          <button class="nav-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="语言">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div class="nav-popover lang-popover" id="lang-menu" hidden>
+            <a class="lang-option" data-lang-link="en" href="../quickbooks-outlook-migration.html" hreflang="en"><span class="lang-tile" lang="en" translate="no" aria-hidden="true">Aa</span><span class="lang-name" lang="en" translate="no">English</span><span class="lang-exonym">英语</span></a>
+            <a class="lang-option" data-lang-link="zh-CN" href="../zh-cn/quickbooks-outlook-migration.html" hreflang="zh-CN" aria-current="true"><span class="lang-tile" lang="zh-CN" translate="no" aria-hidden="true">简</span><span class="lang-name" lang="zh-CN" translate="no">简体中文</span><span class="lang-exonym">简体中文</span></a>
+            <a class="lang-option" data-lang-link="zh-TW" href="../zh-tw/quickbooks-outlook-migration.html" hreflang="zh-TW"><span class="lang-tile" lang="zh-TW" translate="no" aria-hidden="true">繁</span><span class="lang-name" lang="zh-TW" translate="no">繁體中文</span><span class="lang-exonym">繁体中文</span></a>
+            <a class="lang-option" data-lang-link="ja" href="../ja/quickbooks-outlook-migration.html" hreflang="ja"><span class="lang-tile" lang="ja" translate="no" aria-hidden="true">あ</span><span class="lang-name" lang="ja" translate="no">日本語</span><span class="lang-exonym">日语</span></a>
+            <a class="lang-option" data-lang-link="ko" href="../ko/quickbooks-outlook-migration.html" hreflang="ko"><span class="lang-tile" lang="ko" translate="no" aria-hidden="true">한</span><span class="lang-name" lang="ko" translate="no">한국어</span><span class="lang-exonym">韩语</span></a>
+            <a class="lang-option" data-lang-link="de" href="../de/quickbooks-outlook-migration.html" hreflang="de"><span class="lang-tile" lang="de" translate="no" aria-hidden="true">Ä</span><span class="lang-name" lang="de" translate="no">Deutsch</span><span class="lang-exonym">德语</span></a>
+            <a class="lang-option" data-lang-link="es" href="../es/quickbooks-outlook-migration.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">西班牙语</span></a>
+          </div>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换颜色主题">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">门店试用码</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="移动端导航">
+          <a href="./index.html#how">迁移方式</a>
+          <a href="./index.html#adapters">支持应用</a>
+          <a href="./index.html#compare">对比</a>
+          <a href="./index.html#pricing">定价</a>
+          <a href="./index.html#bench-trial">门店试用码</a>
+          <a href="#faq">常见问题</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">指南</span>
+          <a href="./for-repair-shops.html">维修店与 IT 运维</a>
+          <a href="./quickbooks-outlook-migration.html" aria-current="page">QuickBooks 与经典版 Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html">不开机旧硬盘与 BitLocker 提取</a>
+          <a href="./vs-disk-cloning.html">KitFerry 与硬盘克隆对比</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry 与换机工具对比</a>
+        </nav>
+        <span class="mobile-nav-group-label" aria-hidden="true">语言</span>
+        <nav class="mobile-nav-langs" aria-label="语言">
+          <a data-lang-link="en" href="../quickbooks-outlook-migration.html" hreflang="en" lang="en" translate="no">English</a>
+          <a data-lang-link="zh-CN" href="../zh-cn/quickbooks-outlook-migration.html" hreflang="zh-CN" lang="zh-CN" translate="no" aria-current="true">简体中文</a>
+          <a data-lang-link="zh-TW" href="../zh-tw/quickbooks-outlook-migration.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+          <a data-lang-link="ja" href="../ja/quickbooks-outlook-migration.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+          <a data-lang-link="ko" href="../ko/quickbooks-outlook-migration.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+          <a data-lang-link="de" href="../de/quickbooks-outlook-migration.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+          <a data-lang-link="es" href="../es/quickbooks-outlook-migration.html" hreflang="es" lang="es" translate="no">Español</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="面包屑导航">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>QuickBooks 与经典版 Outlook</span>
+            </nav>
+            <h1 class="guide-title">把 QuickBooks 和 Outlook 迁到 Windows 11。</h1>
+            <p class="guide-lead">KitFerry 会复制 QuickBooks 公司账套及附件，以及 Outlook <code class="mono-inline">.pst</code> 归档、签名、模板和自动完成列表，软件开着也能复制。仍被锁定的文件会单独列出，关闭软件后再复制一次即可。</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7 天</span>门店试用码</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-selection-office" data-screen-key="app-selection-office" src="../assets/screens/zh-CN/app-selection-office-light.webp" width="2400" height="1550" alt="KitFerry 的“选择要迁移的内容”界面，定位在“办公与财务”分组：已勾选“桌面与文档”、Microsoft Office &amp; Outlook（1.2 GB）和 QuickBooks Desktop（968 MB），临时文件已略过。" decoding="async" fetchpriority="high">
+          </div>
+        </div>
+        <aside class="geo-summary" aria-label="要点">
+          <dl class="geo-spec-grid">
+            <div><dt>迁移内容</dt><dd>公司账套与邮件</dd></div>
+            <div><dt>留在旧电脑</dt><dd>Outlook 的 .ost 缓存</dd></div>
+            <div><dt>新电脑上需重新输入</dt><dd>授权与密码</dd></div>
+            <div><dt>免费试用</dt><dd>免费扫描，迁移 1&nbsp;个应用</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="qb-matrix-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="qb-matrix-title">KitFerry、手动<wbr>复制<wbr>还是 OneDrive</h2>
+          <p class="section-lead section-desc">财务电脑上的每部分数据，用不同方法迁移会怎样。</p>
+        </header>
+        <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="qb-matrix-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">用 KitFerry、U 盘手动复制和 OneDrive 备份迁移 QuickBooks Desktop 与 Outlook 的对比</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">财务与邮件数据</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
+                <th scope="col">U 盘手动复制</th>
+                <th scope="col">OneDrive 备份</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">“公用文档”中的 QuickBooks 文件</th>
+                <td class="cell-kf" data-label="KitFerry">扫描时自动找到</td>
+                <td data-label="U 盘手动复制">不在“文档”里，容易漏掉</td>
+                <td class="no" data-label="OneDrive 备份">不在 OneDrive 备份的文件夹内</td>
+              </tr>
+              <tr>
+                <th scope="row">事务日志与 Attach 文件夹</th>
+                <td class="cell-kf" data-label="KitFerry">随公司账套一起迁移</td>
+                <td data-label="U 盘手动复制">整个文件夹一起复制才不会漏</td>
+                <td class="no" data-label="OneDrive 备份">只有放在同步文件夹里才会备份</td>
+              </tr>
+              <tr>
+                <th scope="row">QuickBooks 或 Outlook 正打开的文件</th>
+                <td class="cell-kf" data-label="KitFerry">从卷影副本复制</td>
+                <td data-label="U 盘手动复制">文件资源管理器中断：文件正在使用</td>
+                <td class="no" data-label="OneDrive 备份">文件打开期间无法同步</td>
+              </tr>
+              <tr>
+                <th scope="row">Outlook 签名与自动完成列表</th>
+                <td class="cell-kf" data-label="KitFerry">还原到对应的 AppData 文件夹</td>
+                <td data-label="U 盘手动复制">藏在 AppData 里</td>
+                <td class="no" data-label="OneDrive 备份">不备份 AppData</td>
+              </tr>
+              <tr>
+                <th scope="row">新电脑只有新版 Outlook</th>
+                <td class="cell-kf" data-label="KitFerry">迁移前提醒</td>
+                <td data-label="U 盘手动复制">.pst 文件打不开时才发现</td>
+                <td class="no" data-label="OneDrive 备份">不检查</td>
+              </tr>
+              <tr>
+                <th scope="row">Windows 用户名不同</th>
+                <td class="cell-kf" data-label="KitFerry">用语义 1:1 匹配（semantic 1:1 matching）更新路径</td>
+                <td data-label="U 盘手动复制">最近打开的公司列表和 .pst 链接失效</td>
+                <td class="no" data-label="OneDrive 备份">本地路径失效</td>
+              </tr>
+              <tr>
+                <th scope="row">容量</th>
+                <td class="cell-kf" data-label="KitFerry">局域网和备份文件均无大小上限</td>
+                <td data-label="U 盘手动复制">受 U 盘容量限制</td>
+                <td class="no" data-label="OneDrive 备份">受 OneDrive 空间限制</td>
+              </tr>
+              <tr>
+                <th scope="row">迁移记录</th>
+                <td class="cell-kf" data-label="KitFerry">可打印报告</td>
+                <td data-label="U 盘手动复制">无</td>
+                <td class="no" data-label="OneDrive 备份">无</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="artifacts-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="artifacts-title">复制<wbr>文件<wbr>夹会<wbr>漏掉的文件</h2>
+          <p class="section-lead section-desc">只复制“文档”文件夹，会漏掉“公用文档”里共享的 QuickBooks 文件夹、AppData 里的 Outlook 签名和自动完成列表，以及软件正打开的文件。</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>QuickBooks 公司<wbr>账套</h3>
+            <p>KitFerry 会完整复制“文档”和“公用文档”中的 QuickBooks 文件夹：公司账套（<code class="mono-inline">.QBW</code>）、事务日志（<code class="mono-inline">.TLG</code>）以及同级的 <code class="mono-inline">Attach</code> 文件夹。最近打开的公司列表会跟随新的 Windows 用户名。QuickBooks 程序需要你在新电脑上自行安装；淘汰旧电脑前，请先在旧电脑上停用授权。</p>
+          </article>
+          <article class="guide-card">
+            <h3>Outlook 邮件与签名</h3>
+            <p>本地 <code class="mono-inline">.pst</code> 归档、HTML 签名、模板、自定义词典和自动完成列表，会随经典版 Outlook 配置文件一起迁移。离线 <code class="mono-inline">.ost</code> 缓存留在旧电脑上，Outlook 会从邮件服务器重新下载。</p>
+          </article>
+          <article class="guide-card">
+            <h3>打开<wbr>中的<wbr>文件与新版 Outlook</h3>
+            <p>QuickBooks 或 Outlook 正打开的文件，会从 Windows 卷影副本复制。迁移前，KitFerry 会检查新电脑；如果只装了新版 Outlook 应用，会提示你安装经典版 Outlook，这样 <code class="mono-inline">.pst</code> 文件和自动完成列表才能打开。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="workflow-split-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <h2 class="section-title" id="workflow-split-title">无论旧电脑<wbr>能否<wbr>开机</h2>
+            <p class="section-lead section-desc">旧电脑还能开机，就用 6 位配对码和新电脑配对，通过局域网复制。开不了机，就把它的硬盘装进 USB 硬盘盒接到新电脑，使用“旧硬盘”模式提取。KitFerry 对这块硬盘只读不写。</p>
+            <p class="guide-related">相关阅读：<a href="./dead-drive-bitlocker-recovery.html">不开机旧硬盘与 BitLocker 提取</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">维修店与 IT 运维</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry 与硬盘克隆对比</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry 与换机工具对比</a></span></p>
+          </div>
+          <article class="guide-card">
+            <h3>换机<wbr>当天<wbr>三步走</h3>
+            <ol class="guide-checklist guide-steps">
+              <li><strong>先扫描。</strong>动新电脑之前，先看到每个公司账套和 <code class="mono-inline">.pst</code> 归档及其大小。扫描免费。</li>
+              <li><strong>迁移。</strong>有安装包时 Microsoft 365 会自动重新安装（登录后激活）；QuickBooks 需自行安装。路径会跟随新的 Windows 用户名。</li>
+              <li><strong>交付。</strong>打印报告：迁移了什么、略过了什么，以及哪些授权和密码需要重新输入。</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap-text faq-layout">
+        <div class="faq-head" data-reveal>
+          <h2 class="section-title section-title-quiet" id="faq-title">QuickBooks 与 Outlook 常见<wbr>问题</h2>
+          <p class="section-lead section-desc">要给多个工位一起换机？请发邮件至 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>。</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>Outlook 或 QuickBooks 还开着文件怎么办？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              KitFerry 会从 Windows 卷影副本复制打开中的文件，不需要强行关闭任何程序。如果某个文件仍被锁定，完成摘要会列出它；关闭软件后再复制一次即可。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>为什么 .pst 文件在新电脑上打不开？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              很多 Windows 11 新电脑只预装了新版 Outlook 应用，它不读取经典版 Outlook 的配置文件和原来的自动完成列表。KitFerry 会在迁移前检查新电脑，缺少经典版 Outlook 时会提醒你，方便你先装好。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>附件和事务日志会一起迁过去吗？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              会。KitFerry 会完整复制“文档”和“公用文档”中的 QuickBooks 文件夹，因此公司账套（<code class="mono-inline">.QBW</code>）、事务日志（<code class="mono-inline">.TLG</code>）和同级的 <code class="mono-inline">Attach</code> 文件夹会一起迁移。最近打开的公司列表会通过 semantic 1:1 matching（语义 1:1 匹配）更新为新的 Windows 用户名。如果公司账套放在其他位置，复制前把那个文件夹添加进来即可。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>QuickBooks 和 Outlook 会再次要求输入密码吗？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              会，只需一次。QuickBooks 会在新电脑上要求输入授权，Outlook 会要求输入每个邮箱账户的密码，因为 Windows 把保存的密码绑定在旧电脑上。报告会列出这两项。公司账套、<code class="mono-inline">.pst</code> 归档、签名和设置都会原样迁到新电脑。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+                </span>
+                <span class="bridge-label">旧办公电脑</span>
+              </div>
+              <span class="bridge-track">
+                <span class="bridge-pulse"></span>
+              </span>
+              <div class="bridge-hub bridge-vessel">
+                <img src="../assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+              <span class="bridge-track">
+                <span class="bridge-pulse bridge-pulse-delay"></span>
+              </span>
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">新电脑</span>
+              </div>
+            </div>
+          </div>
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">免费<wbr>扫描<wbr>你的 QuickBooks 和 Outlook 文件。</h2>
+            <p class="closing-desc">查看扫描找到的每个公司账套和 .pst 归档及其大小。扫描免费，还可以免费真实迁移 1 款应用。</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7 天</span>门店试用码</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
+      <button class="btn btn-ghost" type="button" data-close-modal aria-label="关闭对话框"><span class="btn-label">关闭</span></button>
+    </div>
+    <div class="modal-body" id="modal-copy"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">取消</span></button>
+      <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">继续</span></a>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="KitFerry 首页">
+            <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20" decoding="async">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">把应用、设置和文件迁移到全新电脑。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">产品</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">迁移方式</a></li>
+            <li><a href="./index.html#adapters">支持应用</a></li>
+            <li><a href="./index.html#compare">对比</a></li>
+            <li><a href="./index.html#pricing">定价</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">指南</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html">维修店与 IT 运维</a></li>
+            <li><a href="./quickbooks-outlook-migration.html" aria-current="page">QuickBooks 与经典版 Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">不开机旧硬盘与 BitLocker 提取</a></li>
+            <li><a href="./vs-disk-cloning.html">KitFerry 与硬盘克隆对比</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry 与换机工具对比</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">支持</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
+            <li><a href="./index.html#bench-trial">门店试用码</a></li>
+            <li><a href="./index.html#faq">常见问题</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">法律<wbr>条款</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">服务条款与许可协议</a></li>
+            <li><a href="./privacy.html">隐私政策</a></li>
+            <li><a href="./refunds.html">退款与取消</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer-langs" aria-label="语言">
+        <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <a data-lang-link="en" href="../quickbooks-outlook-migration.html" hreflang="en" lang="en" translate="no">English</a>
+        <a data-lang-link="zh-CN" href="../zh-cn/quickbooks-outlook-migration.html" hreflang="zh-CN" lang="zh-CN" translate="no" aria-current="true">简体中文</a>
+        <a data-lang-link="zh-TW" href="../zh-tw/quickbooks-outlook-migration.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+        <a data-lang-link="ja" href="../ja/quickbooks-outlook-migration.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+        <a data-lang-link="ko" href="../ko/quickbooks-outlook-migration.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+        <a data-lang-link="de" href="../de/quickbooks-outlook-migration.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+        <a data-lang-link="es" href="../es/quickbooks-outlook-migration.html" hreflang="es" lang="es" translate="no">Español</a>
+      </nav>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/i18n/zh-CN.js"></script>
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>

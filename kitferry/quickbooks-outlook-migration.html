@@ -9,8 +9,17 @@
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kitferry.app/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="en" href="https://kitferry.app/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="de" href="https://kitferry.app/de/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="es" href="https://kitferry.app/es/quickbooks-outlook-migration.html">
+  <link rel="alternate" hreflang="x-default" href="https://kitferry.app/quickbooks-outlook-migration.html">
   <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="KitFerry Full Technical &amp; Commercial Specification (llms-full.txt)">
   <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="KitFerry">
   <meta property="og:title" content="Move QuickBooks Desktop &amp; Outlook to a New Windows 11 PC">
   <meta property="og:description" content="KitFerry copies QuickBooks company files with their Attach folders and Outlook .pst archives, signatures and autocomplete, and warns you if the new PC only has the new Outlook app.">
@@ -147,6 +156,20 @@
         <a href="#faq">FAQ</a>
       </nav>
       <div class="topbar-actions">
+        <div class="nav-dropdown lang-switch">
+          <button class="nav-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div class="nav-popover lang-popover" id="lang-menu" hidden>
+            <a class="lang-option" data-lang-link="en" href="./quickbooks-outlook-migration.html" hreflang="en" aria-current="true"><span class="lang-tile" lang="en" translate="no" aria-hidden="true">Aa</span><span class="lang-name" lang="en" translate="no">English</span><span class="lang-exonym">English</span></a>
+            <a class="lang-option" data-lang-link="zh-CN" href="./zh-cn/quickbooks-outlook-migration.html" hreflang="zh-CN"><span class="lang-tile" lang="zh-CN" translate="no" aria-hidden="true">简</span><span class="lang-name" lang="zh-CN" translate="no">简体中文</span><span class="lang-exonym">Simplified Chinese</span></a>
+            <a class="lang-option" data-lang-link="zh-TW" href="./zh-tw/quickbooks-outlook-migration.html" hreflang="zh-TW"><span class="lang-tile" lang="zh-TW" translate="no" aria-hidden="true">繁</span><span class="lang-name" lang="zh-TW" translate="no">繁體中文</span><span class="lang-exonym">Traditional Chinese</span></a>
+            <a class="lang-option" data-lang-link="ja" href="./ja/quickbooks-outlook-migration.html" hreflang="ja"><span class="lang-tile" lang="ja" translate="no" aria-hidden="true">あ</span><span class="lang-name" lang="ja" translate="no">日本語</span><span class="lang-exonym">Japanese</span></a>
+            <a class="lang-option" data-lang-link="ko" href="./ko/quickbooks-outlook-migration.html" hreflang="ko"><span class="lang-tile" lang="ko" translate="no" aria-hidden="true">한</span><span class="lang-name" lang="ko" translate="no">한국어</span><span class="lang-exonym">Korean</span></a>
+            <a class="lang-option" data-lang-link="de" href="./de/quickbooks-outlook-migration.html" hreflang="de"><span class="lang-tile" lang="de" translate="no" aria-hidden="true">Ä</span><span class="lang-name" lang="de" translate="no">Deutsch</span><span class="lang-exonym">German</span></a>
+            <a class="lang-option" data-lang-link="es" href="./es/quickbooks-outlook-migration.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">Spanish</span></a>
+          </div>
+        </div>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color theme">
           <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -180,6 +203,16 @@
           <a href="./dead-drive-bitlocker-recovery.html">Dead drive &amp; BitLocker recovery</a>
           <a href="./vs-disk-cloning.html">KitFerry vs disk cloning</a>
           <a href="./vs-pc-transfer-tools.html">KitFerry vs PC transfer tools</a>
+        </nav>
+        <span class="mobile-nav-group-label" aria-hidden="true">Language</span>
+        <nav class="mobile-nav-langs" aria-label="Language">
+          <a data-lang-link="en" href="./quickbooks-outlook-migration.html" hreflang="en" lang="en" translate="no" aria-current="true">English</a>
+          <a data-lang-link="zh-CN" href="./zh-cn/quickbooks-outlook-migration.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+          <a data-lang-link="zh-TW" href="./zh-tw/quickbooks-outlook-migration.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+          <a data-lang-link="ja" href="./ja/quickbooks-outlook-migration.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+          <a data-lang-link="ko" href="./ko/quickbooks-outlook-migration.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+          <a data-lang-link="de" href="./de/quickbooks-outlook-migration.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+          <a data-lang-link="es" href="./es/quickbooks-outlook-migration.html" hreflang="es" lang="es" translate="no">Español</a>
         </nav>
         <div class="mobile-nav-cta">
           <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
@@ -487,6 +520,16 @@
           </ul>
         </div>
       </div>
+      <nav class="footer-langs" aria-label="Language">
+        <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <a data-lang-link="en" href="./quickbooks-outlook-migration.html" hreflang="en" lang="en" translate="no" aria-current="true">English</a>
+        <a data-lang-link="zh-CN" href="./zh-cn/quickbooks-outlook-migration.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+        <a data-lang-link="zh-TW" href="./zh-tw/quickbooks-outlook-migration.html" hreflang="zh-TW" lang="zh-TW" translate="no">繁體中文</a>
+        <a data-lang-link="ja" href="./ja/quickbooks-outlook-migration.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+        <a data-lang-link="ko" href="./ko/quickbooks-outlook-migration.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+        <a data-lang-link="de" href="./de/quickbooks-outlook-migration.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+        <a data-lang-link="es" href="./es/quickbooks-outlook-migration.html" hreflang="es" lang="es" translate="no">Español</a>
+      </nav>
       <div class="footer-legal-bar">
         <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
         <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
@@ -495,6 +538,7 @@
   </footer>
 
   <script src="./assets/site-config.js"></script>
+  <script src="./assets/i18n/en.js"></script>
   <script type="module" src="./assets/app.js"></script>
 </body>
 </html>

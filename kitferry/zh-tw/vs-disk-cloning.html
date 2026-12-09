@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-site-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>硬碟對拷克隆或 KitFerry：換新 Windows 11 電腦該用哪一個</title>
+  <meta name="description" content="在同一台電腦換裝更大的 SSD 時，用硬碟對拷。換新電腦或舊電腦無法開機時，用 KitFerry：應用程式在新電腦原有的 Windows 上全新安裝，設定與檔案一併移轉過來。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kitferry.app/zh-tw/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="en" href="https://kitferry.app/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="zh-TW" href="https://kitferry.app/zh-tw/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="ja" href="https://kitferry.app/ja/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="ko" href="https://kitferry.app/ko/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="de" href="https://kitferry.app/de/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="es" href="https://kitferry.app/es/vs-disk-cloning.html">
+  <link rel="alternate" hreflang="x-default" href="https://kitferry.app/vs-disk-cloning.html">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 完整技術與商業規格（llms-full.txt）">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="KitFerry">
+  <meta property="og:title" content="硬碟對拷克隆或 KitFerry：換新 Windows 11 電腦該用哪一個">
+  <meta property="og:description" content="硬碟對拷會把舊 Windows、舊驅動程式與快取一起帶到新電腦。KitFerry 保留新電腦的 Windows，移轉應用程式、設定與檔案，舊硬碟無法開機也能處理。">
+  <meta property="og:url" content="https://kitferry.app/zh-tw/vs-disk-cloning.html">
+  <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="硬碟對拷或 KitFerry：什麼情況用哪個">
+  <meta name="twitter:description" content="同一台電腦換大 SSD，用硬碟對拷。換新電腦或舊電腦無法開機，用 KitFerry：全新安裝的應用程式、你的設定，快取留在舊電腦。">
+  <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
+  <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../assets/fonts/noto-sans-tc-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://kitferry.app/zh-tw/vs-disk-cloning.html#article",
+          "headline": "硬碟對拷或 KitFerry：什麼情況用哪個",
+          "description": "何時該用硬碟對拷（Macrium Reflect、Clonezilla、Acronis），何時該用 KitFerry 移轉應用程式、設定與檔案：換新的 Windows 11 電腦，或舊電腦無法開機時。",
+          "url": "https://kitferry.app/zh-tw/vs-disk-cloning.html",
+          "image": "https://kitferry.app/assets/og/kitferry-og.png",
+          "datePublished": "2026-11-30",
+          "dateModified": "2026-12-06",
+          "author": {
+            "@type": "Organization",
+            "name": "Afterglow Interactive & Technology Limited",
+            "url": "https://afterglow.now"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Afterglow Interactive & Technology Limited",
+            "url": "https://afterglow.now",
+            "email": "support@kitferry.app"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://kitferry.app/zh-tw/vs-disk-cloning.html",
+            "inLanguage": "zh-TW"
+          },
+          "inLanguage": "zh-TW"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kitferry.app/zh-tw/vs-disk-cloning.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "KitFerry",
+              "item": "https://kitferry.app/zh-tw/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "KitFerry 與硬碟對拷克隆比較",
+              "item": "https://kitferry.app/zh-tw/vs-disk-cloning.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kitferry.app/zh-tw/vs-disk-cloning.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "KitFerry 能從無法開機的電腦取出資料嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "可以。取出硬碟，裝進 USB 外接盒或硬碟底座接上新電腦，選擇「在這台電腦接收」，再選「舊硬碟」。若出現提示，用復原金鑰解鎖 BitLocker。KitFerry 只會讀取舊硬碟。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "為什麼不把舊硬碟直接對拷到新電腦？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "硬碟對拷會用舊的 Windows 取代新電腦的 Windows，連同舊硬體的驅動程式一起。在不同的硬體上，可能無法開機（INACCESSIBLE_BOOT_DEVICE），或讓睡眠、Wi-Fi 與其他裝置缺少正確的驅動程式。KitFerry 會讓新電腦的 Windows 與驅動程式維持出廠原樣。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "QuickBooks 與 Outlook 檔案怎麼處理？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "KitFerry 會找出 QuickBooks 公司帳冊（.QBW）及其交易日誌與 Attach 資料夾，以及 Outlook .pst 封存檔。複製後會逐一檢查每個檔案，Windows 使用者名稱變更時，也會透過語意 1:1 對應（semantic 1:1 matching）更新路徑。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "不重灌新電腦，可以復原這次移轉嗎？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "可以。在「還原紀錄」中復原單一應用程式或整次還原。檔案與設定會回到原本的狀態，Windows 本身不受影響，KitFerry 安裝的應用程式也會保留。"
+              }
+            }
+          ],
+          "inLanguage": "zh-TW"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="./index.html" aria-label="KitFerry 首頁">
+        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <span>KitFerry</span>
+      </a>
+      <nav class="nav-links" aria-label="主選單">
+        <a href="./index.html#how">運作方式</a>
+        <a href="./index.html#adapters">支援軟體</a>
+        <a href="./index.html#compare">比較</a>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="guides-menu">
+            <span>指南</span>
+            <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-popover" id="guides-menu" hidden>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>維修門市與 MSP</strong><span>從隨身碟執行，列印附門市圖示的報告</span></a>
+            <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks 與傳統版 Outlook</strong><span>公司帳冊、附件與 .pst 郵件</span></a>
+            <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html"><strong>無法開機硬碟與 BitLocker 救援</strong><span>讀取無法開機電腦的硬碟</span></a>
+            <a class="nav-popover-item" href="./vs-disk-cloning.html" aria-current="page"><strong>KitFerry 與硬碟對拷克隆比較</strong><span>何時該對拷，何時該用 KitFerry</span></a>
+            <a class="nav-popover-item" href="./vs-pc-transfer-tools.html"><strong>KitFerry 與傳統換機軟體比較</strong><span>先全新安裝應用程式，再帶回你的設定</span></a>
+          </div>
+        </div>
+        <a href="./index.html#pricing">價格</a>
+        <a href="#faq">常見問題</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="nav-dropdown lang-switch">
+          <button class="nav-trigger lang-trigger" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="語言">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          </button>
+          <div class="nav-popover lang-popover" id="lang-menu" hidden>
+            <a class="lang-option" data-lang-link="en" href="../vs-disk-cloning.html" hreflang="en"><span class="lang-tile" lang="en" translate="no" aria-hidden="true">Aa</span><span class="lang-name" lang="en" translate="no">English</span><span class="lang-exonym">英文</span></a>
+            <a class="lang-option" data-lang-link="zh-CN" href="../zh-cn/vs-disk-cloning.html" hreflang="zh-CN"><span class="lang-tile" lang="zh-CN" translate="no" aria-hidden="true">简</span><span class="lang-name" lang="zh-CN" translate="no">简体中文</span><span class="lang-exonym">簡體中文</span></a>
+            <a class="lang-option" data-lang-link="zh-TW" href="../zh-tw/vs-disk-cloning.html" hreflang="zh-TW" aria-current="true"><span class="lang-tile" lang="zh-TW" translate="no" aria-hidden="true">繁</span><span class="lang-name" lang="zh-TW" translate="no">繁體中文</span><span class="lang-exonym">繁體中文</span></a>
+            <a class="lang-option" data-lang-link="ja" href="../ja/vs-disk-cloning.html" hreflang="ja"><span class="lang-tile" lang="ja" translate="no" aria-hidden="true">あ</span><span class="lang-name" lang="ja" translate="no">日本語</span><span class="lang-exonym">日文</span></a>
+            <a class="lang-option" data-lang-link="ko" href="../ko/vs-disk-cloning.html" hreflang="ko"><span class="lang-tile" lang="ko" translate="no" aria-hidden="true">한</span><span class="lang-name" lang="ko" translate="no">한국어</span><span class="lang-exonym">韓文</span></a>
+            <a class="lang-option" data-lang-link="de" href="../de/vs-disk-cloning.html" hreflang="de"><span class="lang-tile" lang="de" translate="no" aria-hidden="true">Ä</span><span class="lang-name" lang="de" translate="no">Deutsch</span><span class="lang-exonym">德文</span></a>
+            <a class="lang-option" data-lang-link="es" href="../es/vs-disk-cloning.html" hreflang="es"><span class="lang-tile" lang="es" translate="no" aria-hidden="true">Ñ</span><span class="lang-name" lang="es" translate="no">Español</span><span class="lang-exonym">西班牙文</span></a>
+          </div>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="切換色彩主題">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-ghost" href="./index.html#bench-trial"><span class="btn-label">門市金鑰</span></a>
+        <a class="btn btn-primary btn-nav-cta" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載</span></a>
+        <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7L20 7M4 12L20 12M4 17L20 17"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <div class="wrap mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="行動版導覽">
+          <a href="./index.html#how">運作方式</a>
+          <a href="./index.html#adapters">支援軟體</a>
+          <a href="./index.html#compare">比較</a>
+          <a href="./index.html#pricing">價格</a>
+          <a href="./index.html#bench-trial">門市金鑰</a>
+          <a href="#faq">常見問題</a>
+          <span class="mobile-nav-group-label" aria-hidden="true">指南</span>
+          <a href="./for-repair-shops.html">維修門市與 MSP</a>
+          <a href="./quickbooks-outlook-migration.html">QuickBooks 與傳統版 Outlook</a>
+          <a href="./dead-drive-bitlocker-recovery.html">無法開機硬碟與 BitLocker 救援</a>
+          <a href="./vs-disk-cloning.html" aria-current="page">KitFerry 與硬碟對拷克隆比較</a>
+          <a href="./vs-pc-transfer-tools.html">KitFerry 與傳統換機軟體比較</a>
+        </nav>
+        <span class="mobile-nav-group-label" aria-hidden="true">語言</span>
+        <nav class="mobile-nav-langs" aria-label="語言">
+          <a data-lang-link="en" href="../vs-disk-cloning.html" hreflang="en" lang="en" translate="no">English</a>
+          <a data-lang-link="zh-CN" href="../zh-cn/vs-disk-cloning.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+          <a data-lang-link="zh-TW" href="../zh-tw/vs-disk-cloning.html" hreflang="zh-TW" lang="zh-TW" translate="no" aria-current="true">繁體中文</a>
+          <a data-lang-link="ja" href="../ja/vs-disk-cloning.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+          <a data-lang-link="ko" href="../ko/vs-disk-cloning.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+          <a data-lang-link="de" href="../de/vs-disk-cloning.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+          <a data-lang-link="es" href="../es/vs-disk-cloning.html" hreflang="es" lang="es" translate="no">Español</a>
+        </nav>
+        <div class="mobile-nav-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載免費試用版</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <div class="guide-hero-grid">
+          <div>
+            <nav class="breadcrumb" aria-label="導覽路徑">
+              <a href="./index.html">KitFerry</a>
+              <span aria-hidden="true">/</span>
+              <span>KitFerry 與硬碟對拷克隆比較</span>
+            </nav>
+            <h1 class="guide-title">硬碟<wbr>對拷或 KitFerry，何時用哪個。</h1>
+            <p class="guide-lead">在同一台電腦換裝更大的 SSD，用硬碟對拷。換了新電腦，或舊電腦無法開機，用 KitFerry。</p>
+            <div class="hero-actions" id="download">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載免費試用版</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申請 <span class="nowrap">7 天</span>門市金鑰</span></a>
+            </div>
+          </div>
+          <div class="guide-screen-frame">
+            <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/zh-TW/app-drive-light.webp" width="2400" height="1590" alt="KitFerry 正在讀取無法開機電腦的舊硬碟（Arthur，位於 D:\Users\Arthur），並註明原硬碟不會被更動：已勾選 Google Chrome、Microsoft Edge 與 OBS Studio，未勾選 Firefox，已選 10 項 · 5.3 GB。" loading="eager" fetchpriority="high">
+          </div>
+        </div>
+        <aside class="geo-summary" aria-label="重點資訊">
+          <dl class="geo-spec-grid">
+            <div><dt>同一台電腦換大 SSD</dt><dd>用硬碟對拷</dd></div>
+            <div><dt>新電腦</dt><dd>用 KitFerry</dd></div>
+            <div><dt>舊電腦無法開機</dt><dd>用 KitFerry 搭配外接盒</dd></div>
+            <div><dt>用 KitFerry 復原</dt><dd>按應用程式復原，免重灌</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="clone-matrix-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="clone-matrix-title">KitFerry、硬碟<wbr>對拷或<wbr>複製<wbr>資料夾</h2>
+          <p class="section-desc">換到新的 Windows 11 電腦時，每種方式的處理結果。Macrium Reflect、Clonezilla 與 Acronis 都是硬碟對拷工具。</p>
+        </header>
+        <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="clone-matrix-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">以 KitFerry、硬碟對拷或手動複製資料夾換到新的 Windows 11 電腦</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">換新電腦</th>
+                <th scope="col" class="cell-kf">KitFerry</th>
+                <th scope="col">硬碟對拷</th>
+                <th scope="col">手動複製資料夾</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">新電腦上的 Windows</th>
+                <td class="cell-kf" data-label="KitFerry">維持出廠原樣</td>
+                <td data-label="硬碟對拷">被舊硬碟的 Windows 取代</td>
+                <td data-label="手動複製資料夾">維持出廠原樣</td>
+              </tr>
+              <tr>
+                <th scope="row">硬體不同</th>
+                <td class="cell-kf" data-label="KitFerry">移轉應用程式與設定；驅動程式維持新電腦出廠狀態</td>
+                <td data-label="硬碟對拷">帶入舊的晶片組與篩選驅動程式</td>
+                <td data-label="手動複製資料夾">檔案移過去；設定留在舊電腦</td>
+              </tr>
+              <tr>
+                <th scope="row">快取資料夾</th>
+                <td class="cell-kf" data-label="KitFerry">留在舊電腦，先顯示大小</td>
+                <td data-label="硬碟對拷">逐磁區複製</td>
+                <td data-label="手動複製資料夾">除非手動清掉，否則一併複製</td>
+              </tr>
+              <tr>
+                <th scope="row">已安裝的應用程式</th>
+                <td class="cell-kf" data-label="KitFerry">有對應 Windows 套件時自動全新安裝，再還原設定</td>
+                <td data-label="硬碟對拷">複製舊的 Program Files</td>
+                <td data-label="手動複製資料夾">逐一下載並安裝每款應用程式</td>
+              </tr>
+              <tr>
+                <th scope="row">Windows 使用者名稱不同</th>
+                <td class="cell-kf" data-label="KitFerry">透過語意 1:1 對應（semantic 1:1 matching）更新路徑</td>
+                <td data-label="硬碟對拷">沿用舊帳戶</td>
+                <td data-label="手動複製資料夾">寫死的 C:\Users 路徑失效</td>
+              </tr>
+              <tr>
+                <th scope="row">舊電腦無法開機</th>
+                <td class="cell-kf" data-label="KitFerry">以 USB 外接盒讀取硬碟</td>
+                <td data-label="硬碟對拷">硬碟還能讀取才行，損壞的 Windows 也會跟著過來</td>
+                <td data-label="手動複製資料夾">手動處理，拿不到登錄檔設定</td>
+              </tr>
+              <tr>
+                <th scope="row">移轉後復原</th>
+                <td class="cell-kf" data-label="KitFerry">在「還原紀錄」中按應用程式復原</td>
+                <td data-label="硬碟對拷">重新還原整顆硬碟映像</td>
+                <td data-label="手動複製資料夾">手動刪除檔案</td>
+              </tr>
+              <tr>
+                <th scope="row">給客戶的紀錄</th>
+                <td class="cell-kf" data-label="KitFerry">可列印的報告</td>
+                <td data-label="硬碟對拷">只有對拷日誌</td>
+                <td data-label="手動複製資料夾">無</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="breakdown-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="breakdown-title">新電腦<wbr>保留<wbr>原有的 Windows</h2>
+          <p class="section-desc">從新電腦出廠的 Windows 開始，再把應用程式、設定與檔案帶過來。</p>
+        </header>
+        <div class="guide-grid-3" data-reveal>
+          <article class="guide-card">
+            <h3>專屬<wbr>這套<wbr>硬體的驅動<wbr>程式</h3>
+            <p>新電腦出廠時就有對應其晶片組、儲存裝置與電源管理的驅動程式。KitFerry 不會動到它們，並在有 Windows 套件時自動安裝應用程式的最新版本。</p>
+          </article>
+          <article class="guide-card">
+            <h3>快取<wbr>留在舊硬碟</h3>
+            <p>硬碟對拷會把瀏覽器與顯示卡快取、Premiere 的媒體快取，以及 VS Code 的 <code class="mono-inline">CachedData</code> 逐位元組複製過去。KitFerry 會略過超過 40 種已知快取資料夾，複製前的掃描會顯示在你的電腦上省下多少空間。</p>
+          </article>
+          <article class="guide-card">
+            <h3>舊電腦<wbr>無法<wbr>開機時</h3>
+            <p>對拷一顆無法開機的硬碟，新電腦也會出現同樣的問題。KitFerry 透過 USB 外接盒讀取舊硬碟，用復原金鑰解鎖 BitLocker，只複製使用者資料夾與應用程式設定。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="use-case-title">
+      <div class="wrap">
+        <div class="guide-split" data-reveal>
+          <div>
+            <h2 class="section-title" id="use-case-title">什麼時候<wbr>適合用硬碟<wbr>對拷</h2>
+            <p class="section-desc">要在同一台筆電把健康的 512&nbsp;GB SSD 換成 2&nbsp;TB SSD？Macrium Reflect 或 Clonezilla 很快就能完成。如果是換新電腦、淘汰舊的 Windows 10 桌機，或主機板壞了，就從全新的 Windows 開始，只帶過你實際在用的東西。</p>
+            <p class="guide-related">延伸閱讀：<a href="./vs-pc-transfer-tools.html">KitFerry 與傳統換機軟體比較</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">維修門市與 MSP</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./index.html#pricing">價格</a></span></p>
+          </div>
+          <article class="guide-card">
+            <h3>KitFerry 能從舊<wbr>硬碟<wbr>讀取<wbr>什麼</h3>
+            <p>用任何 USB 外接盒或硬碟底座連接即可，中間不需要封存檔。KitFerry 會讀取使用者資料夾、舊登錄檔、QuickBooks 公司帳冊、Outlook <code class="mono-inline">.pst</code> 封存檔、瀏覽器設定檔、OBS 場景、VS Code 擴充功能與已安裝字型，不會對硬碟寫入任何資料。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap-text faq-layout">
+        <div class="faq-head" data-reveal>
+          <h2 class="section-title section-title-quiet" id="faq-title">硬碟<wbr>對拷與<span class="nowrap">舊硬碟</span>常見<wbr>問題</h2>
+          <p class="section-desc">想詢問特定硬碟分割配置的做法？請來信 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>。</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>
+              <span>KitFerry 能從無法開機的電腦取出資料嗎？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              可以。取出硬碟，裝進 USB 外接盒或硬碟底座接上新電腦，選擇「在這台電腦接收」，再選「舊硬碟」。若出現提示，用復原金鑰解鎖 BitLocker。KitFerry 只會讀取舊硬碟。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>為什麼不把舊硬碟直接對拷到新電腦？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              硬碟對拷會用舊的 Windows 取代新電腦的 Windows，連同舊硬體的驅動程式一起。在不同的硬體上，可能無法開機（<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>），或讓睡眠、Wi-Fi 與其他裝置缺少正確的驅動程式。KitFerry 會讓新電腦的 Windows 與驅動程式維持出廠原樣。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>QuickBooks 與 Outlook 檔案怎麼處理？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              KitFerry 會找出 QuickBooks 公司帳冊（<code class="mono-inline">.QBW</code>）及其交易日誌與 Attach 資料夾，以及 Outlook <code class="mono-inline">.pst</code> 封存檔。複製後會逐一檢查每個檔案，Windows 使用者名稱變更時，也會透過語意 1:1 對應（semantic 1:1 matching）更新路徑。
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>不重灌新電腦，可以復原這次移轉嗎？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>
+              可以。在「還原紀錄」中復原單一應用程式或整次還原。檔案與設定會回到原本的狀態，Windows 本身不受影響，KitFerry 安裝的應用程式也會保留。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="start" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-stage closing-card">
+          <div class="closing-bridge-bay" aria-hidden="true">
+            <div class="continuity-bridge closing-bridge">
+              <div class="bridge-node">
+                <span class="bridge-tile">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg>
+                </span>
+                <span class="bridge-label">舊電腦或舊硬碟</span>
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse"></span></span>
+              <div class="bridge-hub bridge-vessel">
+                <img src="../assets/icons/kitferry.svg" alt="" width="30" height="30" decoding="async">
+              </div>
+              <span class="bridge-track"><span class="bridge-pulse bridge-pulse-delay"></span></span>
+              <div class="bridge-node">
+                <span class="bridge-tile bridge-tile-target">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                </span>
+                <span class="bridge-label">新電腦</span>
+              </div>
+            </div>
+          </div>
+          <div class="closing-body">
+            <h2 class="closing-title" id="closing-title">免費<wbr>掃描<wbr>你的舊電腦。</h2>
+            <p class="closing-desc">付費前先看到 KitFerry 找到的每個應用程式，以及有多少快取會留在舊電腦。可免費實際移轉 1 款應用程式。維修門市與 IT 團隊可申請 <span class="nowrap">7 天</span>的 Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro 金鑰。</p>
+            <div class="hero-actions closing-actions">
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下載免費試用版</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申請 <span class="nowrap">7 天</span>門市金鑰</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
+        <button class="btn btn-ghost" type="button" data-close-modal aria-label="關閉對話框"><span class="btn-label">關閉</span></button>
+      </div>
+      <div class="modal-body" id="modal-copy"></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">取消</span></button>
+        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">繼續</span></a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand-link" href="./index.html" aria-label="KitFerry 首頁">
+            <img src="../assets/icons/kitferry.svg" alt="" width="20" height="20">
+            <span>KitFerry</span>
+          </a>
+          <p class="footer-tagline">將應用程式、設定與檔案移轉至全新電腦。</p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">產品</h3>
+          <ul class="footer-col-links">
+            <li><a href="./index.html#how">運作方式</a></li>
+            <li><a href="./index.html#adapters">支援軟體</a></li>
+            <li><a href="./index.html#compare">比較</a></li>
+            <li><a href="./index.html#pricing">價格</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">指南</h3>
+          <ul class="footer-col-links">
+            <li><a href="./for-repair-shops.html">維修門市與 MSP</a></li>
+            <li><a href="./quickbooks-outlook-migration.html">QuickBooks 與傳統版 Outlook</a></li>
+            <li><a href="./dead-drive-bitlocker-recovery.html">無法開機硬碟與 BitLocker 救援</a></li>
+            <li><a href="./vs-disk-cloning.html" aria-current="page">KitFerry 與硬碟對拷克隆比較</a></li>
+            <li><a href="./vs-pc-transfer-tools.html">KitFerry 與傳統換機軟體比較</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">支援</h3>
+          <ul class="footer-col-links">
+            <li><a href="mailto:support@kitferry.app">support@kitferry.app</a></li>
+            <li><a href="./index.html#bench-trial">門市金鑰</a></li>
+            <li><a href="./index.html#faq">常見問題</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-col-title">法律<wbr>條款</h3>
+          <ul class="footer-col-links">
+            <li><a href="./terms.html">服務條款與 EULA</a></li>
+            <li><a href="./privacy.html">隱私權政策</a></li>
+            <li><a href="./refunds.html">退款與取消訂閱</a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="footer-langs" aria-label="語言">
+        <svg class="footer-langs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <a data-lang-link="en" href="../vs-disk-cloning.html" hreflang="en" lang="en" translate="no">English</a>
+        <a data-lang-link="zh-CN" href="../zh-cn/vs-disk-cloning.html" hreflang="zh-CN" lang="zh-CN" translate="no">简体中文</a>
+        <a data-lang-link="zh-TW" href="../zh-tw/vs-disk-cloning.html" hreflang="zh-TW" lang="zh-TW" translate="no" aria-current="true">繁體中文</a>
+        <a data-lang-link="ja" href="../ja/vs-disk-cloning.html" hreflang="ja" lang="ja" translate="no">日本語</a>
+        <a data-lang-link="ko" href="../ko/vs-disk-cloning.html" hreflang="ko" lang="ko" translate="no">한국어</a>
+        <a data-lang-link="de" href="../de/vs-disk-cloning.html" hreflang="de" lang="de" translate="no">Deutsch</a>
+        <a data-lang-link="es" href="../es/vs-disk-cloning.html" hreflang="es" lang="es" translate="no">Español</a>
+      </nav>
+      <div class="footer-legal-bar">
+        <span>© 2026 Afterglow Interactive &amp; Technology Limited</span>
+        <span>Unit 909, Prosperity Millennia Plaza, 663 King's Road, Quarry Bay, Hong Kong · <span class="nowrap">D-U-N-S 374225078</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site-config.js"></script>
+  <script src="../assets/i18n/zh-TW.js"></script>
+  <script type="module" src="../assets/app.js"></script>
+</body>
+</html>
