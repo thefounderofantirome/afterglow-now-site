@@ -37,6 +37,10 @@ window.KITFERRY_I18N = {
   },
   "timelapseBadge": "早送り {factor}×",
   "orbitTooltip": "{name} · {size}",
+  "orbitStep": "{step} / {count} 件を移行済み",
+  "orbitTotal": "サンプル PC · 合計 {size}",
+  "orbitPause": "アニメーションを一時停止",
+  "orbitPlay": "アニメーションを再生",
   "demoFrameTitles": {
     "sender": "Arthur の古い PC 上の KitFerry",
     "receiver": "Arthur の新しい PC 上の KitFerry"

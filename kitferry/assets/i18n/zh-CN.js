@@ -37,6 +37,10 @@ window.KITFERRY_I18N = {
   },
   "timelapseBadge": "快进 {factor}×",
   "orbitTooltip": "{name} · {size}",
+  "orbitStep": "{step} / {count} 项已迁移",
+  "orbitTotal": "示例电脑 · 共 {size}",
+  "orbitPause": "暂停动画",
+  "orbitPlay": "继续播放动画",
   "demoFrameTitles": {
     "sender": "Arthur 旧电脑上的 KitFerry",
     "receiver": "Arthur 新电脑上的 KitFerry"

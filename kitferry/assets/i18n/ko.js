@@ -37,6 +37,10 @@ window.KITFERRY_I18N = {
   },
   "timelapseBadge": "{factor}배속 타임랩스",
   "orbitTooltip": "{name} · {size}",
+  "orbitStep": "{count}개 중 {step}개 이전 완료",
+  "orbitTotal": "예시 PC · 총 {size}",
+  "orbitPause": "애니메이션 일시 정지",
+  "orbitPlay": "애니메이션 재생",
   "demoFrameTitles": {
     "sender": "Arthur의 이전 PC에서 실행 중인 KitFerry",
     "receiver": "Arthur의 새 PC에서 실행 중인 KitFerry"

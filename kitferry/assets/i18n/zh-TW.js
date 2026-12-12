@@ -37,6 +37,10 @@ window.KITFERRY_I18N = {
   },
   "timelapseBadge": "縮時加速 {factor}×",
   "orbitTooltip": "{name} · {size}",
+  "orbitStep": "{step} / {count} 項已移轉",
+  "orbitTotal": "範例電腦 · 共 {size}",
+  "orbitPause": "暫停動畫",
+  "orbitPlay": "繼續播放動畫",
   "demoFrameTitles": {
     "sender": "Arthur 舊電腦上的 KitFerry",
     "receiver": "Arthur 新電腦上的 KitFerry"
@@ -102,7 +106,7 @@ window.KITFERRY_I18N = {
     "seconds": "{s} 秒",
     "minSec": "{m} 分 {s} 秒",
     "minOnly": "{m} 分鐘",
-    "nothing": "無"
+    "nothing": "0 B"
   },
   "adapters": {
     "status": {

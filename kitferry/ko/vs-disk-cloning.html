@@ -103,7 +103,7 @@
               "name": "새로 산 PC에 기존 드라이브를 그대로 디스크 복제하면 왜 안 좋나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "디스크 복제는 새 PC에 출고된 Windows를 지우고 이전 하드웨어용 드라이버가 깔린 구형 Windows로 덮어씁니다. 메인보드와 칩셋이 다른 새 하드웨어에서는 부팅 실패(INACCESSIBLE_BOOT_DEVICE)가 발생하거나 절전 모드, Wi-Fi 및 주변 장치에 맞는 드라이버가 없는 상태로 남기 쉽습니다. KitFerry는 새 PC에 기본 설치된 순정 Windows와 드라이버를 그대로 유지합니다."
+                "text": "디스크 복제는 새 PC에 출고된 Windows를 지우고 이전 하드웨어용 드라이버가 깔린 구형 Windows로 덮어씁니다. 메인보드와 칩셋이 다른 새 하드웨어에서는 부팅 실패(INACCESSIBLE_BOOT_DEVICE)가 발생하거나 절전 모드, Wi-Fi 및 주변 장치 드라이버 충돌이 남기 쉽습니다. KitFerry는 새 PC에 기본 설치된 순정 Windows와 드라이버를 그대로 유지합니다."
               }
             },
             {
@@ -234,7 +234,7 @@
               <span aria-hidden="true">/</span>
               <span>KitFerry vs 디스크 복제</span>
             </nav>
-            <h1 class="guide-title">복제가 맞을 때, KitFerry가 맞을 때.</h1>
+            <h1 class="guide-title">디스크 복제와 KitFerry: 상황별 선택 기준.</h1>
             <p class="guide-lead">같은 PC 안에서 더 큰 SSD로 교체할 때는 디스크 복제를 쓰세요. 컴퓨터 자체가 새 기기이거나 이전 PC가 부팅되지 않을 때는 KitFerry를 사용하세요.</p>
             <div class="hero-actions" id="download">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 체험판 다운로드</span></a>
@@ -260,11 +260,11 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="clone-matrix-title">KitFerry, 디스크 복제, 수동 폴더 복사 비교</h2>
-          <p class="section-desc">새 Windows 11 PC로 환경을 옮길 때 각 방식이 어떻게 작동하는지 비교합니다. Macrium Reflect, Clonezilla, Acronis는 디스크 복제 도구에 해당합니다.</p>
+          <p class="section-desc">새 Windows&nbsp;11 PC로 환경을 옮길 때 각 방식이 어떻게 작동하는지 비교합니다. Macrium Reflect, Clonezilla, Acronis는 디스크 복제 도구에 해당합니다.</p>
         </header>
         <div class="compare-wrap" tabindex="0" role="region" aria-labelledby="clone-matrix-title" data-reveal>
           <table class="compare-table">
-            <caption class="visually-hidden">KitFerry, 디스크 복제, 수동 폴더 복사를 통한 새 Windows 11 PC 이전 비교</caption>
+            <caption class="visually-hidden">KitFerry, 디스크 복제, 수동 폴더 복사를 통한 새 Windows&nbsp;11 PC 이전 비교</caption>
             <colgroup>
               <col class="col-topic">
               <col class="col-kf">
@@ -289,14 +289,14 @@
               <tr>
                 <th scope="row">하드웨어 변경 시</th>
                 <td class="cell-kf" data-label="KitFerry">앱과 설정만 이동, 새 PC 순정 드라이버 유지</td>
-                <td data-label="디스크 복제">구형 칩셋 및 필터 드라이버까지 복제</td>
+                <td data-label="디스크 복제">구형 칩셋 및 필터 드라이버까지 함께 복제</td>
                 <td data-label="수동 폴더 복사">파일만 이동하고 앱 설정은 누락됨</td>
               </tr>
               <tr>
                 <th scope="row">임시 캐시 폴더</th>
                 <td class="cell-kf" data-label="KitFerry">자동 제외(사전에 제외 용량 표시)</td>
-                <td data-label="디스크 복제">섹터 단위로 캐시까지 복제</td>
-                <td data-label="수동 폴더 복사">일일이 골라 지우지 않으면 복사됨</td>
+                <td data-label="디스크 복제">섹터 단위로 캐시까지 그대로 복제</td>
+                <td data-label="수동 폴더 복사">일일이 골라 지우지 않으면 그대로 복사됨</td>
               </tr>
               <tr>
                 <th scope="row">프로그램 설치</th>
@@ -318,8 +318,8 @@
               </tr>
               <tr>
                 <th scope="row">이전 완료 후 되돌리기</th>
-                <td class="cell-kf" data-label="KitFerry">복원 기록에서 앱별 되돌리기</td>
-                <td data-label="디스크 복제">전체 드라이브 이미지 복원</td>
+                <td class="cell-kf" data-label="KitFerry">복원 기록에서 앱별 개별 되돌리기</td>
+                <td data-label="디스크 복제">드라이브 전체를 처음부터 다시 이미지 복원</td>
                 <td data-label="수동 폴더 복사">복사한 파일을 일일이 수동 삭제</td>
               </tr>
               <tr>
@@ -362,7 +362,7 @@
         <div class="guide-split" data-reveal>
           <div>
             <h2 class="section-title" id="use-case-title">디스크 복제가 적합한 경우</h2>
-            <p class="section-desc">정상 작동하는 같은 노트북 안에서 512&nbsp;GB SSD를 2&nbsp;TB SSD로 업그레이드하시나요? 그럴 때는 Macrium Reflect나 Clonezilla로 복제하는 것이 빠르고 정확합니다. 반대로 새 PC로 기기를 교체하거나, 오래된 Windows 10 데스크톱을 정리하거나, 메인보드가 고장 난 PC에서 데이터를 살릴 때는 깨끗한 새 Windows에서 시작해 실제로 쓰는 항목만 가져오세요.</p>
+            <p class="section-desc">정상 작동하는 같은 노트북 안에서 512&nbsp;GB SSD를 2&nbsp;TB SSD로 업그레이드하시나요? 그럴 때는 Macrium Reflect나 Clonezilla로 복제하는 것이 빠르고 정확합니다. 반대로 새 PC로 기기를 교체하거나, 오래된 Windows&nbsp;10 데스크톱을 정리하거나, 메인보드가 고장 난 PC에서 데이터를 살릴 때는 깨끗한 새 Windows에서 시작해 실제로 쓰는 항목만 가져오세요.</p>
             <p class="guide-related">관련 가이드: <a href="./vs-pc-transfer-tools.html">KitFerry vs 기존 PC 이전 도구</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">컴퓨터 수리점 및 MSP</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./index.html#pricing">요금제</a></span></p>
           </div>
           <article class="guide-card">
@@ -395,7 +395,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              디스크 복제는 새 PC에 출고된 Windows를 지우고 이전 하드웨어용 드라이버가 깔린 구형 Windows로 덮어씁니다. 메인보드와 칩셋이 다른 새 하드웨어에서는 부팅 실패(<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>)가 발생하거나 절전 모드, Wi-Fi 및 주변 장치에 맞는 드라이버가 없는 상태로 남기 쉽습니다. KitFerry는 새 PC에 기본 설치된 순정 Windows와 드라이버를 그대로 유지합니다.
+              디스크 복제는 새 PC에 출고된 Windows를 지우고 이전 하드웨어용 드라이버가 깔린 구형 Windows로 덮어씁니다. 메인보드와 칩셋이 다른 새 하드웨어에서는 부팅 실패(<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>)가 발생하거나 절전 모드, Wi-Fi 및 주변 장치 드라이버 충돌이 남기 쉽습니다. KitFerry는 새 PC에 기본 설치된 순정 Windows와 드라이버를 그대로 유지합니다.
             </p>
           </details>
           <details class="faq-item">

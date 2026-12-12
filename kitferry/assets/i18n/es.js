@@ -37,6 +37,10 @@ window.KITFERRY_I18N = {
   },
   "timelapseBadge": "Cámara rápida {factor}×",
   "orbitTooltip": "{name} · {size}",
+  "orbitStep": "{step} de {count} transferidos",
+  "orbitTotal": "PC de ejemplo · {size} en total",
+  "orbitPause": "Pausar la animación",
+  "orbitPlay": "Reanudar la animación",
   "demoFrameTitles": {
     "sender": "KitFerry en el PC anterior de Arthur",
     "receiver": "KitFerry en el PC nuevo de Arthur"

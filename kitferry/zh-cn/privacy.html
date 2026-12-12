@@ -17,7 +17,7 @@
   <link rel="alternate" hreflang="de" href="https://kitferry.app/de/privacy.html">
   <link rel="alternate" hreflang="es" href="https://kitferry.app/es/privacy.html">
   <link rel="alternate" hreflang="x-default" href="https://kitferry.app/privacy.html">
-  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 完整技术与商业规范（llms-full.txt）">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 完整技术规范参考（llms-full.txt）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="KitFerry">
@@ -29,7 +29,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="隐私政策 · KitFerry">
-  <meta name="twitter:description" content="本地迁移数据仅在您的设备间直接传输。可选的云端保险库档案在客户端本地使用 AES-256-GCM 加密。">
+  <meta name="twitter:description" content="本地迁移数据仅在你的设备间直接传输。可选的云端保险库档案在客户端本地使用 AES-256-GCM 加密。">
   <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
   <link rel="icon" href="../assets/icons/kitferry.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/kitferry.svg">
@@ -105,7 +105,7 @@
     <div class="wrap-reading legal-prose">
       <div class="legal-header">
         <h1 class="legal-title">隐私<wbr>政策</h1>
-        <div class="legal-meta">生效日期：2026 年 12 月 6 日 · 数据控制者：Afterglow Interactive &amp; Technology Limited</div>
+        <div class="legal-meta">生效日期：2026&nbsp;年 12&nbsp;月 6&nbsp;日 · 数据控制者：Afterglow Interactive &amp; Technology Limited</div>
         <div class="legal-meta legal-translation-note">注：本简体中文译本仅供阅读便利。如本译本与<a class="inline-link" href="https://kitferry.app/privacy.html" hreflang="en">英文原版隐私政策</a>存在任何语义差异或法律解释冲突，概以英文版本为准。</div>
       </div>
 
@@ -113,26 +113,26 @@
         <strong>Afterglow Interactive &amp; Technology Limited</strong>（以下简称“KitFerry”或“我们”）开发的桌面迁移软件在架构设计上遵循本地优先原则。本《隐私政策》说明当您访问我们的官方网站、使用免费单应用还原额度、购买或激活授权许可、使用可选的云端保险库（Cloud Vault），或保持开启可选的技术兼容性与可靠性诊断功能时，我们所处理的有限信息范围。
       </p>
 
-      <h2>1. 本地<wbr>迁移<wbr>数据<wbr>绝不<wbr>经过<wbr>我们的服务器</h2>
+      <h2>1. 本地<wbr>迁移<wbr>数据<wbr>绝不<wbr>经过<wbr>我们的<wbr>服务器</h2>
       <p>
         当您通过局域网（LAN）在电脑之间迁移、解锁离线 <code class="mono-inline">.kitferry</code> 加密备份文件，或从外接旧硬盘提取恢复文件时，所有用户文档、浏览器配置档案、QuickBooks 账套文件、Wi-Fi 凭据以及应用设置均直接在您的本地设备之间流转。上述任何文件内容或文件名均不会上传至 KitFerry 服务器。
       </p>
 
-      <h2>2. <span class="nowrap">客户端</span>本地<wbr>加密<wbr>的云端<wbr>保险库</h2>
+      <h2>2. <span class="nowrap">客户端</span><wbr>本地<wbr>加密的<wbr>云端<wbr>保险库</h2>
       <p>
         如果您启用了可选的云端保险库（包含于维修店与 IT 专业版及多店连锁版 Multi-Store 方案中），所有数据分块与清单元数据在上传前均已先在您的电脑本地通过您自设口令派生的密钥执行 <code class="mono-inline">AES-256-GCM</code> 加密。我们的服务器仅存储加密后的密文数据块（Ciphertext Blobs）、工作区标识符、字节配额计数器，以及执行工作区席位上限所需的设备注册记录。
       </p>
 
-      <h2>3. 为授权<wbr>许可<wbr>与计费<wbr>结算所收集的信息</h2>
+      <h2>3. 为授权<wbr>许可<wbr>与计费结算所收集的<wbr>信息</h2>
       <ul>
         <li><strong>订单与账单记录：</strong>当您购买订阅方案或通行证时，我们的授权支付处理机构（例如 Airwallex）会收集您的银行卡支付信息、账单姓名与电子邮箱地址。KitFerry 服务器从不存储完整的银行卡号；我们仅接收包含您的电子邮箱、所选方案档位、交易流水号及订阅起止周期的支付确认回调通知（Webhook），用于签发您的授权激活码。</li>
-        <li><strong>授权激活与离线凭证刷新：</strong>当您在桌面端软件内激活授权码时，我们的账户服务器会记录该授权码的密码学哈希值、假名化的本地设备标识符、您自定义的设备备注名称以及激活时间戳，用于签发短期（最长 14 天）的数字签名离线授权令牌。</li>
+        <li><strong>授权激活与离线凭证刷新：</strong>当您在桌面端软件内激活授权码时，我们的账户服务器会记录该授权码的密码学哈希值、假名化的本地设备标识符、您自定义的设备备注名称以及激活时间戳，用于签发短期（最长 14&nbsp;天）的数字签名离线授权令牌。</li>
         <li><strong>免费<span class="nowrap">单应用</span>还原额度核验：</strong>离线全盘扫描与隔离环境还原演练均在本地独立运行，不会连接我们的账户服务器。当您在未激活付费授权的目标电脑上发起唯一一次免费的正式<span class="nowrap">单应用</span>还原时，桌面客户端会向账户服务器发送一个<span class="nowrap">特定用途</span>的 <code class="mono-inline">HMAC-SHA256</code> 目标设备标识符（与付费授权所使用的设备标识符相互隔离）以及随机生成的操作 ID，用于预留、确认或释放该目标电脑的<span class="nowrap">一次性</span>免费额度。该请求不包含任何账号登录信息、操作系统用户名、原始硬件序列号、应用名称或文件路径；我们的账户服务器仅存储<span class="nowrap">服务端盲化</span>的密码学标签（server-blinded cryptographic tags）与预留状态。</li>
-        <li><strong>维修店与企业 IT 试用申请：</strong>如果您提交 <span class="nowrap">7 天</span>门店试用码申请表单，我们会收集您的门店或 IT 团队名称、工作邮箱、公开官网或 Google 地图门店链接，以及预估每月换机台数，仅用于核实商业运维资质并发放试用授权码。</li>
-        <li><strong><span class="nowrap">应用内</span>反馈与更新说明：</strong>在桌面软件内检查版本更新说明时，客户端仅发送一条只带可选更新通道与操作系统平台筛选参数的 <code class="mono-inline">GET</code> 请求，不附带任何设备、账户或授权标识符。当您主动提交<span class="nowrap">应用内</span>反馈时，我们会收集您所选的反馈类别、留言正文、供回复使用的可选联系邮箱，以及随机生成的提交 UUID；技术环境元数据（软件版本号、操作系统平台与发行版号、CPU 架构、界面语言、便携模式标志、宽泛授权档位标签、可选的当前页面路由、错误代码或应用键名，以及最多 15 条经<span class="nowrap">本地去标识化</span>处理的近期事件记录）仅在反馈窗口内的诊断附带开关处于开启状态时才会一并附上（当您的<em>兼容性分析与状态诊断</em>偏好开启时，该开关默认开启，且可在发送前随时手动关闭）。反馈记录存储时不保留 IP 地址、User-Agent 字符串、设备 ID 或授权 ID，且您设备本地的离线待发重试队列严格封顶为最多 20 条待发记录。</li>
+        <li><strong>维修店与企业 IT 试用申请：</strong>如果您提交 <span class="nowrap">7&nbsp;天</span>门店试用码申请表单，我们会收集您的门店或 IT 团队名称、工作邮箱、公开官网或 Google 地图门店链接，以及预估每月换机台数，仅用于核实商业运维资质并发放试用授权码。</li>
+        <li><strong><span class="nowrap">应用内</span>反馈与更新说明：</strong>在桌面软件内检查版本更新说明时，客户端仅发送一条只带可选更新通道与操作系统平台筛选参数的 <code class="mono-inline">GET</code> 请求，不附带任何设备、账户或授权标识符。当您主动提交<span class="nowrap">应用内</span>反馈时，我们会收集您所选的反馈类别、留言正文、供回复使用的可选联系邮箱，以及随机生成的提交 UUID；技术环境元数据（软件版本号、操作系统平台与发行版号、CPU 架构、界面语言、便携模式标志、宽泛授权档位标签、可选的当前页面路由、错误代码或应用键名，以及最多 15&nbsp;条经<span class="nowrap">本地去标识化</span>处理的近期事件记录）仅在反馈窗口内的诊断附带开关处于开启状态时才会一并附上（当您的<em>兼容性分析与状态诊断</em>偏好开启时，该开关默认开启，且可在发送前随时手动关闭）。反馈记录存储时不保留 IP 地址、User-Agent 字符串、设备 ID 或授权 ID，且您设备本地的离线待发重试队列严格封顶为最多 20&nbsp;条待发记录。</li>
       </ul>
 
-      <h2 id="compatibility-diagnostics">4. 技术<wbr>兼容性分析与可靠性<wbr>诊断</h2>
+      <h2 id="compatibility-diagnostics">4. 技术<wbr>兼容性分析<wbr>与可靠性<wbr>诊断</h2>
       <p>
         当软件内的<em>兼容性分析与状态诊断</em>（<em>Compatibility &amp; status diagnostics</em>）开关处于开启状态（默认开启）时，KitFerry 桌面客户端会向我们的兼容性服务端点发送经本地去标识化（locally de-identified）处理的技术元数据，仅用于在制定迁移计划时提供路径映射与临时文件排除参数，并衡量跨软件版本的还原可靠性。所有技术元数据必须先在本地经过脱敏程序剥离操作系统账户用户名（如 Windows 账户名）、邮箱字符串及特定于本机的绝对用户路径后，才会向外传输。
       </p>
@@ -144,17 +144,17 @@
         <li><strong>(d) 还原后状态结果：</strong>还原完成后的首次启动核对状态码或回滚状态码。</li>
       </ul>
       <p>
-        个人文档、媒体文件、原始文件载荷、浏览器 Cookie、保存的密码以及加密密钥绝不离开您的本地设备。聚合后的状态结果在存储时不关联客户电子邮箱地址，也不保留来源 IP 地址。您可随时通过软件顶栏的<em>诊断与隐私</em>（<em>Diagnostics &amp; privacy</em>）关闭此功能；关闭诊断后，所有内置本地迁移功能均继续正常运行，不受任何影响。在欧盟《通用数据保护条例》（GDPR）框架下，本项处理依据 GDPR 第 6(1)(b) 条（执行迁移规划阶段所请求的兼容性参数查询）及 GDPR 第 6(1)(f) 条（利用经本地去标识化的状态码维护跨版本软件可靠性之正当利益，并提供应用内即时退出机制）开展。
+        个人文档、媒体文件、原始文件载荷、浏览器 Cookie、保存的密码以及加密密钥绝不离开您的本地设备。聚合后的状态结果在存储时不关联客户电子邮箱地址，也不保留来源 IP 地址。您可随时通过软件顶栏的<em>设置</em>（<em>Settings</em>）关闭此功能；关闭诊断后，所有内置本地迁移功能均继续正常运行，不受任何影响。在欧盟《通用数据保护条例》（GDPR）框架下，本项处理依据 GDPR 第 6(1)(b) 条（执行迁移规划阶段所请求的兼容性参数查询）及 GDPR 第 6(1)(f) 条（利用经本地去标识化的状态码维护跨版本软件可靠性之正当利益，并提供应用内即时退出机制）开展。
       </p>
 
-      <h2>5. 信息<wbr>用途与数据<wbr>共享<wbr>边界</h2>
+      <h2>5. 信息<wbr>用途<wbr>与数据<wbr>共享<wbr>边界</h2>
       <p>
         我们仅将所收集的账户与账单记录严格用于发放授权激活码、核验订阅状态与一次性免费还原额度、防范支付欺诈、提供客户支持以及履行税务与会计法定义务。我们绝不出售个人信息，也绝不使用客户文件训练机器学习模型。我们仅向维持基础运营所必需的基础设施子处理方（受监管的支付网关如 Airwallex，以及事务性授权发信邮件服务商）共享最小必要的业务数据。
       </p>
 
-      <h2>6. 数据<wbr>留存<wbr>期限与删除<wbr>权利</h2>
+      <h2>6. 数据<wbr>留存<wbr>期限<wbr>与删除<wbr>权利</h2>
       <p>
-        您可以随时在 KitFerry 软件内直接删除云端保险库档案或断开已注册设备的连接。当云端保险库订阅到期后，加密密文块会保留 30 天的只读恢复宽限期，期满后按计划彻底清除。会计与税务交易凭证按香港法律规定的期限留存。
+        您可以随时在 KitFerry 软件内直接删除云端保险库档案或断开已注册设备的连接。当云端保险库订阅到期后，加密密文块会保留 30&nbsp;天的只读恢复宽限期，期满后按计划彻底清除。会计与税务交易凭证按香港法律规定的期限留存。
       </p>
       <p>
         如需申请查阅、更正或删除您的账户记录，请发送邮件至 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>。

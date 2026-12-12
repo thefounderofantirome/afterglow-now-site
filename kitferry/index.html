@@ -312,22 +312,41 @@
           <p class="hero-meta"><span class="hero-meta-item">Free scan. Move one app free. No card needed.</span><span class="hero-meta-item">Windows 10 &amp; 11</span></p>
         </div>
 
-        <div class="orbit-stage" id="orbit-stage" aria-hidden="true">
+        <div class="orbit-stage" id="orbit-stage" role="group" aria-label="Example transfer animation">
           <div class="orbit">
-            <span class="orbit-ring"></span>
+            <span class="orbit-ring orbit-ring-inner"></span>
+            <span class="orbit-ring orbit-ring-near"></span>
+            <span class="orbit-ring orbit-ring-far"></span>
             <div class="orbit-spin">
-              <span class="orbit-app" style="--a: 200deg; --r: var(--ring-2);" data-name="Google Chrome" data-size="586&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/chrome.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 245deg; --r: var(--ring-2);" data-name="Microsoft Edge" data-size="262&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/microsoft-edge.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 290deg; --r: var(--ring-2);" data-name="OBS Studio" data-size="214&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/obs-app.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 335deg; --r: var(--ring-2);" data-name="Desktop &amp; Documents" data-size="1.4&nbsp;GB"><span class="orbit-tile"><img src="./assets/icons/user-folders.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 110deg; --r: var(--ring-2);" data-name="Microsoft Office &amp; Outlook" data-size="1.2&nbsp;GB"><span class="orbit-tile"><img src="./assets/icons/outlook.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 20deg; --r: var(--ring-2);" data-name="QuickBooks Desktop" data-size="968&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/quickbooks.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 65deg; --r: var(--ring-2);" data-name="Cursor &amp; VS Code" data-size="386&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/visual-studio-code.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 155deg; --r: var(--ring-2);" data-name="Slack" data-size="132&nbsp;MB"><span class="orbit-tile"><img src="./assets/icons/slack.svg" alt="" width="22" height="22"></span></span>
+              <span class="orbit-app" style="--a: 200deg; --r: var(--ring-2);" data-name="Google Chrome" data-size="586&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="./assets/icons/chrome.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app orbit-app-far" style="--a: 245deg; --r: var(--ring-3);" data-name="Microsoft Edge" data-size="262&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="./assets/icons/microsoft-edge.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app" style="--a: 290deg; --r: var(--ring-2);" data-name="OBS Studio" data-size="214&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="./assets/icons/obs-app.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app orbit-app-far" style="--a: 335deg; --r: var(--ring-3);" data-name="Desktop &amp; Documents" data-size="1.4&nbsp;GB"><button class="orbit-tile" type="button" disabled><img src="./assets/icons/user-folders.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app" style="--a: 110deg; --r: var(--ring-2);" data-name="Microsoft Office &amp; Outlook" data-size="1.2&nbsp;GB"><button class="orbit-tile" type="button" disabled><img src="./assets/icons/outlook.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app" style="--a: 20deg; --r: var(--ring-2);" data-name="QuickBooks Desktop" data-size="968&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="./assets/icons/quickbooks.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app orbit-app-far" style="--a: 65deg; --r: var(--ring-3);" data-name="Cursor &amp; VS Code" data-size="386&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="./assets/icons/visual-studio-code.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app orbit-app-far" style="--a: 155deg; --r: var(--ring-3);" data-name="Slack" data-size="132&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="./assets/icons/slack.svg" alt="" width="22" height="22"></button></span>
             </div>
-            <span class="orbit-core"><img src="./assets/icons/kitferry.svg" alt="" width="50" height="50"></span>
+            <span class="orbit-core">
+              <span class="orbit-core-gleam" aria-hidden="true"></span>
+              <img src="./assets/icons/kitferry.svg" alt="" width="52" height="52">
+            </span>
           </div>
           <div class="orbit-tooltip" data-orbit-tooltip hidden></div>
+          <div class="orbit-card" data-count="10" data-size="5.3&nbsp;GB" hidden>
+            <div class="orbit-card-head">
+              <img data-orbit-icon src="./assets/icons/chrome.svg" alt="" width="18" height="18">
+              <strong data-orbit-name></strong><span data-orbit-size></span>
+              <button class="orbit-play" type="button" hidden>
+                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor">
+                  <path class="orbit-pause-mark" d="M4 3h3v10H4zm5 0h3v10H9z"></path>
+                  <path class="orbit-play-mark" d="m5 2 8 6-8 6z"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="orbit-meter" aria-hidden="true"><span></span></div>
+            <div class="orbit-card-foot"><span data-orbit-step></span><span data-orbit-total></span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1259,6 +1278,7 @@
 
   <script src="./assets/site-config.js"></script>
   <script src="./assets/i18n/en.js"></script>
+  <script src="./assets/hero-orbit.js" defer></script>
   <script type="module" src="./assets/app.js"></script>
 </body>
 </html>

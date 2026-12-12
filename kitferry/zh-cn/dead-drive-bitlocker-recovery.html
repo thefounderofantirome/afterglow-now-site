@@ -17,7 +17,7 @@
   <link rel="alternate" hreflang="de" href="https://kitferry.app/de/dead-drive-bitlocker-recovery.html">
   <link rel="alternate" hreflang="es" href="https://kitferry.app/es/dead-drive-bitlocker-recovery.html">
   <link rel="alternate" hreflang="x-default" href="https://kitferry.app/dead-drive-bitlocker-recovery.html">
-  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 完整技术与商业规范（llms-full.txt）">
+  <link rel="alternate" type="text/markdown" href="../llms-full.txt" title="KitFerry 完整技术规范参考（llms-full.txt）">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="KitFerry">
@@ -166,7 +166,7 @@
             <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="nav-popover" id="guides-menu" hidden>
-            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>维修店与 IT 运维</strong><span>U 盘即插即用，打印带门店图标的交付报告</span></a>
+            <a class="nav-popover-item" href="./for-repair-shops.html"><strong>维修店与 IT 运维</strong><span>U&nbsp;盘即插即用，打印带门店图标的交付报告</span></a>
             <a class="nav-popover-item" href="./quickbooks-outlook-migration.html"><strong>QuickBooks 与经典版 Outlook</strong><span>公司账套、附件目录与 .pst 邮件归档</span></a>
             <a class="nav-popover-item" href="./dead-drive-bitlocker-recovery.html" aria-current="page"><strong>不开机旧硬盘与 BitLocker 提取</strong><span>通过硬盘盒只读提取无法启动的电脑硬盘</span></a>
             <a class="nav-popover-item" href="./vs-disk-cloning.html"><strong>KitFerry 对比硬盘对拷克隆</strong><span>何时适合克隆硬盘，何时适合使用 KitFerry</span></a>
@@ -252,15 +252,15 @@
               <span aria-hidden="true">/</span>
               <span>不开机旧硬盘与 BitLocker 提取</span>
             </nav>
-            <h1 class="guide-title">从不<wbr>开机<wbr>的旧<wbr>电脑里提取<wbr>应用和文件。</h1>
+            <h1 class="guide-title">从无法<wbr>开机的<wbr>旧电脑里，把软件和文件<wbr>完整救出来。</h1>
             <p class="guide-lead">将拆下的旧硬盘插进新电脑的 USB 硬盘盒，输入恢复密钥解锁 BitLocker，勾选要带走的应用与文件夹即可。KitFerry 对旧硬盘全程只读访问，数据直接落入新电脑对应位置，无需额外腾出中转打包空间。</p>
             <div class="hero-actions" id="download">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7 天</span>门店试用码</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7&nbsp;天</span>门店试用码</span></a>
             </div>
           </div>
           <div class="guide-screen-frame">
-            <img data-screen-base="app-bitlocker" data-screen-key="app-bitlocker" src="../assets/screens/zh-CN/app-bitlocker-light.webp" width="2400" height="1550" alt="KitFerry 的从旧硬盘接收界面：展示针对磁盘 D: 的 48 位 BitLocker 恢复密钥解锁台，主操作按钮为只读解锁。" decoding="async" fetchpriority="high">
+            <img data-screen-base="app-bitlocker" data-screen-key="app-bitlocker" src="../assets/screens/zh-CN/app-bitlocker-light.webp" width="2400" height="1550" alt="KitFerry 的“从旧硬盘接收”界面：展示针对磁盘 D: 的 48 位 BitLocker 恢复密钥解锁台，主操作按钮为只读解锁。" decoding="async" fetchpriority="high">
           </div>
         </div>
         <aside class="geo-summary" aria-label="核心规格">
@@ -277,21 +277,21 @@
     <section class="section section-band" aria-labelledby="forensics-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="forensics-title">对旧<wbr>硬盘<wbr>全程<span class="nowrap">只读访问</span></h2>
+          <h2 class="section-title" id="forensics-title">对旧硬盘<wbr>全程<span class="nowrap">只读访问</span></h2>
           <p class="section-lead section-desc">用文件资源管理器硬拽 <code class="mono-inline">D:\Users</code> 目录，不仅会改写旧盘文件夹的 NTFS 权限，还会漏掉所有保存在注册表里的软件设置。</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>解锁 BitLocker 加密盘</h3>
-            <p>许多预装 Windows 11 的笔记本会自动静默开启设备加密，机主往往根本不知道硬盘带锁。在 KitFerry 内输入 48 位恢复密钥即可解锁；多分区加密盘支持逐个分区解锁。</p>
+            <p>许多预装 Windows&nbsp;11&nbsp;的笔记本会自动静默开启设备加密，机主往往根本不知道硬盘带锁。在 KitFerry 内输入 48&nbsp;位恢复密钥即可解锁；多分区加密盘支持逐个分区解锁。</p>
           </article>
           <article class="guide-card">
             <h3>先拷出<wbr>副本，再解析<wbr>离线<wbr>注册表</h3>
             <p>KitFerry 会先将 <code class="mono-inline">NTUSER.DAT</code> 与 <code class="mono-inline">SOFTWARE</code> 注册表配置单元复制出临时副本再行读取，在不向旧硬盘写入一字节的前提下，摸清原先装过哪些软件、配置存在何处以及映射过哪些网络盘符。</p>
           </article>
           <article class="guide-card">
-            <h3>无需中转<wbr>归档<wbr>空间</h3>
-            <p>文件从外接硬盘盒直达新电脑的最终目录，新机只需具备所选项目的实际剩余空间即可。所有路径会通过语义 1:1 匹配（semantic 1:1 matching）自动适配新电脑的 Windows 用户名。</p>
+            <h3>无需中转归档<wbr>空间</h3>
+            <p>文件从外接硬盘盒直达新电脑的最终目录，新机只需具备所选项目的实际剩余空间即可。所有路径会通过语义 1:1&nbsp;匹配（semantic 1:1 matching）自动适配新电脑的 Windows 用户名。</p>
           </article>
         </div>
       </div>
@@ -300,8 +300,8 @@
     <section class="section" aria-labelledby="rescue-matrix-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 class="section-title" id="rescue-matrix-title">KitFerry、文件<wbr>资源<wbr>管理器复制与硬盘<wbr>对拷克隆<wbr>对比</h2>
-          <p class="section-lead section-desc">当旧电脑无法启动、而机主手头已经买好全新 Windows 11 电脑时，三种处理方式在维修台上的实际差异。</p>
+          <h2 class="section-title" id="rescue-matrix-title">KitFerry、文件资源管理器复制<wbr>与硬盘<wbr>对拷克隆<wbr>对比</h2>
+          <p class="section-lead section-desc">当旧电脑无法启动、而机主手头已经买好全新 Windows&nbsp;11&nbsp;电脑时，三种处理方式在维修台上的实际差异。</p>
         </header>
         <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="rescue-matrix-title" data-reveal>
           <table class="compare-table">
@@ -330,14 +330,14 @@
               <tr>
                 <th scope="row">BitLocker 加密解锁</th>
                 <td class="cell-kf" data-label="KitFerry">直接在 KitFerry 内输入恢复密钥解锁</td>
-                <td data-label="文件资源管理器复制">Windows 逐次弹窗索要密钥</td>
+                <td data-label="文件资源管理器复制">Windows 按盘符逐次弹窗索要密钥</td>
                 <td class="no" data-label="硬盘对拷克隆">需先在 Windows 系统层手动解锁</td>
               </tr>
               <tr>
                 <th scope="row">注册表内的软件设置</th>
                 <td class="cell-kf" data-label="KitFerry">自动解析旧盘离线注册表</td>
                 <td class="no" data-label="文件资源管理器复制">文件资源管理器中不可见</td>
-                <td data-label="硬盘对拷克隆">连同损坏的旧 Windows 一并拷走</td>
+                <td data-label="硬盘对拷克隆">连同损坏的旧 Windows 系统一并拷走</td>
               </tr>
               <tr>
                 <th scope="row">旧 Windows 系统损坏无法引导</th>
@@ -353,9 +353,9 @@
               </tr>
               <tr>
                 <th scope="row">缓存与临时垃圾文件</th>
-                <td class="cell-kf" data-label="KitFerry">自动剔除，复制前显示体积</td>
-                <td data-label="文件资源管理器复制">连同有效数据全拷</td>
-                <td class="no" data-label="硬盘对拷克隆">连同有效数据全拷</td>
+                <td class="cell-kf" data-label="KitFerry">自动剔除，复制前先显示省下的体积</td>
+                <td data-label="文件资源管理器复制">连同有效数据一股脑全拷</td>
+                <td class="no" data-label="硬盘对拷克隆">连同有效数据一股脑全拷</td>
               </tr>
               <tr>
                 <th scope="row">新电脑上的软件程序</th>
@@ -365,7 +365,7 @@
               </tr>
               <tr>
                 <th scope="row">事后回滚与交接记录</th>
-                <td class="cell-kf" data-label="KitFerry">按应用独立撤销，可打印报告</td>
+                <td class="cell-kf" data-label="KitFerry">按单款应用独立撤销，并输出可打印报告</td>
                 <td class="no" data-label="文件资源管理器复制">无</td>
                 <td class="no" data-label="硬盘对拷克隆">无</td>
               </tr>
@@ -379,8 +379,8 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <h2 class="section-title" id="bitlocker-split-title">接单与<wbr>操作<wbr>前要<wbr>准备<wbr>什么</h2>
-            <p class="section-lead section-desc">趁客户还在前台柜台时，请对方用手机登录 <code class="mono-inline">aka.ms/myrecoverykey</code> 读出那串 <span class="nowrap">48 位</span>恢复密钥。随后把拆下的硬盘插上底座跑一次免费扫描，先确认能救出哪些软件和文件，再精准报价开单。</p>
+            <h2 class="section-title" id="bitlocker-split-title">接单<wbr>与操作前要准备<wbr>什么</h2>
+            <p class="section-lead section-desc">趁客户还在前台柜台时，请对方用手机登录 <code class="mono-inline">aka.ms/myrecoverykey</code> 读出那串 <span class="nowrap">48&nbsp;位</span>恢复密钥。随后把拆下的硬盘插上底座跑一次免费扫描，先确认能救出哪些软件和文件，再精准报价开单。</p>
             <p class="guide-related">相关阅读：<a href="./quickbooks-outlook-migration.html">QuickBooks 与经典版 Outlook</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry 对比硬盘对拷克隆</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry 对比传统换机工具</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">维修店与 IT 运维</a></span></p>
           </div>
           <div class="guide-screen-frame">
@@ -412,7 +412,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Windows 11 会在许多品牌笔记本上默认自动开启设备加密。你可以登录机主的微软账户（访问 <code class="mono-inline">aka.ms/myrecoverykey</code>）或联系企业 IT 管理员查到 48 位恢复密钥，填入 KitFerry 即可解锁。若有多个加密分区，每个分区可分别输入各自的密钥。
+              Windows&nbsp;11&nbsp;会在许多品牌笔记本上默认自动开启设备加密。你可以登录机主的微软账户（访问 <code class="mono-inline">aka.ms/myrecoverykey</code>）或联系企业 IT 管理员查到 48&nbsp;位恢复密钥，填入 KitFerry 即可解锁。若有多个加密分区，每个分区可分别输入各自的密钥。
             </p>
           </details>
           <details class="faq-item">
@@ -430,7 +430,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry 会继续往下提取。无法读取的文件会被自动跳过，并在完成时汇总列出明细。若同一文件夹内出现 3 次读取错误，软件会跳过该目录剩余部分，避免在坏道区域卡死整次恢复。
+              KitFerry 会继续往下提取。无法读取的文件会被自动跳过，并在完成时汇总列出明细。若同一文件夹内出现 3&nbsp;次读取错误，软件会跳过该目录剩余部分，避免在坏道区域卡死整次恢复。
             </p>
           </details>
           <details class="faq-item">
@@ -475,11 +475,11 @@
             </div>
           </div>
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">免费<wbr>扫描<wbr>拆下<wbr>的旧<wbr>硬盘。</h2>
-            <p class="closing-desc">付费前先看清 KitFerry 能恢复的所有应用、文件夹及其占用体积。全盘扫描免费，还能免费真实迁移 1 款应用。电脑维修店与企业 IT 团队可领取 <span class="nowrap">7 天</span>免费维修店与 IT 专业版试用码。</p>
+            <h2 class="closing-title" id="closing-title">免费<wbr>扫描<wbr>拆下的<wbr>旧硬盘。</h2>
+            <p class="closing-desc">付费前先看清 KitFerry 能恢复的所有应用、文件夹及其占用体积。全盘扫描免费，还能免费真实迁移 1&nbsp;款应用。电脑维修店与企业 IT 团队可领取 <span class="nowrap">7&nbsp;天</span>免费维修店与 IT 专业版试用码。</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7 天</span>门店试用码</span></a>
+              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7&nbsp;天</span>门店试用码</span></a>
             </div>
           </div>
         </div>

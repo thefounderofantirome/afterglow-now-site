@@ -307,31 +307,50 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
 
-          <h1 class="hero-title" id="hero-title">새 <span class="nowrap">Windows 11 PC로</span> 프로그램을 옮기세요.</h1>
+          <h1 class="hero-title" id="hero-title">새 <span class="nowrap">Windows&nbsp;11 PC로</span> 프로그램과 설정을 깔끔하게 옮기세요.</h1>
           <p class="hero-lead">켜지는 이전 컴퓨터는 물론 부팅 안 되는 노트북 SSD에서도 QuickBooks 파일, Outlook 메일, 브라우저 프로필과 앱 설정을 그대로 이전합니다. 앱은 깨끗하게 새로 설치되고 임시 캐시 파일은 자동으로 제외됩니다.</p>
           <div class="hero-actions" id="download">
             <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 체험판 다운로드</span></a>
             <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label"><span class="nowrap">7일</span> 무료 매장 키 받기</span></a>
           </div>
-          <p class="hero-meta"><span class="hero-meta-item">무료 전체 스캔 · 앱 1개 무료 이전 · 카드 등록 불필요</span><span class="hero-meta-item">Windows 10 및 11</span></p>
+          <p class="hero-meta"><span class="hero-meta-item">무료 전체 스캔 · 앱 1개 무료 이전 · 카드 등록 불필요</span><span class="hero-meta-item">Windows&nbsp;10 및 11</span></p>
         </div>
 
-        <div class="orbit-stage" id="orbit-stage" aria-hidden="true">
+        <div class="orbit-stage" id="orbit-stage" role="group" aria-label="예시 PC 이전 애니메이션">
           <div class="orbit">
-            <span class="orbit-ring"></span>
+            <span class="orbit-ring orbit-ring-inner"></span>
+            <span class="orbit-ring orbit-ring-near"></span>
+            <span class="orbit-ring orbit-ring-far"></span>
             <div class="orbit-spin">
-              <span class="orbit-app" style="--a: 200deg; --r: var(--ring-2);" data-name="Google Chrome" data-size="586&nbsp;MB"><span class="orbit-tile"><img src="../assets/icons/chrome.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 245deg; --r: var(--ring-2);" data-name="Microsoft Edge" data-size="262&nbsp;MB"><span class="orbit-tile"><img src="../assets/icons/microsoft-edge.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 290deg; --r: var(--ring-2);" data-name="OBS Studio" data-size="214&nbsp;MB"><span class="orbit-tile"><img src="../assets/icons/obs-app.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 335deg; --r: var(--ring-2);" data-name="바탕 화면 및 문서" data-size="1.4&nbsp;GB"><span class="orbit-tile"><img src="../assets/icons/user-folders.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 110deg; --r: var(--ring-2);" data-name="Microsoft Office &amp; Outlook" data-size="1.2&nbsp;GB"><span class="orbit-tile"><img src="../assets/icons/outlook.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 20deg; --r: var(--ring-2);" data-name="QuickBooks Desktop" data-size="968&nbsp;MB"><span class="orbit-tile"><img src="../assets/icons/quickbooks.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 65deg; --r: var(--ring-2);" data-name="Cursor &amp; VS Code" data-size="386&nbsp;MB"><span class="orbit-tile"><img src="../assets/icons/visual-studio-code.svg" alt="" width="22" height="22"></span></span>
-              <span class="orbit-app" style="--a: 155deg; --r: var(--ring-2);" data-name="Slack" data-size="132&nbsp;MB"><span class="orbit-tile"><img src="../assets/icons/slack.svg" alt="" width="22" height="22"></span></span>
+              <span class="orbit-app" style="--a: 200deg; --r: var(--ring-2);" data-name="Google Chrome" data-size="586&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/chrome.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app orbit-app-far" style="--a: 245deg; --r: var(--ring-3);" data-name="Microsoft Edge" data-size="262&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/microsoft-edge.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app" style="--a: 290deg; --r: var(--ring-2);" data-name="OBS Studio" data-size="214&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/obs-app.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app orbit-app-far" style="--a: 335deg; --r: var(--ring-3);" data-name="바탕 화면 및 문서" data-size="1.4&nbsp;GB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/user-folders.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app" style="--a: 110deg; --r: var(--ring-2);" data-name="Microsoft Office &amp; Outlook" data-size="1.2&nbsp;GB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/outlook.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app" style="--a: 20deg; --r: var(--ring-2);" data-name="QuickBooks Desktop" data-size="968&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/quickbooks.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app orbit-app-far" style="--a: 65deg; --r: var(--ring-3);" data-name="Cursor &amp; VS Code" data-size="386&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/visual-studio-code.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app orbit-app-far" style="--a: 155deg; --r: var(--ring-3);" data-name="Slack" data-size="132&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/slack.svg" alt="" width="22" height="22"></button></span>
             </div>
-            <span class="orbit-core"><img src="../assets/icons/kitferry.svg" alt="" width="50" height="50"></span>
+            <span class="orbit-core">
+              <span class="orbit-core-gleam" aria-hidden="true"></span>
+              <img src="../assets/icons/kitferry.svg" alt="" width="52" height="52">
+            </span>
           </div>
           <div class="orbit-tooltip" data-orbit-tooltip hidden></div>
+          <div class="orbit-card" data-count="10" data-size="5.3&nbsp;GB" hidden>
+            <div class="orbit-card-head">
+              <img data-orbit-icon src="../assets/icons/chrome.svg" alt="" width="18" height="18">
+              <strong data-orbit-name></strong><span data-orbit-size></span>
+              <button class="orbit-play" type="button" hidden>
+                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="currentColor">
+                  <path class="orbit-pause-mark" d="M4 3h3v10H4zm5 0h3v10H9z"></path>
+                  <path class="orbit-play-mark" d="m5 2 8 6-8 6z"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="orbit-meter" aria-hidden="true"><span></span></div>
+            <div class="orbit-card-foot"><span data-orbit-step></span><span data-orbit-total></span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -644,7 +663,7 @@
                   <input class="ledger-checkbox" type="checkbox" checked>
                   <span class="ledger-check-ui" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 6.3 5 9l4.7-5.4"/></svg></span>
                   <img src="../assets/icons/work-folder.svg" alt="" width="20" height="20">
-                  <span class="ledger-name">네트워크 드라이브 연결</span>
+                  <span class="ledger-name">연결된 네트워크 드라이브</span>
                 </label>
                 <span class="ledger-split" aria-hidden="true"><span class="ledger-split-move" style="width: 0.40%"></span><span class="ledger-split-stay" style="width: 0%"></span></span>
                 <span class="ledger-nums">이전 <b data-ledger-row-move>3&nbsp;KB</b> · 제외 <b data-ledger-row-stay>없음</b></span>
@@ -807,7 +826,7 @@
               <button class="marquee-app-card" type="button" data-app-name="GIMP" data-rule="auto" data-status="전용 규칙 완비 · 자동 설치" data-moves="브러시, 스크립트, 도구 프리셋 및 단축키."><span class="app-icons" aria-hidden="true"><img src="../assets/icons/gimp.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>GIMP</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Ableton &amp; FL Studio" data-rule="manual" data-status="전용 규칙 완비 · 앱은 직접 설치" data-moves="Ableton 사용자 라이브러리 및 환경 설정, FL Studio 프리셋 및 설정." data-skips="Ableton 디코딩 캐시, FL Studio 자동 저장 백업" data-note="프로젝트 세트를 열기 전에 오디오 드라이버와 플러그인을 먼저 설치하세요."><span class="app-icons app-icons-2" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/ableton.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/ableton-dark.svg" alt="" width="24" height="24"><img src="../assets/icons/fl-studio.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Ableton &amp; FL Studio</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Stream Deck &amp; Wave" data-rule="mixed" data-status="전용 규칙 완비 · Stream Deck 자동 설치" data-moves="버튼 프로필, 아이콘 팩, 플러그인 및 Wave Link 믹서 설정." data-skips="logs, Cache, Temp, TempState" data-note="Stream Deck은 자동 설치되며, Wave Link는 Windows 패키지가 있을 때 자동 설치됩니다."><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/elgato.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Stream Deck &amp; Wave</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Figma &amp; 설치된 글꼴" data-rule="auto" data-status="전용 규칙 완비 · Figma 자동 설치" data-moves="Figma 데스크톱 설정 및 사용자 계정에 등록된 설치된 글꼴." data-skips="Cache, Code Cache, GPUCache 및 Figma 로그인 쿠키" data-note="새 PC에서 Figma에 다시 로그인하세요."><span class="app-icons" aria-hidden="true"><img src="../assets/icons/figma.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Figma &amp; 설치된 글꼴</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Figma &amp; 설치 글꼴" data-rule="auto" data-status="전용 규칙 완비 · Figma 자동 설치" data-moves="Figma 데스크톱 설정 및 사용자 계정에 등록된 설치 글꼴." data-skips="Cache, Code Cache, GPUCache 및 Figma 로그인 쿠키" data-note="새 PC에서 Figma에 다시 로그인하세요."><span class="app-icons" aria-hidden="true"><img src="../assets/icons/figma.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Figma &amp; 설치 글꼴</strong></span></button>
             </div>
           </div>
         </div>
@@ -829,7 +848,7 @@
               <button class="marquee-app-card" type="button" data-app-name="Discord" data-rule="catalog" data-status="스캔 시 매핑 · 자동 설치"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/discord.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Discord</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Telegram Desktop" data-rule="auto" data-status="전용 규칙 완비 · 자동 설치" data-moves="로그인된 세션 및 앱 설정." data-skips="다운로드한 미디어, 이모지 캐시, 임시 파일 및 로그"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/telegram.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Telegram Desktop</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="WeChat Desktop" data-rule="autoWhenMatched" data-status="전용 규칙 완비 · Windows 패키지 지원 시 자동 설치" data-moves="로그인했던 각 계정의 대화 기록 및 받은 파일." data-skips="cache, temp" data-note="동일한 계정으로 로그인하세요. 대화 기록은 해당 계정으로 로그인했을 때만 열립니다."><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wechat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>WeChat Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Steam &amp; 저장된 게임" data-rule="mixed" data-status="저장된 게임: 전용 규칙 완비 · Steam: 스캔 시 매핑" data-moves="Windows ‘저장된 게임(Saved Games)’ 폴더." data-skips="Cache, Temp, Logs, CrashDumps, ShaderCache" data-note="Steam 클라이언트는 사전 규칙 없이 무료 스캔 시 설정을 매핑합니다."><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/steam.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Steam &amp; 저장된 게임</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Steam &amp; 게임 세이브" data-rule="mixed" data-status="저장된 게임: 전용 규칙 완비 · Steam: 스캔 시 매핑" data-moves="Windows ‘저장된 게임(Saved Games)’ 폴더." data-skips="Cache, Temp, Logs, CrashDumps, ShaderCache" data-note="Steam 클라이언트는 사전 규칙 없이 무료 스캔 시 설정을 매핑합니다."><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/steam.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Steam &amp; 게임 세이브</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Tailscale &amp; VPN" data-rule="catalog" data-status="스캔 시 매핑 · Tailscale 자동 설치" data-moves="KitFerry가 Tailscale을 자동으로 설치하고 스캔 시 시맨틱 1:1 매칭(semantic 1:1 matching)으로 Tailscale 및 기타 VPN 클라이언트 설정을 찾아내어 이전 전에 먼저 보여 줍니다."><span class="app-icons app-icons-2" aria-hidden="true"><img class="app-ink" src="../assets/icons/tailscale.svg" alt="" width="24" height="24"><img class="app-ink" src="../assets/icons/wireguard.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Tailscale &amp; VPN</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Wi-Fi 및 네트워크 드라이브" data-rule="files" data-status="전용 규칙 완비 · 별도 앱 설치 불필요" data-moves="저장된 Wi-Fi 네트워크와 연결된 네트워크 드라이브 문자 매핑." data-note="Wi-Fi 비밀번호는 직접 선택한 경우에만 함께 이전됩니다."><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wifi-network.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Wi-Fi 및 네트워크 드라이브</strong></span></button>
             </div>
@@ -964,7 +983,7 @@
                 </div>
                 <ul class="plan-features">
                   <li>수리점·IT 프로 작업대 전체 기능 라이선스</li>
-                  <li>성수기 물량이나 단일 사무실 PC 교체에 적합</li>
+                  <li>성수기 단기 물량이나 단일 사무실 PC 교체 작업에 적합</li>
                 </ul>
                 <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_monthly" data-plan-label="KitFerry 수리점·IT 프로 (월간, $79/월)"><span class="btn-label">월간 플랜 시작</span></a>
               </article>
@@ -977,7 +996,7 @@
                 </div>
                 <ul class="plan-features">
                   <li>90일 동안 모든 고객 PC 무제한 작업</li>
-                  <li>수리점의 성수기와 비수기를 모두 커버</li>
+                  <li>수리점의 성수기와 비수기를 부담 없이 모두 커버</li>
                 </ul>
                 <a class="btn btn-primary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_quarterly" data-plan-label="KitFerry 수리점·IT 프로 (분기, $149/분기)"><span class="btn-label">분기 플랜 시작</span></a>
               </article>
@@ -989,8 +1008,8 @@
                   <p class="plan-billed-note">월 $30.75 상당 · 월간 대비 $579 절약</p>
                 </div>
                 <ul class="plan-features">
-                  <li>연중 운영하는 작업대를 위한 최저 월 비용</li>
-                  <li>사내 IT 부서 및 MSP를 위한 연 1회 청구서</li>
+                  <li>연중 상시 운영하는 작업대를 위한 최저 월 환산 비용</li>
+                  <li>사내 IT 부서 및 MSP를 위한 연 1회 통합 청구서 처리</li>
                 </ul>
                 <a class="btn btn-secondary plan-cta" href="#bench-trial" data-checkout-plan="shop_pro_annual" data-plan-label="KitFerry 수리점·IT 프로 (연간, $369/년)"><span class="btn-label">연간 플랜 시작</span></a>
               </article>
@@ -1023,7 +1042,7 @@
     <section class="section section-band" id="bench-trial" aria-labelledby="trial-title">
       <div class="wrap trial-layout">
         <div class="trial-copy">
-          <h2 class="section-title section-title-quiet" id="trial-title">작업대를 위한 무료 <span class="nowrap">7일</span> 키.</h2>
+          <h2 class="section-title section-title-quiet" id="trial-title">작업대를 위한 무료 <span class="nowrap">7일</span> 매장 키.</h2>
           <p class="section-lead">운영이 확인된 컴퓨터 수리점과 사내 IT 팀에 수리점·IT 프로(Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro) 7일 무료 체험 키를 보내 드립니다. 웹사이트 또는 지도 등록 링크로 매장이나 IT 지원 부서 운영 여부를 확인한 뒤 영업일 기준 1일 이내에 이메일로 키를 발송합니다.</p>
         </div>
 
@@ -1167,7 +1186,7 @@
                 <span class="bridge-tile bridge-tile-target">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                 </span>
-                <span class="bridge-label">새 Windows 11</span>
+                <span class="bridge-label">새 Windows&nbsp;11</span>
               </div>
             </div>
           </div>
@@ -1263,6 +1282,7 @@
 
   <script src="../assets/site-config.js"></script>
   <script src="../assets/i18n/ko.js"></script>
+  <script src="../assets/hero-orbit.js" defer></script>
   <script type="module" src="../assets/app.js"></script>
 </body>
 </html>

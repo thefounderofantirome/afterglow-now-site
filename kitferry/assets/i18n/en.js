@@ -37,6 +37,10 @@ window.KITFERRY_I18N = {
   },
   "timelapseBadge": "Time-lapse {factor}×",
   "orbitTooltip": "{name} · {size}",
+  "orbitStep": "{step} of {count} moved",
+  "orbitTotal": "Example PC · {size} in all",
+  "orbitPause": "Pause animation",
+  "orbitPlay": "Play animation",
   "demoFrameTitles": {
     "sender": "KitFerry on Arthur's old PC",
     "receiver": "KitFerry on Arthur's new PC"
