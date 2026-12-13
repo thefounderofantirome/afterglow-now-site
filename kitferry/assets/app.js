@@ -1374,7 +1374,6 @@ if (demoRoot) {
     if (reducedMotionQuery.matches) return;
     const forward = drag.front === sender ? dx < 0 : dx > 0;
     const pull = Math.tanh(dx / 175);
-// In the demoStage pointermove handler, insert this immediately after const pull = Math.tanh(dx / 175);
     if (expanded) {
       drag.front.el.style.transform = 'translate3d(' + pull * (forward ? 16 : 5) + '%, 0, 0)';
       return;
@@ -1525,6 +1524,12 @@ if (sieveLedger) {
   const fullTime = sieveLedger.querySelector("[data-ledger-full-time]");
   const kfTime = sieveLedger.querySelector("[data-ledger-kf-time]");
   const kfBar = sieveLedger.querySelector("[data-ledger-kf-bar]");
+  const balance = element("div", "route-balance");
+  const measure = element("div", "route-measure");
+  measure.setAttribute("aria-hidden", "true");
+  measure.append(element("span", "route-share"));
+  balance.append(measure, sieveLedger.querySelector(".ledger-time"));
+  sieveLedger.querySelector(".sieve-stat").append(balance);
   const resetBtn = document.getElementById("ledger-reset");
   let bytesPerSecond = 115343360;
 
@@ -1572,6 +1577,8 @@ if (sieveLedger) {
     stayTotals.forEach((el) => setText(el, formatBytes(stay)));
     setText(allTotal, formatBytes(total));
     setText(stayShare, formatPercent(total ? stay / total : 0));
+    measure.style.setProperty("--part", total ? move / total : 0);
+    measure.toggleAttribute("data-empty", !total);
     setText(countEl, String(ticked));
     setText(fullTime, formatSeconds(total / bytesPerSecond));
     setText(kfTime, formatSeconds(move / bytesPerSecond));
@@ -1764,11 +1771,6 @@ if (appWall) {
   };
   if (orbit?.kfOrbit) motion(orbit.querySelector(".orbit-card-head") || orbit, orbit, "orbit-control");
   motion(appWall, appWall, "wall-control");
-  const facts = document.querySelector(".hero-meta");
-  if (facts) {
-    const parts = Array.from(facts.children).flatMap(item => item.textContent.trim().split(" · "));
-    facts.replaceChildren(...parts.map(part => element("span", "hero-meta-item", part)));
-  }
   // Clone each marquee-group once for a seamless 50% loop while keeping screen-reader & tab trees clean
   appWall.querySelectorAll(".marquee-track").forEach((track) => {
     const group = track.querySelector(".marquee-group");
@@ -1785,6 +1787,13 @@ if (appWall) {
   const allCards = Array.from(appWall.querySelectorAll(".marquee-app-card"));
   const primaryCards = Array.from(appWall.querySelectorAll('.marquee-group:not([aria-hidden="true"]) .marquee-app-card'));
   const filterInput = document.getElementById("module-filter");
+  if (filterInput) {
+    const full = filterInput.placeholder;
+    const compact = window.matchMedia("(max-width: 500px)");
+    const syncHint = () => { filterInput.placeholder = compact.matches ? t("compactAppSearch") : full; };
+    syncHint();
+    compact.addEventListener("change", syncHint);
+  }
   const lookupDesk = document.getElementById("lookup-desk") || document.querySelector(".lookup-desk");
   const lookupBar = lookupDesk?.querySelector(".lookup-bar") || null;
   const inspector = document.getElementById("module-inspector");
@@ -2301,6 +2310,8 @@ function mountReceipt(data, rows) {
     return icon;
   };
   const arrow = "M4 10V4m0 6h6M4 10a8.5 8.5 0 1 1 .8 6";
+  const listIcon = "M3 6l1.8 1.8L8 4m3 2h10M3 13l1.8 1.8L8 11m3 2h10M3 20l1.8 1.8L8 18m3 2h10";
+  const paper = "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-5-5Zm0 0v6h5M8 12h8M8 16h6";
   const animate = (target, frames, duration = 320) => {
     if (!target?.animate || reducedMotionQuery.matches) return;
     target.getAnimations().forEach(a => a.cancel());
@@ -2310,17 +2321,31 @@ function mountReceipt(data, rows) {
   const copy = layout.querySelector(".after-copy");
   const tabs = copy.querySelector(".after-list");
   const options = Array.from(tabs.querySelectorAll("[data-after-shot]"));
+  const dock = element("dialog", "finish-focus");
+  const close = makeButton("viewer-close");
+  close.ariaLabel = t("tour.close");
+  dock.setAttribute("aria-labelledby", "after-title");
+  dock.setAttribute("closedby", "any");
+  const expandedHead = element("div", "finish-focus-head");
+  expandedHead.append(element("span", "", document.getElementById("after-title").textContent), close);
+  dock.append(expandedHead);
+  document.body.append(dock);
 
-  options.forEach(tab => {
+  options.forEach((tab, i) => {
     const title = tab.querySelector("strong");
     const intro = element("span", "after-explain");
     intro.append(...Array.from(tab.childNodes).filter(node => node !== title));
     const short = element("span", "after-short", t("tour." + tab.dataset.afterShot));
-    tab.replaceChildren(title, short, intro);
+    tab.replaceChildren(draw([arrow, listIcon, paper][i]), title, short, intro);
+    tab.ariaLabel = title.textContent;
   });
   const head = element("div", "finish-head");
   const monitor = draw("M4 3h16a2 2 0 0 1 2 2v11H2V5a2 2 0 0 1 2-2Zm8 13v5m-5 0h10");
-  head.append(monitor, element("span", "finish-pc", label("example") + " · " + data.newPc.hostname));
+  const open = makeButton("screen-open finish-expand");
+  open.dataset.finishOpen = "";
+  open.setAttribute("aria-haspopup", "dialog");
+  open.ariaLabel = open.title = t("tour.enlarge");
+  head.append(monitor, element("span", "finish-pc", label("example") + " · " + data.newPc.hostname), open);
   const scenes = element("div", "finish-scenes");
   const rewind = element("section", "finish-scene rewind");
   const accounts = element("section", "finish-scene accounts");
@@ -2336,10 +2361,6 @@ function mountReceipt(data, rows) {
   toolbar.append(kept, size);
 
   // Pick another item without changing it. Only the explicit action exchanges the two snapshots.
-  const picker = element("select", "rewind-picker");
-  picker.dataset.restorePick = "";
-  picker.ariaLabel = label("choose");
-  for (const item of items) picker.append(new Option(nameOf(item), item.id));
   const stack = element("div", "rewind-stack");
   const restored = element("div", "rewind-paper rewind-before");
   const moved = element("div", "rewind-paper rewind-moved");
@@ -2355,21 +2376,34 @@ function mountReceipt(data, rows) {
     card.append(tab, face);
     return { card, art, title, text, value };
   });
-  const choose = element("label", "rewind-choose");
-  choose.append(element("span", "rewind-label", label("choose")), picker, draw("M7 10l5 5 5-5"));
+  const choose = makeButton("rewind-choose");
+  choose.dataset.restorePick = "";
+  choose.ariaLabel = choose.title = label("choose");
+  choose.append(draw("M7 10l5 5 5-5"));
   stack.append(restored, moved, choose);
   const undo = makeButton("finish-action rewind-action");
   const feedback = element("div", "rewind-result");
   feedback.setAttribute("role", "status");
   rewind.append(stack, undo, feedback);
 
+  const meter = element("div", "account-meter");
+  const progress = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  progress.setAttribute("viewBox", "0 0 56 56");
+  progress.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 2; i++) {
+    const circle = document.createElementNS(progress.namespaceURI, "circle");
+    for (const [attr, value] of [["cx", 28], ["cy", 28], ["r", 24], ["pathLength", 1]]) circle.setAttribute(attr, value);
+    progress.append(circle);
+  }
+  const number = element("strong", "account-count");
+  meter.append(progress, number);
   const heading = element("div", "account-heading");
   const count = element("strong", "account-title");
   count.dataset.checkTitle = "";
   count.setAttribute("role", "status");
-  heading.append(count, element("span", "account-instruction", label("accountHelp")));
+  heading.append(count, element("span", "account-instruction", label("signinHelp")));
   const accountHead = element("div", "account-top");
-  accountHead.append(heading);
+  accountHead.append(meter, heading);
   const checklist = element("div", "account-list");
   accounts.append(accountHead, checklist);
   const accountRows = items.filter(account).map(item => {
@@ -2381,48 +2415,58 @@ function mountReceipt(data, rows) {
     const check = element("span", "account-tick");
     check.append(draw("m5 12 4.5 4.5L19 7"));
     const state = element("span", "account-state");
-    row.append(box, check, iconOf(item), element("span", "account-name", nameOf(item)), state);
+    row.append(box, iconOf(item), element("span", "account-name", nameOf(item)), state, check);
     checklist.append(row);
     box.addEventListener("change", () => {
       if (box.checked) signed.add(item.id);
       else signed.delete(item.id);
       render();
-      animate(count, [{ opacity: .3, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 230);
+      animate(number, [{ opacity: .3, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 230);
       if (box.checked) animate(check, [{ transform: "scale(.88)" }, { transform: "scale(1.12)", offset: .45 }, { transform: "scale(1)" }], 270);
     });
     return { row, box, item, state };
   });
 
   report.dataset.transferReport = "";
+  const template = window.KITFERRY_HANDOFF;
   const sheet = element("article", "delivery-paper");
-  const brand = element("header", "delivery-brand");
-  const boat = new Image(25, 25);
-  boat.alt = "";
-  boat.src = SITE_ROOT + "assets/icons/kitferry.svg";
-  brand.append(boat, element("strong", "", "KitFerry"), element("span", "", "№ 4819"));
-  const title = element("h3", "delivery-title", label("report"));
-  const direction = element("div", "delivery-pcs");
-  direction.append(element("span", "", data.oldPc.hostname), draw("M3 12h18m-6-6 6 6-6 6"), element("span", "", data.newPc.hostname));
-  const summary = element("div", "delivery-summary");
-  const toDo = element("div", "delivery-tasks");
-  const detail = element("div", "delivery-rows");
-  const disclosure = element("details", "delivery-detail");
-  const action = element("summary", "delivery-action", label("details"));
-  const printButton = makeButton("finish-action");
+  const letterhead = element("header", "delivery-brand");
+  const shop = element("div", "delivery-shop");
+  shop.append(element("strong", "", template.shop), element("span", "", template.ticket),
+    element("span", "delivery-contact", template.contact));
+  const support = element("div", "delivery-support");
+  const qr = new Image(54, 54);
+  qr.alt = "";
+  qr.src = template.qr;
+  support.append(qr, element("span", "", template.support));
+  const issuer = element("div", "delivery-issuer");
+  issuer.append(support, element("span", "", template.prepared));
+  letterhead.append(shop, issuer);
+  const headline = element("div", "delivery-headline");
+  const title = element("h3", "delivery-title");
+  const printButton = makeButton("delivery-print");
   printButton.dataset.print = "";
-  printButton.append(draw("M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6Zm11-3h1"), label("print"));
-  disclosure.append(action, detail, printButton);
-  const summaryCount = element("strong", "delivery-count");
-  const summarySize = element("span", "delivery-amount");
-  summary.append(summaryCount, summarySize);
-  sheet.append(brand, title, direction, summary, toDo, disclosure);
-  report.append(sheet);
+  printButton.append(draw("M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6Zm11-3h1"), template.print);
+  headline.append(title, printButton);
+  const summary = element("p", "delivery-lede");
+  const toDo = element("section", "delivery-tasks");
+  const detail = element("section", "delivery-rows");
+  detail.append(element("h4", "", template.moved));
+  const signatures = element("footer", "delivery-signatures");
+  for (const line of template.signatures) signatures.append(element("span", "", line));
+  const action = makeButton("finish-action delivery-action");
+  action.setAttribute("aria-haspopup", "dialog");
+  action.append(draw(listIcon), label("details"));
+  sheet.append(letterhead, headline, summary, element("p", "delivery-meta", template.skipped),
+    element("p", "delivery-meta", template.meta), toDo, detail, signatures);
+  report.append(sheet, action);
   const reportRows = items.map(item => {
     const row = element("div", "delivery-row");
     row.dataset.reportItem = item.id;
     const state = element("span", "delivery-state");
-    row.append(iconOf(item), element("span", "delivery-item", nameOf(item)), state,
-      element("span", "delivery-weight", formatBytes(item.moveBytes)));
+    const info = element("span", "delivery-item");
+    info.append(element("strong", "", nameOf(item)), element("span", "", template.descriptions[item.id]));
+    row.append(iconOf(item), info, state, element("span", "delivery-weight", formatBytes(item.moveBytes)));
     detail.append(row);
     return { item, row, state };
   });
@@ -2433,9 +2477,10 @@ function mountReceipt(data, rows) {
     const current = items.filter(transferred);
     const signedApps = current.filter(account);
     const todo = signedApps.filter(item => !signed.has(item.id));
+    const done = signedApps.length - todo.length;
     const total = formatBytes(current.reduce((sum, item) => sum + item.moveBytes, 0));
-    size.textContent = summarySize.textContent = total;
-    kept.textContent = summaryCount.textContent = t("finish.kept", { count: current.length });
+    size.textContent = total;
+    kept.textContent = t("finish.kept", { count: current.length });
     const off = !transferred(selected);
     stack.toggleAttribute("data-reverted", off);
     tags.forEach(({ card, art, title, text, value }, i) => {
@@ -2453,8 +2498,10 @@ function mountReceipt(data, rows) {
     undo.dataset.undoItem = selected.id;
     undo.setAttribute("aria-pressed", String(off));
     undo.replaceChildren(draw(arrow), label(off ? "redo" : "undo"));
-    feedback.textContent = lastEvent;
+    feedback.textContent = lastEvent || t("finish.unaffected", { count: items.length - 1 });
     count.textContent = !signedApps.length ? label("empty") : !todo.length ? label("complete") : t("finish.remaining", { count: todo.length });
+    number.textContent = signedApps.length ? done + "/" + signedApps.length : "–";
+    progress.lastElementChild.style.strokeDashoffset = String(signedApps.length ? 1 - done / signedApps.length : 0);
     accounts.toggleAttribute("data-all-clear", !todo.length);
     for (const { row, item, state, box } of accountRows) {
       row.hidden = !transferred(item);
@@ -2462,22 +2509,132 @@ function mountReceipt(data, rows) {
       state.textContent = label(box.checked ? "done" : "pending");
     }
 
-    const pending = current.filter(item => item.needsManualAppInstall).map(item => t("finish.install", { name: nameOf(item) }));
-    if (todo.length) pending.push(t("finish.signInTo", { name: todo.map(nameOf).join(" · ") }));
-    toDo.replaceChildren(element("strong", "", label("todo")));
-    for (const line of pending.length ? pending : [label("allClear")]) toDo.append(element("p", "", line));
+    // The example has three follow-ups: install QuickBooks, sign in and open classic Outlook.
+    const [install, login, outlook] = template.tasks;
+    const pending = [];
+    if (current.some(item => item.needsManualAppInstall)) pending.push(install);
+    if (todo.length) {
+      const names = new Intl.ListFormat(LOCALE).format(todo.map(nameOf));
+      pending.push(todo.length === accountRows.length ? login : {
+        title: template.signIn.replace("{apps}", names), body: todo.length === 1 ? template.signInOne : login.body
+      });
+    }
+    if (current.some(item => item.id === "microsoft-outlook-office")) pending.push(outlook);
+    title.textContent = template.headings[current.length];
+    summary.textContent = template.summaries[pending.length].replace("{size}", total);
+    toDo.replaceChildren(element("h4", "", template.todo));
+    const tasks = element("ul", "");
+    for (const task of pending) {
+      const line = element("li", "");
+      // In the app the Outlook action is in the description, under a heading that only names the app.
+      const heading = task === outlook && !dock.open ? task.body.split(/[;；。.]/, 1)[0] : task.title;
+      line.append(element("strong", "", heading), element("span", "", task.body));
+      tasks.append(line);
+    }
+    toDo.append(pending.length ? tasks : element("p", "", label("allClear")));
     for (const { row, item, state } of reportRows) {
       const status = !transferred(item) ? "undone" : !account(item) ? "kept" : signed.has(item.id) ? "checked" : "pending";
       row.dataset.state = status;
       state.textContent = label({ undone: "undone", kept: "keptLabel", checked: "done", pending: "pending" }[status]);
     }
   }
-  picker.addEventListener("change", () => {
-    selected = items.find(item => item.id === picker.value);
-    lastEvent = "";
-    render();
-    animate(stack, [{ opacity: .4, transform: "translateX(9px)" }, { opacity: 1, transform: "none" }]);
+
+  // Keep the menu out of the moving paper's stacking context and the figure's size container.
+  const menu = element("div", "nav-popover rewind-menu");
+  menu.id = "restore-items";
+  menu.hidden = true;
+  menu.setAttribute("role", "menu");
+  menu.ariaLabel = label("choose");
+  choose.setAttribute("aria-haspopup", "menu");
+  choose.setAttribute("aria-controls", menu.id);
+  choose.setAttribute("aria-expanded", "false");
+  const choices = items.map(item => {
+    const button = makeButton("rewind-option");
+    button.tabIndex = -1;
+    button.dataset.restoreItem = item.id;
+    button.setAttribute("role", "menuitemradio");
+    button.setAttribute("aria-checked", String(item === selected));
+    button.append(iconOf(item), element("span", "rewind-option-name", nameOf(item)));
+    button.addEventListener("click", () => {
+      closeMenu(true);
+      if (item === selected) return;
+      choices[items.indexOf(selected)].setAttribute("aria-checked", "false");
+      selected = item;
+      button.setAttribute("aria-checked", "true");
+      lastEvent = "";
+      render();
+      animate(stack, [{ opacity: .4, transform: "translateX(9px)" }, { opacity: 1, transform: "none" }], 220);
+    });
+    menu.append(button);
+    return button;
   });
+  document.body.append(menu);
+  function closeMenu(returnFocus = false) {
+    menu.hidden = true;
+    choose.setAttribute("aria-expanded", "false");
+    if (returnFocus) choose.focus({ preventScroll: true });
+  }
+  function placeMenu() {
+    if (menu.hidden) return;
+    const rect = choose.getBoundingClientRect();
+    const top = ((dock.open ? expandedHead : header)?.getBoundingClientRect().bottom || 0) + 10;
+    const edge = document.documentElement.clientWidth - 12;
+    const above = rect.top - top - 6;
+    const below = innerHeight - rect.bottom - 18;
+    if (rect.bottom <= top || rect.top >= innerHeight) return closeMenu();
+    const up = below < menu.scrollHeight && above > below;
+    const room = Math.max(0, up ? above : below);
+    // Leave the last visible row whole, including when a translated name wraps.
+    const last = choices.findLast(row => row.offsetTop + row.offsetHeight + 6 <= room);
+    menu.style.maxHeight = (last ? last.offsetTop + last.offsetHeight + 6 : room) + "px";
+    menu.style.left = Math.max(12, Math.min(rect.right + 8, edge) - menu.offsetWidth) + "px";
+    menu.style.top = (up ? rect.top - 6 - menu.offsetHeight : rect.bottom + 6) + "px";
+    menu.style.transformOrigin = up ? "right bottom" : "right top";
+  }
+  function focusItem(index) {
+    const item = choices[(index + choices.length) % choices.length];
+    item.focus({ preventScroll: true });
+    const y = item.offsetTop;
+    if (y < menu.scrollTop + 6) menu.scrollTop = y - 6;
+    else if (y + item.offsetHeight > menu.scrollTop + menu.clientHeight - 6) {
+      menu.scrollTop = y + item.offsetHeight - menu.clientHeight + 6;
+    }
+  }
+  function openMenu() {
+    menu.hidden = false;
+    choose.setAttribute("aria-expanded", "true");
+    placeMenu();
+    focusItem(items.indexOf(selected));
+  }
+  choose.addEventListener("click", () => menu.hidden ? openMenu() : closeMenu());
+  choose.addEventListener("keydown", event => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    openMenu();
+  });
+  menu.addEventListener("keydown", event => {
+    const i = choices.indexOf(document.activeElement);
+    const next = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: choices.length - 1 }[event.key];
+    if (next !== undefined) {
+      event.preventDefault();
+      focusItem(next);
+    } else if (event.key === "Escape" || event.key === "Tab") {
+      if (event.key === "Escape") event.preventDefault();
+      closeMenu(true);
+    } else if (event.key.length === 1 && event.key !== " " && !event.ctrlKey && !event.altKey && !event.metaKey) {
+      const names = choices.slice(i + 1).concat(choices.slice(0, i + 1));
+      const match = names.find(b => b.textContent.toLowerCase().startsWith(event.key.toLowerCase()));
+      if (match) focusItem(choices.indexOf(match));
+    }
+  });
+  const dismiss = event => {
+    if (!menu.hidden && !menu.contains(event.target) && !choose.contains(event.target)) closeMenu();
+  };
+  document.addEventListener("pointerdown", dismiss);
+  document.addEventListener("focusin", dismiss);
+  dock.addEventListener("scroll", placeMenu, { passive: true });
+  window.addEventListener("resize", placeMenu);
+  window.addEventListener("scroll", placeMenu, { passive: true });
   undo.addEventListener("click", () => {
     const positions = tags.map(({ card }) => getComputedStyle(card).transform);
     const redo = undone.delete(selected.id);
@@ -2498,8 +2655,9 @@ function mountReceipt(data, rows) {
     animate(feedback, [{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }]);
   });
   const stacked = window.matchMedia("(max-width: 920px)");
-  const orient = () => tabs.setAttribute("aria-orientation", stacked.matches ? "horizontal" : "vertical");
+  const orient = () => tabs.setAttribute("aria-orientation", stacked.matches || dock.open ? "horizontal" : "vertical");
   function show(tab, focus = false) {
+    if (!menu.hidden) closeMenu();
     const key = tab.dataset.afterShot;
     const next = panels[key];
     for (const option of options) {
@@ -2511,7 +2669,7 @@ function mountReceipt(data, rows) {
     afterFigure.setAttribute("aria-labelledby", tab.id);
     for (const panel of Object.values(panels)) panel.inert = panel !== next;
     if (key !== active) {
-      if (key !== "report") disclosure.open = false;
+      if (dock.open) dock.scrollTop = 0;
       const direction = options.indexOf(tab) > options.findIndex(o => o.dataset.afterShot === active) ? 1 : -1;
       animate(next, [{ opacity: .12, transform: "translateX(" + direction * 12 + "px)" }, { opacity: 1, transform: "none" }], 280);
     }
@@ -2529,24 +2687,34 @@ function mountReceipt(data, rows) {
       show(options[target], true);
     });
   }
-  disclosure.addEventListener("toggle", () => {
-    action.textContent = label(disclosure.open ? "less" : "details");
-    if (disclosure.open) {
-      animate(detail, [{ opacity: .3, transform: "translateY(-5px)" }, { opacity: 1, transform: "none" }], 210);
-      if (action.getBoundingClientRect().bottom + 90 > innerHeight) {
-        action.scrollIntoView({ block: "center", behavior: reducedMotionQuery.matches ? "instant" : "smooth" });
-      }
-    }
+  let trigger = open;
+  function expand(from) {
+    trigger = from;
+    layout.style.minHeight = layout.offsetHeight + "px";
+    dock.append(tabs, afterFigure, menu);
+    dock.showModal();
+    dock.scrollTop = 0;
+    close.focus({ preventScroll: true });
+    orient();
+    render();
+    animate(dock, [{ opacity: .4, transform: "translateY(14px) scale(.977)" }, { opacity: 1, transform: "none" }]);
+  }
+  open.addEventListener("click", () => expand(open));
+  close.addEventListener("click", () => dock.close());
+  dock.addEventListener("close", () => {
+    closeMenu();
+    document.body.append(menu);
+    copy.append(tabs);
+    layout.append(afterFigure);
+    layout.style.removeProperty("min-height");
+    orient();
+    render();
+    (trigger.getClientRects().length ? trigger : open).focus({ preventScroll: true });
   });
-  disclosure.addEventListener("keydown", event => {
-    if (event.key !== "Escape" || !disclosure.open) return;
-    disclosure.open = false;
-    action.focus();
-  });
+  action.addEventListener("click", () => expand(action));
   printButton.addEventListener("click", () => {
     document.querySelector("[data-print-copy]")?.remove();
     const print = sheet.cloneNode(true);
-    print.querySelector("details").replaceWith(print.querySelector(".delivery-rows"));
     print.dataset.printCopy = "";
     document.body.append(print);
     window.print();
@@ -2556,8 +2724,7 @@ function mountReceipt(data, rows) {
   orient();
   render();
   show(options[0]);
-  afterFigure.replaceChildren(head, scenes);
-  tabs.before(toolbar);
+  afterFigure.replaceChildren(head, scenes, toolbar);
   afterFigure.dataset.receipt = data.newPc.hostname;
   layout.dataset.enhanced = "";
 }
@@ -2786,7 +2953,6 @@ if (modal && typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDia
 
 // Plan checkout triggers
 document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
-  if (!cfg.checkoutUrls?.[btn.dataset.checkoutPlan]) setButtonLabel(btn, t("finish.payment"));
   btn.addEventListener("click", (e) => {
     const basePlan = btn.getAttribute("data-checkout-plan");
     const urls = cfg.checkoutUrls || {};
@@ -2815,26 +2981,6 @@ document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
 
 // Download triggers
 document.querySelectorAll("[data-download-kind]").forEach((btn) => {
-  if (btn.closest(".hero-actions, .closing-actions") && !cfg.downloads?.[btn.dataset.downloadKind]) {
-    setButtonLabel(btn, t("finish.request"));
-  }
-  if (btn.closest(".closing-actions")) {
-    const desktopText = btn.textContent.trim();
-    const handheld = window.matchMedia("(max-width: 760px) and (pointer: coarse)");
-    let copyTimer;
-    const refresh = () => setButtonLabel(btn, handheld.matches ? t("finish.copy") : desktopText);
-    refresh();
-    handheld.addEventListener?.("change", refresh);
-    btn.addEventListener("click", async event => {
-      if (!handheld.matches) return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      const link = document.querySelector('link[rel="canonical"]').href + "#download";
-      setButtonLabel(btn, await copyToClipboard(link) ? t("demoCopyLink.copiedBtn") : link);
-      clearTimeout(copyTimer);
-      copyTimer = setTimeout(refresh, 3500);
-    });
-  }
   btn.addEventListener("click", (e) => {
     const rawKind = btn.getAttribute("data-download-kind");
     const kind = rawKind === "macUniversalUrl" && !hasMacDownload ? "windowsInstallerUrl" : rawKind;
@@ -2920,7 +3066,7 @@ const trialNoticeText = document.getElementById("bench-trial-notice-text");
 const trialSubmit = document.getElementById("bench-trial-submit");
 
 if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
-  if (!cfg.accountApiBase?.trim()) setButtonLabel(trialSubmit, t("finish.trial"));
+  trialForm.addEventListener("input", () => { trialNotice.hidden = true; });
   trialForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const formData = new FormData(trialForm);
@@ -3075,11 +3221,21 @@ if (orbitStage && typeof window.KITFERRY_HERO_ORBIT === "function") {
 
   // What reveals, and which groups stagger (index -> 50ms steps, capped at 5).
   const single = [
+    "#how .section-head",
+    "#adapters .section-head",
+    "#pricing .section-head",
+    ".audience-home",
+    ".audience-shop-head",
+    ".plans",
+    ".shop-includes",
+    ".trial-copy",
+    ".form-card",
+    ".closing-stage",
     ".guide-hero .guide-title",
     ".geo-summary",
     ".roi-card",
   ];
-  const staggered = [".guide-grid-3 > .guide-card"];
+  const staggered = [".channel-grid > .channel-card", ".guide-grid-3 > .guide-card"];
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -3159,110 +3315,7 @@ if (orbitStage && typeof window.KITFERRY_HERO_ORBIT === "function") {
   rollTargets.forEach((el) => mo.observe(el, { childList: true, characterData: true, subtree: true }));
 })();
 
-// Keep all three routes readable in the HTML. On the live page the last stop stays in place.
-{
-  const group = document.querySelector("#how .channel-grid");
-  const cards = Array.from(group?.querySelectorAll(".channel-card") ?? []);
-  const bridge = document.querySelector("#start .continuity-bridge");
-  const target = bridge?.querySelector(".bridge-tile-target");
-  const rows = Array.from(sieveLedger?.querySelectorAll(".ledger-row") ?? []);
-  const chosen = () => rows.filter(row => row.querySelector(".ledger-checkbox")?.checked);
-
-  if (cards.length === 3) {
-    const tabs = element("div", "route-picker");
-    tabs.setAttribute("role", "tablist");
-    tabs.setAttribute("aria-labelledby", "how-title");
-    const buttons = ["lan", "drive", "file"].map((key, index) => {
-      const button = element("button", "route-choice", t("routes." + key));
-      button.type = "button";
-      button.id = "route-" + key;
-      button.setAttribute("role", "tab");
-      const card = cards[index];
-      card.id = button.id + "-panel";
-      card.setAttribute("role", "tabpanel");
-      card.setAttribute("aria-labelledby", button.id);
-      card.tabIndex = 0;
-      button.setAttribute("aria-controls", card.id);
-      tabs.append(button);
-      const screen = element("div", "route-screen");
-      rows.slice(0, 3).forEach(row => {
-        const icon = row.querySelector(".ledger-pick img")?.cloneNode();
-        if (icon) screen.append(icon);
-      });
-      card.querySelector(".channel-stage").append(screen);
-      button.addEventListener("click", () => select(button));
-      return button;
-    });
-    function select(button) {
-      buttons.forEach((tab, index) => {
-        const current = tab === button;
-        tab.tabIndex = current ? 0 : -1;
-        tab.setAttribute("aria-selected", String(current));
-        cards[index].inert = !current;
-        cards[index].setAttribute("aria-hidden", String(!current));
-      });
-    }
-    group.classList.add("route-gallery");
-    group.before(tabs);
-    select(buttons[0]);
-    bindTablistKeyboard(buttons, select);
-  }
-
-  if (rows.length) {
-    const totals = sieveLedger.querySelector(".sieve-stat");
-    const times = sieveLedger.querySelector(".ledger-time");
-    const balance = element("div", "route-balance");
-    const measure = element("div", "route-measure");
-    measure.setAttribute("aria-hidden", "true");
-    measure.append(element("span", "route-share"));
-    balance.append(measure, times);
-    totals.append(balance);
-
-    const badge = element("span", "bridge-app bridge-marker");
-    const original = element("span", "bridge-marker");
-    const origin = bridge?.querySelector(".bridge-tile");
-    origin?.append(original);
-    target?.append(badge);
-    bridge?.classList.add("bridge-ready");
-    function updateRoute() {
-      const selected = chosen();
-      const moving = selected.reduce((sum, row) => sum + Number(row.dataset.moveBytes), 0);
-      const total = selected.reduce((sum, row) => sum + Number(row.dataset.stayBytes), moving);
-      measure.style.setProperty("--part", total ? moving / total : 0);
-      measure.toggleAttribute("data-empty", !total);
-      const icon = selected[0]?.querySelector(".ledger-pick img");
-      if (icon) {
-        original.replaceChildren(icon.cloneNode());
-        badge.replaceChildren(icon.cloneNode());
-      }
-      original.hidden = badge.hidden = !icon;
-    }
-    updateRoute();
-    sieveLedger.addEventListener("change", updateRoute);
-    sieveLedger.querySelector("#ledger-reset")?.addEventListener("click", updateRoute);
-    if (bridge && origin && target && "IntersectionObserver" in window) {
-      const watch = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting)) return;
-        watch.disconnect();
-        if (reducedMotionQuery.matches || badge.hidden || !badge.animate) return;
-        const from = origin.getBoundingClientRect();
-        const to = target.getBoundingClientRect();
-        const dx = from.left + from.width / 2 - to.left - to.width / 2;
-        badge.animate([
-          { transform: "translateX(" + dx + "px) scale(.55)", opacity: 0 },
-          { transform: "translateX(" + dx * .84 + "px)", opacity: 1, offset: .17 },
-          { transform: "translate(" + dx * .5 + "px, -20px) scale(.8)", offset: .5 },
-          { transform: "translateX(0) scale(1.09)", offset: .9 },
-          { transform: "none", opacity: 1 }
-        ], { duration: 960, delay: 240, easing: "cubic-bezier(.32,0,.22,1)", fill: "backwards" });
-      }, { threshold: .5 });
-      watch.observe(bridge);
-    }
-  }
-}
-
-
-// Keep the source comparison, plans and application form usable before enhancement.
+// Keep each column’s original name while making the outcome selectable.
 (() => {
   const table = document.querySelector("#compare table.compare");
   if (table?.tHead && table.tBodies[0]?.rows.length >= 3) {
@@ -3278,11 +3331,14 @@ if (orbitStage && typeof window.KITFERRY_HERO_ORBIT === "function") {
       note.append(line);
       return line;
     });
-    const buttons = [heading[1].textContent, t("decision.clone"), t("decision.manual")].map((name, i) => {
-      const chip = element("button", "decision-choice", name);
+    const buttons = Array.from(heading).slice(1).map((cell, i) => {
+      const chip = element("button", "decision-choice");
+      const name = element("span", "");
+      name.append(...cell.childNodes);
+      chip.append(name);
       chip.type = "button";
       chip.addEventListener("click", () => choose(i));
-      heading[i + 1].replaceChildren(chip);
+      cell.append(chip);
       return chip;
     });
     function choose(index) {
@@ -3303,62 +3359,5 @@ if (orbitStage && typeof window.KITFERRY_HERO_ORBIT === "function") {
     scene.append(illustration, note);
     table.closest(".compare-scroll").before(scene);
     choose(0);
-  }
-
-  // The existing picker owns the selected cycle across changes of orientation.
-  const picker = document.querySelector("#pricing .plan-picker");
-  if (picker) {
-    const plans = picker.nextElementSibling;
-    const offers = Array.from(plans.querySelectorAll("[data-plan-card]"));
-    const tabs = Array.from(picker.querySelectorAll("[role=tab]"));
-    const switches = offers.map((offer, index) => {
-      const btn = element("button", "offer-select");
-      btn.type = "button";
-      btn.ariaLabel = Array.from(tabs[index].children, node => node.textContent.trim()).join(" ");
-      btn.addEventListener("click", () => tabs[index].click());
-      offer.querySelector(".plan-head").append(btn);
-      const flag = offer.querySelector(".plan-flag");
-      if (flag) offer.querySelector(".plan-price-line").append(element("span", "quote-flag", flag.textContent));
-      offer.style.setProperty("--offer-col", String(index + 1));
-      return btn;
-    });
-    function sync() {
-      const selected = Number(picker.dataset.selected);
-      offers.forEach((offer, i) => {
-        offer.toggleAttribute("data-quote", i === selected);
-        switches[i].setAttribute("aria-pressed", String(i === selected));
-      });
-    }
-    sync();
-    plans.classList.add("quote-sheet");
-    new MutationObserver(sync).observe(picker, { attributes: true, attributeFilter: ["data-selected"] });
-  }
-
-  const form = document.getElementById("bench-trial-form");
-  const notice = document.getElementById("bench-trial-notice");
-  if (form && notice) {
-    const email = form.querySelector("#shop-email");
-    const destination = element("div", "trial-destination");
-    const address = element("bdi", "");
-    destination.append(element("span", "", t("decision.destination")), address);
-    form.querySelector(".form-actions").before(destination);
-    form.after(notice);
-    function update() {
-      const value = email.value.trim();
-      destination.hidden = !value || !email.validity.valid || !notice.hidden;
-      address.textContent = destination.hidden ? "" : value;
-    }
-    form.addEventListener("input", () => {
-      if (!notice.hidden) notice.hidden = true;
-      update();
-    });
-    form.addEventListener("reset", () => requestAnimationFrame(update));
-    new MutationObserver(() => {
-      update();
-      if (!notice.hidden && notice.getBoundingClientRect().bottom > innerHeight) {
-        notice.scrollIntoView({ behavior: reducedMotionQuery.matches ? "instant" : "smooth", block: "nearest" });
-      }
-    }).observe(notice, { attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true });
-    update();
   }
 })();
