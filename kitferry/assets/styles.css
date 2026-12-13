@@ -4632,6 +4632,7 @@ dialog::backdrop {
   line-height: 1.3;
   letter-spacing: -0.015em;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .modal-body {
@@ -5881,7 +5882,12 @@ main:has(.guide-hero) .closing-title {
   }
 
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+
+  .footer-col-links a {
+    overflow-wrap: anywhere;
   }
 }
 
@@ -5889,6 +5895,15 @@ main:has(.guide-hero) .closing-title {
   /* "Windows 11 PC." stays on one line down to 320px. */
   :root {
     --fs-hero: 38px;
+  }
+
+  /* Two narrow footer columns down to 320px: keep support@kitferry.app and long katakana links inside the gutter. */
+  .footer-grid {
+    column-gap: 14px;
+  }
+
+  .footer-col-links a {
+    font-size: 12.5px;
   }
 }
 
@@ -7885,9 +7900,9 @@ td {
   overflow-wrap: anywhere;
 }
 
-/* Table cells, footer links and the closing shop line wrap the same way, at the word breaks the build inserts, and
-   even out their lines, so no character is left alone on the last one. */
-:root:is(:lang(zh-CN), :lang(zh-TW)) :is(td, th, .footer-col-links li, .hero-shop, .closing-shop, .compare-links a, .closing-desc, .sieve-cta > span, .form-note, .faq-item summary) {
+/* Table cells, footer links, pricing items and short labels wrap at the build's word breaks and even out their lines,
+   so no character is left alone on the last one. */
+:root:is(:lang(zh-CN), :lang(zh-TW)) :is(td, th, .footer-col-links li, .hero-meta-item, .hero-shop, .closing-shop, .compare-links a, .closing-desc, .sieve-cta > span, .form-note, .faq-item summary, .plan-features li, .plan-billed-note, .audience-note, .pricing-footnote) {
   word-break: keep-all;
   overflow-wrap: anywhere;
   text-wrap: pretty;
@@ -7913,8 +7928,13 @@ td {
   line-break: strict;
 }
 
-:root:lang(ja) :is(h1, h2, h3, .btn-label, .nav-popover-title, td, th, .footer-col-links a, .hero-shop, .closing-shop, .compare-links a) {
+:root:lang(ja) :is(h1, h2, h3, .btn-label, .nav-popover-title, .modal-title-text, td, th, .footer-col-links a, .hero-meta-item, .hero-shop, .closing-shop, .closing-desc, .compare-links a, .sieve-cta > span, .form-note, .faq-item summary, .plan-features li, .plan-billed-note, .audience-sub, .audience-note, .pricing-footnote) {
   word-break: auto-phrase;
+}
+
+/* Chromium disables auto-phrase when paired with text-wrap: balance/pretty on short Japanese labels. */
+:root:lang(ja) :is(.audience-sub, .audience-note) {
+  text-wrap: wrap;
 }
 
 :root:lang(ja) .hero-title {
