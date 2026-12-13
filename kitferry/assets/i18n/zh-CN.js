@@ -326,7 +326,9 @@ window.KITFERRY_I18N = {
     "portableModalTitle": "KitFerry v{ver} U 盘便携版（{platform}）",
     "downloadPublishingShort": "公开下载链接正在发布中。请发送邮件至 {email} 获取当前 {platform} 安装包链接。",
     "downloadPublishingWithShop": "公开下载链接正在发布中。请发送邮件至 {email} 获取当前 {platform} 安装包链接；如果你经营电脑维修店或负责企业 IT，也可填写下方的 7 天门店试用码表单。",
-    "emailForInstallerLink": "发邮件获取下载链接"
+    "portablePublishing": "公开便携 U 盘版链接正在发布中。请发邮件至 {email} 获取当前 {platform} 便携 U 盘版下载链接，或申请免费 7 天门店密钥。",
+    "emailForInstallerLink": "发邮件获取下载链接",
+    "emailForPortableLink": "发邮件获取便携版链接"
   },
   "benchTrial": {
     "mailSubject": "申请 7 天门店试用码：{shopName}",

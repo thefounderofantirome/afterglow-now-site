@@ -326,7 +326,9 @@ window.KITFERRY_I18N = {
     "portableModalTitle": "KitFerry v{ver} 포터블 USB ({platform})",
     "downloadPublishingShort": "공개 다운로드 링크를 배포 준비 중입니다. {email} 주소로 메일을 보내 주시면 현재 {platform} 설치 파일 링크를 보내 드립니다.",
     "downloadPublishingWithShop": "공개 다운로드 링크를 배포 준비 중입니다. {email} 주소로 메일을 보내 현재 {platform} 설치 파일 링크를 받으시거나, 수리점을 운영 중이라면 아래 양식으로 7일 매장 키를 신청하세요.",
-    "emailForInstallerLink": "이메일로 설치 링크 받기"
+    "portablePublishing": "포터블 USB 빌드 공개 링크를 준비 중입니다. {email} 주소로 메일을 보내 현재 {platform} 포터블 USB 링크를 받으시거나 무료 7일 매장 키를 신청하세요.",
+    "emailForInstallerLink": "이메일로 설치 링크 받기",
+    "emailForPortableLink": "이메일로 포터블 USB 링크 받기"
   },
   "benchTrial": {
     "mailSubject": "7일 매장 체험 키 신청: {shopName}",

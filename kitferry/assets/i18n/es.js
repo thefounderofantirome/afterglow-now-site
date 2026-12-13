@@ -326,7 +326,9 @@ window.KITFERRY_I18N = {
     "portableModalTitle": "KitFerry v{ver} Portátil USB ({platform})",
     "downloadPublishingShort": "El enlace de descarga pública se está publicando. Escribe a {email} para recibir el enlace actual del instalador para {platform}.",
     "downloadPublishingWithShop": "El enlace de descarga pública se está publicando. Escribe a {email} para recibir el enlace actual del instalador para {platform}, o usa el formulario de clave de taller de 7 días abajo si gestionas un taller de reparación.",
-    "emailForInstallerLink": "Solicitar instalador por correo"
+    "portablePublishing": "El enlace público de la versión portátil USB se está publicando. Escribe a {email} para recibir el enlace actual de la versión portátil USB para {platform}, o solicita una clave gratuita de taller de 7 días.",
+    "emailForInstallerLink": "Solicitar instalador por correo",
+    "emailForPortableLink": "Solicitar enlace USB portátil por correo"
   },
   "benchTrial": {
     "mailSubject": "Solicitud de clave de taller de 7 días: {shopName}",

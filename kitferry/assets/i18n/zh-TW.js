@@ -326,7 +326,9 @@ window.KITFERRY_I18N = {
     "portableModalTitle": "KitFerry v{ver} 隨身碟可攜版（{platform}）",
     "downloadPublishingShort": "公開下載連結正在發佈中。請寄信至 {email} 索取目前的 {platform} 安裝程式連結。",
     "downloadPublishingWithShop": "公開下載連結正在發佈中。請寄信至 {email} 索取目前的 {platform} 安裝程式連結；若你經營電腦維修門市或 IT 團隊，也可填寫下方表單申請免費 7 天門市試用金鑰。",
-    "emailForInstallerLink": "來信索取安裝程式連結"
+    "portablePublishing": "公開隨身碟可攜版連結正在發佈中。請寄信至 {email} 索取目前 {platform} 隨身碟可攜版下載連結，或申請免費 7 天門市試用金鑰。",
+    "emailForInstallerLink": "來信索取安裝程式連結",
+    "emailForPortableLink": "來信索取隨身碟可攜版連結"
   },
   "benchTrial": {
     "mailSubject": "申請 7 天門市試用金鑰：{shopName}",

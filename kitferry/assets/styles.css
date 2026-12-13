@@ -4567,7 +4567,7 @@ ul, ol {
   justify-content: center;
 }
 
-/* ---------- Modal Dialog (Native <dialog> + Legacy .modal-backdrop Support) ---------- */
+/* ---------- Modal Dialog (Native <dialog>) ---------- */
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -4582,6 +4582,7 @@ dialog::backdrop {
 
 .action-dialog {
   width: min(460px, calc(100% - 32px));
+  margin: auto;
   padding: 0;
   border: 0;
   border-radius: var(--r-window);
@@ -4590,36 +4591,12 @@ dialog::backdrop {
   box-shadow: var(--shadow-window);
 }
 
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: var(--scrim);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-
-.modal-backdrop[hidden] {
-  display: none;
-}
-
-.modal-panel {
-  width: min(460px, 100%);
-  border-radius: var(--r-window);
-  background: var(--surface);
-  box-shadow: var(--shadow-window);
-  overflow: hidden;
-}
-
 .modal-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 18px 20px 0;
+  padding: 22px 24px 0;
 }
 
 .modal-close-btn {
@@ -4633,24 +4610,27 @@ dialog::backdrop {
   background: transparent;
   color: var(--ink-3);
   cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
 }
 
-.modal-close-btn:hover {
-  background: var(--well);
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .modal-close-btn:hover {
+    background: var(--well);
+    color: var(--ink);
+  }
 }
 
 .modal-title-text {
   font-family: var(--font-display);
   font-size: 17px;
-  font-weight: 600;
+  font-weight: var(--fw-title);
+  font-stretch: var(--wd-title);
   letter-spacing: -0.015em;
   color: var(--ink);
 }
 
 .modal-body {
-  padding: 10px 20px 18px;
+  padding: 10px 24px 20px;
   font-size: 14.5px;
   line-height: 1.56;
   color: var(--ink-2);
@@ -4661,7 +4641,7 @@ dialog::backdrop {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
-  padding: 0 20px 18px;
+  padding: 0 24px 22px;
 }
 
 /* ---------- 5-Column SEO Footer ---------- */
@@ -5306,7 +5286,8 @@ main:has(.guide-hero) .closing-title {
   .route-code i,
   .route-cable,
   .route-lock,
-  .route-sheet {
+  .route-sheet,
+  .modal-close-btn {
     transition: none;
   }
 }
@@ -5317,8 +5298,7 @@ main:has(.guide-hero) .closing-title {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  dialog::backdrop,
-  .modal-backdrop {
+  dialog::backdrop {
     background: var(--bg);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -7026,10 +7006,17 @@ td {
     align-items: baseline;
   }
 
+  :root:lang(ja) .compare-table tbody td {
+    grid-template-columns: 8.625rem minmax(0, 1fr);
+  }
+
   .compare-table tbody td::before {
     content: attr(data-label);
+    min-width: 0;
+    overflow-wrap: break-word;
     font-size: var(--fs-micro);
     font-weight: 500;
+    line-height: 1.35;
     color: var(--ink-3);
   }
 

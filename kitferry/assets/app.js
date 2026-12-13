@@ -1545,7 +1545,7 @@ if (appWall) {
     const rect = lookupDesk.getBoundingClientRect();
     const topBound = (header?.offsetHeight || 58) + 12;
     const bottomBound = window.innerHeight - 12;
-    if (rect.top < topBound || rect.bottom > bottomBound) {
+    if ((rect.top < topBound || rect.bottom > bottomBound) && typeof lookupDesk.scrollIntoView === "function") {
       lookupDesk.scrollIntoView({
         block: "nearest",
         behavior: reducedMotionQuery.matches ? "auto" : "smooth"
@@ -1601,7 +1601,11 @@ if (appWall) {
     acrobat: ["Adobe Acrobat Pro", "Acrobat"],
     "drake-tax": ["Drake Tax & Lacerte"],
     sage: ["Sage 50 Accounting", "Peachtree"],
+    discord: ["Discord"],
+    slack: ["Slack"],
     zoom: ["Zoom Workplace", "Zoom"],
+    "1password-v2": ["1Password"],
+    "bitwarden-app": ["Bitwarden"],
     vlcmediaplayer: ["VLC media player", "VLC"],
     keepassxc: ["KeePassXC", "KeePass"],
     claude: ["Claude Desktop", "Claude"],
@@ -1611,22 +1615,33 @@ if (appWall) {
     firefox: ["Mozilla Firefox", "Firefox"],
     brave: ["Brave Browser", "Brave"],
     vivaldi: ["Vivaldi, Arc & Opera"],
+    photoshop: ["Photoshop & Lightroom", "Photoshop", "Lightroom", "Lightroom Classic"],
     "adobe-premiere": ["Adobe Premiere Pro", "Premiere"],
-    photoshop: ["Photoshop & Lightroom"],
     "davinci-resolve-app": ["DaVinci Resolve", "Resolve"],
-    ableton: ["Ableton & FL Studio", "Ableton Live", "FL"],
+    "obs-app": ["OBS Studio", "OBS"],
+    blender: ["Blender"],
+    "after-effects": ["After Effects", "Adobe After Effects", "AE"],
+    ableton: ["Ableton & FL Studio", "Ableton Live", "FL Studio", "FL"],
+    gimp: ["GIMP"],
     elgato: ["Stream Deck & Wave", "Elgato", "Wave Link"],
+    notion: ["Notion"],
+    obsidian: ["Obsidian"],
+    thunderbird: ["Thunderbird", "Mozilla Thunderbird"],
     figma: ["Figma & Pro Fonts", "Fonts"],
     "visual-studio-code": ["Visual Studio Code", "VS Code", "VSCode"],
+    cursor: ["Cursor"],
+    windsurf: ["Windsurf"],
     jetbrains: ["JetBrains IDEs", "IntelliJ", "PyCharm", "WebStorm", "Rider", "GoLand", "CLion", "PhpStorm", "DataGrip"],
     git: ["Git & OpenSSH", "SSH"],
     "windows-terminal": ["Terminal & WSL", "Windows Terminal"],
+    docker: ["Docker Desktop", "Docker"],
     postman: ["Postman & Bruno"],
     filezilla: ["FileZilla & PuTTY", "FileZilla", "PuTTY", "SSH", "FTP"],
     telegram: ["Telegram Desktop", "Telegram"],
     wechat: ["WeChat Desktop", "WeChat", "Weixin", "微信"],
     steam: ["Steam & Saves", "Saved Games"],
     tailscale: ["Tailscale & VPNs", "WireGuard", "VPN"],
+    autocad: ["AutoCAD", "Autodesk AutoCAD"],
     "wifi-network": ["Wi-Fi & Network Drives", "WiFi", "Network drives", "Mapped drives"]
   };
 
@@ -2016,43 +2031,56 @@ if (roiJobsInput) {
   syncRoiCalculator();
 }
 
-// Modal helper supporting native <dialog> and legacy .modal-backdrop overlays
+// Modal helper using native <dialog class="action-dialog" id="action-modal">
 const modal = document.getElementById("action-modal");
 const modalTitle = document.getElementById("modal-title");
 const modalCopy = document.getElementById("modal-copy");
 const modalPrimary = document.getElementById("modal-primary-link");
 const modalCopyEmailBtn = document.getElementById("modal-copy-email");
 const modalCloseBtns = document.querySelectorAll("[data-close-modal]");
-const isNativeDialog = typeof HTMLDialogElement !== "undefined" && modal instanceof HTMLDialogElement;
 let modalCopyEmailAddr = "";
+let modalCopyResetTimer = 0;
+
+function clearModalCopyTimer() {
+  if (modalCopyResetTimer) {
+    window.clearTimeout(modalCopyResetTimer);
+    modalCopyResetTimer = 0;
+  }
+}
 
 if (modalCopyEmailBtn) {
   modalCopyEmailBtn.addEventListener("click", async () => {
     if (!modalCopyEmailAddr) return;
+    const expectedAddr = modalCopyEmailAddr;
+    clearModalCopyTimer();
     try {
-      await navigator.clipboard?.writeText(modalCopyEmailAddr);
+      await navigator.clipboard?.writeText(expectedAddr);
     } catch {
       // Clipboard API may be unavailable in restricted contexts; continue calmly.
     }
-    setButtonLabel(modalCopyEmailBtn, t("modals.emailCopied") || modalCopyEmailAddr);
-    window.setTimeout(() => {
-      if (modalCopyEmailAddr) {
-        setButtonLabel(modalCopyEmailBtn, t("modals.copyEmail", { email: modalCopyEmailAddr }) || modalCopyEmailAddr);
+    setButtonLabel(modalCopyEmailBtn, t("modals.emailCopied") || expectedAddr);
+    modalCopyResetTimer = window.setTimeout(() => {
+      modalCopyResetTimer = 0;
+      if (modalCopyEmailAddr === expectedAddr) {
+        setButtonLabel(modalCopyEmailBtn, t("modals.copyEmail", { email: expectedAddr }) || expectedAddr);
       }
     }, 1800);
   });
 }
 
 function closeModal() {
+  clearModalCopyTimer();
   if (!modal) return;
-  if (isNativeDialog) {
+  if (typeof modal.close === "function") {
     if (modal.open) modal.close();
   } else {
-    modal.hidden = true;
+    modal.open = false;
+    modal.removeAttribute("open");
   }
 }
 
 function openModal({ title, copy, href, ctaLabel }) {
+  clearModalCopyTimer();
   if (!modal || !modalTitle || !modalCopy || !modalPrimary) return;
   modalPrimary.onclick = null;
   modalTitle.textContent = title;
@@ -2069,10 +2097,11 @@ function openModal({ title, copy, href, ctaLabel }) {
       modalCopyEmailBtn.hidden = true;
     }
   }
-  if (isNativeDialog) {
+  if (typeof modal.showModal === "function") {
     if (!modal.open) modal.showModal();
   } else {
-    modal.hidden = false;
+    modal.open = true;
+    modal.setAttribute("open", "");
     modalPrimary.focus();
   }
 }
@@ -2081,7 +2110,7 @@ modalCloseBtns.forEach((b) => {
   b.addEventListener("click", closeModal);
 });
 
-if (isNativeDialog && !("closedBy" in HTMLDialogElement.prototype)) {
+if (modal && typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
   const outsideDialog = (e, dlg) => {
     const r = dlg.getBoundingClientRect();
     return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
@@ -2091,13 +2120,7 @@ if (isNativeDialog && !("closedBy" in HTMLDialogElement.prototype)) {
     pressedOutside = outsideDialog(e, modal);
   });
   modal.addEventListener("pointerup", (e) => {
-    if (pressedOutside && outsideDialog(e, modal)) {
-      modal.close();
-    }
-  });
-} else if (!isNativeDialog && modal) {
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.hidden) {
+    if (pressedOutside && outsideDialog(e, modal) && modal.open) {
       closeModal();
     }
   });
@@ -2153,6 +2176,8 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
     const mailtoHref = `mailto:${email}?subject=${subject}`;
     const installerTitle = t(isPortable ? "modals.portableModalTitle" : "modals.installerModalTitle", { ver, platform });
 
+    const installerCta = t(isPortable ? "modals.emailForPortableLink" : "modals.emailForInstallerLink");
+
     // Inside #product ([data-demo]), never open the page <dialog> over the demo stage; resolve in place.
     const inDemo = btn.closest("[data-demo]");
     if (inDemo) {
@@ -2160,7 +2185,7 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
       e.preventDefault();
       const gateEl = btn.closest(".demo-gate");
       const noteEl = btn.closest(".demo-note");
-      const downloadCopy = t("modals.downloadPublishingShort", { email, platform });
+      const downloadCopy = t(isPortable ? "modals.portablePublishing" : "modals.downloadPublishingShort", { email, platform });
       if (gateEl) {
         const titleEl = gateEl.querySelector(".demo-gate-title");
         const bodyEl = gateEl.querySelector(".demo-gate-body");
@@ -2168,7 +2193,7 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
         if (bodyEl) bodyEl.textContent = downloadCopy;
         btn.setAttribute("href", mailtoHref);
         btn.setAttribute("data-demo-mailto-ready", "true");
-        setButtonLabel(btn, t("modals.emailForInstallerLink"));
+        setButtonLabel(btn, installerCta);
         return;
       }
       if (noteEl) {
@@ -2178,7 +2203,7 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
         if (bodyEl) bodyEl.textContent = downloadCopy;
         btn.setAttribute("href", mailtoHref);
         btn.setAttribute("data-demo-mailto-ready", "true");
-        setButtonLabel(btn, t("modals.emailForInstallerLink"));
+        setButtonLabel(btn, installerCta);
         return;
       }
       // Title-bar "Get KitFerry" link opens the in-window overlay card cleanly instead of silently triggering mailto:.
@@ -2187,7 +2212,7 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
           title: installerTitle,
           body: downloadCopy,
           href: mailtoHref,
-          ctaLabel: t("modals.emailForInstallerLink")
+          ctaLabel: installerCta
         });
         if (opened) return;
       }
@@ -2197,11 +2222,14 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
 
     e.preventDefault();
     const hasShopForm = Boolean(document.getElementById("bench-trial"));
+    const modalCopyText = isPortable
+      ? t("modals.portablePublishing", { email, platform })
+      : t(hasShopForm ? "modals.downloadPublishingWithShop" : "modals.downloadPublishingShort", { email, platform });
     openModal({
       title: installerTitle,
-      copy: t(hasShopForm ? "modals.downloadPublishingWithShop" : "modals.downloadPublishingShort", { email, platform }),
+      copy: modalCopyText,
       href: mailtoHref,
-      ctaLabel: t("modals.emailForInstallerLink")
+      ctaLabel: installerCta
     });
   });
 });
