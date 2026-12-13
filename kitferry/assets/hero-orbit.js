@@ -988,7 +988,7 @@ function bootOrbit(stage) {
   function sync() {
     boot.allowMotion = canAnimate && !reducedMotionQuery.matches;
     if (boot.allowMotion && boot.motion === NO_MOTION) boot.motion = createOrbitMotion(orbit, apps, boot.lights);
-    boot.playing = boot.allowMotion && boot.inView && !document.hidden;
+    boot.playing = boot.allowMotion && boot.inView && !document.hidden && !stage.hasAttribute("data-at-rest");
     stage.dataset.playing = String(boot.playing);
     boot.motion.setRunning(boot.playing);
     boot.lights.setRunning(boot.playing);

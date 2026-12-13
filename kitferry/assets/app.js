@@ -517,6 +517,33 @@ if (demoRoot) {
   player.open = true;
   demoBox.before(player);
   player.append(demoBox, demoRoot.querySelector(".demo-foot"));
+  // Both app documents stay in the stage. On wide displays the inactive PC doubles as the switch.
+  const tourFoot = player.querySelector(".demo-foot");
+  const focusBrand = element("div", "focus-brand");
+  focusBrand.setAttribute("aria-hidden", "true");
+  focusBrand.append(player.querySelector(".demo-bar-label img").cloneNode(), "KitFerry");
+  const focusCopy = element("section", "focus-copy");
+  const focusStep = element("span", "focus-step");
+  const focusTitle = element("h3", "focus-title");
+  const focusText = element("p", "focus-text");
+  focusCopy.append(focusStep, focusTitle, focusText);
+  tourFoot.prepend(focusBrand, focusCopy);
+  deviceButtons.forEach(button => {
+    if (button.dataset.device === "both") return;
+    const label = button.dataset.device === "sender" ? t("focus.sender") : t("focus.receiver");
+    button.append(element("span", "focus-switch", label));
+  });
+  function syncFocusCopy() {
+    const active = railButtons[railIndex];
+    if (!expanded || !active || focusCopy.dataset.step === active.dataset.demoStep) return;
+    focusCopy.dataset.step = active.dataset.demoStep;
+    const message = active.querySelector("span")?.cloneNode(true) ?? active.cloneNode(true);
+    const title = message.querySelector("strong");
+    focusStep.textContent = t("focus.step", { step: railIndex + 1, total: railButtons.length });
+    focusTitle.textContent = (title?.textContent ?? active.title).trim();
+    title?.remove();
+    focusText.textContent = message.textContent.trim();
+  }
 
   const DEFAULT_STORY_SELECTION = { count: 10, bytes: 5656022016, mode: "personal", size: "5.3 GB" };
 
@@ -599,7 +626,7 @@ if (demoRoot) {
     wins.forEach((w) => {
       const background = !both && w !== front;
       w.el.querySelector("[data-demo-raise]").disabled = !background || compact || expanded;
-      if (w.frame) w.frame.inert = !interactive || background || !w.ready || w.seeking;
+      if (w.frame) w.frame.inert = !interactive || background || !w.el.hasAttribute("data-live");
       if (w.expand) {
         w.expand.ariaLabel = t(expanded ? "tour.collapse" : "tour.enlarge");
         w.expand.title = w.expand.ariaLabel;
@@ -607,6 +634,11 @@ if (demoRoot) {
       }
     });
     if (moveFocus) front.expand?.focus({ preventScroll: true });
+    syncFocusCopy();
+    if (expanded && !compact && deviceButtons.includes(document.activeElement)) {
+      deviceButtons.find(button => button.dataset.device !== "both" && button.dataset.device !== selected)
+        ?.focus({ preventScroll: true });
+    }
   }
 
   function paintRail() {
@@ -679,6 +711,7 @@ if (demoRoot) {
     });
     if (mode === "live" && started) paintRail();
     syncLayout();
+    syncTools();
   }
 
   function syncTools() {
@@ -686,10 +719,12 @@ if (demoRoot) {
     const watching = mode === "live" && !anyVisitor();
     const playing = watching && !userPaused && !gateWin && !finished;
     playBtn.toggleAttribute("data-playing", playing);
-    playBtn.ariaLabel = !watching ? resumeAllBtn.textContent : finished ? replayBtn.ariaLabel : t(playing ? "orbitPause" : "orbitPlay");
+    playBtn.ariaLabel = mode === "stills" ? t("orbitPlay") : !watching ? resumeAllBtn.textContent
+      : finished ? replayBtn.ariaLabel : t(playing ? "orbitPause" : "orbitPlay");
     playBtn.title = playBtn.ariaLabel;
     resumeAllBtn.hidden = !anyVisitor();
     tryPickingBtn.hidden = !watching || (!compactQuery.matches && !finished);
+    player.toggleAttribute("data-focus-action", !resumeAllBtn.hidden || (!tryPickingBtn.hidden && RAIL[railIndex].seek === "choose"));
   }
 
   function post(win, message) {
@@ -707,22 +742,42 @@ if (demoRoot) {
       : `${t("demoFrameTitles.receiver")} · ${railButtons[railIndex].textContent.trim()}`;
   }
 
-  function usePosters() {
-    window.clearTimeout(readyTimer);
-    closeGate(false, false, false);
-    mode = "stills";
-    demoRoot.dataset.mode = mode;
+  function detachFrames() {
     wins.forEach((win) => {
-      window.clearTimeout(win.seekTimer);
-      win.frame?.remove();
+      win.frame?.closest(".demo-canvas")?.remove();
       win.frame = null;
       win.ready = false;
+    });
+  }
+
+  function usePosters(keepLoading = false) {
+    window.clearTimeout(readyTimer);
+    closeGate(false, false, false);
+    playBtn.removeAttribute("aria-busy");
+    demoRoot.dataset.mode = mode = "stills";
+    demoRoot.toggleAttribute("data-retry", origin !== "null");
+    started = false;
+    if (!keepLoading) {
+      pendingSeek = null;
+      detachFrames();
+    }
+    wins.forEach((win) => {
+      window.clearTimeout(win.seekTimer);
+      win.mode = "idle";
+      win.timelapse = 1;
       win.seeking = false;
       win.el.removeAttribute("data-live");
       setPosterForStep(win, RAIL[railIndex].still);
     });
     setRail(railIndex);
     syncPlayback();
+  }
+
+  function returnToLive() {
+    demoRoot.removeAttribute("data-retry");
+    demoRoot.dataset.mode = mode = "live";
+    pendingSeek ??= { index: railIndex, opts: {} };
+    syncTools();
   }
 
   // A seek remounts the app. Keep both old frames covered until the slower PC has reached its target.
@@ -761,7 +816,9 @@ if (demoRoot) {
 
   function loadFrames() {
     if (mode !== "live" || sender.frame) return;
-    readyTimer = window.setTimeout(usePosters, 15000);
+    // On a slow connection the two modules may still be downloading when the controls fall back to stills.
+    playBtn.setAttribute("aria-busy", "true");
+    readyTimer = window.setTimeout(() => usePosters(true), 15000);
     wins.forEach((win) => {
       const frame = document.createElement("iframe");
       frame.className = "demo-frame";
@@ -796,6 +853,7 @@ if (demoRoot) {
   }
 
   function raise(win, byUser = false) {
+    if (byUser && compactQuery.matches) revealStage();
     if (byUser) manualFocus = win.role;
     if (!win.el.hasAttribute("data-front")) {
       wins.forEach((w) => w.el.toggleAttribute("data-front", w === win));
@@ -845,8 +903,7 @@ if (demoRoot) {
     setClock(stepTimes[RAIL[index].seek]);
     setRail(index);
     wins.forEach((w) => setPosterForStep(w, RAIL[index].still));
-    if (mode !== "live") return;
-    if (!wins.every((w) => w.ready) || anySeeking()) {
+    if (mode !== "live" || !wins.every((w) => w.ready) || anySeeking()) {
       pendingSeek = { index, opts };
       loadFrames();
       return;
@@ -880,9 +937,9 @@ if (demoRoot) {
 
   function revealStage() {
     if (expanded) return;
-    const top = demoBox.getBoundingClientRect().top;
+    const { top, bottom } = demoBox.getBoundingClientRect();
     const limit = (header?.getBoundingClientRect().bottom || 0) + 12;
-    if (top < limit - 10) {
+    if (top < limit - 10 || (compactQuery.matches && bottom > innerHeight && top > limit + 1)) {
       window.scrollBy({ top: top - limit, behavior: reducedMotionQuery.matches ? "instant" : "smooth" });
     }
   }
@@ -1068,6 +1125,8 @@ if (demoRoot) {
       if (gateWin) post(win, { type: "gate-state", open: true });
       if (wins.every((w) => w.ready)) {
         window.clearTimeout(readyTimer);
+        playBtn.removeAttribute("aria-busy");
+        if (mode === "stills") returnToLive();
         if (started && !anyVisitor()) {
           post(win, { type: "resume", t: Math.round(clockNow()), play: false });
         } else {
@@ -1151,6 +1210,7 @@ if (demoRoot) {
   }
 
   function toggleExpansion() {
+    const previous = demoBox.getBoundingClientRect();
     if (!expanded) {
       inlineTop = demoBox.getBoundingClientRect().top;
       demoRoot.style.minHeight = `${demoRoot.offsetHeight}px`;
@@ -1169,6 +1229,15 @@ if (demoRoot) {
     if (!expanded) {
       restorePlayerPosition();
       window.requestAnimationFrame(restorePlayerPosition);
+    }
+    if (demoBox.animate && !reducedMotionQuery.matches) {
+      const bounds = demoBox.getBoundingClientRect();
+      const from = Math.max(.84, Math.min(1.08, previous.width / bounds.width));
+      const offset = (previous.top + previous.height / 2 - bounds.top - bounds.height / 2) * .23;
+      demoBox.animate([
+        { transform: `translateY(${offset}px) scale(${from})`, opacity: .65 },
+        { transform: "none", opacity: 1 }
+      ], { duration: expanded ? 300 : 220, easing: "cubic-bezier(.22,1,.36,1)" });
     }
   }
   player.addEventListener("cancel", (event) => {
@@ -1305,6 +1374,11 @@ if (demoRoot) {
     if (reducedMotionQuery.matches) return;
     const forward = drag.front === sender ? dx < 0 : dx > 0;
     const pull = Math.tanh(dx / 175);
+// In the demoStage pointermove handler, insert this immediately after const pull = Math.tanh(dx / 175);
+    if (expanded) {
+      drag.front.el.style.transform = 'translate3d(' + pull * (forward ? 16 : 5) + '%, 0, 0)';
+      return;
+    }
     const depth = forward ? Math.abs(pull) : 0;
     const back = drag.front === sender ? receiver : sender;
     drag.front.el.style.transform = `translate3d(${pull * (forward ? 32 : 9)}%, 36px, 0) scale(${1 - depth * 0.04})`;
@@ -1319,8 +1393,8 @@ if (demoRoot) {
 
   deviceButtons.forEach((button) => {
     const select = () => {
-      revealStage();
       const device = button.dataset.device;
+      if (!compactQuery.matches) revealStage();
       if (device === "both") {
         if (gateWin) closeGate(false, false);
         manualFocus = "both";
@@ -1343,6 +1417,13 @@ if (demoRoot) {
 
   playBtn.addEventListener("click", () => {
     if (gateWin) return closeGate(true, false);
+    if (mode === "stills" && origin !== "null") {
+      detachFrames();
+      userPaused = false;
+      returnToLive();
+      loadFrames();
+      return;
+    }
     if (anyVisitor()) return keepWatching();
     if (clockNow() >= storyLength) return replay();
     userPaused = !userPaused;
@@ -1605,10 +1686,23 @@ if (sieveLedger) {
   });
 
   // The HTML already carries the dataset's numbers for no-JS readers; the JSON keeps them in step if it is rebuilt.
-  fetch(`${SITE_ROOT}assets/example-pc.json`)
-    .then((res) => (res.ok ? res.json() : null))
-    .then((data) => {
-      if (!data || !Array.isArray(data.items)) return;
+  async function readExample() {
+    const figure = document.getElementById("after-figure");
+    const section = figure?.closest(".after-layout");
+    const choices = section?.querySelector(".after-list");
+    if (figure) {
+      choices.inert = true;
+      const loading = element("p", "example-loading", t("finish.loading"));
+      loading.setAttribute("role", "status");
+      figure.replaceChildren(loading);
+    }
+    try {
+      const res = await fetch(`${SITE_ROOT}assets/example-pc.json`);
+      if (!sieveLedger.isConnected) return;
+      if (!res.ok) throw new Error(String(res.status));
+      const data = await res.json();
+      if (!sieveLedger.isConnected) return;
+      if (!Array.isArray(data?.items) || !data.items.length) throw new Error("Missing example data");
       if (Number(data.network?.bytesPerSecond) > 0) bytesPerSecond = Number(data.network.bytesPerSecond);
       rows.forEach((row) => {
         const item = data.items.find((it) => it.id === row.dataset.item);
@@ -1620,14 +1714,28 @@ if (sieveLedger) {
       });
       paintBars();
       syncLedger();
-      if (afterFigure) mountReceipt(data, rows);
-    })
-    .catch(() => {})
-    .finally(() => {
-      if (!afterFigure) return;
-      delete afterFigure.dataset.preparing;
-      if (!afterFigure.hasAttribute("data-receipt")) afterFigure.querySelector(".receipt-hint")?.remove();
-    });
+      if (figure) {
+        // Keep a deep link below the example aligned while the live scene replaces its illustration.
+        const anchor = document.getElementById(location.hash.slice(1));
+        const before = anchor?.getBoundingClientRect().top;
+        mountReceipt(data, rows);
+        if (!figure.hasAttribute("data-receipt")) throw new Error("Missing example items");
+        choices.inert = false;
+        if (anchor && Math.abs(before - header.getBoundingClientRect().bottom) < 3) {
+          window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: "instant" });
+        }
+      }
+    } catch {
+      if (!figure?.isConnected) return;
+      const retry = element("button", "finish-action", t("finish.retry"));
+      retry.type = "button";
+      retry.addEventListener("click", readExample, { once: true });
+      const error = element("p", "example-error", t("finish.unavailable"));
+      error.setAttribute("role", "alert");
+      figure.replaceChildren(error, retry);
+    }
+  }
+  readExample();
 
   paintBars();
   syncLedger();
@@ -1636,6 +1744,31 @@ if (sieveLedger) {
 // Section 6: #adapters. "All your apps are on the list." Clicking a card or typing any app name shows how it installs and what moves.
 const appWall = document.getElementById("app-wall");
 if (appWall) {
+  const orbit = document.getElementById("orbit-stage");
+  const motion = (parent, target, className) => {
+    const button = element("button", "motion-control " + className);
+    button.type = "button";
+    const update = () => {
+      const paused = target.hasAttribute("data-at-rest");
+      button.ariaLabel = button.title = t(paused ? "orbitPlay" : "orbitPause");
+      button.hidden = reducedMotionQuery.matches;
+    };
+    button.addEventListener("click", () => {
+      target.toggleAttribute("data-at-rest");
+      target.kfOrbit?.sync();
+      update();
+    });
+    update();
+    reducedMotionQuery.addEventListener?.("change", update);
+    parent.append(button);
+  };
+  if (orbit?.kfOrbit) motion(orbit.querySelector(".orbit-card-head") || orbit, orbit, "orbit-control");
+  motion(appWall, appWall, "wall-control");
+  const facts = document.querySelector(".hero-meta");
+  if (facts) {
+    const parts = Array.from(facts.children).flatMap(item => item.textContent.trim().split(" · "));
+    facts.replaceChildren(...parts.map(part => element("span", "hero-meta-item", part)));
+  }
   // Clone each marquee-group once for a seamless 50% loop while keeping screen-reader & tab trees clean
   appWall.querySelectorAll(".marquee-track").forEach((track) => {
     const group = track.querySelector(".marquee-group");
@@ -2030,7 +2163,7 @@ if (appWall) {
   }
 }
 
-// The guides and the receipt share the uncropped, localized product captures.
+// Product captures in the guides open at their full aspect ratio.
 function element(tag, className, text) {
   const el = document.createElement(tag);
   el.className = className;
@@ -2048,9 +2181,6 @@ function openScreen(image, trigger) {
   dialog.setAttribute("closedby", "any");
   dialog.setAttribute("aria-label", t("tour.view"));
   const tools = element("div", "viewer-tools");
-  const zoom = element("button", "btn btn-secondary", t("tour.zoom"));
-  zoom.dataset.screenZoom = "";
-  zoom.setAttribute("aria-pressed", "false");
   const close = element("button", "viewer-close");
   close.ariaLabel = t("tour.close");
   close.autofocus = true;
@@ -2058,8 +2188,6 @@ function openScreen(image, trigger) {
   viewport.tabIndex = 0;
   const full = new Image();
   full.alt = image.alt;
-  zoom.disabled = true;
-  full.addEventListener("load", () => { zoom.disabled = false; });
   full.addEventListener("error", () => {
     full.hidden = true;
     viewport.append(element("p", "viewer-alt", full.alt));
@@ -2067,7 +2195,7 @@ function openScreen(image, trigger) {
   full.src = image.src;
   full.draggable = false;
   const toggleZoom = (event) => {
-    if (zoom.disabled) return;
+    if (!full.naturalWidth) return;
     const box = full.getBoundingClientRect();
     const tapped = event.currentTarget === full;
     const x = tapped && box.width ? (event.clientX - box.left) / box.width : 0.5;
@@ -2075,8 +2203,7 @@ function openScreen(image, trigger) {
     const readable = Math.max(full.naturalWidth / 2, Math.min(full.naturalWidth, box.width * 1.75));
     full.style.setProperty("--viewer-width", `${readable}px`);
     const expanded = dialog.toggleAttribute("data-zoom");
-    zoom.setAttribute("aria-pressed", String(expanded));
-    zoom.textContent = t(expanded ? "tour.fit" : "tour.zoom");
+    full.setAttribute("aria-pressed", String(expanded));
     viewport.scrollTo(x * full.clientWidth - viewport.clientWidth / 2, y * full.clientHeight - viewport.clientHeight / 2);
   };
   let pan = null;
@@ -2102,284 +2229,337 @@ function openScreen(image, trigger) {
   full.addEventListener("click", (event) => {
     if (!dragged) toggleZoom(event);
   });
-  zoom.addEventListener("click", toggleZoom);
+  full.tabIndex = 0;
+  full.setAttribute("role", "button");
+  full.setAttribute("aria-pressed", "false");
+  full.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    toggleZoom({});
+  });
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => {
     dialog.remove();
     trigger.focus({ preventScroll: true });
   }, { once: true });
-  tools.append(zoom, close);
+  tools.append(close);
   viewport.append(full);
   dialog.append(tools, viewport);
   document.body.append(dialog);
   dialog.showModal();
 }
 
-function addScreenButton(parent, getImage) {
+document.querySelectorAll(".guide-screen-frame").forEach(frame => {
+  const image = frame.querySelector("img");
+  const key = image?.dataset.screenKey;
+  if (key === "report-handoff") {
+    const pdf = element("a", "guide-pdf", t("finish.record"));
+    pdf.href = SITE_ROOT + "assets/screens/" + (PAGE_LANG === "en" ? "" : PAGE_LANG + "/") + "KitFerry-4819.pdf";
+    pdf.download = "KitFerry-4819.pdf";
+    frame.append(pdf);
+    return;
+  }
+  // These two captures contain individual paths and file quantities worth reading at full size.
+  if (key !== "app-drive" && key !== "app-selection-office") return;
   const button = element("button", "screen-open");
   button.type = "button";
   button.dataset.screenOpen = "";
   button.setAttribute("aria-haspopup", "dialog");
   button.ariaLabel = t("tour.enlarge");
   button.title = button.ariaLabel;
-  button.addEventListener("click", () => openScreen(getImage(), button));
-  parent.append(button);
-  return button;
-}
-
-document.querySelectorAll(".guide-screen-frame").forEach((frame) => {
-  const img = frame.querySelector("img");
-  if (img) addScreenButton(frame, () => img);
+  button.addEventListener("click", () => openScreen(image, button));
+  frame.append(button);
 });
 
-// The finish stays independent of the embedded app. Every action here is reversible.
-// Keep the example undo and sign-in list local to this section. The transfer ledger
-// supplies the localized names and artwork, the story supplies membership and sizes.
+// One local record drives the restore point, account tasks and printout.
+const afterFigure = document.getElementById("after-figure");
 function mountReceipt(data, rows) {
-  const items = data.items.filter((item) => item.inStory);
-  const accounts = items.filter((item) => item.requiresSignIn && !item.needsManualAppInstall);
-  const sources = new Map(rows.map((row) => [row.dataset.item, row]));
-  if (!items.length || !accounts.length || !items.every((item) => sources.has(item.id))) return;
-  const nameOf = (item) => sources.get(item.id).querySelector(".ledger-name").textContent;
-  const iconOf = (item) => sources.get(item.id).querySelector(".ledger-pick img").cloneNode();
-  const head = afterFigure.querySelector(".after-bar");
-  const panel = element("div", "receipt");
-  const summary = element("div", "receipt-summary");
-  const status = element("div", "receipt-status");
-  status.setAttribute("role", "status");
-  status.setAttribute("aria-atomic", "true");
-  const size = element("strong", "receipt-size");
-  size.dataset.receiptSize = "";
-  const progress = element("strong", "receipt-checks");
-  const label = element("span", "receipt-label", t("tour.onPC"));
-  const accountLabel = element("span", "receipt-account-label", t("tour.signedIn"));
-  status.append(label, size, accountLabel, progress);
-  const dock = element("div", "receipt-dock");
-  const list = element("div", "receipt-list");
-  list.setAttribute("role", "group");
-  list.ariaLabel = t("tour.undoHelp");
-  const checklist = element("div", "receipt-signins");
+  const items = data.items.filter(item => item.inStory);
+  const sources = new Map(rows.map(row => [row.dataset.item, row]));
+  if (!items.length || !items.every(item => sources.has(item.id))) return;
+  const nameOf = item => sources.get(item.id).querySelector(".ledger-name").textContent;
+  const iconOf = item => sources.get(item.id).querySelector(".ledger-pick img").cloneNode();
+  const content = item => t("finish.content." + item.id);
+  const account = item => item.requiresSignIn && !item.needsManualAppInstall;
   const undone = new Set();
-  const checked = new Set();
-  const tiles = new Map();
-  const updateTotal = () => {
-    const remaining = items.reduce((sum, item) => sum + (undone.has(item.id) ? 0 : item.moveBytes), 0);
-    size.textContent = formatBytes(remaining);
-  };
-  const updateProgress = () => {
-    progress.textContent = `${checked.size} / ${accounts.length}`;
-  };
-  // Lead with the app that needs a manual install in the original report.
-  const ordered = [...items].sort((a, b) => Number(b.needsManualAppInstall) - Number(a.needsManualAppInstall));
-  for (const item of ordered) {
-    const tile = element("button", "receipt-tile");
-    tile.type = "button";
-    tile.dataset.receiptItem = item.id;
-    tile.ariaLabel = nameOf(item);
-    tile.title = tile.ariaLabel;
-    tile.toggleAttribute("data-account", accounts.includes(item));
-    tile.append(iconOf(item));
-    dock.append(tile);
-    tiles.set(item.id, tile);
-    const row = element("div", "receipt-entry");
-    const name = nameOf(item);
-    const button = element("button", "receipt-undo");
+  const signed = new Set();
+  const transferred = item => !undone.has(item.id);
+  const label = key => t("finish." + key);
+  const makeButton = (css, copy) => {
+    const button = element("button", css, copy);
     button.type = "button";
-    button.dataset.undoItem = item.id;
-    tile.addEventListener("click", () => {
-      const signingIn = afterFigure.dataset.shot === "signin";
-      const target = signingIn ? checklist.querySelector(`[data-account-id="${item.id}"]`) : button;
-      if (!target) return;
-      if (!signingIn) {
-        const offset = row.getBoundingClientRect().top - list.getBoundingClientRect().top;
-        list.scrollBy({ top: offset - (list.clientHeight - row.offsetHeight) / 2, behavior: reducedMotionQuery.matches ? "instant" : "smooth" });
-      }
-      target.focus({ preventScroll: true });
-      if (signingIn) target.click();
-      else if (!reducedMotionQuery.matches && row.animate) {
-        row.getAnimations().forEach((anim) => anim.cancel());
-        row.animate([{ backgroundColor: "var(--accent-soft)" }, { backgroundColor: "transparent" }], { duration: 760 });
-      }
-    });
-    const render = () => {
-      const off = undone.has(item.id);
-      row.toggleAttribute("data-undone", off);
-      tile.toggleAttribute("data-undone", off);
-      button.textContent = t(off ? "tour.restore" : "tour.undo");
-      button.ariaLabel = `${button.textContent} · ${name}`;
-      button.setAttribute("aria-pressed", String(off));
-    };
-    button.addEventListener("click", () => {
-      if (!undone.delete(item.id)) undone.add(item.id);
-      render();
-      updateTotal();
-    });
-    row.append(iconOf(item), element("span", "receipt-name", name), element("span", "receipt-weight", formatBytes(item.moveBytes)), button);
-    list.append(row);
-    render();
-  }
-  for (const item of accounts) {
-    const row = element("label", "receipt-entry");
-    const box = element("input", "receipt-box");
+    return button;
+  };
+  const draw = (path, cls = "") => {
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("class", "finish-icon " + cls);
+    const stroke = document.createElementNS(icon.namespaceURI, "path");
+    stroke.setAttribute("d", path);
+    icon.append(stroke);
+    return icon;
+  };
+  const arrow = "M4 10V4m0 6h6M4 10a8.5 8.5 0 1 1 .8 6";
+  const animate = (target, frames, duration = 320) => {
+    if (!target?.animate || reducedMotionQuery.matches) return;
+    target.getAnimations().forEach(a => a.cancel());
+    target.animate(frames, { duration, easing: "cubic-bezier(.22,1,.36,1)" });
+  };
+  const layout = document.querySelector(".after-layout");
+  const copy = layout.querySelector(".after-copy");
+  const tabs = copy.querySelector(".after-list");
+  const options = Array.from(tabs.querySelectorAll("[data-after-shot]"));
+
+  options.forEach(tab => {
+    const title = tab.querySelector("strong");
+    const intro = element("span", "after-explain");
+    intro.append(...Array.from(tab.childNodes).filter(node => node !== title));
+    const short = element("span", "after-short", t("tour." + tab.dataset.afterShot));
+    tab.replaceChildren(title, short, intro);
+  });
+  const head = element("div", "finish-head");
+  const monitor = draw("M4 3h16a2 2 0 0 1 2 2v11H2V5a2 2 0 0 1 2-2Zm8 13v5m-5 0h10");
+  head.append(monitor, element("span", "finish-pc", label("example") + " · " + data.newPc.hostname));
+  const scenes = element("div", "finish-scenes");
+  const rewind = element("section", "finish-scene rewind");
+  const accounts = element("section", "finish-scene accounts");
+  const report = element("section", "finish-scene delivery");
+  const panels = { undo: rewind, signin: accounts, report };
+  scenes.append(rewind, accounts, report);
+  const toolbar = element("div", "finish-bottom");
+  toolbar.setAttribute("role", "status");
+  toolbar.setAttribute("aria-atomic", "true");
+  const kept = element("span", "finish-kept");
+  const size = element("strong", "finish-size");
+  size.dataset.receiptSize = "";
+  toolbar.append(kept, size);
+
+  // Pick another item without changing it. Only the explicit action exchanges the two snapshots.
+  const picker = element("select", "rewind-picker");
+  picker.dataset.restorePick = "";
+  picker.ariaLabel = label("choose");
+  for (const item of items) picker.append(new Option(nameOf(item), item.id));
+  const stack = element("div", "rewind-stack");
+  const restored = element("div", "rewind-paper rewind-before");
+  const moved = element("div", "rewind-paper rewind-moved");
+  const tags = [restored, moved].map((card, i) => {
+    const tab = element("span", "rewind-time");
+    tab.append(draw(i ? "M4 12h16m-6-6 6 6-6 6" : arrow + "M12 7v5l3 2"), label(i ? "after" : "point"));
+    const face = element("div", "rewind-face");
+    const art = element("div", "rewind-art");
+    const title = element("strong", "rewind-name");
+    const text = element("span", "rewind-summary");
+    const value = element("span", "rewind-value");
+    face.append(art, title, text, value);
+    card.append(tab, face);
+    return { card, art, title, text, value };
+  });
+  const choose = element("label", "rewind-choose");
+  choose.append(element("span", "rewind-label", label("choose")), picker, draw("M7 10l5 5 5-5"));
+  stack.append(restored, moved, choose);
+  const undo = makeButton("finish-action rewind-action");
+  const feedback = element("div", "rewind-result");
+  feedback.setAttribute("role", "status");
+  rewind.append(stack, undo, feedback);
+
+  const heading = element("div", "account-heading");
+  const count = element("strong", "account-title");
+  count.dataset.checkTitle = "";
+  count.setAttribute("role", "status");
+  heading.append(count, element("span", "account-instruction", label("accountHelp")));
+  const accountHead = element("div", "account-top");
+  accountHead.append(heading);
+  const checklist = element("div", "account-list");
+  accounts.append(accountHead, checklist);
+  const accountRows = items.filter(account).map(item => {
+    const row = element("label", "account-line");
+    const box = element("input", "account-input");
     box.type = "checkbox";
     box.dataset.accountId = item.id;
-    box.addEventListener("change", () => {
-      if (box.checked) checked.add(item.id);
-      else checked.delete(item.id);
-      tiles.get(item.id).toggleAttribute("data-checked", box.checked);
-      updateProgress();
-    });
-    row.append(iconOf(item), element("span", "receipt-name", nameOf(item)), box);
+    box.ariaLabel = label("confirm") + " · " + nameOf(item);
+    const check = element("span", "account-tick");
+    check.append(draw("m5 12 4.5 4.5L19 7"));
+    const state = element("span", "account-state");
+    row.append(box, check, iconOf(item), element("span", "account-name", nameOf(item)), state);
     checklist.append(row);
+    box.addEventListener("change", () => {
+      if (box.checked) signed.add(item.id);
+      else signed.delete(item.id);
+      render();
+      animate(count, [{ opacity: .3, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 230);
+      if (box.checked) animate(check, [{ transform: "scale(.88)" }, { transform: "scale(1.12)", offset: .45 }, { transform: "scale(1)" }], 270);
+    });
+    return { row, box, item, state };
+  });
+
+  report.dataset.transferReport = "";
+  const sheet = element("article", "delivery-paper");
+  const brand = element("header", "delivery-brand");
+  const boat = new Image(25, 25);
+  boat.alt = "";
+  boat.src = SITE_ROOT + "assets/icons/kitferry.svg";
+  brand.append(boat, element("strong", "", "KitFerry"), element("span", "", "№ 4819"));
+  const title = element("h3", "delivery-title", label("report"));
+  const direction = element("div", "delivery-pcs");
+  direction.append(element("span", "", data.oldPc.hostname), draw("M3 12h18m-6-6 6 6-6 6"), element("span", "", data.newPc.hostname));
+  const summary = element("div", "delivery-summary");
+  const toDo = element("div", "delivery-tasks");
+  const detail = element("div", "delivery-rows");
+  const disclosure = element("details", "delivery-detail");
+  const action = element("summary", "delivery-action", label("details"));
+  const printButton = makeButton("finish-action");
+  printButton.dataset.print = "";
+  printButton.append(draw("M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6Zm11-3h1"), label("print"));
+  disclosure.append(action, detail, printButton);
+  const summaryCount = element("strong", "delivery-count");
+  const summarySize = element("span", "delivery-amount");
+  summary.append(summaryCount, summarySize);
+  sheet.append(brand, title, direction, summary, toDo, disclosure);
+  report.append(sheet);
+  const reportRows = items.map(item => {
+    const row = element("div", "delivery-row");
+    row.dataset.reportItem = item.id;
+    const state = element("span", "delivery-state");
+    row.append(iconOf(item), element("span", "delivery-item", nameOf(item)), state,
+      element("span", "delivery-weight", formatBytes(item.moveBytes)));
+    detail.append(row);
+    return { item, row, state };
+  });
+  let active = "undo";
+  let selected = items[0];
+  let lastEvent = "";
+  function render() {
+    const current = items.filter(transferred);
+    const signedApps = current.filter(account);
+    const todo = signedApps.filter(item => !signed.has(item.id));
+    const total = formatBytes(current.reduce((sum, item) => sum + item.moveBytes, 0));
+    size.textContent = summarySize.textContent = total;
+    kept.textContent = summaryCount.textContent = t("finish.kept", { count: current.length });
+    const off = !transferred(selected);
+    stack.toggleAttribute("data-reverted", off);
+    tags.forEach(({ card, art, title, text, value }, i) => {
+      const rear = off === (i === 1);
+      card.setAttribute("aria-hidden", String(rear));
+      if (art.dataset.app !== selected.id) {
+        art.dataset.app = selected.id;
+        art.replaceChildren(iconOf(selected));
+      }
+      title.textContent = nameOf(selected);
+      text.textContent = i ? content(selected) : label("back");
+      value.textContent = i ? formatBytes(selected.moveBytes) + "  ·  " + t("finish.files", { count: formatNumber(selected.fileCount) })
+        : t("finish.unaffected", { count: items.length - 1 });
+    });
+    undo.dataset.undoItem = selected.id;
+    undo.setAttribute("aria-pressed", String(off));
+    undo.replaceChildren(draw(arrow), label(off ? "redo" : "undo"));
+    feedback.textContent = lastEvent;
+    count.textContent = !signedApps.length ? label("empty") : !todo.length ? label("complete") : t("finish.remaining", { count: todo.length });
+    accounts.toggleAttribute("data-all-clear", !todo.length);
+    for (const { row, item, state, box } of accountRows) {
+      row.hidden = !transferred(item);
+      box.checked = signed.has(item.id);
+      state.textContent = label(box.checked ? "done" : "pending");
+    }
+
+    const pending = current.filter(item => item.needsManualAppInstall).map(item => t("finish.install", { name: nameOf(item) }));
+    if (todo.length) pending.push(t("finish.signInTo", { name: todo.map(nameOf).join(" · ") }));
+    toDo.replaceChildren(element("strong", "", label("todo")));
+    for (const line of pending.length ? pending : [label("allClear")]) toDo.append(element("p", "", line));
+    for (const { row, item, state } of reportRows) {
+      const status = !transferred(item) ? "undone" : !account(item) ? "kept" : signed.has(item.id) ? "checked" : "pending";
+      row.dataset.state = status;
+      state.textContent = label({ undone: "undone", kept: "keptLabel", checked: "done", pending: "pending" }[status]);
+    }
   }
-  updateTotal();
-  updateProgress();
-  summary.append(status, dock);
-  panel.append(summary, list, checklist);
-  head.after(panel);
-  afterFigure.dataset.receipt = data.newPc.hostname;
-  afterFigure.dispatchEvent(new Event("receiptchange"));
-}
-
-function afterScreen() {
-  const key = afterFigure.dataset.shot === "undo" ? "undo" : "report";
-  return afterFigure.querySelector(`[data-after-img="${key}"]`);
-}
-
-const afterFigure = document.getElementById("after-figure");
-if (afterFigure) {
-  const afterTabs = Array.from(document.querySelectorAll("[data-after-shot]"));
-  const afterCaption = afterFigure.querySelector("[data-after-caption]");
-  const afterMark = afterFigure.querySelector(".after-mark");
-  const reportImage = afterFigure.querySelector('[data-after-img="report"]');
-  // Hidden lazy images receive no intersection events, even when the receipt is fully visible.
-  const prepareScreens = () => {
-    afterFigure.querySelectorAll("[data-after-img]").forEach((image) => { image.loading = "eager"; });
-  };
-  if ("IntersectionObserver" in window) {
-    const images = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      prepareScreens();
-      images.disconnect();
-    }, { rootMargin: "400px 0px" });
-    images.observe(afterFigure);
-  } else prepareScreens();
-  const open = addScreenButton(afterFigure.querySelector(".after-bar"), afterScreen);
-  afterFigure.dataset.preparing = "";
-  const caption = afterFigure.querySelector(".after-caption");
-  const hint = element("span", "receipt-hint");
-  const original = element("button", "receipt-original");
-  original.type = "button";
-  original.setAttribute("aria-haspopup", "dialog");
-  original.addEventListener("click", () => openScreen(afterScreen(), original));
-  const pdf = element("a", "receipt-pdf", `${t("tour.openReport")} (PDF)`);
-  pdf.href = `${SITE_ROOT}assets/screens/${PAGE_LANG === "en" ? "" : `${PAGE_LANG}/`}KitFerry-4819.pdf`;
-  pdf.target = "_blank";
-  pdf.rel = "noopener";
-  caption.replaceChildren(hint, pdf, original);
-  original.textContent = t("tour.view");
-  const syncReceipt = () => {
-    const { shot, receipt } = afterFigure.dataset;
-    if (receipt && shot !== "report") afterCaption.textContent = `${t("tour.example")} · ${receipt}`;
-    hint.textContent = shot === "report" ? "" : t(shot === "signin" ? "tour.signinHelp" : "tour.undoHelp");
-    pdf.hidden = shot !== "report";
-  };
-  afterFigure.addEventListener("receiptchange", syncReceipt);
-  syncReceipt();
-  const list = document.querySelector(".after-list");
-  const stacked = window.matchMedia("(max-width: 1060px)");
-  const orient = () => list.setAttribute("aria-orientation", stacked.matches ? "horizontal" : "vertical");
-  orient();
-  stacked.addEventListener?.("change", orient);
-  const finePrint = element("div", "after-descriptions");
-  afterFigure.after(finePrint);
-  list.dataset.enhanced = "";
-  afterTabs.forEach((tab) => {
-    const title = tab.querySelector("strong");
-    const label = element("span", "after-short", t(`tour.${tab.dataset.afterShot}`));
-    const detail = element("span", "after-detail");
-    const body = element("span", "after-body");
-    body.append(...Array.from(tab.childNodes).filter((node) => node !== title));
-    detail.append(body);
-    tab.append(label, detail);
-    const text = body.cloneNode(true);
-    text.dataset.description = tab.dataset.afterShot;
-    finePrint.append(text);
+  picker.addEventListener("change", () => {
+    selected = items.find(item => item.id === picker.value);
+    lastEvent = "";
+    render();
+    animate(stack, [{ opacity: .4, transform: "translateX(9px)" }, { opacity: 1, transform: "none" }]);
   });
-  afterFigure.querySelector(".after-view").addEventListener("click", () => open.click());
-  let markSwitchTimer = 0;
-  let markSwitchRaf = 0;
-  const CAPTIONS = {
-    undo: t("afterCaptions.undo"),
-    signin: t("afterCaptions.signin"),
-    report: t("afterCaptions.report")
-  };
-  if (afterMark) afterMark.dataset.mark = afterFigure.dataset.shot || "undo";
-  let requested = null;
-  const selectShot = async (tab, focus = false) => {
-    requested = tab;
-    if (tab.dataset.afterShot === "report" && !reportImage.complete && reportImage.decode) {
-      prepareScreens();
-      afterFigure.setAttribute("aria-busy", "true");
-      // A failed preview still leaves the full, printable report available.
-      await reportImage.decode().catch(() => {});
-      if (requested !== tab) return;
-    }
-    afterFigure.removeAttribute("aria-busy");
-    const prevShot = afterFigure.dataset.shot || "undo";
-    afterTabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
+  undo.addEventListener("click", () => {
+    const positions = tags.map(({ card }) => getComputedStyle(card).transform);
+    const redo = undone.delete(selected.id);
+    if (!redo) undone.add(selected.id);
+    lastEvent = t(redo ? "finish.reapplied" : "finish.restored", { name: nameOf(selected) });
+    render();
+    tags.forEach(({ card }, i) => {
+      const front = card.getAttribute("aria-hidden") === "false";
+      card.getAnimations().forEach(a => a.cancel());
+      const end = getComputedStyle(card).transform;
+      animate(card, [
+        { transform: positions[i], zIndex: front ? 1 : 2 },
+        { transform: front ? "translate(-4%, -28%) rotate(-4deg)" : "translate(7%, 10%) rotate(4deg)", zIndex: front ? 2 : 1, offset: .38 },
+        { transform: end, zIndex: front ? 2 : 1 }
+      ], 530);
     });
-    const shot = tab.getAttribute("data-after-shot") || "undo";
-    afterFigure.dataset.shot = shot;
+    animate(size, [{ transform: "translateY(-5px)", opacity: .2 }, { transform: "none", opacity: 1 }], 280);
+    animate(feedback, [{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }]);
+  });
+  const stacked = window.matchMedia("(max-width: 920px)");
+  const orient = () => tabs.setAttribute("aria-orientation", stacked.matches ? "horizontal" : "vertical");
+  function show(tab, focus = false) {
+    const key = tab.dataset.afterShot;
+    const next = panels[key];
+    for (const option of options) {
+      const on = option === tab;
+      option.setAttribute("aria-selected", String(on));
+      option.tabIndex = on ? 0 : -1;
+    }
+    afterFigure.dataset.shot = key;
     afterFigure.setAttribute("aria-labelledby", tab.id);
-    if (afterCaption) afterCaption.textContent = CAPTIONS[shot] || "";
-    syncReceipt();
-    if (shot !== prevShot && !reducedMotionQuery.matches) {
-      const surface = afterFigure.querySelector(shot === "report" ? ".after-view" : ".receipt");
-      if (surface?.animate) {
-        surface.getAnimations().forEach((anim) => anim.cancel());
-        surface.animate(
-          [{ opacity: 0.45, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
-          { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
-        );
-      }
+    for (const panel of Object.values(panels)) panel.inert = panel !== next;
+    if (key !== active) {
+      if (key !== "report") disclosure.open = false;
+      const direction = options.indexOf(tab) > options.findIndex(o => o.dataset.afterShot === active) ? 1 : -1;
+      animate(next, [{ opacity: .12, transform: "translateX(" + direction * 12 + "px)" }, { opacity: 1, transform: "none" }], 280);
     }
-    if (afterMark && shot !== prevShot) {
-      window.clearTimeout(markSwitchTimer);
-      window.cancelAnimationFrame(markSwitchRaf);
-      if (reducedMotionQuery.matches) {
-        afterMark.dataset.mark = shot;
-        delete afterFigure.dataset.markSwitching;
-      } else {
-        afterFigure.dataset.markSwitching = "true";
-        markSwitchTimer = window.setTimeout(() => {
-          afterMark.dataset.mark = shot;
-          markSwitchRaf = window.requestAnimationFrame(() => {
-            delete afterFigure.dataset.markSwitching;
-          });
-        }, 100);
-      }
-    }
-    if (focus) tab.focus();
-  };
-  afterTabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => selectShot(tab));
-    tab.addEventListener("keydown", (e) => {
-      const last = afterTabs.length - 1;
-      const next =
-        e.key === "ArrowDown" || e.key === "ArrowRight" ? (i + 1) % afterTabs.length
-        : e.key === "ArrowUp" || e.key === "ArrowLeft" ? (i - 1 + afterTabs.length) % afterTabs.length
-        : e.key === "Home" ? 0
-        : e.key === "End" ? last
-        : -1;
-      if (next < 0) return;
-      e.preventDefault();
-      selectShot(afterTabs[next], true);
+    active = key;
+    if (focus) tab.focus({ preventScroll: true });
+  }
+  for (const [index, tab] of options.entries()) {
+    tab.addEventListener("click", () => show(tab));
+    tab.addEventListener("keydown", event => {
+      const end = options.length - 1;
+      const target = { ArrowLeft: (index + end) % options.length, ArrowUp: (index + end) % options.length,
+        ArrowRight: (index + 1) % options.length, ArrowDown: (index + 1) % options.length, Home: 0, End: end }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      show(options[target], true);
     });
+  }
+  disclosure.addEventListener("toggle", () => {
+    action.textContent = label(disclosure.open ? "less" : "details");
+    if (disclosure.open) {
+      animate(detail, [{ opacity: .3, transform: "translateY(-5px)" }, { opacity: 1, transform: "none" }], 210);
+      if (action.getBoundingClientRect().bottom + 90 > innerHeight) {
+        action.scrollIntoView({ block: "center", behavior: reducedMotionQuery.matches ? "instant" : "smooth" });
+      }
+    }
   });
+  disclosure.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !disclosure.open) return;
+    disclosure.open = false;
+    action.focus();
+  });
+  printButton.addEventListener("click", () => {
+    document.querySelector("[data-print-copy]")?.remove();
+    const print = sheet.cloneNode(true);
+    print.querySelector("details").replaceWith(print.querySelector(".delivery-rows"));
+    print.dataset.printCopy = "";
+    document.body.append(print);
+    window.print();
+  });
+  window.addEventListener("afterprint", () => document.querySelector("[data-print-copy]")?.remove());
+  stacked.addEventListener?.("change", orient);
+  orient();
+  render();
+  show(options[0]);
+  afterFigure.replaceChildren(head, scenes);
+  tabs.before(toolbar);
+  afterFigure.dataset.receipt = data.newPc.hostname;
+  layout.dataset.enhanced = "";
 }
 
 // The billing tabs reveal the same plan and checkout link that sit side by side on a wide screen.
@@ -2606,6 +2786,7 @@ if (modal && typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDia
 
 // Plan checkout triggers
 document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
+  if (!cfg.checkoutUrls?.[btn.dataset.checkoutPlan]) setButtonLabel(btn, t("finish.payment"));
   btn.addEventListener("click", (e) => {
     const basePlan = btn.getAttribute("data-checkout-plan");
     const urls = cfg.checkoutUrls || {};
@@ -2634,6 +2815,26 @@ document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
 
 // Download triggers
 document.querySelectorAll("[data-download-kind]").forEach((btn) => {
+  if (btn.closest(".hero-actions, .closing-actions") && !cfg.downloads?.[btn.dataset.downloadKind]) {
+    setButtonLabel(btn, t("finish.request"));
+  }
+  if (btn.closest(".closing-actions")) {
+    const desktopText = btn.textContent.trim();
+    const handheld = window.matchMedia("(max-width: 760px) and (pointer: coarse)");
+    let copyTimer;
+    const refresh = () => setButtonLabel(btn, handheld.matches ? t("finish.copy") : desktopText);
+    refresh();
+    handheld.addEventListener?.("change", refresh);
+    btn.addEventListener("click", async event => {
+      if (!handheld.matches) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const link = document.querySelector('link[rel="canonical"]').href + "#download";
+      setButtonLabel(btn, await copyToClipboard(link) ? t("demoCopyLink.copiedBtn") : link);
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(refresh, 3500);
+    });
+  }
   btn.addEventListener("click", (e) => {
     const rawKind = btn.getAttribute("data-download-kind");
     const kind = rawKind === "macUniversalUrl" && !hasMacDownload ? "windowsInstallerUrl" : rawKind;
@@ -2719,6 +2920,7 @@ const trialNoticeText = document.getElementById("bench-trial-notice-text");
 const trialSubmit = document.getElementById("bench-trial-submit");
 
 if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
+  if (!cfg.accountApiBase?.trim()) setButtonLabel(trialSubmit, t("finish.trial"));
   trialForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const formData = new FormData(trialForm);
@@ -2831,109 +3033,53 @@ if (orbitStage && typeof window.KITFERRY_HERO_ORBIT === "function") {
   if (reduce.matches || !("IntersectionObserver" in window)) return;
   root.classList.add("kf-motion");
 
-  // Progressive-enhancement WAAPI disclosure choreography for #faq .faq-item (reversible mid-flight; native <details> without JS).
+  // The summary keeps the same height at both ends, even when a question wraps.
   document.querySelectorAll(".faq-item").forEach((details) => {
     const summary = details.querySelector("summary");
     const body = details.querySelector(":scope > p");
-    if (!summary || !body) return;
-    let state = "idle";
-    let boxAnim = null;
-    let bodyAnim = null;
-    let token = 0;
+    if (!summary || !body || !details.animate) return;
+    let height, fade;
 
-    summary.addEventListener("click", (e) => {
-      if (reduce.matches || typeof details.animate !== "function") return;
-      e.preventDefault();
-
-      const borderBottom = Number.parseFloat(getComputedStyle(details).borderBottomWidth) || 0;
-      const startHeight = details.getBoundingClientRect().height;
-      const currentBodyOpacity = details.open
-        ? Number.parseFloat(getComputedStyle(body).opacity) || 0
-        : 0;
-
-      const myToken = ++token;
-      boxAnim?.cancel();
-      bodyAnim?.cancel();
-
-      const shouldCollapse = details.open && state !== "collapsing";
-
-      if (shouldCollapse) {
-        state = "collapsing";
-        details.dataset.closing = "true";
-        const endHeight = summary.getBoundingClientRect().height + borderBottom;
-        details.style.overflow = "hidden";
-        bodyAnim = body.animate(
-          [
-            { opacity: currentBodyOpacity, transform: "none" },
-            { opacity: 0, transform: "translateY(-3px)" }
-          ],
-          { duration: 110, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "forwards" }
-        );
-        boxAnim = details.animate(
-          [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
-          { duration: 170, easing: "cubic-bezier(0.2, 0, 0, 1)" }
-        );
-        boxAnim.onfinish = () => {
-          if (token !== myToken) return;
-          details.open = false;
-          delete details.dataset.closing;
-          details.style.overflow = "";
-          bodyAnim?.cancel();
-          bodyAnim = null;
-          boxAnim = null;
-          state = "idle";
-        };
-      } else {
-        state = "expanding";
-        delete details.dataset.closing;
-        details.open = true;
-        details.style.overflow = "hidden";
-        const endHeight = details.scrollHeight + borderBottom;
-        boxAnim = details.animate(
-          [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
-          { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
-        );
-        bodyAnim = body.animate(
-          [
-            { opacity: currentBodyOpacity, transform: "translateY(-4px)" },
-            { opacity: 1, transform: "none" }
-          ],
-          { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }
-        );
-        boxAnim.onfinish = () => {
-          if (token !== myToken) return;
-          details.style.overflow = "";
-          bodyAnim?.cancel();
-          bodyAnim = null;
-          boxAnim = null;
-          state = "idle";
-        };
-      }
+    summary.addEventListener("click", (event) => {
+      if (reduce.matches && !height) return;
+      event.preventDefault();
+      const close = details.open && !details.hasAttribute("data-closing");
+      const before = details.getBoundingClientRect().height;
+      const opacity = details.open ? getComputedStyle(body).opacity : "0";
+      height?.cancel();
+      fade?.cancel();
+      details.toggleAttribute("data-closing", close);
+      details.open = true;
+      details.style.overflow = "hidden";
+      const border = parseFloat(getComputedStyle(details).borderBottomWidth) || 0;
+      const target = close ? summary.getBoundingClientRect().height + border : details.getBoundingClientRect().height;
+      const options = {
+        duration: reduce.matches ? 0 : close ? 190 : 240,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "both"
+      };
+      height = details.animate([{ height: before + "px" }, { height: target + "px" }], options);
+      fade = body.animate([{ opacity }, { opacity: close ? 0 : 1 }], { ...options, duration: close ? 130 : options.duration });
+      const current = height;
+      height.finished.then(() => {
+        if (current !== height) return;
+        details.open = !close;
+        details.removeAttribute("data-closing");
+        details.style.overflow = "";
+        height.cancel();
+        fade.cancel();
+        height = fade = null;
+      }, () => {});
     });
   });
 
   // What reveals, and which groups stagger (index -> 50ms steps, capped at 5).
   const single = [
-    "main .section-head",
-    ".faq-head",
-    ".sieve-stat",
-    ".ledger",
-    ".sieve-foot",
-    ".compare-scroll, .compare-wrap",
-    ".audience-home",
-    ".audience-shop-head",
-    ".plans",
-    ".shop-includes",
-    ".after-copy",
-    ".after-shot",
-    ".trial-copy",
-    ".form-card",
-    ".closing-stage",
     ".guide-hero .guide-title",
     ".geo-summary",
     ".roi-card",
   ];
-  const staggered = [".channel-grid > .channel-card", ".faq-list > .faq-item", ".guide-grid-3 > .guide-card"];
+  const staggered = [".guide-grid-3 > .guide-card"];
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -3011,4 +3157,208 @@ if (orbitStage && typeof window.KITFERRY_HERO_ORBIT === "function") {
     }
   });
   rollTargets.forEach((el) => mo.observe(el, { childList: true, characterData: true, subtree: true }));
+})();
+
+// Keep all three routes readable in the HTML. On the live page the last stop stays in place.
+{
+  const group = document.querySelector("#how .channel-grid");
+  const cards = Array.from(group?.querySelectorAll(".channel-card") ?? []);
+  const bridge = document.querySelector("#start .continuity-bridge");
+  const target = bridge?.querySelector(".bridge-tile-target");
+  const rows = Array.from(sieveLedger?.querySelectorAll(".ledger-row") ?? []);
+  const chosen = () => rows.filter(row => row.querySelector(".ledger-checkbox")?.checked);
+
+  if (cards.length === 3) {
+    const tabs = element("div", "route-picker");
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-labelledby", "how-title");
+    const buttons = ["lan", "drive", "file"].map((key, index) => {
+      const button = element("button", "route-choice", t("routes." + key));
+      button.type = "button";
+      button.id = "route-" + key;
+      button.setAttribute("role", "tab");
+      const card = cards[index];
+      card.id = button.id + "-panel";
+      card.setAttribute("role", "tabpanel");
+      card.setAttribute("aria-labelledby", button.id);
+      card.tabIndex = 0;
+      button.setAttribute("aria-controls", card.id);
+      tabs.append(button);
+      const screen = element("div", "route-screen");
+      rows.slice(0, 3).forEach(row => {
+        const icon = row.querySelector(".ledger-pick img")?.cloneNode();
+        if (icon) screen.append(icon);
+      });
+      card.querySelector(".channel-stage").append(screen);
+      button.addEventListener("click", () => select(button));
+      return button;
+    });
+    function select(button) {
+      buttons.forEach((tab, index) => {
+        const current = tab === button;
+        tab.tabIndex = current ? 0 : -1;
+        tab.setAttribute("aria-selected", String(current));
+        cards[index].inert = !current;
+        cards[index].setAttribute("aria-hidden", String(!current));
+      });
+    }
+    group.classList.add("route-gallery");
+    group.before(tabs);
+    select(buttons[0]);
+    bindTablistKeyboard(buttons, select);
+  }
+
+  if (rows.length) {
+    const totals = sieveLedger.querySelector(".sieve-stat");
+    const times = sieveLedger.querySelector(".ledger-time");
+    const balance = element("div", "route-balance");
+    const measure = element("div", "route-measure");
+    measure.setAttribute("aria-hidden", "true");
+    measure.append(element("span", "route-share"));
+    balance.append(measure, times);
+    totals.append(balance);
+
+    const badge = element("span", "bridge-app bridge-marker");
+    const original = element("span", "bridge-marker");
+    const origin = bridge?.querySelector(".bridge-tile");
+    origin?.append(original);
+    target?.append(badge);
+    bridge?.classList.add("bridge-ready");
+    function updateRoute() {
+      const selected = chosen();
+      const moving = selected.reduce((sum, row) => sum + Number(row.dataset.moveBytes), 0);
+      const total = selected.reduce((sum, row) => sum + Number(row.dataset.stayBytes), moving);
+      measure.style.setProperty("--part", total ? moving / total : 0);
+      measure.toggleAttribute("data-empty", !total);
+      const icon = selected[0]?.querySelector(".ledger-pick img");
+      if (icon) {
+        original.replaceChildren(icon.cloneNode());
+        badge.replaceChildren(icon.cloneNode());
+      }
+      original.hidden = badge.hidden = !icon;
+    }
+    updateRoute();
+    sieveLedger.addEventListener("change", updateRoute);
+    sieveLedger.querySelector("#ledger-reset")?.addEventListener("click", updateRoute);
+    if (bridge && origin && target && "IntersectionObserver" in window) {
+      const watch = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        watch.disconnect();
+        if (reducedMotionQuery.matches || badge.hidden || !badge.animate) return;
+        const from = origin.getBoundingClientRect();
+        const to = target.getBoundingClientRect();
+        const dx = from.left + from.width / 2 - to.left - to.width / 2;
+        badge.animate([
+          { transform: "translateX(" + dx + "px) scale(.55)", opacity: 0 },
+          { transform: "translateX(" + dx * .84 + "px)", opacity: 1, offset: .17 },
+          { transform: "translate(" + dx * .5 + "px, -20px) scale(.8)", offset: .5 },
+          { transform: "translateX(0) scale(1.09)", offset: .9 },
+          { transform: "none", opacity: 1 }
+        ], { duration: 960, delay: 240, easing: "cubic-bezier(.32,0,.22,1)", fill: "backwards" });
+      }, { threshold: .5 });
+      watch.observe(bridge);
+    }
+  }
+}
+
+
+// Keep the source comparison, plans and application form usable before enhancement.
+(() => {
+  const table = document.querySelector("#compare table.compare");
+  if (table?.tHead && table.tBodies[0]?.rows.length >= 3) {
+    const heading = table.tHead.rows[0].cells;
+    const scene = element("div", "decision-example");
+    const illustration = element("div", "decision-symbol");
+    illustration.setAttribute("aria-hidden", "true");
+    for (const key of ["kitferry", "disk", "files"]) illustration.append(element("span", "symbol-" + key));
+    const note = element("p", "decision-note");
+    note.setAttribute("role", "status");
+    const outcomes = [t("decision.kit"), t("decision.disk"), t("decision.files")].map(text => {
+      const line = element("span", "", text);
+      note.append(line);
+      return line;
+    });
+    const buttons = [heading[1].textContent, t("decision.clone"), t("decision.manual")].map((name, i) => {
+      const chip = element("button", "decision-choice", name);
+      chip.type = "button";
+      chip.addEventListener("click", () => choose(i));
+      heading[i + 1].replaceChildren(chip);
+      return chip;
+    });
+    function choose(index) {
+      if (buttons[index].getAttribute("aria-pressed") === "true") return;
+      const first = !table.hasAttribute("data-method");
+      table.dataset.method = String(index);
+      scene.dataset.method = String(index);
+      buttons.forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === index)));
+      outcomes.forEach((line, i) => line.setAttribute("aria-hidden", String(i !== index)));
+      for (const row of table.rows) {
+        for (let i = 1; i < row.cells.length; i++) row.cells[i].toggleAttribute("data-chosen", i === index + 1);
+      }
+      if (!first && !reducedMotionQuery.matches && note.animate) {
+        note.getAnimations().forEach(a => a.cancel());
+        note.animate([{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }], { duration: 210, easing: "ease-out" });
+      }
+    }
+    scene.append(illustration, note);
+    table.closest(".compare-scroll").before(scene);
+    choose(0);
+  }
+
+  // The existing picker owns the selected cycle across changes of orientation.
+  const picker = document.querySelector("#pricing .plan-picker");
+  if (picker) {
+    const plans = picker.nextElementSibling;
+    const offers = Array.from(plans.querySelectorAll("[data-plan-card]"));
+    const tabs = Array.from(picker.querySelectorAll("[role=tab]"));
+    const switches = offers.map((offer, index) => {
+      const btn = element("button", "offer-select");
+      btn.type = "button";
+      btn.ariaLabel = Array.from(tabs[index].children, node => node.textContent.trim()).join(" ");
+      btn.addEventListener("click", () => tabs[index].click());
+      offer.querySelector(".plan-head").append(btn);
+      const flag = offer.querySelector(".plan-flag");
+      if (flag) offer.querySelector(".plan-price-line").append(element("span", "quote-flag", flag.textContent));
+      offer.style.setProperty("--offer-col", String(index + 1));
+      return btn;
+    });
+    function sync() {
+      const selected = Number(picker.dataset.selected);
+      offers.forEach((offer, i) => {
+        offer.toggleAttribute("data-quote", i === selected);
+        switches[i].setAttribute("aria-pressed", String(i === selected));
+      });
+    }
+    sync();
+    plans.classList.add("quote-sheet");
+    new MutationObserver(sync).observe(picker, { attributes: true, attributeFilter: ["data-selected"] });
+  }
+
+  const form = document.getElementById("bench-trial-form");
+  const notice = document.getElementById("bench-trial-notice");
+  if (form && notice) {
+    const email = form.querySelector("#shop-email");
+    const destination = element("div", "trial-destination");
+    const address = element("bdi", "");
+    destination.append(element("span", "", t("decision.destination")), address);
+    form.querySelector(".form-actions").before(destination);
+    form.after(notice);
+    function update() {
+      const value = email.value.trim();
+      destination.hidden = !value || !email.validity.valid || !notice.hidden;
+      address.textContent = destination.hidden ? "" : value;
+    }
+    form.addEventListener("input", () => {
+      if (!notice.hidden) notice.hidden = true;
+      update();
+    });
+    form.addEventListener("reset", () => requestAnimationFrame(update));
+    new MutationObserver(() => {
+      update();
+      if (!notice.hidden && notice.getBoundingClientRect().bottom > innerHeight) {
+        notice.scrollIntoView({ behavior: reducedMotionQuery.matches ? "instant" : "smooth", block: "nearest" });
+      }
+    }).observe(notice, { attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true });
+    update();
+  }
 })();

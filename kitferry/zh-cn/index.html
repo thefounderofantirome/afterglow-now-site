@@ -42,6 +42,8 @@
   <link rel="preload" href="../assets/fonts/noto-sans-sc-site.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/styles.css">
   <link rel="stylesheet" href="../assets/product-tour.css">
+  <link rel="stylesheet" href="../assets/finish.css">
+  <link rel="stylesheet" href="../assets/chapters.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -107,10 +109,10 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "免费应用与付费通行证怎么配合使用？激活码填在哪台电脑上？",
+              "name": "哪些内容可以免费搬？激活码填在哪台电脑上？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "所有人都是从同一款免费 Windows 应用开始，无需注册账号，也无需绑卡。你可以免费扫描全盘，并完整免费迁移 1 款真实应用。你的旧电脑无论是通过局域网发送，还是打包保存加密的 .kitferry 备份文件，都完全免费且无需激活。当你想继续迁移其余应用、个人文件夹，或通过 USB 硬盘盒恢复旧硬盘时，在软件内或本页购买通行证，把邮件收到的授权码粘贴到新电脑的 KitFerry 里，无需重新扫描就能直接继续。每台接收还原的新电脑占用个人 30 天换机通行证 3 个名额中的 1 个。"
+                "text": "激活码填在新电脑上。全盘扫描和迁移一款应用都免费，无需注册或绑卡。旧电脑通过局域网发送或保存加密备份也无需激活。迁移更多应用、文件夹或读取 USB 硬盘盒中的旧盘时，激活通行证即可继续，不用重新扫描。个人 30 天通行证可用于 3 台新电脑，每台接收还原的电脑占一个名额。"
               }
             },
             {
@@ -224,7 +226,7 @@
               <span class="nav-popover-desc">通过硬盘盒只读提取无法启动的电脑硬盘</span>
             </a>
             <a class="nav-popover-item" href="./vs-disk-cloning.html">
-              <span class="nav-popover-title">KitFerry 对比硬盘对拷克隆</span>
+              <span class="nav-popover-title">KitFerry 对比整盘克隆</span>
               <span class="nav-popover-desc">何时适合克隆硬盘，何时适合使用 KitFerry</span>
             </a>
             <a class="nav-popover-item" href="./vs-pc-transfer-tools.html">
@@ -282,7 +284,7 @@
           <a href="./for-repair-shops.html">维修店与 IT 运维</a>
           <a href="./quickbooks-outlook-migration.html">QuickBooks 与经典版 Outlook</a>
           <a href="./dead-drive-bitlocker-recovery.html">不开机旧硬盘与 BitLocker 提取</a>
-          <a href="./vs-disk-cloning.html">KitFerry 对比硬盘对拷克隆</a>
+          <a href="./vs-disk-cloning.html">KitFerry 对比整盘克隆</a>
           <a href="./vs-pc-transfer-tools.html">KitFerry 对比传统换机工具</a>
         </nav>
         <span class="mobile-nav-group-label" aria-hidden="true">语言</span>
@@ -308,12 +310,12 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
 
-          <h1 class="hero-title" id="hero-title">把旧电脑的<wbr>软件和设置，<span class="nowrap">搬到全新</span> <span class="nowrap">Windows&nbsp;11&nbsp;电脑<span class="cjk-end">。</span></span></h1>
-          <p class="hero-lead">把你的浏览器、微信与 Discord、游戏存档、创作工具、Office 与常用文件夹，从仍在运行的旧电脑或无法开机的旧硬盘搬过来。受支持的软件全新重装，个人设置原样就位，旧电脑上的缓存垃圾全部留在原地<span class="cjk-end">。</span></p>
+          <h1 class="hero-title" id="hero-title">把应用<wbr>和设置<span class="nowrap">搬到新的</span> <span class="nowrap">Windows&nbsp;11&nbsp;电脑</span></h1>
+          <p class="hero-lead">Chrome 书签、Outlook 签名、OBS 场景，都能带到新电脑上。KitFerry 会重新安装支持的软件，迁入你选的设置。旧电脑开不了机，也可以从硬盘读取<span class="cjk-end">。</span></p>
           <div class="hero-actions" id="download">
             <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免费下载应用</span></a>
           </div>
-          <p class="hero-meta"><span class="hero-meta-item">免费<wbr>全盘<wbr>扫描并<wbr>免费迁 1&nbsp;款应用 · 免注册<wbr>免绑卡 · 对旧电脑<wbr>全程<wbr>只读</span><span class="hero-meta-item">Windows&nbsp;10&nbsp;与 11</span></p>
+          <p class="hero-meta"><span class="hero-meta-item">免费<wbr>扫描并<wbr>迁移 1&nbsp;款应用 · 免注册、免绑卡 · 旧电脑<wbr>只读</span><span class="hero-meta-item">Windows&nbsp;10&nbsp;与 11</span></p>
           <p class="hero-shop"><a class="inline-link" href="#bench-trial">经营<wbr>电脑<wbr>维修店<wbr>或负责<wbr>企业 IT？免费<wbr>领取 <span class="nowrap">7&nbsp;天</span>门店<wbr>试用码</a></p>
         </div>
 
@@ -334,7 +336,7 @@
             </div>
             <span class="orbit-core">
               <span class="orbit-core-gleam" aria-hidden="true"></span>
-              <img src="../assets/icons/kitferry.svg" alt="" width="52" height="52">
+              <img src="../assets/icons/kitferry.svg" alt="" width="52" height="52" fetchpriority="high">
             </span>
           </div>
           <div class="orbit-tooltip" data-orbit-tooltip hidden></div>
@@ -368,8 +370,8 @@
     <section class="product" id="product" aria-labelledby="product-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title" id="product-title">看 KitFerry 如何<wbr>迁移<wbr>一台<wbr>示例<wbr>电脑<span class="cjk-end">。</span></h2>
-          <p class="section-lead section-lead-live">两台电脑同步演示这次迁移。点选窗口就能放大查看，也可以自己勾选要搬的应用<span class="cjk-end">。</span></p>
+          <h2 class="section-title" id="product-title">两台<wbr>电脑，一次<wbr>迁移</h2>
+          <p class="section-lead section-lead-live">同一次迁移，两台电脑同步演示。点选窗口切换电脑，展开后可以逐步查看<span class="cjk-end">。</span></p>
           <p class="section-lead section-lead-touch">左右滑动切换新旧电脑，轻点下方步骤就能跳到想看的地方<span class="cjk-end">。</span></p>
           <p class="section-lead section-lead-stills">逐步查看这台示例电脑上的真实运行画面。每一项体积、规则与界面均直接取自正式版软件<span class="cjk-end">。</span></p>
         </header>
@@ -386,7 +388,7 @@
                 <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
               </div>
               <button class="demo-raise" type="button" data-demo-raise aria-label="将旧电脑窗口置顶"></button>
-              <div class="demo-view" data-demo-src="../app-demo/index.html?role=sender&amp;lang=zh-CN">
+              <div class="demo-view" data-demo-src="../app-demo/?role=sender&amp;lang=zh-CN">
                 <img class="demo-poster" src="../assets/screens/zh-CN/demo-sender-choose-light.webp" data-screen-base="demo-sender-choose" alt="Arthur 旧电脑上的 KitFerry 已勾选 10 项应用与文件夹，共 5.3 GB 待迁移" width="960" height="624" loading="lazy" decoding="async" draggable="false">
               </div>
             </div>
@@ -398,7 +400,7 @@
                 <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
               </div>
               <button class="demo-raise" type="button" data-demo-raise aria-label="将新电脑窗口置顶"></button>
-              <div class="demo-view" data-demo-src="../app-demo/index.html?role=receiver&amp;lang=zh-CN">
+              <div class="demo-view" data-demo-src="../app-demo/?role=receiver&amp;lang=zh-CN">
                 <img class="demo-poster" src="../assets/screens/zh-CN/demo-receiver-scan-light.webp" data-screen-base="demo-receiver-scan" alt="Arthur 新电脑上的 KitFerry 正在局域网内等待连接" width="960" height="624" loading="lazy" decoding="async" draggable="false">
               </div>
             </div>
@@ -406,7 +408,7 @@
 
 
           <div class="demo-gate" id="kf-conversion-overlay" role="dialog" aria-modal="false" aria-labelledby="demo-gate-title" aria-describedby="demo-gate-body" tabindex="-1" hidden>
-            <h3 class="demo-gate-title" id="demo-gate-title">配对<wbr>传输<wbr>需要<wbr>在两台<wbr>电脑上<wbr>都安装 KitFerry<span class="cjk-end">。</span></h3>
+            <h3 class="demo-gate-title" id="demo-gate-title">配对<wbr>传输<wbr>需要<wbr>在两台<wbr>电脑上<wbr>都安装 KitFerry</h3>
             <p class="demo-gate-body" id="demo-gate-body">这台示例电脑已勾选 10&nbsp;项（5.3&nbsp;GB）。在旧电脑和新电脑上分别安装 KitFerry；旧电脑会显示 6&nbsp;位配对码，在新电脑输入即可连接<span class="cjk-end">。</span></p>
             <div class="demo-gate-actions">
               <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download><span class="btn-label">下载 Windows 版</span></a>
@@ -439,11 +441,11 @@
             </button>
           </div>
           <ol class="demo-rail" id="demo-rail" aria-label="迁移全流程步骤">
-            <li><button type="button" data-demo-step="scan"><strong>扫描。</strong>KitFerry 读取已安装的应用与目录，不会修改旧电脑上的任何文件。</button></li>
-            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>挑选。</strong>自由勾选应用和文件夹，待迁移体积与略过的缓存大小实时更新。</button></li>
-            <li><button type="button" data-demo-step="pair"><strong>配对。</strong>用一次性 6&nbsp;位配对码连接同一网络下的两台电脑。</button></li>
-            <li><button type="button" data-demo-step="send"><strong>发送。</strong>文件在两台电脑间直接加密传输，网络中断后可从断点自动续传。</button></li>
-            <li><button type="button" data-demo-step="done"><strong>完成。</strong>旧电脑确认发送完毕；新电脑自动装好应用并将设置还原到位。</button></li>
+            <li><button type="button" data-demo-step="scan"><strong>扫描</strong>KitFerry 读取已安装的应用与目录，不会修改旧电脑上的任何文件。</button></li>
+            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>挑选</strong>自由勾选应用和文件夹，待迁移体积与略过的缓存大小实时更新。</button></li>
+            <li><button type="button" data-demo-step="pair"><strong>配对</strong>用一次性 6&nbsp;位配对码连接同一网络下的两台电脑。</button></li>
+            <li><button type="button" data-demo-step="send"><strong>发送</strong>文件在两台电脑间直接加密传输，网络中断后可从断点自动续传。</button></li>
+            <li><button type="button" data-demo-step="done"><strong>完成</strong>旧电脑确认发送完毕；新电脑自动装好应用并将设置还原到位。</button></li>
           </ol>
           <p class="demo-tools">
             <span class="demo-timelapse" data-demo-timelapse aria-hidden="true" hidden></span>
@@ -453,7 +455,7 @@
         </div>
 
         <div class="demo-note">
-          <p class="demo-note-title">在你自己的电脑上试用 KitFerry<span class="cjk-end">。</span></p>
+          <p class="demo-note-title">在你自己的电脑上试用 KitFerry</p>
           <p class="demo-note-body">在 Windows&nbsp;10&nbsp;或 11&nbsp;电脑上打开链接，即可免费扫描并免费迁移一个应用<span class="cjk-end">。</span></p>
           <div class="demo-note-actions">
             <button class="btn btn-secondary demo-note-copy" type="button" data-demo-copy><span class="btn-label">复制下载链接</span></button>
@@ -470,8 +472,8 @@
       <span id="workflow" class="anchor-compat" aria-hidden="true"></span>
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title" id="how-title">旧电脑能<wbr>开机、不开机，或是<wbr>异地<wbr>交接，都能搬<span class="cjk-end">。</span></h2>
-          <p class="section-lead">按手头条件选一种方式即可。最终结果完全一致：应用全新重装，设置准确落入新用户文件夹，并生成一份清晰的迁移报告<span class="cjk-end">。</span></p>
+          <h2 class="section-title" id="how-title">从哪里<wbr>迁移<span class="cjk-end">？</span></h2>
+          <p class="section-lead">旧电脑开不了机，可以把硬盘接到新电脑上<span class="cjk-end">。</span></p>
         </header>
         <div class="channel-grid">
           <article class="channel-card">
@@ -489,8 +491,8 @@
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">同一<wbr>局域网<wbr>直传</h3>
-              <p class="step-desc">在两台电脑上打开免费应用，输入旧电脑显示的 <span class="nowrap">6&nbsp;位</span>配对码。旧电脑免费发送免激活；只有迁移超过一款应用时才需在新电脑上激活通行证。中途断连也能从停下的位置接着传<span class="cjk-end">。</span></p>
+              <h3 class="step-title">两台<wbr>电脑<wbr>在同一<wbr>网络</h3>
+              <p class="step-desc">两台电脑都打开 KitFerry。在新电脑上输入旧电脑显示的 <span class="nowrap">6&nbsp;位</span>配对码。传输中断后，可以从上次的位置继续<span class="cjk-end">。</span></p>
             </div>
           </article>
 
@@ -518,8 +520,8 @@
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">从不开机的<wbr>旧硬盘<wbr>提取</h3>
-              <p class="step-desc">在新电脑上安装 KitFerry，把旧硬盘装进 USB 硬盘盒接好。输入 <span class="nowrap">48&nbsp;位</span>恢复密钥解锁 BitLocker，以只读方式预览所有应用与文件夹，再在新电脑上激活通行证完成还原<span class="cjk-end">。</span></p>
+              <h3 class="step-title">旧电脑开<wbr>不了机</h3>
+              <p class="step-desc">把旧硬盘装进 USB 硬盘盒，接到新电脑上。KitFerry 会以只读方式预览内容。如果开了 BitLocker，请准备好 <span class="nowrap">48&nbsp;位</span>恢复密钥<span class="cjk-end">。</span></p>
             </div>
           </article>
 
@@ -542,8 +544,8 @@
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">用加密<wbr>备份<wbr>文件<wbr>搬家</h3>
-              <p class="step-desc">在旧电脑上免费打包保存一个加密的 .kitferry 备份文件到 U&nbsp;盘，带到新电脑的 KitFerry 中打开即可还原，两台电脑之间无需联网<span class="cjk-end">。</span></p>
+              <h3 class="step-title">手里<wbr>有一份<wbr>加密<wbr>备份</h3>
+              <p class="step-desc">在旧电脑上把内容存成加密的 .kitferry 文件。用 U&nbsp;盘带到新电脑，打开备份就能还原，两台电脑无需同时在线<span class="cjk-end">。</span></p>
             </div>
           </article>
         </div>
@@ -554,8 +556,8 @@
     <section class="section section-dark" id="features" aria-labelledby="ledger-title">
       <div class="wrap sieve" id="sieve-ledger">
         <header class="sieve-stat">
-          <h2 class="sieve-title" id="ledger-title"><span class="sieve-line-move">迁移 <span data-ledger-move-total>5.3&nbsp;GB</span>。</span> <span class="sieve-line-stay">留在<wbr>旧机 <span data-ledger-stay-total>8.3&nbsp;GB</span><span class="cjk-end">。</span></span></h2>
-          <p class="section-lead">在这些应用与文件夹合计的 <span data-ledger-all-total>13.6&nbsp;GB</span> 中，有 <span data-ledger-stay-share>61%</span> 属于临时文件与缓存：包括网页缓存、旧显卡图形缓存、运行日志与临时下载文件。软件运行后会自动重建这些数据，KitFerry 会将它们留在旧电脑上，让你的新电脑硬盘从头保持清爽<span class="cjk-end">。</span></p>
+          <h2 class="sieve-title" id="ledger-title"><span class="sieve-line-move">迁移 <span data-ledger-move-total>5.3&nbsp;GB</span></span> <span class="sieve-line-stay">留在<wbr>旧机 <span data-ledger-stay-total>8.3&nbsp;GB</span></span></h2>
+          <p class="section-lead">选中的 <span data-ledger-all-total>13.6&nbsp;GB</span> 里，<span data-ledger-stay-share>61%</span> 是缓存和临时文件。勾选你要带走的内容，就能看到预计用时<span class="cjk-end">。</span></p>
         </header>
 
         <div class="ledger">
@@ -765,8 +767,8 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title section-title-quiet" id="compare-title">为什么<wbr>不直接<wbr>整盘对拷克隆<span class="cjk-end">？</span></h2>
-          <p class="section-lead">整盘克隆会把旧 Windows 系统、旧硬件驱动以及多年积累的垃圾一并搬进全新电脑；手动拷贝文件夹又会漏掉隐藏的软件设置、账号配置文件与邮件签名<span class="cjk-end">。</span></p>
+          <h2 class="section-title section-title-quiet" id="compare-title">换台<wbr>电脑，哪些能<wbr>带走<span class="cjk-end">？</span></h2>
+          <p class="section-lead">点选表头，比较三种方式对系统、应用和设置的影响<span class="cjk-end">。</span></p>
         </header>
         <div class="compare-scroll">
           <table class="compare">
@@ -775,24 +777,24 @@
               <tr>
                 <th scope="col">新电脑上的<wbr>实际<wbr>效果</th>
                 <th scope="col" class="is-us">KitFerry</th>
-                <th scope="col">硬盘<wbr>对拷克隆</th>
+                <th scope="col">整盘克隆</th>
                 <th scope="col">手动复制<wbr>文件</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">保留<wbr>新硬件<wbr>原厂<wbr>纯净<wbr>系统</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td data-label="手动复制文件">是</td></tr>
-              <tr><th scope="row">应用<wbr>配置<wbr>与用户<wbr>档案</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td data-label="硬盘对拷克隆">是</td><td data-label="手动复制文件">仅部分</td></tr>
-              <tr><th scope="row">自动<wbr>把缓存<wbr>垃圾<wbr>留在<wbr>旧机</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td data-label="手动复制文件">仅部分</td></tr>
-              <tr><th scope="row">自动<wbr>全新<wbr>安装受<wbr>支持的<wbr>软件</th><td class="is-us" data-label="KitFerry"><span class="yes">是，自动<wbr>安装</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td data-label="手动复制文件">逐个手动<wbr>安装</td></tr>
-              <tr><th scope="row">适配<wbr>新电脑<wbr>不同的<wbr>用户名</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td class="no" data-label="手动复制文件">否</td></tr>
-              <tr><th scope="row">旧电脑<wbr>无法<wbr>开机<wbr>启动</th><td class="is-us" data-label="KitFerry"><span class="yes">USB 硬盘盒<wbr>只读<wbr>提取</span></td><td data-label="硬盘对拷克隆">仅限<wbr>硬盘<wbr>未坏</td><td data-label="手动复制文件">逐个手动翻找</td></tr>
-              <tr><th scope="row">迁移后<wbr>撤销<wbr>还原</th><td class="is-us" data-label="KitFerry"><span class="yes">是，支持按<wbr>单款<wbr>应用<wbr>撤销</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td class="no" data-label="手动复制文件">否</td></tr>
-              <tr><th scope="row">迁移<wbr>摘要<wbr>与重新<wbr>登录<wbr>清单</th><td class="is-us" data-label="KitFerry"><span class="yes">是（门店版<wbr>支持自<wbr>定义<wbr>图标）</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td class="no" data-label="手动复制文件">否</td></tr>
+              <tr><th scope="row">保留<wbr>新硬件<wbr>原厂<wbr>纯净<wbr>系统</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td class="no" data-label="整盘克隆">否</td><td data-label="手动复制文件">是</td></tr>
+              <tr><th scope="row">应用<wbr>配置<wbr>与用户<wbr>档案</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td data-label="整盘克隆">是</td><td data-label="手动复制文件">仅部分</td></tr>
+              <tr><th scope="row">自动<wbr>把缓存<wbr>垃圾<wbr>留在<wbr>旧机</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td class="no" data-label="整盘克隆">否</td><td data-label="手动复制文件">仅部分</td></tr>
+              <tr><th scope="row">自动<wbr>全新<wbr>安装受<wbr>支持的<wbr>软件</th><td class="is-us" data-label="KitFerry"><span class="yes">是，自动<wbr>安装</span></td><td class="no" data-label="整盘克隆">否</td><td data-label="手动复制文件">逐个手动<wbr>安装</td></tr>
+              <tr><th scope="row">适配<wbr>新电脑<wbr>不同的<wbr>用户名</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td class="no" data-label="整盘克隆">否</td><td class="no" data-label="手动复制文件">否</td></tr>
+              <tr><th scope="row">旧电脑<wbr>无法<wbr>开机<wbr>启动</th><td class="is-us" data-label="KitFerry"><span class="yes">USB 硬盘盒<wbr>只读<wbr>提取</span></td><td data-label="整盘克隆">仅限<wbr>硬盘<wbr>未坏</td><td data-label="手动复制文件">逐个手动翻找</td></tr>
+              <tr><th scope="row">迁移后<wbr>撤销<wbr>还原</th><td class="is-us" data-label="KitFerry"><span class="yes">是，支持按<wbr>单款<wbr>应用<wbr>撤销</span></td><td class="no" data-label="整盘克隆">否</td><td class="no" data-label="手动复制文件">否</td></tr>
+              <tr><th scope="row">迁移<wbr>摘要<wbr>与重新<wbr>登录<wbr>清单</th><td class="is-us" data-label="KitFerry"><span class="yes">是（门店版<wbr>支持自<wbr>定义<wbr>图标）</span></td><td class="no" data-label="整盘克隆">否</td><td class="no" data-label="手动复制文件">否</td></tr>
             </tbody>
           </table>
         </div>
         <div class="compare-links">
-          <a class="compare-deep-link" href="./vs-disk-cloning.html">KitFerry 对比<wbr>硬盘<wbr>对拷克隆</a>
+          <a class="compare-deep-link" href="./vs-disk-cloning.html">KitFerry 对比<wbr>整盘克隆</a>
           <a class="compare-deep-link" href="./vs-pc-transfer-tools.html">KitFerry 对比<wbr>传统<wbr>换机<wbr>工具</a>
           <a class="compare-deep-link" href="./dead-drive-bitlocker-recovery.html">不开机<wbr>旧硬盘与 BitLocker 提取</a>
         </div>
@@ -803,8 +805,8 @@
     <section class="section" id="adapters" aria-labelledby="modules-title">
       <div class="wrap">
         <header class="section-head section-head-center">
-          <h2 class="section-title section-title-statement" id="modules-title">你常用的<wbr>软件，都在<wbr>清单里<span class="cjk-end">。</span></h2>
-          <p class="section-lead">常用浏览器、聊天软件、游戏、创作套件、办公软件与开发工具均已开箱支持。对于你电脑上的其他任何 Windows 软件，免费扫描也会自动检查它的配置目录，在付款或开始迁移前先完整列出找到的内容与体积<span class="cjk-end">。</span></p>
+          <h2 class="section-title section-title-statement" id="modules-title">你常用的<wbr>软件，都在<wbr>清单里</h2>
+          <p class="section-lead">选个软件，看看哪些内容会搬过去。清单里没找到的应用，免费扫描也会检查它的设置目录<span class="cjk-end">。</span></p>
         </header>
       </div>
 
@@ -888,7 +890,7 @@
           <div class="lookup-bar">
             <label class="module-search lookup-input" for="module-filter">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
-              <input id="module-filter" type="search" placeholder="输入任意软件，如微信、Steam 或 Photoshop…" autocomplete="off" spellcheck="false" aria-label="查看 KitFerry 如何迁移这款应用" aria-describedby="module-inspector" aria-keyshortcuts="/">
+              <input id="module-filter" type="search" placeholder="输入软件名" autocomplete="off" spellcheck="false" aria-label="查看 KitFerry 如何迁移这款应用" aria-describedby="module-inspector" aria-keyshortcuts="/">
               <kbd class="search-kbd" aria-hidden="true">/</kbd>
             </label>
             <div class="lookup-samples" role="group" aria-label="试试查询这些软件">
@@ -935,12 +937,12 @@
     <section class="section" id="after" aria-labelledby="after-title">
       <div class="wrap after-layout">
         <div class="after-copy">
-          <h2 class="section-title section-title-quiet" id="after-title">哪款<wbr>软件<wbr>迁完<wbr>不对劲，单独<wbr>撤销<wbr>那一款<wbr>就行<span class="cjk-end">。</span></h2>
-          <p class="section-lead">每次还原都会为各款软件单独保留还原点。完成页面会清楚列出已迁移的内容、需要重新登录的应用，以及其余待办事项<span class="cjk-end">。</span></p>
+          <h2 class="section-title section-title-quiet" id="after-title">Arthur 的迁移<wbr>记录</h2>
+          <p class="section-lead">试着撤销一项，看看清单和报告如何变化<span class="cjk-end">。</span></p>
           <div class="after-list" role="tablist" aria-label="迁移完成之后" aria-orientation="vertical">
-            <button class="after-item" type="button" role="tab" id="after-tab-undo" aria-selected="true" aria-controls="after-figure" data-after-shot="undo"><strong>单应用独立撤销。</strong>“还原历史”会记录每一次迁移。你可以撤销整次还原，也可以只撤销某一款软件；如果迁移后你编辑过某个文件，KitFerry 在改动它之前会先询问你。</button>
-            <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>重新登录清单。</strong>保存的密码和 Cookie 留在旧电脑上，因此完成页面会列出所有需要重新登录的应用。在这台示例电脑上是：Chrome、Edge、Outlook 与 Slack。</button>
-            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>迁移摘要报告。</strong>支持导出 PDF 或直接打印清单，完整记录已迁移的项目与待重新登录的账号。电脑维修店还可加上门店图标、工单号、二维码售后链接与<span class="nowrap">签字确认栏</span>。</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-undo" aria-selected="true" aria-controls="after-figure" data-after-shot="undo"><strong>撤销单个应用</strong>让它回到迁移前的状态，其他应用保持原样。</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>重新登录清单</strong>密码留在旧电脑上。在新电脑上登录一个，就勾掉一个。</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>迁移报告</strong>核对迁入的内容和剩余待办，打印或存成 PDF。</button>
           </div>
         </div>
         <figure class="after-shot" id="after-figure" role="tabpanel" aria-labelledby="after-tab-undo" data-shot="undo">
@@ -961,15 +963,15 @@
     <section class="section section-band" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title section-title-quiet pricing-title" id="pricing-title"><span class="title-line">个人<wbr>换机<wbr>一次<wbr>买断<span class="cjk-end">，</span></span><span class="title-line">门店<wbr>与团队<wbr>按月、按季<wbr>或按年<wbr>灵活<wbr>订阅<span class="cjk-end">。</span></span></h2>
-          <p class="section-lead">先下载免费应用，无需注册账号。在软件内或网页上购买通行证后，我们会立即把授权码发到你的邮箱：在新电脑上粘贴激活，即可直接解锁刚才扫描出的全部内容，无需重新扫描<span class="cjk-end">。</span></p>
+          <h2 class="section-title section-title-quiet pricing-title" id="pricing-title"><span class="title-line">个人<wbr>换机，一次<wbr>付费</span> <span class="title-line">门店<wbr>和团队，按需<wbr>订阅</span></h2>
+          <p class="section-lead">扫描免费。购买通行证后，在新电脑上输入邮件里的激活码，就能接着搬<span class="cjk-end">。</span></p>
         </header>
 
         <div class="audiences" id="who">
           <article class="audience-home" id="personal-pass-card" data-plan-card="personal_30d" aria-labelledby="home-plan-title">
             <div class="audience-home-head">
               <h3 class="plan-name" id="home-plan-title">个人电脑<wbr>换机</h3>
-              <p class="plan-price-line"><span class="plan-price">$69</span><span class="plan-period">一次性买断</span></p>
+              <p class="plan-price-line"><span class="plan-price">$69</span><span class="plan-period">一次付费</span></p>
               <p class="plan-billed-note">邮箱<wbr>即时<wbr>发码 · 无自动<wbr>续费<wbr>订阅</p>
             </div>
             <ul class="plan-features">
@@ -980,7 +982,7 @@
             </ul>
             <div class="audience-home-cta">
               <a class="btn btn-primary" href="#download" data-checkout-plan="personal_30d" data-plan-label="个人 30 天换机通行证（$69 USD）"><span class="btn-label">购买 30&nbsp;天通行证</span></a>
-              <p class="audience-note">先从免费<wbr>应用<wbr>开始：扫描<wbr>全部<wbr>内容，并免费<wbr>迁移 1&nbsp;款应用<span class="cjk-end">。</span></p>
+              <p class="audience-note">免费<wbr>扫描<wbr>全部<wbr>内容，先试迁 1&nbsp;款应用<span class="cjk-end">。</span></p>
             </div>
           </article>
 
@@ -1069,8 +1071,8 @@
     <section class="section section-band" id="bench-trial" aria-labelledby="trial-title">
       <div class="wrap trial-layout">
         <div class="trial-copy">
-          <h2 class="section-title section-title-quiet" id="trial-title">为你的<wbr>维修台<wbr>免费<wbr>领取 <span class="nowrap">7&nbsp;天</span>商业<wbr>试用码<span class="cjk-end">。</span></h2>
-          <p class="section-lead">通过资质核验的电脑维修店、装机商与企业 IT 团队可免费使用维修店与 IT 专业版完整功能 7&nbsp;天。我们会核对你的官网或地图门店页面以确认商业运维身份，并在 1&nbsp;个工作日内通过邮件发放试用码<span class="cjk-end">。</span></p>
+          <h2 class="section-title section-title-quiet" id="trial-title">为门店<wbr>申请 <span class="nowrap">7&nbsp;天</span>试用</h2>
+          <p class="section-lead">电脑维修店、装机商和企业 IT 团队可申请试用。我们会核对官网或地图门店信息，核验通过后，在 1&nbsp;个工作日内把试用码发到工作邮箱<span class="cjk-end">。</span></p>
         </div>
 
         <div class="form-card">
@@ -1079,9 +1081,9 @@
           </div>
           <form id="bench-trial-form">
             <div class="form-group">
-              <label class="form-row" for="shop-name"><span>门店或 IT 团队名称</span><input id="shop-name" name="shopName" type="text" autocomplete="organization" required minlength="2" maxlength="120" placeholder="Northside PC Repair LLC"></label>
-              <label class="form-row" for="shop-email"><span>工作邮箱</span><input id="shop-email" name="contactEmail" type="email" autocomplete="email" required maxlength="160" placeholder="bench@northsidepcrepair.com"></label>
-              <label class="form-row" for="shop-url"><span>官网或地图门店链接</span><input id="shop-url" name="websiteOrMapsUrl" type="url" autocomplete="url" required maxlength="300" placeholder="https://maps.google.com/?cid=…"></label>
+              <label class="form-row" for="shop-name"><span>门店或 IT 团队名称</span><input id="shop-name" name="shopName" type="text" autocomplete="organization" required minlength="2" maxlength="120"></label>
+              <label class="form-row" for="shop-email"><span>工作邮箱</span><input id="shop-email" name="contactEmail" type="email" autocomplete="email" required maxlength="160" placeholder="name@example.com"></label>
+              <label class="form-row" for="shop-url"><span>官网或地图门店链接</span><input id="shop-url" name="websiteOrMapsUrl" type="url" autocomplete="url" required maxlength="300" placeholder="https://example.com"></label>
               <label class="form-row" for="shop-volume"><span>每月换机工单量</span>
                 <span class="form-select">
                   <select id="shop-volume" name="monthlyMigrations">
@@ -1107,15 +1109,15 @@
       <div class="wrap-text faq-layout">
         <div class="faq-head">
           <h2 class="section-title section-title-quiet" id="faq-title">常见<wbr>问题</h2>
-          <p class="section-lead">还有其他问题？请发送邮件至 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a><span class="cjk-end">。</span></p>
+          <p class="section-lead">还有其他问题？<a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a></p>
         </div>
         <div class="faq-list">
           <details class="faq-item">
             <summary>
-              <span>免费<wbr>应用<wbr>与付费<wbr>通行证<wbr>怎么<wbr>配合<wbr>使用？激活<wbr>码填<wbr>在哪台<wbr>电脑上？</span>
+              <span>哪些<wbr>内容<wbr>可以<wbr>免费搬？激活<wbr>码填<wbr>在哪台<wbr>电脑上？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>所有人都是从同一款免费 Windows 应用开始，无需注册账号，也无需绑卡。你可以免费扫描全盘，并完整免费迁移 1&nbsp;款真实应用。你的旧电脑无论是通过局域网发送，还是打包保存加密的 .kitferry 备份文件，都完全免费且无需激活。当你想继续迁移其余应用、个人文件夹，或通过 USB 硬盘盒恢复旧硬盘时，在软件内或本页购买通行证，把邮件收到的授权码粘贴到新电脑的 KitFerry 里，无需重新扫描就能直接继续。每台接收还原的新电脑占用<span class="nowrap">个人 30&nbsp;天</span>换机通行证 3&nbsp;个名额中的 1&nbsp;个<span class="cjk-end">。</span></p>
+            <p>激活码填在新电脑上。全盘扫描和迁移一款应用都免费，无需注册或绑卡。旧电脑通过局域网发送或保存加密备份也无需激活。迁移更多应用、文件夹或读取 USB 硬盘盒中的旧盘时，激活通行证即可继续，不用重新扫描。<span class="nowrap">个人 30&nbsp;天</span>通行证可用于 3&nbsp;台新电脑，每台接收还原的电脑占一个名额<span class="cjk-end">。</span></p>
           </details>
           <details class="faq-item">
             <summary>
@@ -1219,8 +1221,8 @@
           </div>
 
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">先给你的<wbr>旧电脑做<wbr>一次<wbr>免费<wbr>扫描<span class="cjk-end">。</span></h2>
-            <p class="closing-desc">免费<wbr>扫描<wbr>全部<wbr>内容，并免费<wbr>迁移 1&nbsp;款应用。想把剩下的<wbr>也搬完？直接<wbr>在软件内<wbr>粘贴<wbr>通行证<wbr>激活码，无需<wbr>重新<wbr>扫描<span class="cjk-end">。</span></p>
+            <h2 class="closing-title" id="closing-title">先免费<wbr>迁移<wbr>一款<wbr>应用</h2>
+            <p class="closing-desc">从扫描<wbr>结果里选<wbr>一款<wbr>应用，搬到<wbr>新电脑上<wbr>打开<wbr>看看。以后<wbr>想多搬几款，可以<wbr>沿用<wbr>这次<wbr>扫描<wbr>结果<span class="cjk-end">。</span></p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免费下载应用</span></a>
             </div>
@@ -1270,7 +1272,7 @@
             <li><a href="./for-repair-shops.html">维修店与 IT 运维</a></li>
             <li><a href="./quickbooks-outlook-migration.html">QuickBooks 与经典版 Outlook</a></li>
             <li><a href="./dead-drive-bitlocker-recovery.html">不开机<wbr>旧硬盘与 BitLocker 提取</a></li>
-            <li><a href="./vs-disk-cloning.html">KitFerry 对比<wbr>硬盘<wbr>对拷克隆</a></li>
+            <li><a href="./vs-disk-cloning.html">KitFerry 对比<wbr>整盘克隆</a></li>
             <li><a href="./vs-pc-transfer-tools.html">KitFerry 对比<wbr>传统<wbr>换机<wbr>工具</a></li>
           </ul>
         </div>

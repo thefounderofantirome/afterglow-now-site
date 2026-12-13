@@ -42,6 +42,8 @@
   <link rel="preload" href="../assets/fonts/noto-sans-kr-site.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/styles.css">
   <link rel="stylesheet" href="../assets/product-tour.css">
+  <link rel="stylesheet" href="../assets/finish.css">
+  <link rel="stylesheet" href="../assets/chapters.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -107,7 +109,7 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "무료 앱과 유료 패스는 어떻게 함께 작동하며, 라이선스 키는 어느 PC에 입력하나요?",
+              "name": "무료로 옮길 수 있는 항목은 무엇인가요? 키는 어느 PC에 입력하나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "모든 사용자는 계정 가입이나 카드 등록 없이 동일한 무료 Windows 앱으로 시작합니다. 무료로 PC를 전체 스캔하고 실제 앱 1개를 처음부터 끝까지 비용 없이 옮겨 볼 수 있습니다. 이전 PC에서는 별도의 라이선스 활성화 없이 무료로 네트워크 전송을 보내거나 암호화된 .kitferry 백업 파일을 저장할 수 있습니다. 나머지 앱과 폴더를 옮기거나 USB 독에 연결한 이전 드라이브에서 복원하고 싶을 때 앱 안이나 이 페이지에서 패스를 구매한 뒤, 이메일로 받은 라이선스 키를 새 PC의 KitFerry에 붙여넣으면 다시 스캔할 필요 없이 바로 이어서 진행됩니다. 복원을 실행하는 새 PC 1대당 개인용 30일 패스의 기기 한도 3대 중 1대가 사용됩니다."
@@ -308,8 +310,8 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
 
-          <h1 class="hero-title" id="hero-title">새 <span class="nowrap">Windows&nbsp;11 PC로</span> 프로그램과 설정을 깔끔하게 옮기세요.</h1>
-          <p class="hero-lead">정상 작동하는 이전 컴퓨터는 물론 부팅 안 되는 드라이브에서도 브라우저, Discord, 게임 세이브, 크리에이터 도구, Office와 폴더를 그대로 가져오세요. 지원 앱은 깨끗하게 새로 설치되고 설정은 제자리에 복원되며, 묵은 캐시는 이전 PC에 남습니다.</p>
+          <h1 class="hero-title" id="hero-title">새 <span class="nowrap">Windows&nbsp;11 PC로</span> 프로그램과 설정을 깔끔하게 옮기세요</h1>
+          <p class="hero-lead">Chrome 북마크, Outlook 서명, OBS 장면을 새 PC로 옮기세요. KitFerry가 지원하는 앱을 다시 설치하고 선택한 설정을 복사합니다. 부팅되지 않는 PC의 드라이브에서도 읽을 수 있습니다.</p>
           <div class="hero-actions" id="download">
             <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 앱 다운로드</span></a>
           </div>
@@ -334,7 +336,7 @@
             </div>
             <span class="orbit-core">
               <span class="orbit-core-gleam" aria-hidden="true"></span>
-              <img src="../assets/icons/kitferry.svg" alt="" width="52" height="52">
+              <img src="../assets/icons/kitferry.svg" alt="" width="52" height="52" fetchpriority="high">
             </span>
           </div>
           <div class="orbit-tooltip" data-orbit-tooltip hidden></div>
@@ -368,8 +370,8 @@
     <section class="product" id="product" aria-labelledby="product-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title" id="product-title">KitFerry가 예시 PC를 옮기는 과정을 직접 확인하세요.</h2>
-          <p class="section-lead section-lead-live">두 PC에서 마이그레이션 과정을 함께 살펴보세요. 창을 선택해 크게 보거나 옮길 앱을 직접 골라 보세요.</p>
+          <h2 class="section-title" id="product-title">두 PC에서 보는 이전 과정</h2>
+          <p class="section-lead section-lead-live">두 PC에서 같은 이전 과정을 보여 줍니다. 앞에 놓을 창을 선택하거나 화면을 펼쳐 각 단계를 확인하세요.</p>
           <p class="section-lead section-lead-touch">좌우로 쓸어 넘겨 두 PC를 전환하거나 아래 단계를 눌러 원하는 장면을 보세요.</p>
           <p class="section-lead section-lead-stills">예시 PC에서 캡처한 실제 화면을 단계별로 살펴보세요. 용량, 규칙, 화면 구성 모두 실제 출시된 앱 그대로입니다.</p>
         </header>
@@ -386,7 +388,7 @@
                 <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
               </div>
               <button class="demo-raise" type="button" data-demo-raise aria-label="이전 PC 창을 앞으로 가져오기"></button>
-              <div class="demo-view" data-demo-src="../app-demo/index.html?role=sender&amp;lang=ko">
+              <div class="demo-view" data-demo-src="../app-demo/?role=sender&amp;lang=ko">
                 <img class="demo-poster" src="../assets/screens/ko/demo-sender-choose-light.webp" data-screen-base="demo-sender-choose" alt="Arthur의 이전 PC에서 옮길 앱과 폴더 10개 항목(5.3 GB)을 선택한 KitFerry" width="960" height="624" loading="lazy" decoding="async" draggable="false">
               </div>
             </div>
@@ -398,7 +400,7 @@
                 <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
               </div>
               <button class="demo-raise" type="button" data-demo-raise aria-label="새 PC 창을 앞으로 가져오기"></button>
-              <div class="demo-view" data-demo-src="../app-demo/index.html?role=receiver&amp;lang=ko">
+              <div class="demo-view" data-demo-src="../app-demo/?role=receiver&amp;lang=ko">
                 <img class="demo-poster" src="../assets/screens/ko/demo-receiver-scan-light.webp" data-screen-base="demo-receiver-scan" alt="Arthur의 새 PC에서 로컬 네트워크 연결을 대기 중인 KitFerry" width="960" height="624" loading="lazy" decoding="async" draggable="false">
               </div>
             </div>
@@ -406,7 +408,7 @@
 
 
           <div class="demo-gate" id="kf-conversion-overlay" role="dialog" aria-modal="false" aria-labelledby="demo-gate-title" aria-describedby="demo-gate-body" tabindex="-1" hidden>
-            <h3 class="demo-gate-title" id="demo-gate-title">두 PC를 연결하려면 양쪽 PC에 KitFerry가 필요합니다.</h3>
+            <h3 class="demo-gate-title" id="demo-gate-title">두 PC를 연결하려면 양쪽 PC에 KitFerry가 필요합니다</h3>
             <p class="demo-gate-body" id="demo-gate-body">이 예시 PC에서 10개 항목(5.3&nbsp;GB)이 선택되었습니다. 이전 PC와 새 PC에 모두 KitFerry를 설치하세요. 이전 PC에 표시되는 6자리 페어링 코드를 새 PC에 입력하면 연결됩니다.</p>
             <div class="demo-gate-actions">
               <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download><span class="btn-label">Windows용 다운로드</span></a>
@@ -439,11 +441,11 @@
             </button>
           </div>
           <ol class="demo-rail" id="demo-rail" aria-label="데이터 이전 진행 단계">
-            <li><button type="button" data-demo-step="scan"><strong>스캔.</strong> 설치된 앱과 설정을 읽어 들입니다. 이전 PC의 데이터는 전혀 변경되지 않습니다.</button></li>
-            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>선택.</strong> 옮길 앱과 폴더를 체크하면 전송 용량과 제외되는 임시 파일 크기가 실시간으로 계산됩니다.</button></li>
-            <li><button type="button" data-demo-step="pair"><strong>연결.</strong> 같은 네트워크에서 일회용 6자리 페어링 코드로 두 PC를 연결합니다.</button></li>
-            <li><button type="button" data-demo-step="send"><strong>전송.</strong> 파일이 두 PC 사이에서 암호화되어 직접 전송되며, 연결이 끊겨도 멈춘 지점부터 다시 이어집니다.</button></li>
-            <li><button type="button" data-demo-step="done"><strong>완료.</strong> 이전 PC에서 전송 완료를 확인하고, 새 PC에는 앱이 새로 설치된 뒤 설정이 제자리에 복원됩니다.</button></li>
+            <li><button type="button" data-demo-step="scan"><strong>스캔</strong> 설치된 앱과 설정을 읽어 들입니다. 이전 PC의 데이터는 전혀 변경되지 않습니다.</button></li>
+            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>선택</strong> 옮길 앱과 폴더를 체크하면 전송 용량과 제외되는 임시 파일 크기가 실시간으로 계산됩니다.</button></li>
+            <li><button type="button" data-demo-step="pair"><strong>연결</strong> 같은 네트워크에서 일회용 6자리 페어링 코드로 두 PC를 연결합니다.</button></li>
+            <li><button type="button" data-demo-step="send"><strong>전송</strong> 파일이 두 PC 사이에서 암호화되어 직접 전송되며, 연결이 끊겨도 멈춘 지점부터 다시 이어집니다.</button></li>
+            <li><button type="button" data-demo-step="done"><strong>완료</strong> 이전 PC에서 전송 완료를 확인하고, 새 PC에는 앱이 새로 설치된 뒤 설정이 제자리에 복원됩니다.</button></li>
           </ol>
           <p class="demo-tools">
             <span class="demo-timelapse" data-demo-timelapse aria-hidden="true" hidden></span>
@@ -453,7 +455,7 @@
         </div>
 
         <div class="demo-note">
-          <p class="demo-note-title">내 PC에서 직접 KitFerry를 실행해 보세요.</p>
+          <p class="demo-note-title">내 PC에서 직접 KitFerry를 실행해 보세요</p>
           <p class="demo-note-body">Windows&nbsp;10 또는 11 PC에서 링크를 열면 무료로 스캔하고 앱 하나를 무료로 옮길 수 있어요.</p>
           <div class="demo-note-actions">
             <button class="btn btn-secondary demo-note-copy" type="button" data-demo-copy><span class="btn-label">다운로드 링크 복사</span></button>
@@ -470,8 +472,8 @@
       <span id="workflow" class="anchor-compat" aria-hidden="true"></span>
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title" id="how-title">이전 PC가 켜져 있든, 고장 났든, 멀리 떨어져 있든.</h2>
-          <p class="section-lead">상황에 맞는 경로를 고르세요. 어느 경로로 옮기든 결과는 같습니다. 앱은 새로 설치되고, 설정은 새 사용자 폴더에 맞춰 들어가며, 완료 후 인수인계 보고서가 생성됩니다.</p>
+          <h2 class="section-title" id="how-title">어디에서 옮기시나요?</h2>
+          <p class="section-lead">기존 PC가 켜지지 않으면 드라이브를 새 PC에 연결하세요.</p>
         </header>
         <div class="channel-grid">
           <article class="channel-card">
@@ -489,8 +491,8 @@
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">같은 네트워크에서 바로 전송</h3>
-              <p class="step-desc">양쪽 PC에서 무료 앱을 열고 이전 PC의 <span class="nowrap">6자리</span> 페어링 코드를 입력하세요. 이전 PC에서의 전송은 무료이며, 앱 2개 이상을 옮길 때만 새 PC에서 패스를 활성화하면 됩니다. 연결이 끊겨도 멈춘 곳부터 이어서 전송합니다.</p>
+              <h3 class="step-title">두 PC를 같은 네트워크에 연결</h3>
+              <p class="step-desc">두 PC에서 KitFerry를 열고 기존 PC에 표시된 <span class="nowrap">6자리</span> 코드를 새 PC에 입력하세요. 연결이 끊겨도 이어서 전송할 수 있습니다.</p>
             </div>
           </article>
 
@@ -518,7 +520,7 @@
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">부팅 안 되는 드라이브에서 추출</h3>
+              <h3 class="step-title">기존 PC가 켜지지 않을 때</h3>
               <p class="step-desc">새 PC에 KitFerry를 설치하고 이전 드라이브를 USB 외장 케이스에 연결하세요. <span class="nowrap">48자리</span> 복구 키로 BitLocker 잠금을 풀고 모든 앱과 폴더를 읽기 전용으로 미리 확인한 뒤, 새 PC에서 패스를 활성화해 복원할 수 있습니다.</p>
             </div>
           </article>
@@ -542,7 +544,7 @@
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">.kitferry 백업 파일로 이동</h3>
+              <h3 class="step-title">암호화된 백업 열기</h3>
               <p class="step-desc">이전 PC에서 암호화된 .kitferry 백업 파일 하나를 무료로 USB 메모리에 저장해 새 PC로 가져간 뒤 KitFerry에서 여세요. 두 PC 사이에 네트워크 연결이 필요 없습니다.</p>
             </div>
           </article>
@@ -554,8 +556,8 @@
     <section class="section section-dark" id="features" aria-labelledby="ledger-title">
       <div class="wrap sieve" id="sieve-ledger">
         <header class="sieve-stat">
-          <h2 class="sieve-title" id="ledger-title"><span class="sieve-line-move"><span data-ledger-move-total>5.3&nbsp;GB</span>만 옮깁니다.</span> <span class="sieve-line-stay"><span data-ledger-stay-total>8.3&nbsp;GB</span>는 남겨 둡니다.</span></h2>
-          <p class="section-lead">이 앱과 폴더의 전체 용량 <span data-ledger-all-total>13.6&nbsp;GB</span> 중 <span data-ledger-stay-share>61%</span>는 브라우저 캐시, 구형 그래픽 캐시, 실행 로그 및 임시 다운로드 같은 불필요한 파일입니다. 프로그램 실행 시 자동으로 다시 생성되므로, KitFerry는 이를 이전 PC에 남겨 두어 새 드라이브를 처음부터 쾌적하게 유지합니다.</p>
+          <h2 class="sieve-title" id="ledger-title"><span class="sieve-line-move"><span data-ledger-move-total>5.3&nbsp;GB</span>만 옮깁니다</span> <span class="sieve-line-stay"><span data-ledger-stay-total>8.3&nbsp;GB</span>는 남겨 둡니다</span></h2>
+          <p class="section-lead">선택한 <span data-ledger-all-total>13.6&nbsp;GB</span> 중 <span data-ledger-stay-share>61%</span>는 캐시와 임시 파일입니다. 항목을 선택하면 예상 전송 시간이 바뀝니다.</p>
         </header>
 
         <div class="ledger">
@@ -765,8 +767,8 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title section-title-quiet" id="compare-title">왜 디스크를 통째로 복제하지 않을까요?</h2>
-          <p class="section-lead">디스크 복제는 구형 Windows, 이전 하드웨어 드라이버, 수년간 쌓인 불필요한 데이터까지 새 PC로 그대로 옮겨 버립니다. 반대로 폴더만 수동으로 복사하면 숨겨진 앱 설정, 프로필, 이메일 서명 등이 누락됩니다.</p>
+          <h2 class="section-title section-title-quiet" id="compare-title">새 PC에 무엇이 옮겨질까요?</h2>
+          <p class="section-lead">열 제목을 선택해 Windows, 앱 및 설정이 어떻게 달라지는지 비교하세요.</p>
         </header>
         <div class="compare-scroll">
           <table class="compare">
@@ -803,8 +805,8 @@
     <section class="section" id="adapters" aria-labelledby="modules-title">
       <div class="wrap">
         <header class="section-head section-head-center">
-          <h2 class="section-title section-title-statement" id="modules-title">쓰고 계신 모든 앱이 목록에 있습니다.</h2>
-          <p class="section-lead">매일 쓰는 브라우저, 메신저, 게임, 크리에이터 도구, 오피스 프로그램과 개발 환경이 기본으로 준비되어 있습니다. 내 PC에 설치된 그 밖의 모든 Windows 앱도 무료 스캔이 설정 폴더를 탐색하여 결제하거나 옮기기 전에 찾은 모든 항목과 용량을 먼저 보여 줍니다.</p>
+          <h2 class="section-title section-title-statement" id="modules-title">쓰고 계신 모든 앱이 목록에 있습니다</h2>
+          <p class="section-lead">앱을 선택하면 무엇을 옮기고 무엇을 남기는지 알 수 있습니다. 목록에 없는 앱도 무료 검사에서 설정 폴더를 확인합니다.</p>
         </header>
       </div>
 
@@ -888,7 +890,7 @@
           <div class="lookup-bar">
             <label class="module-search lookup-input" for="module-filter">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
-              <input id="module-filter" type="search" placeholder="Discord, Steam, Photoshop 등 원하는 앱 이름을 입력해 보세요…" autocomplete="off" spellcheck="false" aria-label="KitFerry가 이 앱을 어떻게 이전하는지 확인" aria-describedby="module-inspector" aria-keyshortcuts="/">
+              <input id="module-filter" type="search" placeholder="앱 이름으로 검색" autocomplete="off" spellcheck="false" aria-label="KitFerry가 이 앱을 어떻게 이전하는지 확인" aria-describedby="module-inspector" aria-keyshortcuts="/">
               <kbd class="search-kbd" aria-hidden="true">/</kbd>
             </label>
             <div class="lookup-samples" role="group" aria-label="예시 앱 선택">
@@ -935,12 +937,12 @@
     <section class="section" id="after" aria-labelledby="after-title">
       <div class="wrap after-layout">
         <div class="after-copy">
-          <h2 class="section-title section-title-quiet" id="after-title">앱이 원치 않게 넘어왔다면 그 앱만 되돌리세요.</h2>
-          <p class="section-lead">모든 복원 작업은 앱마다 개별 복원 지점을 보관합니다. 완료 화면에서는 이전된 항목, 다시 로그인해야 할 앱, 마저 챙겨야 할 작업을 한눈에 정리해 줍니다.</p>
+          <h2 class="section-title section-title-quiet" id="after-title">Arthur의 이전 기록</h2>
+          <p class="section-lead">예시 PC에서 직접 바꿔 보세요. 변경 사항이 보고서에 반영됩니다.</p>
           <div class="after-list" role="tablist" aria-label="이전 완료 후 관리" aria-orientation="vertical">
-            <button class="after-item" type="button" role="tab" id="after-tab-undo" aria-selected="true" aria-controls="after-figure" data-after-shot="undo"><strong>앱 하나만 되돌리기.</strong> 복원 기록에 모든 이전 내역이 저장됩니다. 복원 전체를 되돌리거나 특정 앱 하나만 골라 되돌릴 수 있으며, 이전 후 수정한 파일이 있으면 덮어쓰기 전에 먼저 확인합니다.</button>
-            <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>다시 로그인하기.</strong> 저장된 비밀번호와 쿠키는 이전 PC에 남으므로, 완료 화면에서 다시 로그인해야 할 모든 앱을 차례로 안내합니다. 이 예시 PC에서는 Chrome, Edge, Outlook, Slack이 표시됩니다.</button>
-            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>이전 요약 보고서.</strong> 이전 완료 항목과 다시 로그인할 계정이 정리된 체크리스트를 PDF로 저장하거나 인쇄할 수 있습니다. 수리점에서는 매장 로고, 접수 번호, 고객 지원 QR 링크 및 <span class="nowrap">확인 서명란</span>을 추가할 수 있습니다.</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-undo" aria-selected="true" aria-controls="after-figure" data-after-shot="undo"><strong>앱 하나만 되돌리기</strong> 선택한 앱만 이전 전 상태로 되돌리고 다른 앱은 그대로 둡니다.</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>다시 로그인할 앱</strong> 비밀번호는 기존 PC에 남습니다. 로그인한 앱을 하나씩 체크하세요.</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>이전 보고서</strong> 옮긴 항목과 남은 작업을 확인하고 인쇄하거나 PDF로 저장하세요.</button>
           </div>
         </div>
         <figure class="after-shot" id="after-figure" role="tabpanel" aria-labelledby="after-tab-undo" data-shot="undo">
@@ -961,8 +963,8 @@
     <section class="section section-band" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title section-title-quiet pricing-title" id="pricing-title"><span class="title-line">내 PC는 한 번 결제로 끝내고,</span> <span class="title-line">수리점과 IT 팀은 월간·분기·연간으로 유연하게 이용하세요.</span></h2>
-          <p class="section-lead">계정 가입 없이 먼저 무료 앱을 다운로드해 보세요. 앱 안이나 온라인에서 패스를 구매하면 즉시 이메일로 라이선스 키가 발송되며, 새 PC에 붙여넣기만 하면 다시 스캔할 필요 없이 스캔해 둔 모든 항목이 바로 잠금 해제됩니다.</p>
+          <h2 class="section-title section-title-quiet pricing-title" id="pricing-title"><span class="title-line">개인은 한 번 결제로</span> <span class="title-line">매장과 팀은 구독으로</span></h2>
+          <p class="section-lead">검사는 무료입니다. 이용권을 구매한 뒤 이메일로 받은 키를 새 PC에 입력하면 이어서 옮길 수 있습니다.</p>
         </header>
 
         <div class="audiences" id="who">
@@ -1069,7 +1071,7 @@
     <section class="section section-band" id="bench-trial" aria-labelledby="trial-title">
       <div class="wrap trial-layout">
         <div class="trial-copy">
-          <h2 class="section-title section-title-quiet" id="trial-title">작업대를 위한 무료 <span class="nowrap">7일</span> 매장 키.</h2>
+          <h2 class="section-title section-title-quiet" id="trial-title">매장용 <span class="nowrap">7일</span> 무료 체험</h2>
           <p class="section-lead">운영이 확인된 컴퓨터 수리점과 사내 IT 팀에 수리점·IT 프로(Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro) 7일 무료 체험 키를 보내 드립니다. 웹사이트 또는 지도 등록 링크로 매장이나 IT 지원 부서 운영 여부를 확인한 뒤 영업일 기준 1일 이내에 이메일로 키를 발송합니다.</p>
         </div>
 
@@ -1079,9 +1081,9 @@
           </div>
           <form id="bench-trial-form">
             <div class="form-group">
-              <label class="form-row" for="shop-name"><span>매장 또는 IT 팀 이름</span><input id="shop-name" name="shopName" type="text" autocomplete="organization" required minlength="2" maxlength="120" placeholder="Northside PC Repair LLC"></label>
-              <label class="form-row" for="shop-email"><span>업무용 이메일</span><input id="shop-email" name="contactEmail" type="email" autocomplete="email" required maxlength="160" placeholder="bench@northsidepcrepair.com"></label>
-              <label class="form-row" for="shop-url"><span>웹사이트 또는 지도 링크</span><input id="shop-url" name="websiteOrMapsUrl" type="url" autocomplete="url" required maxlength="300" placeholder="https://maps.google.com/?cid=…"></label>
+              <label class="form-row" for="shop-name"><span>매장 또는 IT 팀 이름</span><input id="shop-name" name="shopName" type="text" autocomplete="organization" required minlength="2" maxlength="120"></label>
+              <label class="form-row" for="shop-email"><span>업무용 이메일</span><input id="shop-email" name="contactEmail" type="email" autocomplete="email" required maxlength="160" placeholder="name@example.com"></label>
+              <label class="form-row" for="shop-url"><span>웹사이트 또는 지도 링크</span><input id="shop-url" name="websiteOrMapsUrl" type="url" autocomplete="url" required maxlength="300" placeholder="https://example.com"></label>
               <label class="form-row" for="shop-volume"><span>월평균 작업량</span>
                 <span class="form-select">
                   <select id="shop-volume" name="monthlyMigrations">
@@ -1107,12 +1109,12 @@
       <div class="wrap-text faq-layout">
         <div class="faq-head">
           <h2 class="section-title section-title-quiet" id="faq-title">자주 묻는 질문</h2>
-          <p class="section-lead">더 궁금한 점이 있으면 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>으로 문의해 주세요.</p>
+          <p class="section-lead">더 궁금한 점이 있으면 <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>으로 문의해 주세요</p>
         </div>
         <div class="faq-list">
           <details class="faq-item">
             <summary>
-              <span>무료 앱과 유료 패스는 어떻게 함께 작동하며, 라이선스 키는 어느 PC에 입력하나요?</span>
+              <span>무료로 옮길 수 있는 항목은 무엇인가요? 키는 어느 PC에 입력하나요?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>모든 사용자는 계정 가입이나 카드 등록 없이 동일한 무료 Windows 앱으로 시작합니다. 무료로 PC를 전체 스캔하고 실제 앱 1개를 처음부터 끝까지 비용 없이 옮겨 볼 수 있습니다. 이전 PC에서는 별도의 라이선스 활성화 없이 무료로 네트워크 전송을 보내거나 암호화된 .kitferry 백업 파일을 저장할 수 있습니다. 나머지 앱과 폴더를 옮기거나 USB 독에 연결한 이전 드라이브에서 복원하고 싶을 때 앱 안이나 이 페이지에서 패스를 구매한 뒤, 이메일로 받은 라이선스 키를 새 PC의 KitFerry에 붙여넣으면 다시 스캔할 필요 없이 바로 이어서 진행됩니다. 복원을 실행하는 새 PC 1대당 개인용 <span class="nowrap">30일</span> 패스의 기기 한도 3대 중 1대가 사용됩니다.</p>
@@ -1219,8 +1221,8 @@
           </div>
 
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">이전 PC 무료 스캔으로 가볍게 시작하세요.</h2>
-            <p class="closing-desc">모든 항목을 무료로 스캔하고 앱 1개를 무료로 옮겨 보세요. 나머지도 모두 옮길 준비가 되셨다면 다시 스캔할 필요 없이 앱 안에 바로 패스 키를 붙여넣으세요.</p>
+            <h2 class="closing-title" id="closing-title">첫 번째 앱은 무료로 옮기세요</h2>
+            <p class="closing-desc">검사 결과에서 앱 하나를 골라 옮기고 새 PC에서 열어 보세요. 나중에 더 옮길 때도 같은 검사 결과를 쓸 수 있습니다.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 앱 다운로드</span></a>
             </div>

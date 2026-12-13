@@ -41,6 +41,8 @@
   <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="stylesheet" href="./assets/styles.css">
   <link rel="stylesheet" href="./assets/product-tour.css">
+  <link rel="stylesheet" href="./assets/finish.css">
+  <link rel="stylesheet" href="./assets/chapters.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -104,7 +106,7 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How do the free app and a paid pass work together, and which PC needs the key?",
+              "name": "What’s free, and where do I enter my key?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Everyone starts with the same free Windows app, with no account or card. Scan your PC for free and move one real app end to end at no cost. Your old PC can send over your network or save an encrypted .kitferry backup file for free without activation. When you want to move the rest of your apps, folders or an old drive in a USB dock, buy a pass in the app or on this page, paste the emailed license key into KitFerry on your new PC, and continue without rescanning. Each new PC you restore to uses 1 of the 3 seats on a Personal 30-Day Pass."
@@ -304,8 +306,8 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
 
-          <h1 class="hero-title" id="hero-title">Move your apps to a fresh <span class="nowrap">Windows 11 PC.</span></h1>
-          <p class="hero-lead">Bring your browsers, Discord, game saves, creative tools, Office and folders from a working PC or a drive that won't boot. Supported apps reinstall clean, your settings land in place, and old caches stay behind.</p>
+          <h1 class="hero-title" id="hero-title">Move your apps to a fresh <span class="nowrap">Windows 11 PC</span></h1>
+          <p class="hero-lead">Bring your Chrome bookmarks, Outlook signatures and OBS scenes with you. KitFerry reinstalls supported apps and copies the settings you choose, even from a drive that won’t boot.</p>
           <div class="hero-actions" id="download">
             <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free app</span></a>
           </div>
@@ -330,7 +332,7 @@
             </div>
             <span class="orbit-core">
               <span class="orbit-core-gleam" aria-hidden="true"></span>
-              <img src="./assets/icons/kitferry.svg" alt="" width="52" height="52">
+              <img src="./assets/icons/kitferry.svg" alt="" width="52" height="52" fetchpriority="high">
             </span>
           </div>
           <div class="orbit-tooltip" data-orbit-tooltip hidden></div>
@@ -364,8 +366,8 @@
     <section class="product" id="product" aria-labelledby="product-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title" id="product-title">Watch KitFerry move an example PC.</h2>
-          <p class="section-lead section-lead-live">Follow the same move on both PCs. Select a window to look closer, or try choosing the apps yourself.</p>
+          <h2 class="section-title" id="product-title">One transfer on two PCs</h2>
+          <p class="section-lead section-lead-live">Follow both PCs through the same transfer. Bring either one forward, or expand it to explore each step.</p>
           <p class="section-lead section-lead-touch">Swipe between the two PCs as the move happens, or tap a step to jump ahead.</p>
           <p class="section-lead section-lead-stills">Step through real screens from an example PC. Every size, rule and screen comes straight from the shipping app.</p>
         </header>
@@ -382,7 +384,7 @@
                 <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
               </div>
               <button class="demo-raise" type="button" data-demo-raise aria-label="Bring the old PC window to the front"></button>
-              <div class="demo-view" data-demo-src="./app-demo/index.html?role=sender">
+              <div class="demo-view" data-demo-src="./app-demo/?role=sender">
                 <img class="demo-poster" src="./assets/screens/demo-sender-choose-light.webp" data-screen-base="demo-sender-choose" alt="KitFerry on Arthur's old PC with 10 apps and folders chosen, 5.3 GB to move" width="960" height="624" loading="lazy" decoding="async" draggable="false">
               </div>
             </div>
@@ -394,7 +396,7 @@
                 <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
               </div>
               <button class="demo-raise" type="button" data-demo-raise aria-label="Bring the new PC window to the front"></button>
-              <div class="demo-view" data-demo-src="./app-demo/index.html?role=receiver">
+              <div class="demo-view" data-demo-src="./app-demo/?role=receiver">
                 <img class="demo-poster" src="./assets/screens/demo-receiver-scan-light.webp" data-screen-base="demo-receiver-scan" alt="KitFerry on Arthur's new PC, listening on the local network" width="960" height="624" loading="lazy" decoding="async" draggable="false">
               </div>
             </div>
@@ -435,11 +437,11 @@
             </button>
           </div>
           <ol class="demo-rail" id="demo-rail" aria-label="What happens in a move">
-            <li><button type="button" data-demo-step="scan"><strong>Scan.</strong> KitFerry reads what's installed. Nothing on the old PC changes.</button></li>
-            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>Choose.</strong> Tick apps and folders; the size and what stays behind update as you go.</button></li>
-            <li><button type="button" data-demo-step="pair"><strong>Pair.</strong> A one-time 6-digit code links the two PCs on the same network.</button></li>
-            <li><button type="button" data-demo-step="send"><strong>Send.</strong> Files go straight between the PCs, encrypted, and pick up again if the link drops.</button></li>
-            <li><button type="button" data-demo-step="done"><strong>Done.</strong> Old PC confirms sent; on your new PC, apps install and settings land in place.</button></li>
+            <li><button type="button" data-demo-step="scan"><strong>Scan</strong> KitFerry reads what's installed. Nothing on the old PC changes.</button></li>
+            <li><button type="button" data-demo-step="choose" aria-current="step"><strong>Choose</strong> Tick apps and folders; the size and what stays behind update as you go.</button></li>
+            <li><button type="button" data-demo-step="pair"><strong>Pair</strong> A one-time 6-digit code links the two PCs on the same network.</button></li>
+            <li><button type="button" data-demo-step="send"><strong>Send</strong> Files go straight between the PCs, encrypted, and pick up again if the link drops.</button></li>
+            <li><button type="button" data-demo-step="done"><strong>Done</strong> Old PC confirms sent; on your new PC, apps install and settings land in place.</button></li>
           </ol>
           <p class="demo-tools">
             <span class="demo-timelapse" data-demo-timelapse aria-hidden="true" hidden></span>
@@ -466,8 +468,8 @@
       <span id="workflow" class="anchor-compat" aria-hidden="true"></span>
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title" id="how-title">Old PC on, dead, or across town.</h2>
-          <p class="section-lead">Pick the route that fits. Each ends the same way: apps reinstall, settings land in the new user folder, and you get a report.</p>
+          <h2 class="section-title" id="how-title">Where are your files?</h2>
+          <p class="section-lead">If the old PC won’t start, you can still connect its drive to the new one.</p>
         </header>
         <div class="channel-grid">
           <article class="channel-card">
@@ -485,8 +487,8 @@
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">On the same network</h3>
-              <p class="step-desc">Open the free app on both PCs and type the <span class="nowrap">6-digit</span> code from the old one. Your old PC sends free; activate a pass on the new PC only if you move more than one app. Dropped links pick up where they stopped.</p>
+              <h3 class="step-title">Connect both PCs</h3>
+              <p class="step-desc">Open KitFerry on both PCs. Enter the <span class="nowrap">6-digit</span> code on the new PC to pair them. If the connection drops, the transfer picks up where it left off.</p>
             </div>
           </article>
 
@@ -514,7 +516,7 @@
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">From a drive that won't boot</h3>
+              <h3 class="step-title">Use the drive from a PC that won’t start</h3>
               <p class="step-desc">Install KitFerry on the new PC and put the old drive in a USB enclosure. Unlock BitLocker with the <span class="nowrap">48-digit</span> recovery key, preview every app and folder read-only, then activate a pass on the new PC to restore.</p>
             </div>
           </article>
@@ -538,7 +540,7 @@
               </div>
             </div>
             <div class="channel-body">
-              <h3 class="step-title">With a backup file</h3>
+              <h3 class="step-title">Open an encrypted backup</h3>
               <p class="step-desc">Save one encrypted .kitferry backup file to a USB stick on the old PC for free, carry it over, and open it in KitFerry on the new PC. No network needed between them.</p>
             </div>
           </article>
@@ -550,8 +552,8 @@
     <section class="section section-dark" id="features" aria-labelledby="ledger-title">
       <div class="wrap sieve" id="sieve-ledger">
         <header class="sieve-stat">
-          <h2 class="sieve-title" id="ledger-title"><span class="sieve-line-move"><span data-ledger-move-total>5.3&nbsp;GB</span> moves.</span> <span class="sieve-line-stay"><span data-ledger-stay-total>8.3&nbsp;GB</span> stays behind.</span></h2>
-          <p class="section-lead">Of the <span data-ledger-all-total>13.6&nbsp;GB</span> across these apps and folders, <span data-ledger-stay-share>61%</span> is temporary files and caches: browser caches, old graphics caches, app logs and temporary downloads. Apps rebuild them when they run, so KitFerry leaves them on the old PC and your new drive starts clean.</p>
+          <h2 class="sieve-title" id="ledger-title"><span class="sieve-line-move"><span data-ledger-move-total>5.3&nbsp;GB</span> moves</span> <span class="sieve-line-stay"><span data-ledger-stay-total>8.3&nbsp;GB</span> stays behind</span></h2>
+          <p class="section-lead">Caches and temporary files account for <span data-ledger-stay-share>61%</span> of the <span data-ledger-all-total>13.6&nbsp;GB</span> selected here. Change the selection to see how much time you save.</p>
         </header>
 
         <div class="ledger">
@@ -761,8 +763,8 @@
     <section class="section" id="compare" aria-labelledby="compare-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title section-title-quiet" id="compare-title">Why not just clone the drive?</h2>
-          <p class="section-lead">A clone carries the old Windows, old hardware drivers and years of clutter onto a brand-new PC. Copying folders by hand misses hidden app settings, profiles and email signatures.</p>
+          <h2 class="section-title section-title-quiet" id="compare-title">What arrives on the new PC?</h2>
+          <p class="section-lead">Select a method to compare what happens to Windows, your apps and their settings.</p>
         </header>
         <div class="compare-scroll">
           <table class="compare">
@@ -800,7 +802,7 @@
       <div class="wrap">
         <header class="section-head section-head-center">
           <h2 class="section-title section-title-statement" id="modules-title">All your apps are on the list.</h2>
-          <p class="section-lead">Everyday browsers, chat apps, games, creative suites, office tools and dev setups are ready out of the box. For any other Windows app on your PC, the free scan checks its settings folders and shows everything it found, with sizes, before you pay or move a thing.</p>
+          <p class="section-lead">Pick an app to see what KitFerry copies and what stays behind. If yours is missing, the free scan checks its settings folders on your PC.</p>
         </header>
       </div>
 
@@ -884,7 +886,7 @@
           <div class="lookup-bar">
             <label class="module-search lookup-input" for="module-filter">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
-              <input id="module-filter" type="search" placeholder="Type any app, like Discord, Steam or Photoshop…" autocomplete="off" spellcheck="false" aria-label="Check how KitFerry moves an app" aria-describedby="module-inspector" aria-keyshortcuts="/">
+              <input id="module-filter" type="search" placeholder="Search by app name" autocomplete="off" spellcheck="false" aria-label="Check how KitFerry moves an app" aria-describedby="module-inspector" aria-keyshortcuts="/">
               <kbd class="search-kbd" aria-hidden="true">/</kbd>
             </label>
             <div class="lookup-samples" role="group" aria-label="Try an app">
@@ -931,12 +933,12 @@
     <section class="section" id="after" aria-labelledby="after-title">
       <div class="wrap after-layout">
         <div class="after-copy">
-          <h2 class="section-title section-title-quiet" id="after-title">If an app comes over wrong, undo just that app.</h2>
-          <p class="section-lead">Every restore keeps a restore point for each app. The finish screen lists what moved, which apps to sign in to again, and anything still to do.</p>
+          <h2 class="section-title section-title-quiet" id="after-title">Arthur’s transfer</h2>
+          <p class="section-lead">Try a change on Arthur’s example PC and see it reflected in the report.</p>
           <div class="after-list" role="tablist" aria-label="After the move" aria-orientation="vertical">
-            <button class="after-item" type="button" role="tab" id="after-tab-undo" aria-selected="true" aria-controls="after-figure" data-after-shot="undo"><strong>Undo one app.</strong> Restore history lists every move. Undo the whole restore or a single app; if you edited a file since, KitFerry asks before it touches it.</button>
-            <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>Sign in again.</strong> Saved passwords and cookies stay on the old PC, so the finish screen lists every app to sign in to again. On this example PC: Chrome, Edge, Outlook and Slack.</button>
-            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>The summary report.</strong> Save a PDF or print your checklist of everything moved and which accounts to sign back in to. Repair shops can add their logo, ticket number, QR support link and <span class="nowrap">sign-off</span> lines.</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-undo" aria-selected="true" aria-controls="after-figure" data-after-shot="undo"><strong>Undo one app</strong> Return it to its previous state. Everything else stays in place.</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>Sign-in checklist</strong> Passwords stay on the old PC. Check off each app as you sign back in.</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>Transfer report</strong> See what moved and what’s still on your list. Print it or save a PDF.</button>
           </div>
         </div>
         <figure class="after-shot" id="after-figure" role="tabpanel" aria-labelledby="after-tab-undo" data-shot="undo">
@@ -957,8 +959,8 @@
     <section class="section section-band" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title section-title-quiet pricing-title" id="pricing-title"><span class="title-line">Pay once for your own PCs,</span> <span class="title-line">or by the month, quarter or year for a shop.</span></h2>
-          <p class="section-lead">Download the free app first, no account needed. When you buy a pass in the app or online, we email an instant license key: paste it on your new PC to unlock everything you scanned without scanning again.</p>
+          <h2 class="section-title section-title-quiet pricing-title" id="pricing-title"><span class="title-line">One pass for your own PCs</span> <span class="title-line">A subscription for your team</span></h2>
+          <p class="section-lead">Scan the old PC for free. When you buy a pass, enter the key from your email on the new PC to continue where you left off.</p>
         </header>
 
         <div class="audiences" id="who">
@@ -1065,7 +1067,7 @@
     <section class="section section-band" id="bench-trial" aria-labelledby="trial-title">
       <div class="wrap trial-layout">
         <div class="trial-copy">
-          <h2 class="section-title section-title-quiet" id="trial-title">A free <span class="nowrap">7-day</span> key for your bench.</h2>
+          <h2 class="section-title section-title-quiet" id="trial-title">A <span class="nowrap">7-day</span> trial for your shop</h2>
           <p class="section-lead">Verified repair shops and IT teams get Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro free for 7&nbsp;days. We check your website or Maps listing to confirm you run a shop or IT desk, then email a key within one business day.</p>
         </div>
 
@@ -1075,9 +1077,9 @@
           </div>
           <form id="bench-trial-form">
             <div class="form-group">
-              <label class="form-row" for="shop-name"><span>Shop or IT team name</span><input id="shop-name" name="shopName" type="text" autocomplete="organization" required minlength="2" maxlength="120" placeholder="Northside PC Repair LLC"></label>
-              <label class="form-row" for="shop-email"><span>Work email</span><input id="shop-email" name="contactEmail" type="email" autocomplete="email" required maxlength="160" placeholder="bench@northsidepcrepair.com"></label>
-              <label class="form-row" for="shop-url"><span>Website or Maps link</span><input id="shop-url" name="websiteOrMapsUrl" type="url" autocomplete="url" required maxlength="300" placeholder="https://maps.google.com/?cid=…"></label>
+              <label class="form-row" for="shop-name"><span>Shop or IT team name</span><input id="shop-name" name="shopName" type="text" autocomplete="organization" required minlength="2" maxlength="120"></label>
+              <label class="form-row" for="shop-email"><span>Work email</span><input id="shop-email" name="contactEmail" type="email" autocomplete="email" required maxlength="160" placeholder="name@example.com"></label>
+              <label class="form-row" for="shop-url"><span>Website or Maps link</span><input id="shop-url" name="websiteOrMapsUrl" type="url" autocomplete="url" required maxlength="300" placeholder="https://example.com"></label>
               <label class="form-row" for="shop-volume"><span>Monthly volume</span>
                 <span class="form-select">
                   <select id="shop-volume" name="monthlyMigrations">
@@ -1103,12 +1105,12 @@
       <div class="wrap-text faq-layout">
         <div class="faq-head">
           <h2 class="section-title section-title-quiet" id="faq-title">Questions</h2>
-          <p class="section-lead">Write to <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a> with anything else.</p>
+          <p class="section-lead">Write to <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a> with anything else</p>
         </div>
         <div class="faq-list">
           <details class="faq-item">
             <summary>
-              <span>How do the free app and a paid pass work together, and which PC needs the key?</span>
+              <span>What’s free, and where do I enter my key?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>Everyone starts with the same free Windows app, with no account or card. Scan your PC for free and move one real app end to end at no cost. Your old PC can send over your network or save an encrypted .kitferry backup file for free without activation. When you want to move the rest of your apps, folders or an old drive in a USB dock, buy a pass in the app or on this page, paste the emailed license key into KitFerry on your new PC, and continue without rescanning. Each new PC you restore to uses 1 of the 3 seats on a Personal <span class="nowrap">30-Day</span> Pass.</p>
@@ -1215,8 +1217,8 @@
           </div>
 
           <div class="closing-body">
-            <h2 class="closing-title" id="closing-title">Start with a free scan of your old PC.</h2>
-            <p class="closing-desc">Scan everything and move one app free. Ready for the rest? Paste a pass key right in the app without rescanning.</p>
+            <h2 class="closing-title" id="closing-title">Move your first app for free</h2>
+            <p class="closing-desc">Choose an app from the scan and open it on the new PC. Your scan stays available if you decide to move more.</p>
             <div class="hero-actions closing-actions">
               <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free app</span></a>
             </div>
