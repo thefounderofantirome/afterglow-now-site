@@ -66,13 +66,13 @@
               "@type": "HowToStep",
               "position": 2,
               "name": "Desbloquea y analiza",
-              "text": "En KitFerry, elige «Recibir en este PC» y después «Disco anterior». Si la unidad usa BitLocker, introduce su clave de recuperación de 48 dígitos. KitFerry lee las carpetas de usuario y el registro de Windows anterior en modo de solo lectura sin escribir nada en el disco."
+              "text": "En KitFerry, elige Recibir en este PC y luego Disco anterior. Si la unidad usa BitLocker, introduce su clave de recuperación de 48 dígitos. KitFerry lee las carpetas de usuario y los ajustes guardados de las apps sin escribir nada en el disco."
             },
             {
               "@type": "HowToStep",
               "position": 3,
               "name": "Elige y restaura",
-              "text": "Marca las aplicaciones y carpetas que quieras traer y pulsa «Restaurar en este PC». Los archivos temporales se omiten, las aplicaciones compatibles se instalan limpias automáticamente cuando existe paquete de Windows y las rutas se adaptan al nuevo nombre de usuario con coincidencia semántica 1:1 (semantic 1:1 matching)."
+              "text": "Marca las aplicaciones y carpetas que quieres traer y selecciona Restaurar en este PC. Los temporales se quedan atrás, las apps compatibles se instalan limpias automáticamente y las rutas siguen el nuevo nombre de usuario de Windows mediante coincidencia semántica 1:1 (semantic 1:1 matching)."
             }
           ],
           "inLanguage": "es"
@@ -104,7 +104,7 @@
               "name": "¿Escribe KitFerry algún dato en el disco anterior?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. KitFerry accede únicamente en modo de solo lectura y copia los archivos del registro antes de analizarlos. La unidad permanece intacta y sigue sirviendo como respaldo original."
+                "text": "No. KitFerry solo lee del disco antiguo y analiza una copia temporal de sus ajustes en tu PC nuevo. El disco original permanece intacto como respaldo."
               }
             },
             {
@@ -120,7 +120,7 @@
               "name": "¿Por qué evitar abrir la carpeta de usuario antigua en el Explorador de archivos?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "El Explorador de archivos solicita permisos de administrador y, si pulsas Continuar, modifica las listas de permisos NTFS sobre el propio disco anterior. Además, es incapaz de leer los ajustes guardados en el registro. KitFerry lee carpetas de usuario, AppData y el registro anterior sin alterar ningún permiso."
+                "text": "El Explorador solicita permiso de administrador y, si pulsas Continuar, altera de forma permanente los permisos de las carpetas en el disco antiguo; además pasa por alto los ajustes y preferencias ocultos. KitFerry lee tus carpetas y configuraciones con limpieza sin modificar nada en la unidad."
               }
             },
             {
@@ -128,7 +128,7 @@
               "name": "¿Qué ocurre si algunas zonas del disco presentan errores de lectura?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry continúa adelante. Los archivos que no pueden leerse se omiten y se detallan en el resumen al finalizar. Tras tres errores de lectura dentro de una misma carpeta, omite el resto de esa carpeta para que una zona dañada no bloquee toda la copia."
+                "text": "KitFerry continúa sin detenerse. Los archivos ilegibles o zonas dañadas de un disco defectuoso se omiten automáticamente para que la transferencia nunca se bloquee, y al terminar muestra una lista clara de cada archivo omitido."
               }
             },
             {
@@ -277,7 +277,7 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="forensics-title"><span class="nowrap">Solo lectura</span> en el disco anterior</h2>
-          <p class="section-lead section-desc">Arrastrar <code class="mono-inline">D:\Users</code> desde el Explorador de archivos altera los permisos de la carpeta original y pierde todos los ajustes guardados en el registro.</p>
+          <p class="section-lead section-desc">Arrastrar <code class="mono-inline">D:\Users</code> en el Explorador de archivos altera los permisos de carpeta del disco antiguo y deja atrás todos los ajustes ocultos de tus aplicaciones.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
@@ -285,8 +285,8 @@
             <p>Windows&nbsp;11 activa el cifrado de dispositivo por sí solo en muchos portátiles, por lo que a menudo el propietario desconoce que su disco está bloqueado. Introduce la clave de recuperación de 48 dígitos en KitFerry; cada volumen cifrado pide su propia clave.</p>
           </article>
           <article class="guide-card">
-            <h3>El registro, leído sobre una copia</h3>
-            <p>KitFerry copia <code class="mono-inline">NTUSER.DAT</code> y el subárbol <code class="mono-inline">SOFTWARE</code> antes de analizarlos; así identifica qué aplicaciones estaban instaladas, dónde residen sus ajustes y qué unidades de red había asignadas, sin escribir nada en el disco anterior.</p>
+            <h3>Recupera ajustes que el Explorador no ve</h3>
+            <p>KitFerry lee una copia temporal segura de los ajustes del PC anterior para localizar los programas instalados, las preferencias y las unidades de red asignadas, sin escribir nada en el disco antiguo.</p>
           </article>
           <article class="guide-card">
             <h3>Sin archivo intermedio</h3>
@@ -333,10 +333,10 @@
                 <td class="no" data-label="Clonación de disco">Hay que desbloquearlo antes en Windows</td>
               </tr>
               <tr>
-                <th scope="row">Ajustes en el registro</th>
-                <td class="cell-kf" data-label="KitFerry">Leídos desde el registro anterior</td>
+                <th scope="row">Ajustes guardados de las apps</th>
+                <td class="cell-kf" data-label="KitFerry">Leídos automáticamente del disco antiguo</td>
                 <td class="no" data-label="Copia en Explorador">Invisibles en el Explorador</td>
-                <td data-label="Clonación de disco">Copiados junto con el Windows antiguo</td>
+                <td data-label="Clonación de disco">Copiados junto con el antiguo Windows</td>
               </tr>
               <tr>
                 <th scope="row">El Windows antiguo no arranca</th>
@@ -345,7 +345,7 @@
                 <td class="no" data-label="Clonación de disco">El PC nuevo hereda el mismo Windows dañado</td>
               </tr>
               <tr>
-                <th scope="row">Bucles de carpetas como Application Data</th>
+                <th scope="row">Bucles de accesos directos dañados de Windows</th>
                 <td class="cell-kf" data-label="KitFerry">Omitidos de forma segura</td>
                 <td class="no" data-label="Copia en Explorador">Errores de acceso denegado y ruta demasiado larga</td>
                 <td data-label="Clonación de disco">Copiados tal cual</td>
@@ -358,7 +358,7 @@
               </tr>
               <tr>
                 <th scope="row">Aplicaciones en el PC nuevo</th>
-                <td class="cell-kf" data-label="KitFerry">Instalación limpia automática si existe paquete de Windows y después ajustes</td>
+                <td class="cell-kf" data-label="KitFerry">Instalación limpia automática de apps compatibles y luego restauración de ajustes</td>
                 <td class="no" data-label="Copia en Explorador">Cada app se instala y configura a mano</td>
                 <td data-label="Clonación de disco">Arrastra controladores y binarios antiguos</td>
               </tr>
@@ -402,7 +402,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              No. KitFerry accede únicamente en modo de solo lectura y copia los archivos del registro antes de analizarlos. La unidad permanece intacta y sigue sirviendo como respaldo original.
+              No. KitFerry solo lee del disco antiguo y analiza una copia temporal de sus ajustes en tu PC nuevo. El disco original permanece intacto como respaldo.
             </p>
           </details>
           <details class="faq-item">
@@ -420,7 +420,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              El Explorador de archivos solicita permisos de administrador y, si pulsas Continuar, modifica las listas de permisos NTFS sobre el propio disco anterior. Además, es incapaz de leer los ajustes guardados en el registro. KitFerry lee carpetas de usuario, AppData y el registro anterior sin alterar ningún permiso.
+              El Explorador solicita permiso de administrador y, si pulsas Continuar, altera de forma permanente los permisos de las carpetas en el disco antiguo; además pasa por alto los ajustes y preferencias ocultos. KitFerry lee tus carpetas y configuraciones con limpieza sin modificar nada en la unidad.
             </p>
           </details>
           <details class="faq-item">
@@ -429,7 +429,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry continúa adelante. Los archivos que no pueden leerse se omiten y se detallan en el resumen al finalizar. Tras tres errores de lectura dentro de una misma carpeta, omite el resto de esa carpeta para que una zona dañada no bloquee toda la copia.
+              KitFerry continúa sin detenerse. Los archivos ilegibles o zonas dañadas de un disco defectuoso se omiten automáticamente para que la transferencia nunca se bloquee, y al terminar muestra una lista clara de cada archivo omitido.
             </p>
           </details>
           <details class="faq-item">

@@ -67,13 +67,13 @@
               "@type": "HowToStep",
               "position": 2,
               "name": "解锁并扫描",
-              "text": "在 KitFerry 中选择“在此电脑接收”，切换到“旧硬盘”。如果磁盘启用了 BitLocker，输入 48 位恢复密钥即可解锁。KitFerry 会在不向旧盘写入任何数据的前提下读取用户目录与旧系统离线注册表。"
+              "text": "打开 KitFerry，选择“在这台电脑接收”，再点击“连接旧硬盘”。若硬盘启用了 BitLocker 加密，输入 48 位恢复密钥解锁。KitFerry 仅会只读读取用户文件夹与保存的软件设置，不会向旧硬盘写入任何数据。"
             },
             {
               "@type": "HowToStep",
               "position": 3,
               "name": "勾选并还原",
-              "text": "勾选需要提取的应用与文件夹，点击还原到此电脑。临时缓存会留在旧盘上，存在 Windows 安装包的应用会自动全新重装，文件路径通过语义 1:1 匹配（semantic 1:1 matching）自动适配新电脑的 Windows 用户名。"
+              "text": "勾选要带入新电脑的软件与文件夹，点击“恢复到此电脑”。临时缓存会留在旧盘上，受支持的应用会自动全新安装，并且内部路径会通过语义 1:1 匹配（semantic 1:1 matching）自动适配新的 Windows 用户名。"
             }
           ],
           "inLanguage": "zh-CN"
@@ -105,7 +105,7 @@
               "name": "KitFerry 会向旧硬盘写入任何数据吗？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "不会。KitFerry 对旧硬盘仅执行读取操作，就连离线注册表也是先将配置单元文件拷出副本后再解析。旧硬盘保持原封不动，继续充当你的原始物理备份。"
+                "text": "不会。KitFerry 对旧硬盘全程只读不写，仅在新电脑中使用其设置的临时副本进行解析。旧硬盘原样保留，始终是您完好的原始备份。"
               }
             },
             {
@@ -121,7 +121,7 @@
               "name": "为什么不直接用 Windows 文件资源管理器打开旧盘的用户文件夹？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "文件资源管理器会弹出权限拦截提示，一旦点击“继续”，Windows 就会直接改写旧硬盘上的文件夹访问控制权限（ACL），且资源管理器看不到保存在注册表里的软件配置。KitFerry 在不改动任何磁盘权限的前提下读取用户目录、AppData 与离线注册表。"
+                "text": "文件资源管理器会弹出管理员权限提示，一旦点击“继续”，就会永久修改旧硬盘上的文件夹权限，还会漏掉大量隐藏的软件配置与个人偏好。KitFerry 可以在不改动旧硬盘任何状态的前提下，干净完整地读取文件夹与全部软件设置。"
               }
             },
             {
@@ -129,7 +129,7 @@
               "name": "如果旧硬盘上有部分损坏扇区读不出来怎么办？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry 会继续往下提取。无法读取的文件会被自动跳过，并在完成时汇总列出明细。若同一文件夹内出现 3 次读取错误，软件会跳过该目录剩余部分，避免在坏道区域卡死整次恢复。"
+                "text": "KitFerry 会继续稳步提取其余完好数据。遇到故障硬盘上的损坏区域或无法读取的文件时会自动跳过，绝不让整场迁移卡死，并在复制完成后清楚列出所有跳过的文件清单。"
               }
             },
             {
@@ -278,7 +278,7 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="forensics-title">对旧硬盘<wbr>全程<span class="nowrap">只读访问</span></h2>
-          <p class="section-lead section-desc">用文件资源管理器硬拽 <code class="mono-inline">D:\Users</code> 目录，不仅会改写旧盘文件夹的 NTFS 权限，还会漏掉所有保存在注册表里的软件设置<span class="cjk-end">。</span></p>
+          <p class="section-lead section-desc">直接在文件资源管理器里拖拽复制 <code class="mono-inline">D:\Users</code> 会篡改旧硬盘文件夹权限，还会漏掉大量隐藏的应用设置<span class="cjk-end">。</span></p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
@@ -286,8 +286,8 @@
             <p>许多预装 Windows&nbsp;11&nbsp;的笔记本会自动静默开启设备加密，机主往往根本不知道硬盘带锁。在 KitFerry 内输入 48&nbsp;位恢复密钥即可解锁；多分区加密盘支持逐个分区解锁<span class="cjk-end">。</span></p>
           </article>
           <article class="guide-card">
-            <h3>先拷出<wbr>副本，再解析<wbr>离线<wbr>注册表</h3>
-            <p>KitFerry 会先将 <code class="mono-inline">NTUSER.DAT</code> 与 <code class="mono-inline">SOFTWARE</code> 注册表配置单元复制出临时副本再行读取，在不向旧硬盘写入一字节的前提下，摸清原先装过哪些软件、配置存在何处以及映射过哪些网络盘符<span class="cjk-end">。</span></p>
+            <h3>找出<wbr>资源<wbr>管理器看不见的<wbr>软件<wbr>配置</h3>
+            <p>KitFerry 会读取旧电脑应用设置的安全临时副本，从而在不向旧硬盘写入任何数据的前提下，准确找回已安装的软件清单、个人偏好与映射网络驱动器<span class="cjk-end">。</span></p>
           </article>
           <article class="guide-card">
             <h3>无需中转归档<wbr>空间</h3>
@@ -334,10 +334,10 @@
                 <td class="no" data-label="硬盘对拷克隆">需先在 Windows 系统<wbr>层手动解锁</td>
               </tr>
               <tr>
-                <th scope="row">注册表内的<wbr>软件<wbr>设置</th>
-                <td class="cell-kf" data-label="KitFerry">自动<wbr>解析<wbr>旧盘<wbr>离线<wbr>注册表</td>
+                <th scope="row">已保存的<wbr>应用<wbr>设置</th>
+                <td class="cell-kf" data-label="KitFerry">自动<wbr>从旧硬盘<wbr>安全<wbr>读取</td>
                 <td class="no" data-label="文件资源管理器复制">文件资源管理器中<wbr>不可见</td>
-                <td data-label="硬盘对拷克隆">连同<wbr>损坏的旧 Windows 系统<wbr>一并<wbr>拷走</td>
+                <td data-label="硬盘对拷克隆">随损坏的旧 Windows 一同<wbr>复制</td>
               </tr>
               <tr>
                 <th scope="row">旧 Windows 系统<wbr>损坏<wbr>无法<wbr>引导</th>
@@ -346,7 +346,7 @@
                 <td class="no" data-label="硬盘对拷克隆">把同样<wbr>无法<wbr>开机的<wbr>故障<wbr>系统<wbr>克隆<wbr>到了<wbr>新电脑上</td>
               </tr>
               <tr>
-                <th scope="row">Application Data 等目录<wbr>循环<wbr>软链</th>
+                <th scope="row">损坏的 Windows 快捷<wbr>方式<wbr>循环</th>
                 <td class="cell-kf" data-label="KitFerry">安全<wbr>识别<wbr>并跳过死循环<wbr>挂载点</td>
                 <td class="no" data-label="文件资源管理器复制">频繁报“拒绝<wbr>访问”与“路径过长”中断</td>
                 <td data-label="硬盘对拷克隆">按扇区<wbr>原样<wbr>照搬</td>
@@ -359,7 +359,7 @@
               </tr>
               <tr>
                 <th scope="row">新电脑上的<wbr>软件<wbr>程序</th>
-                <td class="cell-kf" data-label="KitFerry">存在 Windows 安装<wbr>包时<wbr>自动<wbr>全新<wbr>安装，再还原<wbr>配置</td>
+                <td class="cell-kf" data-label="KitFerry">支持的<wbr>应用<wbr>自动<wbr>全新<wbr>安装，随后<wbr>还原<wbr>您的<wbr>个人<wbr>设置</td>
                 <td class="no" data-label="文件资源管理器复制">每款<wbr>软件<wbr>都要<wbr>手动重下、重装、重配</td>
                 <td data-label="硬盘对拷克隆">把旧驱动<wbr>与旧版<wbr>程序<wbr>目录<wbr>硬搬<wbr>过来</td>
               </tr>
@@ -403,7 +403,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              不会。KitFerry 对旧硬盘仅执行读取操作，就连离线注册表也是先将配置单元文件拷出副本后再解析。旧硬盘保持原封不动，继续充当你的原始物理备份。
+              不会。KitFerry 对旧硬盘全程只读不写，仅在新电脑中使用其设置的临时副本进行解析。旧硬盘原样保留，始终是您完好的原始备份。
             </p>
           </details>
           <details class="faq-item">
@@ -421,7 +421,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              文件资源管理器会弹出权限拦截提示，一旦点击“继续”，Windows 就会直接改写旧硬盘上的文件夹访问控制权限（ACL），且资源管理器看不到保存在注册表里的软件配置。KitFerry 在不改动任何磁盘权限的前提下读取用户目录、AppData 与离线注册表。
+              文件资源管理器会弹出管理员权限提示，一旦点击“继续”，就会永久修改旧硬盘上的文件夹权限，还会漏掉大量隐藏的软件配置与个人偏好。KitFerry 可以在不改动旧硬盘任何状态的前提下，干净完整地读取文件夹与全部软件设置。
             </p>
           </details>
           <details class="faq-item">
@@ -430,7 +430,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry 会继续往下提取。无法读取的文件会被自动跳过，并在完成时汇总列出明细。若同一文件夹内出现 3&nbsp;次读取错误，软件会跳过该目录剩余部分，避免在坏道区域卡死整次恢复。
+              KitFerry 会继续稳步提取其余完好数据。遇到故障硬盘上的损坏区域或无法读取的文件时会自动跳过，绝不让整场迁移卡死，并在复制完成后清楚列出所有跳过的文件清单。
             </p>
           </details>
           <details class="faq-item">

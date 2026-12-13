@@ -113,19 +113,19 @@ window.KITFERRY_I18N = {
   },
   "adapters": {
     "status": {
-      "auto": "전용 규칙 완비 · 자동 설치",
-      "autoWhenMatched": "전용 규칙 완비 · Windows 패키지 지원 시 자동 설치",
-      "manual": "전용 규칙 완비 · 앱은 직접 설치",
-      "files": "전용 규칙 완비 · 별도 앱 설치 불필요",
-      "catalog": "스캔 시 매핑 · 자동 설치",
-      "scan": "스캔 시 자동 매핑"
+      "auto": "이전 지원 · 자동 설치",
+      "autoWhenMatched": "이전 지원 · 자동 설치",
+      "manual": "이전 지원 · 앱 직접 설치",
+      "files": "이전 지원 · 별도 앱 설치 불필요",
+      "catalog": "이전 지원 · 자동 설치",
+      "scan": "무료 스캔으로 확인 · 이전 전 항목 미리 보기"
     },
     "movesLabel": {
       "listed": "이전 항목",
       "unlisted": "이전 방식"
     },
-    "catalogFallback": "KitFerry가 {name} 앱을 자동으로 새로 설치하고 시맨틱 1:1 매칭(semantic 1:1 matching)으로 사용자 폴더와 레지스트리에서 설정을 찾아내어, 실제 이전 전에 검색된 항목을 먼저 보여 줍니다.",
-    "scanFallback": "사전 등록된 전용 규칙이 없는 앱입니다. 무료 스캔이 사용자 폴더와 레지스트리에서 {name} 설정을 찾아내며, 실제 이전 전에 검색된 항목을 직접 검토할 수 있습니다.",
+    "catalogFallback": "KitFerry가 {name} 앱을 자동으로 새로 설치하고 시맨틱 1:1 매칭(semantic 1:1 matching)으로 이전 PC의 설정과 데이터를 찾아내어, 실제 이전 전에 찾은 항목을 먼저 보여 줍니다.",
+    "scanFallback": "무료 스캔으로 바로 확인할 수 있습니다. KitFerry가 이전 PC에서 {name}의 설정과 데이터를 찾아내어, 실제 이전 전에 항목과 용량을 먼저 보여 드립니다.",
     "moreRules": [
       {
         "name": "7-Zip",
@@ -227,7 +227,7 @@ window.KITFERRY_I18N = {
         "name": "Dia",
         "rule": "autoWhenMatched",
         "moves": "모든 프로필: 북마크, 환경 설정 및 방문 기록.",
-        "skips": "Cache, Code Cache, GPUCache, 저장된 비밀번호 및 쿠키"
+        "skips": "브라우저 및 그래픽 캐시, 저장된 비밀번호 및 쿠키"
       },
       {
         "name": "Affinity",
@@ -256,14 +256,14 @@ window.KITFERRY_I18N = {
       {
         "name": "iLok License Manager",
         "rule": "autoWhenMatched",
-        "moves": "없음: iLok 인증은 기존 PC에 귀속되므로 새 PC에서 다시 인증하도록 안내합니다.",
+        "moves": "없음: iLok 인증은 기존 PC에 귀속되므로 새 PC에서 다시 인증하도록 보고서에서 안내합니다.",
         "skips": "기기에 귀속된 라이선스 인증 정보"
       },
       {
         "name": "Codex",
         "rule": "manual",
         "moves": "구성 설정, 로그인 세션 및 사용자 지정 스킬.",
-        "skips": "임시 파일, 로그, 로컬 백업 및 워크트리"
+        "skips": "임시 파일, 로그 및 로컬 백업"
       },
       {
         "name": "Microsoft Sticky Notes",
@@ -275,26 +275,26 @@ window.KITFERRY_I18N = {
         "name": "WhatsApp Desktop",
         "rule": "manual",
         "moves": "앱 설정. 새 PC에서 WhatsApp 기기 연결을 다시 진행합니다.",
-        "skips": "Cache, Logs, Temp, Media, CrashDumps"
+        "skips": "다운로드한 미디어, 임시 캐시 및 로그"
       },
       {
         "name": "iTerm2, Ghostty & Warp",
         "rule": "manual",
-        "moves": "Mac 환경의 색상 테마, 키 바인딩 및 프로필.",
-        "skips": "캐시, 로그, 충돌 보고서"
+        "moves": "터미널 색상 테마, 키 바인딩 및 프로필.",
+        "skips": "캐시, 로그 및 충돌 보고서"
       },
       {
         "name": "AdsPower, DICloak & Dolphin",
         "rule": "mixed",
         "moves": "로컬 워크스페이스 프로필, 프록시 설정 및 확장 프로그램 팩.",
         "skips": "브라우저 캐시 폴더",
-        "customStatus": "전용 규칙 완비 · AdsPower는 자동 설치되며 DICloak과 Dolphin은 직접 설치"
+        "customStatus": "이전 지원 · AdsPower는 자동 설치되며 DICloak과 Dolphin은 직접 설치"
       },
       {
         "name": "LocalLow app data",
         "rule": "files",
         "moves": "Unity 및 VR 세이브 데이터, Java 및 주변기기 앱 설정.",
-        "skips": "Temp, Cache, CrashDumps, Logs 및 기타 캐시 폴더"
+        "skips": "임시 파일, 캐시, 충돌 보고서 및 로그"
       }
     ]
   },

@@ -103,7 +103,7 @@
               "name": "새로 산 PC에 기존 드라이브를 그대로 디스크 복제하면 왜 안 좋나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "디스크 복제는 새 PC에 출고된 Windows를 지우고 이전 하드웨어용 드라이버가 깔린 구형 Windows로 덮어씁니다. 메인보드와 칩셋이 다른 새 하드웨어에서는 부팅 실패(INACCESSIBLE_BOOT_DEVICE)가 발생하거나 절전 모드, Wi-Fi 및 주변 장치에 맞는 드라이버가 없는 상태로 남기 쉽습니다. KitFerry는 새 PC에 기본 설치된 순정 Windows와 드라이버를 그대로 유지합니다."
+                "text": "디스크 복제를 하면 구형 하드웨어용 드라이버가 포함된 이전 Windows가 새 PC의 시스템을 덮어쓰게 됩니다. 다른 사양의 PC에서는 부팅 블루스크린 오류가 발생하거나 Wi-Fi, 절전 모드, 사운드 드라이버가 제대로 작동하지 않을 수 있습니다. KitFerry는 새 PC에 기본 제공된 Windows와 드라이버를 그대로 보존합니다."
               }
             },
             {
@@ -289,7 +289,7 @@
               <tr>
                 <th scope="row">하드웨어 변경 시</th>
                 <td class="cell-kf" data-label="KitFerry">앱과 설정만 이동, 새 PC 순정 드라이버 유지</td>
-                <td data-label="디스크 복제">구형 칩셋 및 필터 드라이버까지 함께 복제</td>
+                <td data-label="디스크 복제">구형 하드웨어 드라이버까지 새 PC로 가져옴</td>
                 <td data-label="수동 폴더 복사">파일만 이동하고 앱 설정은 누락됨</td>
               </tr>
               <tr>
@@ -300,7 +300,7 @@
               </tr>
               <tr>
                 <th scope="row">프로그램 설치</th>
-                <td class="cell-kf" data-label="KitFerry">Windows 패키지 지원 앱 자동 재설치 후 설정 복원</td>
+                <td class="cell-kf" data-label="KitFerry">지원 앱을 자동으로 새로 설치한 뒤 설정 복원</td>
                 <td data-label="디스크 복제">예전 Program Files 폴더를 통째로 복제</td>
                 <td data-label="수동 폴더 복사">모든 앱을 직접 다운로드하여 설치</td>
               </tr>
@@ -314,7 +314,7 @@
                 <th scope="row">이전 PC가 부팅되지 않을 때</th>
                 <td class="cell-kf" data-label="KitFerry">USB 독에서 드라이브 직접 읽기</td>
                 <td data-label="디스크 복제">드라이브가 읽힐 때만 가능하며 손상된 Windows까지 복제됨</td>
-                <td data-label="수동 폴더 복사">레지스트리 설정 없이 수동 탐색 복사</td>
+                <td data-label="수동 폴더 복사">앱 설정 없이 파일만 수동 복사</td>
               </tr>
               <tr>
                 <th scope="row">이전 완료 후 되돌리기</th>
@@ -343,11 +343,11 @@
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>새 하드웨어에 맞는 전용 드라이버</h3>
-            <p>새 PC에는 해당 메인보드 칩셋, 스토리지, 전원 관리에 최적화된 순정 드라이버가 설치되어 출고됩니다. KitFerry는 이 드라이버들을 전혀 건드리지 않고 Windows 패키지가 제공되는 앱의 최신 버전을 자동으로 새로 설치합니다.</p>
+            <p>새 PC는 자체 프로세서, 저장 장치, 전원 관리에 맞춰 최적화된 드라이버가 탑재된 채 출고됩니다. KitFerry는 이를 그대로 유지하고 지원되는 앱의 최신 버전만 자동으로 새로 설치합니다.</p>
           </article>
           <article class="guide-card">
             <h3>캐시는 이전 드라이브에 남겨 둠</h3>
-            <p>디스크 복제는 브라우저 캐시와 구형 그래픽 캐시, Premiere 미디어 캐시, VS Code의 <code class="mono-inline">CachedData</code>까지 바이트 단위로 전부 복사합니다. KitFerry는 40종 이상의 알려진 캐시 폴더를 자동으로 제외하며, 복사 전에 내 PC에서 얼마나 제외되는지 먼저 보여 줍니다.</p>
+            <p>디스크 복제는 수 기가바이트에 달하는 브라우저 캐시, 그래픽 캐시, 영상 임시 작업 파일까지 1바이트도 빠짐없이 복사합니다. KitFerry는 불필요한 캐시를 모두 남기며, 무료 스캔에서 건너뛸 수 있는 용량을 미리 정확하게 보여 줍니다.</p>
           </article>
           <article class="guide-card">
             <h3>이전 PC가 부팅되지 않을 때</h3>
@@ -367,7 +367,7 @@
           </div>
           <article class="guide-card">
             <h3>KitFerry가 이전 드라이브에서 읽어 오는 항목</h3>
-            <p>중간 백업 파일을 만들 필요 없이 일반 USB 외장 케이스나 독으로 바로 연결하세요. KitFerry는 원본 드라이브에 아무것도 쓰지 않고 사용자 폴더, 오프라인 레지스트리, QuickBooks 회사 파일, Outlook <code class="mono-inline">.pst</code> 보관함, 브라우저 프로필, OBS 장면, VS Code 확장 프로그램, 설치된 글꼴을 읽어 옵니다.</p>
+            <p>별도의 중간 백업 파일 없이 USB 외장 케이스나 독으로 연결만 하면 됩니다. KitFerry는 원본 드라이브에 아무것도 기록하지 않고 사용자 폴더, 저장된 앱 설정, QuickBooks 회사 파일, Outlook <code class="mono-inline">.pst</code> 보관함, 브라우저 프로필, OBS 장면, VS Code 확장 및 설치된 글꼴까지 읽어 들입니다.</p>
           </article>
         </div>
       </div>
@@ -395,7 +395,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              디스크 복제는 새 PC에 출고된 Windows를 지우고 이전 하드웨어용 드라이버가 깔린 구형 Windows로 덮어씁니다. 메인보드와 칩셋이 다른 새 하드웨어에서는 부팅 실패(<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>)가 발생하거나 절전 모드, Wi-Fi 및 주변 장치에 맞는 드라이버가 없는 상태로 남기 쉽습니다. KitFerry는 새 PC에 기본 설치된 순정 Windows와 드라이버를 그대로 유지합니다.
+              디스크 복제를 하면 구형 하드웨어용 드라이버가 포함된 이전 Windows가 새 PC의 시스템을 덮어쓰게 됩니다. 다른 사양의 PC에서는 부팅 블루스크린 오류가 발생하거나 Wi-Fi, 절전 모드, 사운드 드라이버가 제대로 작동하지 않을 수 있습니다. KitFerry는 새 PC에 기본 제공된 Windows와 드라이버를 그대로 보존합니다.
             </p>
           </details>
           <details class="faq-item">

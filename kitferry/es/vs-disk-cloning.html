@@ -102,7 +102,7 @@
               "name": "¿Por qué conviene evitar clonar el disco anterior sobre un PC nuevo?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Un clon sustituye el Windows del PC nuevo por el antiguo, incluidos los controladores del hardware anterior. En un equipo distinto puede provocar fallos de arranque (INACCESSIBLE_BOOT_DEVICE) o dejar la suspensión, el Wi-Fi y otros periféricos sin sus controladores adecuados. KitFerry respeta el Windows y los controladores de fábrica del PC nuevo."
+                "text": "Un clon sustituye el Windows del PC nuevo por el antiguo, incluidos los controladores diseñados para el hardware viejo. En otro equipo eso puede provocar pantallas azules al arrancar o dejar el Wi-Fi, la suspensión y el audio sin los controladores adecuados. KitFerry deja intactos el Windows y los controladores de fábrica del PC nuevo."
               }
             },
             {
@@ -288,7 +288,7 @@
               <tr>
                 <th scope="row">Hardware distinto</th>
                 <td class="cell-kf" data-label="KitFerry">Apps y ajustes; conserva los controladores de fábrica del PC nuevo</td>
-                <td data-label="Clonación de disco">Arrastra controladores antiguos de chipset y filtros</td>
+                <td data-label="Clonación de disco">Trae los controladores del hardware antiguo al PC nuevo</td>
                 <td data-label="Copia manual de carpetas">Pasan los archivos; se pierden los ajustes</td>
               </tr>
               <tr>
@@ -299,7 +299,7 @@
               </tr>
               <tr>
                 <th scope="row">Aplicaciones</th>
-                <td class="cell-kf" data-label="KitFerry">Instalación limpia automática si existe paquete de Windows y después ajustes</td>
+                <td class="cell-kf" data-label="KitFerry">Instalación limpia automática de apps compatibles y luego restauración de ajustes</td>
                 <td data-label="Clonación de disco">Copia la carpeta Program Files antigua</td>
                 <td data-label="Copia manual de carpetas">Descargar e instalar cada app una por una</td>
               </tr>
@@ -313,7 +313,7 @@
                 <th scope="row">El PC anterior no arranca</th>
                 <td class="cell-kf" data-label="KitFerry">Lee el disco en una base USB</td>
                 <td data-label="Clonación de disco">Solo si el disco responde, y arrastra el Windows dañado</td>
-                <td data-label="Copia manual de carpetas">A mano, sin los ajustes del registro</td>
+                <td data-label="Copia manual de carpetas">A mano y sin ajustes de aplicaciones</td>
               </tr>
               <tr>
                 <th scope="row">Deshacer tras la migración</th>
@@ -342,11 +342,11 @@
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>Controladores propios de este hardware</h3>
-            <p>Un PC nuevo sale de fábrica con los controladores exactos para su placa, almacenamiento y gestión de energía. KitFerry los deja intactos e instala automáticamente versiones actuales de tus programas cuando existe paquete disponible en Windows.</p>
+            <p>Un PC nuevo trae controladores optimizados para su propio procesador, almacenamiento y gestión de energía. KitFerry los deja intactos e instala automáticamente versiones limpias de tus aplicaciones compatibles.</p>
           </article>
           <article class="guide-card">
             <h3>Las cachés se quedan en el disco anterior</h3>
-            <p>Un clon copia byte a byte las cachés del navegador y de la tarjeta gráfica, la caché de medios de Premiere y la carpeta <code class="mono-inline">CachedData</code> de VS Code. KitFerry omite más de 40 carpetas de caché conocidas, y el análisis te muestra cuánto espacio ahorras antes de transferir.</p>
+            <p>Un clon copia byte a byte gigabytes de cachés de navegador, cachés gráficas y archivos temporales de vídeo. KitFerry deja esas cachés atrás, y el escaneo gratuito te muestra exactamente cuánto espacio innecesario te ahorras antes de copiar.</p>
           </article>
           <article class="guide-card">
             <h3>Cuando el PC anterior no enciende</h3>
@@ -366,7 +366,7 @@
           </div>
           <article class="guide-card">
             <h3>Qué lee KitFerry desde un disco anterior</h3>
-            <p>Conéctalo mediante cualquier carcasa o base USB, sin generar archivos comprimidos intermedios. KitFerry lee carpetas de usuario, el registro antiguo, archivos de empresa de QuickBooks, archivos <code class="mono-inline">.pst</code> de Outlook, perfiles de navegador, escenas de OBS, extensiones de VS Code y fuentes instaladas, sin escribir nada en la unidad.</p>
+            <p>Conéctalo con cualquier carcasa o base USB, sin archivo intermedio. KitFerry lee carpetas de usuario, ajustes guardados de aplicaciones, archivos de empresa de QuickBooks, archivos <code class="mono-inline">.pst</code> de Outlook, perfiles de navegador, escenas de OBS, extensiones de VS Code y fuentes instaladas, sin escribir nada en el disco.</p>
           </article>
         </div>
       </div>
@@ -394,7 +394,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Un clon sustituye el Windows del PC nuevo por el antiguo, incluidos los controladores del hardware anterior. En un equipo distinto puede provocar fallos de arranque (<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>) o dejar la suspensión, el Wi-Fi y otros periféricos sin sus controladores adecuados. KitFerry respeta el Windows y los controladores de fábrica del PC nuevo.
+              Un clon sustituye el Windows del PC nuevo por el antiguo, incluidos los controladores diseñados para el hardware viejo. En otro equipo eso puede provocar pantallas azules al arrancar o dejar el Wi-Fi, la suspensión y el audio sin los controladores adecuados. KitFerry deja intactos el Windows y los controladores de fábrica del PC nuevo.
             </p>
           </details>
           <details class="faq-item">

@@ -113,19 +113,19 @@ window.KITFERRY_I18N = {
   },
   "adapters": {
     "status": {
-      "auto": "現成規則 · 自動安裝程式",
-      "autoWhenMatched": "現成規則 · 有對應 Windows 套件時自動安裝",
-      "manual": "現成規則 · 需自行安裝主程式",
-      "files": "現成規則 · 無須安裝主程式",
-      "catalog": "掃描時自動對應 · 自動安裝程式",
-      "scan": "掃描時自動對應"
+      "auto": "支援移轉 · 自動安裝",
+      "autoWhenMatched": "支援移轉 · 自動安裝",
+      "manual": "支援移轉 · 需自行安裝軟體",
+      "files": "支援移轉 · 無需安裝軟體",
+      "catalog": "支援移轉 · 自動安裝",
+      "scan": "免費掃描識別 · 移轉前先預覽明細"
     },
     "movesLabel": {
       "listed": "會移轉",
       "unlisted": "移轉方式"
     },
-    "catalogFallback": "KitFerry 會自動安裝 {name}，並透過語意 1:1 對應（semantic 1:1 matching）在使用者資料夾與 Windows 登錄檔中找出其設定，在正式移轉前先列出偵測結果供你確認。",
-    "scanFallback": "目前尚無預設規則。免費掃描會檢查使用者資料夾與 Windows 登錄檔中的 {name} 設定，讓你在正式移轉前先檢視所有找到的項目。",
+    "catalogFallback": "KitFerry 會自動為您安裝 {name}，並透過語意 1:1 對應（semantic 1:1 matching）在舊電腦中找出它的個人設定與資料，在正式移轉前完整列出供您核對。",
+    "scanFallback": "支援在免費掃描中自動識別。KitFerry 會在電腦中找出 {name} 的個人設定與資料，並在正式移轉前清楚顯示各項目與檔案大小，確認後再開始移轉。",
     "moreRules": [
       {
         "name": "7-Zip",
@@ -227,7 +227,7 @@ window.KITFERRY_I18N = {
         "name": "Dia",
         "rule": "autoWhenMatched",
         "moves": "所有設定檔：書籤、偏好設定與瀏覽紀錄。",
-        "skips": "Cache、Code Cache、GPUCache，以及已儲存的密碼與 Cookie"
+        "skips": "瀏覽器與圖形快取，以及已儲存的密碼與 Cookie"
       },
       {
         "name": "Affinity",
@@ -256,14 +256,14 @@ window.KITFERRY_I18N = {
       {
         "name": "iLok License Manager",
         "rule": "autoWhenMatched",
-        "moves": "不移轉檔案：iLok 授權綁定舊電腦硬體，規則會提醒你於新電腦重新啟用。",
+        "moves": "不移轉檔案：iLok 授權綁定舊電腦硬體，交付報告會提醒您於新電腦重新啟用。",
         "skips": "綁定舊機硬體的啟用憑證"
       },
       {
         "name": "Codex",
         "rule": "manual",
         "moves": "設定檔、登入工作階段與自訂技能。",
-        "skips": "暫存檔、日誌、本機備份與 worktree 工作目錄"
+        "skips": "暫存檔、日誌與本機備份"
       },
       {
         "name": "Microsoft Sticky Notes",
@@ -275,12 +275,12 @@ window.KITFERRY_I18N = {
         "name": "WhatsApp Desktop",
         "rule": "manual",
         "moves": "應用程式設定。請於新電腦重新連結 WhatsApp 帳號。",
-        "skips": "Cache、Logs、Temp、Media、CrashDumps"
+        "skips": "已下載媒體、暫存快取與日誌"
       },
       {
         "name": "iTerm2, Ghostty & Warp",
         "rule": "manual",
-        "moves": "Mac 上的配色主題、快捷鍵綁定與設定檔。",
+        "moves": "終端機配色主題、快捷鍵綁定與設定檔。",
         "skips": "快取、日誌與當機報告"
       },
       {
@@ -288,13 +288,13 @@ window.KITFERRY_I18N = {
         "rule": "mixed",
         "moves": "本機瀏覽環境設定檔、Proxy 代理設定與擴充功能包。",
         "skips": "瀏覽器快取資料夾",
-        "customStatus": "現成規則 · AdsPower 自動安裝；DICloak 與 Dolphin 需自行安裝"
+        "customStatus": "支援移轉 · AdsPower 自動安裝；DICloak 與 Dolphin 需自行安裝"
       },
       {
         "name": "LocalLow app data",
         "rule": "files",
         "moves": "Unity 與 VR 遊戲存檔、Java 與周邊硬體工具設定。",
-        "skips": "Temp、Cache、CrashDumps、Logs 與其他快取資料夾"
+        "skips": "暫存檔、快取、當機報告與日誌"
       }
     ]
   },

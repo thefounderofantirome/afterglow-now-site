@@ -67,13 +67,13 @@
               "@type": "HowToStep",
               "position": 2,
               "name": "解鎖並掃描",
-              "text": "在 KitFerry 中選擇「在這台電腦接收」→「舊硬碟」。若硬碟已啟用 BitLocker 加密，請輸入 48 位數復原金鑰。KitFerry 會在不寫入舊硬碟的前提下，唯讀讀取使用者資料夾與舊系統的 Windows 登錄檔。"
+              "text": "在 KitFerry 中選擇「在這台電腦接收」，再選取「舊硬碟」。若硬碟已啟用 BitLocker，請輸入 48 位數復原金鑰。KitFerry 僅讀取使用者資料夾與儲存的軟體設定，不會寫入舊硬碟。"
             },
             {
               "@type": "HowToStep",
               "position": 3,
               "name": "勾選並還原",
-              "text": "勾選要帶走的應用程式與資料夾，點選「還原到此電腦」。暫存檔會留在舊硬碟上；具備對應 Windows 套件的應用程式會在新機上自動乾淨重裝，且路徑會透過語意 1:1 對應（semantic 1:1 matching）自動跟隨新電腦的 Windows 使用者名稱。"
+              "text": "勾選要帶過來的應用程式與資料夾，然後選擇「還原至此電腦」。暫存檔會留在舊硬碟，受支援的程式會自動重新安裝，且路徑會透過語意 1:1 對應（semantic 1:1 matching）自動更新為新的 Windows 使用者名稱。"
             }
           ],
           "inLanguage": "zh-TW"
@@ -105,7 +105,7 @@
               "name": "KitFerry 會在舊硬碟上寫入任何資料嗎？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "不會。KitFerry 全程僅對舊硬碟進行唯讀存取，且在解析 Windows 登錄檔前會先將登錄檔複本複製出來再行讀取。舊硬碟保持原狀，可繼續作為原始備份留存。"
+                "text": "不會。KitFerry 全程僅從舊硬碟唯讀讀取，並於新電腦中使用設定的暫存複本進行分析。舊硬碟會維持原貌，始終作為您的原始備份。"
               }
             },
             {
@@ -121,7 +121,7 @@
               "name": "為什麼不直接用 Windows 檔案總管打開舊硬碟的使用者資料夾？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "用檔案總管點開舊使用者資料夾時會跳出權限提示，一旦按下「繼續」，Windows 就會直接改寫舊硬碟上的資料夾存取權限；此外，檔案總管也看不到儲存在舊系統登錄檔裡的軟體設定。KitFerry 能在完全不更動舊硬碟權限的前提下，唯讀讀取使用者資料夾、AppData 與舊系統登錄檔。"
+                "text": "檔案總管會要求系統管理員權限，若點選「繼續」，便會永久更動舊硬碟上的資料夾權限，同時也無法顯示隱藏的軟體設定與個人偏好。KitFerry 能在不改動舊硬碟任何資料的情況下，完整讀取資料夾與應用程式設定。"
               }
             },
             {
@@ -129,7 +129,7 @@
               "name": "如果硬碟有部分磁區損壞無法讀取怎麼辦？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry 會繼續往下執行，不會整筆卡死。無法讀取的檔案會自動略過，並在複製完成後列出完整明細。若同一個資料夾內發生三次讀取錯誤，系統會自動略過該資料夾剩餘項目，避免老化磁區拖垮整次救援進度。"
+                "text": "KitFerry 會繼續提取其餘完好資料。遇到受損硬碟上無法讀取的檔案或壞軌區域時會自動略過，不會讓整個複製卡住，並在完成後清楚列出每一個略過的檔案。"
               }
             },
             {
@@ -278,7 +278,7 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="forensics-title">對舊硬碟<wbr>全程<span class="nowrap">唯讀存取</span></h2>
-          <p class="section-lead section-desc">若直接在檔案總管拖曳複製 <code class="mono-inline">D:\Users</code>，點擊繼續取得權限時會改寫舊硬碟上的資料夾權限，而且會漏掉所有儲存在 Windows 登錄檔內的軟體設定<span class="cjk-end">。</span></p>
+          <p class="section-lead section-desc">直接在檔案總管中拖曳複製 <code class="mono-inline">D:\Users</code> 會更改舊硬碟資料夾權限，還會漏掉所有隱藏的應用程式設定<span class="cjk-end">。</span></p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
@@ -286,8 +286,8 @@
             <p>Windows&nbsp;11&nbsp;在許多筆電上會自動開啟裝置加密，因此機主本人往往不知道硬碟已被上鎖。只要在 KitFerry 輸入 48&nbsp;位數復原金鑰即可解鎖；若硬碟含有多個加密磁碟區，各磁碟區會分別提示輸入對應金鑰<span class="cjk-end">。</span></p>
           </article>
           <article class="guide-card">
-            <h3>先複製<wbr>複本<wbr>再讀取<wbr>登錄檔</h3>
-            <p>KitFerry 會先將 <code class="mono-inline">NTUSER.DAT</code> 與 <code class="mono-inline">SOFTWARE</code> 登錄檔單元複製出來再行解析，藉此掌握舊電腦裝過哪些應用程式、設定存放在何處以及曾掛載哪些網路磁碟機，全程不會對舊硬碟寫入任何位元組<span class="cjk-end">。</span></p>
+            <h3>找回<wbr>檔案<wbr>總管<wbr>看不見的<wbr>軟體<wbr>設定</h3>
+            <p>KitFerry 會讀取舊電腦軟體設定的安全暫存複本，在不寫入舊硬碟的前提下，準確找出曾安裝的程式、個人偏好與已連線的網路磁碟機<span class="cjk-end">。</span></p>
           </article>
           <article class="guide-card">
             <h3>無須<wbr>中繼封存檔</h3>
@@ -334,10 +334,10 @@
                 <td class="no" data-label="硬碟對拷克隆">需先在 Windows 中手動<wbr>完成<wbr>解鎖</td>
               </tr>
               <tr>
-                <th scope="row">儲存<wbr>在登錄檔中的<wbr>軟體<wbr>設定</th>
-                <td class="cell-kf" data-label="KitFerry">從舊系統<wbr>登錄檔離線<wbr>讀取並還原</td>
-                <td class="no" data-label="檔案總管手動複製">檔案<wbr>總管<wbr>無法<wbr>檢視<wbr>登錄檔設定</td>
-                <td data-label="硬碟對拷克隆">連同舊 Windows 系統<wbr>一併<wbr>複製</td>
+                <th scope="row">已儲存的<wbr>應用<wbr>設定</th>
+                <td class="cell-kf" data-label="KitFerry">自動<wbr>從舊硬碟<wbr>安全<wbr>讀取</td>
+                <td class="no" data-label="檔案總管手動複製">檔案<wbr>總管<wbr>無法<wbr>顯示<wbr>這些<wbr>隱藏<wbr>設定</td>
+                <td data-label="硬碟對拷克隆">連同<wbr>舊版 Windows 一併<wbr>對拷</td>
               </tr>
               <tr>
                 <th scope="row">舊 Windows 系統<wbr>損毀<wbr>無法<wbr>開機</th>
@@ -346,7 +346,7 @@
                 <td class="no" data-label="硬碟對拷克隆">把損毀<wbr>無法<wbr>開機的舊 Windows 原樣<wbr>拷進<wbr>新電腦</td>
               </tr>
               <tr>
-                <th scope="row">Application Data 等目錄<wbr>捷徑<wbr>迴圈</th>
+                <th scope="row">損壞的 Windows 捷徑<wbr>迴圈</th>
                 <td class="cell-kf" data-label="KitFerry">自動<wbr>辨識並安全<wbr>略過</td>
                 <td class="no" data-label="檔案總管手動複製">頻繁<wbr>跳出<wbr>拒絕<wbr>存取<wbr>與路徑過長錯誤</td>
                 <td data-label="硬碟對拷克隆">原樣<wbr>照單全收</td>
@@ -359,7 +359,7 @@
               </tr>
               <tr>
                 <th scope="row">新電腦上的<wbr>應用程式</th>
-                <td class="cell-kf" data-label="KitFerry">有對應 Windows 套件時<wbr>自動<wbr>乾淨<wbr>重裝，再還原<wbr>設定</td>
+                <td class="cell-kf" data-label="KitFerry">支援的<wbr>應用程式<wbr>自動<wbr>全新<wbr>安裝，再還原<wbr>您的<wbr>個人設定</td>
                 <td class="no" data-label="檔案總管手動複製">每款<wbr>軟體<wbr>皆須<wbr>手動<wbr>下載<wbr>安裝並重新<wbr>設定</td>
                 <td data-label="硬碟對拷克隆">把舊機<wbr>驅動<wbr>程式<wbr>與舊版<wbr>程式檔一併<wbr>帶入<wbr>新機</td>
               </tr>
@@ -403,7 +403,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              不會。KitFerry 全程僅對舊硬碟進行唯讀存取，且在解析 Windows 登錄檔前會先將登錄檔複本複製出來再行讀取。舊硬碟保持原狀，可繼續作為原始備份留存。
+              不會。KitFerry 全程僅從舊硬碟唯讀讀取，並於新電腦中使用設定的暫存複本進行分析。舊硬碟會維持原貌，始終作為您的原始備份。
             </p>
           </details>
           <details class="faq-item">
@@ -421,7 +421,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              用檔案總管點開舊使用者資料夾時會跳出權限提示，一旦按下「繼續」，Windows 就會直接改寫舊硬碟上的資料夾存取權限；此外，檔案總管也看不到儲存在舊系統登錄檔裡的軟體設定。KitFerry 能在完全不更動舊硬碟權限的前提下，唯讀讀取使用者資料夾、AppData 與舊系統登錄檔。
+              檔案總管會要求系統管理員權限，若點選「繼續」，便會永久更動舊硬碟上的資料夾權限，同時也無法顯示隱藏的軟體設定與個人偏好。KitFerry 能在不改動舊硬碟任何資料的情況下，完整讀取資料夾與應用程式設定。
             </p>
           </details>
           <details class="faq-item">
@@ -430,7 +430,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry 會繼續往下執行，不會整筆卡死。無法讀取的檔案會自動略過，並在複製完成後列出完整明細。若同一個資料夾內發生三次讀取錯誤，系統會自動略過該資料夾剩餘項目，避免老化磁區拖垮整次救援進度。
+              KitFerry 會繼續提取其餘完好資料。遇到受損硬碟上無法讀取的檔案或壞軌區域時會自動略過，不會讓整個複製卡住，並在完成後清楚列出每一個略過的檔案。
             </p>
           </details>
           <details class="faq-item">

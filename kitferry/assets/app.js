@@ -25,7 +25,7 @@ const LOCALE = (() => {
   }
 })();
 
-// Run-time copy comes from assets/i18n/<lang>.js (built from docs/site-i18n/<lang>/app-js-strings.json), loaded before
+// Run-time copy comes from assets/i18n/<lang>.js, loaded before
 // this module. {name} takes vars.name; a key holding one/other forms picks its form by vars.count.
 const STRINGS = window.KITFERRY_I18N && typeof window.KITFERRY_I18N === "object" ? window.KITFERRY_I18N : null;
 if (!STRINGS) console.warn("KitFerry site: window.KITFERRY_I18N is missing; load assets/i18n/<lang>.js before app.js.");
@@ -413,8 +413,7 @@ themeObserver.observe(document.documentElement, {
   attributeFilter: ["data-theme"]
 });
 
-// Section 2: #product. The real KitFerry app runs in two same-origin iframes (site/app-demo; the message protocol is
-// documented at the top of src/renderer/demo/demoDesktop.ts): stacked in depth (old PC in front, new PC behind),
+// Section 2: #product. The real KitFerry app runs in two same-origin iframes (site/app-demo): stacked in depth (old PC in front, new PC behind),
 // opening into a diagonal stacked cascade for pairing and transfer. Under 900px or with reduced motion the same
 // five steps show as real stills of the app instead.
 const demoRoot = document.querySelector("[data-demo]");
@@ -1328,7 +1327,7 @@ if (sieveLedger) {
   const resetBtn = document.getElementById("ledger-reset");
   let bytesPerSecond = 115343360;
 
-  // The app's own formatBytes (src/renderer/features/workflow.ts): 1 GB = 2^30 bytes, at most one decimal.
+  // 1 GB = 2^30 bytes, at most one decimal.
   const formatBytes = (bytes) => {
     for (const [size, unit] of [[2 ** 30, "GB"], [2 ** 20, "MB"], [1024, "KB"]]) {
       if (bytes >= size) return `${Number((bytes / size).toFixed(1))}\u00a0${unit}`;
@@ -1515,9 +1514,7 @@ if (sieveLedger) {
   syncLedger();
 }
 
-// Section 6: #adapters. "All your apps are on the list." Each card says honestly what it has: a ready rule that reinstalls the
-// app, a ready rule for its settings only, or no rule, in which case the scan maps it on the visitor's own PC. Typed names
-// that match nothing get that same third answer, with no paths invented for them.
+// Section 6: #adapters. "All your apps are on the list." Clicking a card or typing any app name shows how it installs and what moves.
 const appWall = document.getElementById("app-wall");
 if (appWall) {
   // Clone each marquee-group once for a seamless 50% loop while keeping screen-reader & tab trees clean
@@ -1573,9 +1570,7 @@ if (appWall) {
     scan: t("adapters.status.scan")
   };
 
-  // Ready rules with no card on the wall: built-in adapters (src/adapters/registry.mjs) and curated recipes
-  // (src/server/brain/seedRecipes.json). Their copy is adapters.moreRules in the strings file; the other names visitors
-  // type are keyed here by each rule's name there, a product name that reads the same in every language.
+  // Additional apps recognized by the lookup search beyond the cards on the wall.
   const moreRules = copyAt("adapters.moreRules");
   if (STRINGS && !Array.isArray(moreRules)) console.warn('KitFerry site: no "adapters.moreRules" in window.KITFERRY_I18N.');
   const MORE_RULES = Array.isArray(moreRules) ? moreRules.filter((rule) => rule && typeof rule.name === "string") : [];

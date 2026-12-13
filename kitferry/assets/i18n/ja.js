@@ -113,19 +113,19 @@ window.KITFERRY_I18N = {
   },
   "adapters": {
     "status": {
-      "auto": "対応ルールあり · 自動でインストール",
-      "autoWhenMatched": "対応ルールあり · Windows パッケージがあれば自動導入",
-      "manual": "対応ルールあり · アプリ本体は手動でインストール",
-      "files": "対応ルールあり · アプリのインストール不要",
-      "catalog": "スキャン時に自動検出 · 自動でインストール",
-      "scan": "スキャン時に自動検出"
+      "auto": "移行対応 · 自動でインストール",
+      "autoWhenMatched": "移行対応 · 自動でインストール",
+      "manual": "移行対応 · アプリ本体は手動でインストール",
+      "files": "移行対応 · アプリのインストール不要",
+      "catalog": "移行対応 · 自動でインストール",
+      "scan": "無料スキャンで確認 · 移行前に内容を一覧表示"
     },
     "movesLabel": {
       "listed": "移行する内容",
       "unlisted": "移行の仕組み"
     },
-    "catalogFallback": "KitFerry が {name} を自動でインストールし、ユーザーフォルダーとレジストリ内の設定を semantic 1:1 matching で検出します。移行を実行する前に検出内容を確認できます。",
-    "scanFallback": "事前定義ルールはまだありません。無料スキャンを実行すると、ユーザーフォルダーとレジストリから {name} の設定を検出し、移行前に一覧で確認できます。",
+    "catalogFallback": "KitFerry が {name} を自動でインストールし、旧 PC 内の設定やデータを semantic 1:1 matching で見つけ出します。移行を実行する前に検出内容を一覧で確認できます。",
+    "scanFallback": "無料スキャンで自動確認できます。KitFerry が旧 PC 内から {name} の設定や保存データを探し出し、移行前に項目とサイズを一覧で確認できます。",
     "moreRules": [
       {
         "name": "7-Zip",
@@ -227,7 +227,7 @@ window.KITFERRY_I18N = {
         "name": "Dia",
         "rule": "autoWhenMatched",
         "moves": "すべてのプロファイル：ブックマーク、環境設定、閲覧履歴。",
-        "skips": "Cache、Code Cache、GPUCache、保存済みパスワードと Cookie"
+        "skips": "ブラウザ・グラフィックスキャッシュ、保存済みパスワードと Cookie"
       },
       {
         "name": "Affinity",
@@ -256,14 +256,14 @@ window.KITFERRY_I18N = {
       {
         "name": "iLok License Manager",
         "rule": "autoWhenMatched",
-        "moves": "移行対象ファイルなし：iLok 認証は旧 PC に紐づくため、再アクティベーションをレポートで案内します。",
+        "moves": "移行対象ファイルなし：iLok 認証は旧 PC に紐づくため、再アクティベーションを完了レポートでご案内します。",
         "skips": "端末固有のアクティベーション情報"
       },
       {
         "name": "Codex",
         "rule": "manual",
         "moves": "設定ファイル、サインインセッション、カスタムスキル。",
-        "skips": "一時ファイル、ログ、ローカルバックアップ、ワークツリー"
+        "skips": "一時ファイル、ログ、ローカルバックアップ"
       },
       {
         "name": "Microsoft Sticky Notes",
@@ -275,26 +275,26 @@ window.KITFERRY_I18N = {
         "name": "WhatsApp Desktop",
         "rule": "manual",
         "moves": "アプリ設定。新しい PC で WhatsApp の再リンクを行ってください。",
-        "skips": "Cache、Logs、Temp、Media、CrashDumps"
+        "skips": "ダウンロード済みメディア、一時キャッシュ、ログ"
       },
       {
         "name": "iTerm2, Ghostty & Warp",
         "rule": "manual",
-        "moves": "カラースキーム、キーバインド、プロファイル（Mac 環境用）。",
-        "skips": "Cache、ログ、Crash Reports"
+        "moves": "ターミナルのカラースキーム、キーバインド、プロファイル。",
+        "skips": "キャッシュ、ログ、クラッシュレポート"
       },
       {
         "name": "AdsPower, DICloak & Dolphin",
         "rule": "mixed",
         "moves": "ローカルワークスペースプロファイル、プロキシ設定、拡張機能パック。",
         "skips": "ブラウザキャッシュフォルダー",
-        "customStatus": "対応ルールあり · AdsPower は自動インストール、DICloak と Dolphin は手動でインストール"
+        "customStatus": "移行対応 · AdsPower は自動インストール、DICloak と Dolphin は手動でインストール"
       },
       {
         "name": "LocalLow app data",
         "rule": "files",
         "moves": "Unity・VR セーブデータ、Java および周辺機器アプリの設定。",
-        "skips": "Temp、Cache、CrashDumps、Logs、各種キャッシュフォルダー"
+        "skips": "一時ファイル、キャッシュ、クラッシュレポート、ログ"
       }
     ]
   },

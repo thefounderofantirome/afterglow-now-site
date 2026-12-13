@@ -100,7 +100,7 @@
               "name": "Why not clone the old drive onto a new PC?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "A clone replaces the new PC's Windows with the old one, including drivers for the old hardware. On different hardware that can fail to boot (INACCESSIBLE_BOOT_DEVICE) or leave sleep, Wi-Fi and other devices without the right drivers. KitFerry leaves the new PC's Windows and drivers as they came."
+                "text": "A clone replaces the new PC's Windows with the old one, including drivers built for the old hardware. On a different PC that can cause blue-screen startup errors or leave Wi-Fi, sleep and audio without the right drivers. KitFerry leaves the new PC's Windows and drivers as they came."
               }
             },
             {
@@ -285,7 +285,7 @@
               <tr>
                 <th scope="row">Different hardware</th>
                 <td class="cell-kf" data-label="KitFerry">Apps and settings; drivers stay as the new PC shipped</td>
-                <td data-label="Disk clone">Brings old chipset and filter drivers</td>
+                <td data-label="Disk clone">Brings old hardware drivers onto the new PC</td>
                 <td data-label="Manual folder copy">Files move; settings stay behind</td>
               </tr>
               <tr>
@@ -296,7 +296,7 @@
               </tr>
               <tr>
                 <th scope="row">Installed apps</th>
-                <td class="cell-kf" data-label="KitFerry">Fresh automatic install where a Windows package exists, then settings</td>
+                <td class="cell-kf" data-label="KitFerry">Fresh automatic install for supported apps, then settings</td>
                 <td data-label="Disk clone">Copies old Program Files</td>
                 <td data-label="Manual folder copy">Download and install each app</td>
               </tr>
@@ -310,7 +310,7 @@
                 <th scope="row">Old PC won't boot</th>
                 <td class="cell-kf" data-label="KitFerry">Reads the drive in a USB dock</td>
                 <td data-label="Disk clone">Only if the drive still reads, and the broken Windows comes along</td>
-                <td data-label="Manual folder copy">By hand, without registry settings</td>
+                <td data-label="Manual folder copy">By hand, without app settings</td>
               </tr>
               <tr>
                 <th scope="row">Undo after the move</th>
@@ -339,11 +339,11 @@
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>Drivers for this hardware</h3>
-            <p>A new PC ships with drivers for its own chipset, storage and power management. KitFerry leaves them alone and installs current versions of your apps automatically where a Windows package exists.</p>
+            <p>A new PC ships with drivers tuned for its own processor, storage and power management. KitFerry leaves them alone and installs fresh versions of your supported apps automatically.</p>
           </article>
           <article class="guide-card">
             <h3>Caches stay on the old drive</h3>
-            <p>A clone copies browser and graphics caches, Premiere's media cache and VS Code's <code class="mono-inline">CachedData</code> byte for byte. KitFerry leaves more than 40 known cache folders behind, and the scan shows how much that is on your PC before you copy.</p>
+            <p>A clone copies gigabytes of browser caches, graphics caches and video scratch files byte for byte. KitFerry leaves temporary caches behind, and the free scan shows exactly how much junk you skip before you copy.</p>
           </article>
           <article class="guide-card">
             <h3>When the old PC won't start</h3>
@@ -363,7 +363,7 @@
           </div>
           <article class="guide-card">
             <h3>What KitFerry reads from an old drive</h3>
-            <p>Connect it with any USB enclosure or dock, with no archive file in between. KitFerry reads user folders, the old registry, QuickBooks company files, Outlook <code class="mono-inline">.pst</code> archives, browser profiles, OBS scenes, VS Code extensions and installed fonts, and writes nothing to the drive.</p>
+            <p>Connect it with any USB enclosure or dock, with no archive file in between. KitFerry reads user folders, saved app settings, QuickBooks company files, Outlook <code class="mono-inline">.pst</code> archives, browser profiles, OBS scenes, VS Code extensions and installed fonts, and writes nothing to the drive.</p>
           </article>
         </div>
       </div>
@@ -391,7 +391,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              A clone replaces the new PC's Windows with the old one, including drivers for the old hardware. On different hardware that can fail to boot (<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>) or leave sleep, Wi-Fi and other devices without the right drivers. KitFerry leaves the new PC's Windows and drivers as they came.
+              A clone replaces the new PC's Windows with the old one, including drivers built for the old hardware. On a different PC that can cause blue-screen startup errors or leave Wi-Fi, sleep and audio without the right drivers. KitFerry leaves the new PC's Windows and drivers as they came.
             </p>
           </details>
           <details class="faq-item">

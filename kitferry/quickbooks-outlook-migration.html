@@ -56,7 +56,7 @@
               "@type": "HowToStep",
               "position": 2,
               "name": "Choose what to move",
-              "text": "Tick QuickBooks Desktop and Microsoft Office & Outlook. Files the apps still hold open are copied from a Windows shadow copy; anything still locked is listed so you can close the app and copy it again. Outlook's offline .ost cache stays behind because Outlook downloads it again from the mail server."
+              "text": "Tick QuickBooks Desktop and Microsoft Office & Outlook. KitFerry safely copies files even while an app still has them open; anything that needs the app closed is listed so you can close it and copy again. Outlook's offline .ost cache stays behind because Outlook downloads it again from the mail server."
             },
             {
               "@type": "HowToStep",
@@ -93,7 +93,7 @@
               "name": "What if Outlook or QuickBooks still has a file open?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry copies open files from a Windows shadow copy, so you don't have to force anything closed. If a file is still locked, the summary lists it; close the app and copy it again."
+                "text": "KitFerry safely copies files even while an app has them open, so you don't have to force anything closed. If a file still needs the app closed, the summary lists it so you can close the app and copy it again."
               }
             },
             {
@@ -291,15 +291,15 @@
               </tr>
               <tr>
                 <th scope="row">Files open in QuickBooks or Outlook</th>
-                <td class="cell-kf" data-label="KitFerry">Copied from a shadow copy</td>
+                <td class="cell-kf" data-label="KitFerry">Copied safely even while open</td>
                 <td data-label="Manual USB copy">File Explorer stops: file in use</td>
                 <td class="no" data-label="OneDrive backup">Can't sync while the file is open</td>
               </tr>
               <tr>
                 <th scope="row">Outlook signatures and autocomplete</th>
-                <td class="cell-kf" data-label="KitFerry">Restored to the matching AppData folders</td>
-                <td data-label="Manual USB copy">Hidden in AppData</td>
-                <td class="no" data-label="OneDrive backup">AppData isn't backed up</td>
+                <td class="cell-kf" data-label="KitFerry">Restored automatically</td>
+                <td data-label="Manual USB copy">Hidden in system settings folders</td>
+                <td class="no" data-label="OneDrive backup">Outside OneDrive's folders</td>
               </tr>
               <tr>
                 <th scope="row">New PC has only the new Outlook</th>
@@ -335,7 +335,7 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="artifacts-title">Files a folder copy misses</h2>
-          <p class="section-lead section-desc">Copying Documents leaves out the shared QuickBooks folder in Public Documents, Outlook's signatures and autocomplete in AppData, and any file an app is holding open.</p>
+          <p class="section-lead section-desc">Copying Documents leaves out the shared QuickBooks folder in Public Documents, Outlook's hidden signatures and autocomplete list, and any file an app is holding open.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
@@ -348,7 +348,7 @@
           </article>
           <article class="guide-card">
             <h3>Open files and the new Outlook</h3>
-            <p>Files QuickBooks or Outlook hold open are copied from a Windows shadow copy. Before the move, KitFerry checks the new PC; if it only has the new Outlook app, it tells you to install classic Outlook so your <code class="mono-inline">.pst</code> files and autocomplete open.</p>
+            <p>KitFerry safely copies files even while QuickBooks or Outlook is open. Before the move, it checks your new PC; if it only has the new Outlook app, it tells you to install classic Outlook so your <code class="mono-inline">.pst</code> files and autocomplete open.</p>
           </article>
         </div>
       </div>
@@ -387,7 +387,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry copies open files from a Windows shadow copy, so you don't have to force anything closed. If a file is still locked, the summary lists it; close the app and copy it again.
+              KitFerry safely copies files even while an app has them open, so you don't have to force anything closed. If a file still needs the app closed, the summary lists it so you can close the app and copy it again.
             </p>
           </details>
           <details class="faq-item">

@@ -66,13 +66,13 @@
               "@type": "HowToStep",
               "position": 2,
               "name": "Entsperren und scannen",
-              "text": "Wähle in KitFerry „Auf diesem PC empfangen“ und danach „Altes Laufwerk“. Ist das Laufwerk mit BitLocker verschlüsselt, gib den 48-stelligen Wiederherstellungsschlüssel ein. KitFerry liest die Benutzerordner und die alte Windows-Registrierung aus, ohne auf das Laufwerk zu schreiben."
+              "text": "Wählen Sie in KitFerry „Auf diesem PC empfangen“ und dann „Altes Laufwerk“. Ist BitLocker aktiv, geben Sie den 48-stelligen Wiederherstellungsschlüssel ein. KitFerry liest Benutzerordner und gespeicherte App-Einstellungen aus, ohne auf das Laufwerk zu schreiben."
             },
             {
               "@type": "HowToStep",
               "position": 3,
               "name": "Inhalte auswählen und wiederherstellen",
-              "text": "Hake die gewünschten Programme und Ordner an und starte „Auf diesem PC wiederherstellen“. Temporäre Dateien bleiben zurück, unterstützte Programme mit Windows-Paket werden frisch installiert, und Dateipfade folgen dem neuen Windows-Benutzernamen per semantischem 1:1-Abgleich (semantic 1:1 matching)."
+              "text": "Haken Sie die gewünschten Programme und Ordner an und wählen Sie „Auf diesem PC wiederherstellen“. Temporäre Dateien bleiben zurück, unterstützte Apps installieren sich automatisch neu, und Pfade folgen per semantischem 1:1-Abgleich (semantic 1:1 matching) dem neuen Windows-Benutzernamen."
             }
           ],
           "inLanguage": "de"
@@ -104,7 +104,7 @@
               "name": "Schreibt KitFerry irgendetwas auf das alte Laufwerk?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Nein. KitFerry greift ausschließlich lesend darauf zu und kopiert die Registrierungsdateien vor dem Auslesen. Das alte Laufwerk bleibt unverändert und dient weiterhin als unverfälschtes Original-Backup."
+                "text": "Nein. KitFerry liest das alte Laufwerk ausschließlich und arbeitet auf Ihrem neuen PC nur mit einer temporären Kopie der Einstellungen. Das alte Laufwerk bleibt unangetastet und dient weiter als Backup."
               }
             },
             {
@@ -120,7 +120,7 @@
               "name": "Warum öffne ich den alten Benutzerordner nicht einfach im Windows-Explorer?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Der Datei-Explorer verlangt Administratorrechte und überschreibt nach Klick auf „Fortsetzen“ dauerhaft die NTFS-Zugriffsrechte (ACLs) auf dem alten Laufwerk. Zudem zeigt er keine Einstellungen aus der Windows-Registrierung an. KitFerry liest Benutzerordner, AppData und die alte Registrierung, ohne Berechtigungen auf dem Quelllaufwerk zu verändern."
+                "text": "Der Explorer fordert Administratorrechte an und ändert bei Klick auf „Fortfahren“ dauerhaft die Ordnerberechtigungen auf dem alten Laufwerk — versteckte App-Einstellungen erfasst er trotzdem nicht. KitFerry liest Ordner und Einstellungen sauber aus, ohne etwas am Laufwerk zu verändern."
               }
             },
             {
@@ -128,7 +128,7 @@
               "name": "Was passiert, wenn einzelne Sektoren des Laufwerks nicht mehr lesbar sind?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry läuft weiter. Nicht lesbare Dateien werden übersprungen und nach Abschluss einzeln im Bericht aufgeführt. Nach drei Lesefehlern innerhalb desselben Ordners überspringt KitFerry den Rest dieses Ordners, damit ein beschädigter Bereich den gesamten Kopiervorgang nicht blockiert."
+                "text": "KitFerry arbeitet zuverlässig weiter. Unlesbare Dateien oder defekte Bereiche auf einem beschädigten Laufwerk werden automatisch übersprungen, damit die Übertragung nicht hängen bleibt, und nach Abschluss übersichtlich aufgelistet."
               }
             },
             {
@@ -277,7 +277,7 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="forensics-title">Reiner Lesezugriff auf dem alten Laufwerk</h2>
-          <p class="section-lead section-desc">Wer <code class="mono-inline">D:\Users</code> im Datei-Explorer herüberzieht, verändert die Ordnerberechtigungen auf der alten Festplatte und verliert sämtliche Einstellungen aus der Registrierung.</p>
+          <p class="section-lead section-desc">Beim direkten Kopieren von <code class="mono-inline">D:\Users</code> im Explorer ändert Windows die Ordnerberechtigungen auf dem alten Laufwerk und übersieht versteckte Programmeinstellungen.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
@@ -285,8 +285,8 @@
             <p>Windows&nbsp;11 schaltet die Geräteverschlüsselung auf vielen Laptops von selbst ein, sodass der Besitzer oft gar nichts von der Sperre weiß. Gib den 48-stelligen Wiederherstellungsschlüssel in KitFerry ein; jedes verschlüsselte Volume fragt nach seinem eigenen Schlüssel.</p>
           </article>
           <article class="guide-card">
-            <h3>Registrierung aus einer Kopie gelesen</h3>
-            <p>KitFerry kopiert <code class="mono-inline">NTUSER.DAT</code> und den <code class="mono-inline">SOFTWARE</code>-Hive vor dem Einlesen lokal, erkennt installierte Programme, Einstellungspfade sowie verbundene Netzlaufwerke und schreibt kein einziges Byte auf das alte Laufwerk.</p>
+            <h3>Findet Einstellungen, die der Explorer übersieht</h3>
+            <p>KitFerry liest eine sichere temporäre Kopie der alten Programmeinstellungen ein und ermittelt so installierte Programme, Vorgaben und verbundene Netzlaufwerke, ohne jemals auf das alte Laufwerk zu schreiben.</p>
           </article>
           <article class="guide-card">
             <h3>Kein Zwischenarchiv nötig</h3>
@@ -333,10 +333,10 @@
                 <td class="no" data-label="Festplatte klonen">Muss vorab manuell in Windows entsperrt werden</td>
               </tr>
               <tr>
-                <th scope="row">Einstellungen in der Registrierung</th>
-                <td class="cell-kf" data-label="KitFerry">Aus der alten Registrierung ausgelesen</td>
+                <th scope="row">Gespeicherte App-Einstellungen</th>
+                <td class="cell-kf" data-label="KitFerry">Automatisch vom alten Laufwerk gelesen</td>
                 <td class="no" data-label="Datei-Explorer">Im Datei-Explorer unsichtbar</td>
-                <td data-label="Festplatte klonen">Samt altem Windows mitkopiert</td>
+                <td data-label="Festplatte klonen">Mit dem alten Windows zusammen kopiert</td>
               </tr>
               <tr>
                 <th scope="row">Altes Windows startet nicht mehr</th>
@@ -345,7 +345,7 @@
                 <td class="no" data-label="Festplatte klonen">Der neue PC erhält dasselbe defekte Windows</td>
               </tr>
               <tr>
-                <th scope="row">Ordnerschleifen wie „Anwendungsdaten“</th>
+                <th scope="row">Fehlerhafte Windows-Ordnerschleifen</th>
                 <td class="cell-kf" data-label="KitFerry">Sicher erkannt und übersprungen</td>
                 <td class="no" data-label="Datei-Explorer">Fehler wegen verweigertem Zugriff und überlangen Pfaden</td>
                 <td data-label="Festplatte klonen">Unverändert mitkopiert</td>
@@ -358,7 +358,7 @@
               </tr>
               <tr>
                 <th scope="row">Programme auf dem neuen PC</th>
-                <td class="cell-kf" data-label="KitFerry">Frische automatische Installation bei vorhandenem Windows-Paket, danach Einstellungen</td>
+                <td class="cell-kf" data-label="KitFerry">Unterstützte Programme automatisch frisch installieren, dann Einstellungen übernehmen</td>
                 <td class="no" data-label="Datei-Explorer">Jedes Programm einzeln laden und einrichten</td>
                 <td data-label="Festplatte klonen">Alte Treiber und Programmordner kommen mit</td>
               </tr>
@@ -402,7 +402,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Nein. KitFerry greift ausschließlich lesend darauf zu und kopiert die Registrierungsdateien vor dem Auslesen. Das alte Laufwerk bleibt unverändert und dient weiterhin als unverfälschtes Original-Backup.
+              Nein. KitFerry liest das alte Laufwerk ausschließlich und arbeitet auf Ihrem neuen PC nur mit einer temporären Kopie der Einstellungen. Das alte Laufwerk bleibt unangetastet und dient weiter als Backup.
             </p>
           </details>
           <details class="faq-item">
@@ -420,7 +420,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Der Datei-Explorer verlangt Administratorrechte und überschreibt nach Klick auf „Fortsetzen“ dauerhaft die NTFS-Zugriffsrechte (ACLs) auf dem alten Laufwerk. Zudem zeigt er keine Einstellungen aus der Windows-Registrierung an. KitFerry liest Benutzerordner, AppData und die alte Registrierung, ohne Berechtigungen auf dem Quelllaufwerk zu verändern.
+              Der Explorer fordert Administratorrechte an und ändert bei Klick auf „Fortfahren“ dauerhaft die Ordnerberechtigungen auf dem alten Laufwerk — versteckte App-Einstellungen erfasst er trotzdem nicht. KitFerry liest Ordner und Einstellungen sauber aus, ohne etwas am Laufwerk zu verändern.
             </p>
           </details>
           <details class="faq-item">
@@ -429,7 +429,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry läuft weiter. Nicht lesbare Dateien werden übersprungen und nach Abschluss einzeln im Bericht aufgeführt. Nach drei Lesefehlern innerhalb desselben Ordners überspringt KitFerry den Rest dieses Ordners, damit ein beschädigter Bereich den gesamten Kopiervorgang nicht blockiert.
+              KitFerry arbeitet zuverlässig weiter. Unlesbare Dateien oder defekte Bereiche auf einem beschädigten Laufwerk werden automatisch übersprungen, damit die Übertragung nicht hängen bleibt, und nach Abschluss übersichtlich aufgelistet.
             </p>
           </details>
           <details class="faq-item">

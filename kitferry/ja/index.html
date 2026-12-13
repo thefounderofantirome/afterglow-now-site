@@ -61,12 +61,12 @@
       ],
       "description": "個人でのパソコン引越しや PC 修理店・キッティング現場向けの選択型 PC 移行ソフト。起動中の PC または取り出した旧ドライブからアプリ、QuickBooks データ、Outlook メール、ブラウザプロファイルを移行し、semantic 1:1 matching で新しいユーザーフォルダーへ設定パスを自動調整、一時キャッシュは旧 PC に残します。",
       "featureList": [
-        "約 70 種類の主要アプリ・フォルダーに対応ルールを内蔵し、その他のアプリも無料スキャン時に semantic 1:1 matching で設定を自動検出",
+        "主要なオフィス・クリエイティブ・ブラウザー・会計アプリを移行でき、その他のあらゆる Windows アプリも無料スキャンで semantic 1:1 matching により自動検出",
         "起動しない PC のドライブ（BitLocker 暗号化ドライブを含む）を読み取り専用で一切変更せずに直接復元",
         "同一ネットワーク上の 2 台の PC 間を 6 桁の使い捨てペアリングコードで暗号化ダイレクト転送",
         "ネットワーク不要で持ち運べる暗号化 .kitferry バックアップファイル",
         "ブラウザ・シェーダー・アプリのキャッシュや一時ファイルを旧 PC に残してクリーンに移行",
-        "WinGet パッケージが存在するアプリをクリーンに自動再インストールしてから設定を復元",
+        "対応アプリを自動でクリーンインストールし、その後に設定を復元",
         "アプリ単位の「戻す」（取り消し）機能と印刷・PDF 保存に対応した引き渡しレポート"
       ],
       "offers": {
@@ -149,7 +149,7 @@
               "name": "プログラムはそのままコピーされますか、それとも再インストールされますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "再インストールされます。Windows パッケージ マネージャー（WinGet）にパッケージがあるアプリは新しい PC にクリーンインストールされた後、semantic 1:1 matching によって設定やプロファイルが復元されます。QuickBooks Desktop など自動パッケージがないアプリは、データと設定を所定の場所へ配置したうえで手動導入リストに案内されます。自動インストールに失敗した場合は、手動実行用の正確なコマンドも表示されます。"
+                "text": "新しい PC にクリーン再インストールします。対応アプリは KitFerry が自動で最新版をインストールしたあと、semantic 1:1 matching で設定やプロファイルを復元します。QuickBooks Desktop や Adobe Creative Cloud など専用インストーラーを使うアプリは、必要なデータを所定の位置に配置したうえで完了レポートに分かりやすく案内します。"
               }
             },
             {
@@ -173,7 +173,7 @@
               "name": "専門的な会計ソフトや CAD ソフトにも対応していますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "約 70 種類の主要アプリ・フォルダーには事前定義ルールが用意されています。それ以外のソフトについても、無料スキャンが AppData、ProgramData、レジストリから設定場所を探索し、semantic 1:1 matching でマッピングした検出内容と容量を移行前に提示します。"
+                "text": "まずは無料スキャンをお試しください。主要なオフィス・会計・クリエイティブ・ブラウザーアプリに加え、PC 内のあらゆるソフトの設定フォルダーを自動検索し、semantic 1:1 matching で新しい Windows アカウントのパスに合わせ、移行やお支払いの前に検出内容とサイズをすべて表示します。"
               }
             },
             {
@@ -181,7 +181,7 @@
               "name": "解約や返金の仕組みを教えてください。",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry は Afterglow Interactive & Technology Limited が提供するセルフサービス型のデスクトップソフトウェアです。店舗向けサブスクリプションはいつでも解約できます。未使用のキー（複数アプリの本番移行または顧客引き渡しレポート生成前）や解決できない技術的不具合については、購入後 14 日以内の全額返金に対応しています。詳細は返金および解約ポリシーページをご確認ください。"
+                "text": "ショップ向けサブスクリプションはいつでも解約できます。未使用のキー（複数アプリの移行や顧客向け引き渡しレポートの作成前）および未解決の技術的な不具合については、14 日以内であれば全額返金いたします。詳しくは返金および解約ポリシーのページをご覧ください。"
               }
             }
           ],
@@ -363,7 +363,7 @@
       </div>
     </section>
 
-    <!-- Section 2: #product The real app on an example PC: two windows stacked in depth, opening into a layered cascade for pairing and transfer. Protocol: src/renderer/demo/demoDesktop.ts -->
+    <!-- Section 2: #product. The real app on an example PC: two windows stacked in depth, opening into a layered cascade for pairing and transfer. -->
     <section class="product" id="product" aria-labelledby="product-title">
       <div class="wrap">
         <header class="section-head">
@@ -531,12 +531,12 @@
       </div>
     </section>
 
-    <!-- Section 4: #features. What moves and what stays, row by row, from site/assets/example-pc.json (app.js keeps the numbers in step). -->
+    <!-- Section 4: #features. What moves and what stays, row by row. -->
     <section class="section section-dark" id="features" aria-labelledby="ledger-title">
       <div class="wrap sieve" id="sieve-ledger">
         <header class="sieve-stat">
           <h2 class="sieve-title" id="ledger-title"><span class="sieve-line-move">移行するのは <span data-ledger-move-total>5.3&nbsp;GB</span>。</span> <span class="sieve-line-stay"><span data-ledger-stay-total>8.3&nbsp;GB</span>&nbsp;の不要データは残す<span class="cjk-end">。</span></span></h2>
-          <p class="section-lead">これらのアプリとフォルダーの合計 <span data-ledger-all-total>13.6&nbsp;GB</span>&nbsp;のうち、<span data-ledger-stay-share>61%</span>&nbsp;は一時ファイルとキャッシュです（ブラウザキャッシュ、旧グラフィックボード向けに生成されたシェーダーキャッシュ、ログ、一時ファイル、<code class="mono-inline">node_modules</code> パッケージなど）。アプリ起動時に自動で再生成されるデータは古い PC&nbsp;に残すため、新しいドライブをクリーンな状態から使い始められます<span class="cjk-end">。</span></p>
+          <p class="section-lead">これらのアプリとフォルダー合計 <span data-ledger-all-total>13.6&nbsp;GB</span>&nbsp;のうち、<span data-ledger-stay-share>61%</span>&nbsp;はブラウザーのキャッシュ、古いグラフィックスキャッシュ、動作ログ、一時ダウンロードなど不要な一時データです。起動時に自動で再作成されるため、KitFerry&nbsp;はこれらを旧 PC&nbsp;に残し、新しいドライブをすっきりきれいな状態でスタートできます<span class="cjk-end">。</span></p>
         </header>
 
         <div class="ledger">
@@ -559,8 +559,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-google-chrome" aria-label="Google Chrome で除外される項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-google-chrome" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>Service Worker</code> <code>GrShaderCache</code> <code>DawnWebGPUCache</code> <code>component_crx_cache</code> <code>Crashpad</code></p>
-                <p>ブラウザキャッシュは閲覧中に再取得され、シェーダーキャッシュは旧グラフィックボード固有のデータです<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">旧 PC&nbsp;に残すもの：</span> Web キャッシュ、旧グラフィックスキャッシュ、クラッシュレポート<span class="cjk-end">。</span></p>
+                <p>ブラウザーキャッシュは閲覧時に自動で再生成され、グラフィックスキャッシュは旧 PC&nbsp;のハードウェア専用のものです<span class="cjk-end">。</span></p>
                 <p>保存済みパスワードと Cookie&nbsp;も旧 PC&nbsp;に残るため、新しい PC&nbsp;で再サインインしてください<span class="cjk-end">。</span></p>
               </div>
             </li>
@@ -577,8 +577,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-microsoft-edge" aria-label="Microsoft Edge で除外される項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-microsoft-edge" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>Service Worker</code> <code>ShaderCache</code> <code>Edge Shopping</code> <code>Crashpad</code></p>
-                <p>ブラウザキャッシュは閲覧中に再取得され、シェーダーキャッシュは旧グラフィックボード固有のデータです<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">旧 PC&nbsp;に残すもの：</span> Web キャッシュ、旧グラフィックスキャッシュ、クラッシュレポート<span class="cjk-end">。</span></p>
+                <p>ブラウザーキャッシュは閲覧時に自動で再生成され、グラフィックスキャッシュは旧 PC&nbsp;のハードウェア専用のものです<span class="cjk-end">。</span></p>
                 <p>保存済みパスワードと Cookie&nbsp;も旧 PC&nbsp;に残るため、新しい PC&nbsp;で再サインインしてください<span class="cjk-end">。</span></p>
               </div>
             </li>
@@ -595,8 +595,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-obs-studio" aria-label="OBS Studio で除外される項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-obs-studio" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>logs</code> <code>crashes</code> <code>plugin_config_cache</code> <code>Cache</code></p>
-                <p>セッションログとクラッシュダンプは旧 PC&nbsp;の記録であり、新しい PC&nbsp;で OBS&nbsp;が新たに書き出します<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">旧 PC&nbsp;に残すもの：</span> セッションログ、クラッシュレポート、一時キャッシュ<span class="cjk-end">。</span></p>
+                <p>古いログやクラッシュ記録は旧 PC 上の履歴であり、OBS&nbsp;が新しい環境で自動的に新しく作成します<span class="cjk-end">。</span></p>
               </div>
             </li>
             <li class="ledger-row" data-item="user-custom-fonts" data-move-bytes="195035136" data-stay-bytes="0">
@@ -625,8 +625,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-personal-desktop-documents" aria-label="デスクトップとドキュメントで除外される項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-personal-desktop-documents" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>node_modules</code></p>
-                <p>node_modules&nbsp;は再構築可能な開発パッケージ群であり、npm&nbsp;のコマンド 1&nbsp;つで再取得できます<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">旧 PC&nbsp;に残すもの：</span> Windows サムネイルキャッシュおよび自動再構築可能な作業フォルダー<span class="cjk-end">。</span></p>
+                <p>ドキュメント、表計算ファイル、PDF、写真はすべて移行し、アプリ自身が再生成する一時的な不要ファイルだけを旧 PC&nbsp;に残します<span class="cjk-end">。</span></p>
               </div>
             </li>
             <li class="ledger-row" data-item="microsoft-outlook-office" data-move-bytes="1283457024" data-stay-bytes="48234496">
@@ -642,8 +642,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-microsoft-outlook-office" aria-label="Microsoft Office &amp; Outlook で除外される項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-microsoft-outlook-office" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>Temp</code> <code>Cache</code></p>
-                <p>Outlook&nbsp;の添付ファイル一時コピーはメールを開いたときに再生成されます<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">旧 PC&nbsp;に残すもの：</span> 一時的な添付ファイルコピーとローカルキャッシュ<span class="cjk-end">。</span></p>
+                <p>メールを開くたびに、Outlook&nbsp;が一時的な添付プレビューを自動で再作成します<span class="cjk-end">。</span></p>
                 <p>新しい PC&nbsp;で一度サインインしてください<span class="cjk-end">。</span></p>
               </div>
             </li>
@@ -660,9 +660,9 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-intuit-quickbooks" aria-label="QuickBooks Desktop で除外される項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-intuit-quickbooks" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>Temp</code> <code>Logs</code></p>
-                <p>QuickBooks&nbsp;の一時ファイルと診断ログは初回起動時に再作成されます<span class="cjk-end">。</span></p>
-                <p>QuickBooks Desktop&nbsp;には自動インストーラーがないため、アプリ本体を手動でインストールしてください。会社ファイルはすでに所定の場所に配置されています<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">旧 PC&nbsp;に残すもの：</span> 一時作業ファイルと診断ログ<span class="cjk-end">。</span></p>
+                <p>QuickBooks&nbsp;を初回起動した際、必要な一時ファイルは自動で再作成されます<span class="cjk-end">。</span></p>
+                <p>新しい PC&nbsp;に QuickBooks Desktop&nbsp;をご自身でインストールしてください。会社ファイルはすでに所定の位置へ配置済みです<span class="cjk-end">。</span></p>
               </div>
             </li>
             <li class="ledger-row" data-item="mapped-network-drives" data-move-bytes="3072" data-stay-bytes="0">
@@ -691,8 +691,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-cursor-vscode" aria-label="Cursor &amp; VS Code で除外される項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-cursor-vscode" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>Cache</code> <code>CachedData</code> <code>CachedExtensionVSIXs</code> <code>Code Cache</code> <code>GPUCache</code> <code>logs</code> <code>workspaceStorage</code></p>
-                <p>ダウンロード済みの拡張機能インストーラーやフォルダー別のエディタ状態は、VS Code&nbsp;で最初にフォルダーを開いた際に再構築されます<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">旧 PC&nbsp;に残すもの：</span> エディターキャッシュ、古い拡張機能インストーラー、ログ<span class="cjk-end">。</span></p>
+                <p>拡張機能、テーマ、ショートカット、各種設定はそのまま移行し、一時キャッシュはプロジェクトを開いた際に自動再構築されます<span class="cjk-end">。</span></p>
               </div>
             </li>
             <li class="ledger-row" data-item="longtail-slack" data-move-bytes="138412032" data-stay-bytes="1289748480">
@@ -708,8 +708,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-longtail-slack" aria-label="Slack で除外される項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-longtail-slack" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">除外対象：</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>CacheStorage</code> <code>DawnCache</code> <code>logs</code> <code>Crashpad</code></p>
-                <p>メッセージ履歴や画像はサインイン後に Slack&nbsp;のサーバーから再取得されます<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">旧 PC&nbsp;に残すもの：</span> キャッシュ済みのメッセージ、画像、ログ<span class="cjk-end">。</span></p>
+                <p>サインインすると、Slack&nbsp;が会話履歴やファイルをサーバーから自動で再同期します<span class="cjk-end">。</span></p>
                 <p>新しい PC&nbsp;で一度サインインしてください<span class="cjk-end">。</span></p>
               </div>
             </li>
@@ -747,7 +747,7 @@
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title section-title-quiet" id="compare-title">なぜドライブを丸ごとクローンしないのか<span class="cjk-end">？</span></h2>
-          <p class="section-lead">ディスククローンは古い Windows、旧機種用のドライバー、長年溜まった不要データまで新しい PC&nbsp;に持ち込んでしまいます。また、手動でのフォルダーコピーでは AppData&nbsp;やレジストリ内の設定が抜け落ちます<span class="cjk-end">。</span></p>
+          <p class="section-lead">ディスククローンは古い Windows、旧ハードウェア向けドライバー、長年たまった不要ファイルまで新しい PC&nbsp;へ持ち込んでしまいます。一方、フォルダーの手動コピーでは隠し領域のアプリ設定やプロファイル、メール署名などが抜け落ちます<span class="cjk-end">。</span></p>
         </header>
         <div class="compare-scroll">
           <table class="compare">
@@ -780,13 +780,12 @@
       </div>
     </section>
 
-    <!-- Section 6: #adapters. "All your apps are on the list." (owner decision): real icons on every card; the inspector says honestly
-         whether an app has a ready rule (src/adapters/registry.mjs, src/server/brain/seedRecipes.json) or is mapped by the scan. -->
+    <!-- Section 6: #adapters. "All your apps are on the list." Real icons on every card, plus live lookup below. -->
     <section class="section" id="adapters" aria-labelledby="modules-title">
       <div class="wrap">
         <header class="section-head section-head-center">
           <h2 class="section-title section-title-statement" id="modules-title">お使いのアプリはすべて対象です<span class="cjk-end">。</span></h2>
-          <p class="section-lead">約 70&nbsp;種類の主要アプリとフォルダーには、設定の保存場所を把握した対応ルールが用意されています。それ以外のあらゆるアプリも、無料スキャン時に semantic 1:1 matching&nbsp;で PC 内の設定を自動検出し、移行を実行する前に検出内容を確認できます<span class="cjk-end">。</span></p>
+          <p class="section-lead">主要なオフィス、クリエイティブ、ブラウザー、開発アプリは最初からそのまま移行できます。それ以外のどんな Windows ソフトについても、無料スキャンが semantic 1:1 matching&nbsp;で設定ファイルを自動検出し、移行を実行する前に内容と容量を一覧でご確認いただけます<span class="cjk-end">。</span></p>
         </header>
       </div>
 
@@ -795,22 +794,22 @@
         <div class="marquee-viewport">
           <div class="marquee-track marquee-left" style="--marquee-duration: 54s;">
             <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-active="true" data-app-name="QuickBooks Desktop" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="ドキュメントおよびパブリックのドキュメント内の会社ファイル（.QBW、.TLG）と Attach フォルダー、最近開いたファイル履歴。" data-skips="Temp、Logs" data-note="新しい PC で初回起動時に QuickBooks のライセンス認証が必要です。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/quickbooks.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>QuickBooks Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Classic Outlook" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves=".pst メールアーカイブ、署名、テンプレート、ユーザー辞書、オートコンプリート（宛先候補）リスト。" data-skips="Temp、Cache、およびメールサーバーから再同期される .ost ファイル" data-note="新しい PC で各メールアカウントに一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/outlook.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Classic Outlook</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Microsoft 365" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="Word・Office テンプレート、ユーザー辞書、Excel の個人用マクロ ブック。" data-skips="Temp、Cache"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/word.svg" alt="" width="24" height="24"><img src="../assets/icons/excel.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft 365</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="1Password" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/1password-v2.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/1password-v2-light.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>1Password</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Bitwarden" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/bitwarden-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Bitwarden</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Notion" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/notion.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Notion</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Obsidian" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obsidian.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Obsidian</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Adobe Acrobat Pro" data-rule="scan" data-status="スキャン時に自動検出"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/acrobat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Acrobat Pro</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Thunderbird" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="メールプロファイル、ローカルフォルダー、メッセージフィルター。" data-skips="ローカル起動キャッシュおよびシェーダーキャッシュ" data-note="新しい PC で各メールアカウントに一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/thunderbird.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Thunderbird</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Drake Tax &amp; Lacerte" data-rule="scan" data-status="スキャン時に自動検出"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/drake-tax.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Drake Tax &amp; Lacerte</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Sage 50 Accounting" data-rule="scan" data-status="スキャン時に自動検出"><span class="app-icons" aria-hidden="true"><img class="icon-wide" src="../assets/icons/sage.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Sage 50 Accounting</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Zoom Workplace" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/zoom.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Zoom Workplace</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="VLC media player" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="プレーヤー設定、ホットキー、ツールバーレイアウト。" data-skips="アルバムアートのキャッシュ"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/vlcmediaplayer.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>VLC media player</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="KeePassXC" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="データベース参照先とブラウザ連携設定。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/keepassxc.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>KeePassXC</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Claude Desktop" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="MCP サーバー設定。拡張機能は設定画面から再導入されます。" data-skips="Logs"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/claude.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Claude Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="デスクトップと作業フォルダー" data-rule="files" data-status="対応ルールあり · アプリのインストール不要" data-moves="デスクトップ、ドキュメント、ダウンロード、ピクチャ、および追加指定した任意のフォルダー。" data-skips="node_modules、.venv、venv、__pycache__、thumbs.db、desktop.ini"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/user-folders.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>デスクトップと作業フォルダー</strong></span></button>
+              <button class="marquee-app-card" type="button" data-active="true" data-app-name="QuickBooks Desktop" data-rule="manual" data-status="移行対応 · アプリ本体は手動でインストール" data-moves="ドキュメントおよびパブリックのドキュメント内の会社ファイル（.QBW、.TLG）と Attach フォルダー、最近開いたファイル履歴。" data-skips="一時ファイルと動作ログ" data-note="新しい PC で初回起動時に QuickBooks のライセンス認証が必要です。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/quickbooks.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>QuickBooks Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Classic Outlook" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves=".pst メールアーカイブ、署名、テンプレート、ユーザー辞書、オートコンプリート（宛先候補）リスト。" data-skips="一時ファイルおよび .ost メールキャッシュ（メールサーバーから自動再構築）" data-note="新しい PC で各メールアカウントに一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/outlook.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Classic Outlook</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Microsoft 365" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves="Word・Office テンプレート、ユーザー辞書、Excel の個人用マクロ ブック。" data-skips="一時ファイルとローカルキャッシュ"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/word.svg" alt="" width="24" height="24"><img src="../assets/icons/excel.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft 365</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="1Password" data-rule="catalog" data-status="移行対応 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/1password-v2.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/1password-v2-light.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>1Password</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Bitwarden" data-rule="catalog" data-status="移行対応 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/bitwarden-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Bitwarden</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Notion" data-rule="catalog" data-status="移行対応 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/notion.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Notion</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Obsidian" data-rule="catalog" data-status="移行対応 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obsidian.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Obsidian</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Adobe Acrobat Pro" data-rule="scan" data-status="無料スキャンで確認 · 移行前に内容を一覧表示"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/acrobat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Acrobat Pro</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Thunderbird" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves="メールプロファイル、ローカルフォルダー、メッセージフィルター。" data-skips="ローカルの起動キャッシュとグラフィックスキャッシュ" data-note="新しい PC で各メールアカウントに一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/thunderbird.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Thunderbird</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Drake Tax &amp; Lacerte" data-rule="scan" data-status="無料スキャンで確認 · 移行前に内容を一覧表示"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/drake-tax.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Drake Tax &amp; Lacerte</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Sage 50 Accounting" data-rule="scan" data-status="無料スキャンで確認 · 移行前に内容を一覧表示"><span class="app-icons" aria-hidden="true"><img class="icon-wide" src="../assets/icons/sage.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Sage 50 Accounting</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Zoom Workplace" data-rule="catalog" data-status="移行対応 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/zoom.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Zoom Workplace</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="VLC media player" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves="プレーヤー設定、ホットキー、ツールバーレイアウト。" data-skips="アルバムアートのキャッシュ"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/vlcmediaplayer.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>VLC media player</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="KeePassXC" data-rule="autoWhenMatched" data-status="移行対応 · 自動でインストール" data-moves="データベース参照先とブラウザ連携設定。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/keepassxc.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>KeePassXC</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Claude Desktop" data-rule="autoWhenMatched" data-status="移行対応 · 自動でインストール" data-moves="MCP サーバー設定。拡張機能は設定画面から再導入されます。" data-skips="Logs"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/claude.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Claude Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="デスクトップと作業フォルダー" data-rule="files" data-status="移行対応 · アプリのインストール不要" data-moves="デスクトップ、ドキュメント、ダウンロード、ピクチャ、および追加指定した任意のフォルダー。" data-skips="Windows サムネイルキャッシュおよび再構築可能な作業フォルダー"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/user-folders.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>デスクトップと作業フォルダー</strong></span></button>
             </div>
           </div>
         </div>
@@ -819,22 +818,22 @@
         <div class="marquee-viewport">
           <div class="marquee-track marquee-right" style="--marquee-duration: 60s;">
             <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-app-name="Google Chrome" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="すべてのプロファイル：ブックマーク、拡張機能、閲覧履歴、設定。" data-skips="Cache、Code Cache、GPUCache、Service Worker ほか 36 種類のキャッシュフォルダー、および保存済みパスワードと Cookie" data-note="新しい PC で再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/chrome.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Google Chrome</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Microsoft Edge" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="ワークスペース、お気に入り、拡張機能、すべてのブラウジングプロファイル。" data-skips="Cache、Code Cache、GPUCache ほか 46 種類のキャッシュフォルダー、および保存済みパスワードと Cookie" data-note="新しい PC で再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/microsoft-edge.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft Edge</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Mozilla Firefox" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="ブックマーク、閲覧履歴、アドオン、プロファイル。" data-skips="cache2、startupCache、shader-cache、Crash Reports、minidumps、および保存済みログイン情報と Cookie" data-note="新しい PC で再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/firefox.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Mozilla Firefox</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Brave Browser" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="すべてのプロファイル：ブックマーク、拡張機能、閲覧履歴、設定。" data-skips="Cache、Code Cache、GPUCache、GrShaderCache、ShaderCache、Snapshots、および保存済みパスワードと Cookie" data-note="新しい PC で再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/brave.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Brave Browser</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Vivaldi, Arc &amp; Opera" data-rule="mixed" data-status="Arc・Vivaldi：対応ルールあり · Opera：スキャン時に自動検出" data-moves="Vivaldi のプロファイル（メモ・ワークスペース含む）、Arc の Space・サイドバー・プロファイル。" data-skips="Cache、Code Cache、GPUCache、Snapshots、および保存済みパスワードと Cookie" data-note="Arc と Vivaldi は Windows パッケージがあれば自動導入され、Opera はスキャン時に自動検出します。"><span class="app-icons app-icons-3" aria-hidden="true"><img src="../assets/icons/vivaldi.svg" alt="" width="24" height="24"><img src="../assets/icons/arc.svg" alt="" width="24" height="24"><img src="../assets/icons/opera.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Vivaldi, Arc &amp; Opera</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="OBS Studio" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="シーン、プロファイル、参照しているオーバーレイ素材ファイル（新しい PC 向けにパスを更新）。" data-skips="logs、crashes、plugin_config_cache、Cache、およびバイナリプラグイン本体" data-note="シーンを開く前に、サードパーティ製 OBS プラグインを新しい PC に再インストールしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obs-app.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>OBS Studio</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Adobe Premiere Pro" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="プロファイル、プリセット、キーボードショートカット、LUT、モーショングラフィックステンプレート。" data-skips="Media Cache、Media Cache Files、Peak Files" data-note="新しい PC で Creative Cloud に一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img class="app-dark-badge" src="../assets/icons/adobe-premiere.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Premiere Pro</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="After Effects" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="環境設定、ワークスペース、出力モジュールテンプレート、ショートカット、プリセット、スクリプト。" data-skips="ディスクキャッシュおよびメディアキャッシュ" data-note="プロジェクトを開く前にサードパーティ製プラグインをインストールしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/after-effects.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>After Effects</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Photoshop &amp; Lightroom" data-rule="mixed" data-status="Photoshop：対応ルールあり · Lightroom：スキャン時に自動検出" data-moves="Photoshop のアクション、ブラシ、グラデーション、ワークスペース、ショートカット。" data-skips="AutoRecover" data-note="Photoshop 本体は手動でインストールしてください。Lightroom はスキャン時に設定を自動検出します。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/photoshop.svg" alt="" width="24" height="24"><img src="../assets/icons/lightroom-classic.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Photoshop &amp; Lightroom</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="DaVinci Resolve" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="プロジェクトライブラリ、LUT、Fusion テンプレート、ショートカット、環境設定。" data-skips="CacheClip、.gallery、logs（レンダーキャッシュは新しい PC で再生成）"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/davinci-resolve-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>DaVinci Resolve</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Blender" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="スタートアップファイル、プリファレンス、アドオン。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/blender.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Blender</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="AutoCAD" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="ワークスペース（CUIx）、印刷スタイル（.ctb、.stb）、ユーザープロファイル。" data-note="古い PC を手放す前に AutoCAD からサインアウトしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/autocad.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>AutoCAD</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="GIMP" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="ブラシ、スクリプト、ツールプリセット、ショートカット。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/gimp.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>GIMP</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Ableton &amp; FL Studio" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="Ableton の User Library と環境設定、FL Studio のプリセットと設定。" data-skips="Ableton のデコードキャッシュ、FL Studio の自動保存バックアップ" data-note="セットを開く前にプラグインとオーディオドライバーをインストールしてください。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/ableton.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/ableton-dark.svg" alt="" width="24" height="24"><img src="../assets/icons/fl-studio.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Ableton &amp; FL Studio</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Stream Deck &amp; Wave" data-rule="mixed" data-status="対応ルールあり · Stream Deck は自動でインストール" data-moves="ボタンプロファイル、アイコンパック、プラグイン、Wave Link ミキサー設定。" data-skips="logs、Cache、Temp、TempState" data-note="Stream Deck は自動でインストールされ、Wave Link は Windows パッケージがあれば自動導入されます。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/elgato.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Stream Deck &amp; Wave</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Figma &amp; フォント" data-rule="auto" data-status="対応ルールあり · Figma は自動でインストール" data-moves="Figma デスクトップ設定、およびアカウントに登録されたインストール済みフォント。" data-skips="Cache、Code Cache、GPUCache、および Figma のサインイン Cookie" data-note="新しい PC で Figma に再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/figma.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Figma &amp; フォント</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Google Chrome" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves="すべてのプロファイル：ブックマーク、拡張機能、閲覧履歴、設定。" data-skips="ブラウザーとグラフィックスキャッシュ、保存済みパスワードと Cookie" data-note="新しい PC で再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/chrome.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Google Chrome</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Microsoft Edge" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves="ワークスペース、お気に入り、拡張機能、すべてのブラウジングプロファイル。" data-skips="ブラウザーとグラフィックスキャッシュ、保存済みパスワードと Cookie" data-note="新しい PC で再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/microsoft-edge.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft Edge</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Mozilla Firefox" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves="ブックマーク、閲覧履歴、アドオン、プロファイル。" data-skips="ブラウザー・起動・グラフィックスキャッシュ、保存済みログイン情報と Cookie" data-note="新しい PC で再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/firefox.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Mozilla Firefox</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Brave Browser" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves="すべてのプロファイル：ブックマーク、拡張機能、閲覧履歴、設定。" data-skips="ブラウザーとグラフィックスキャッシュ、保存済みパスワードと Cookie" data-note="新しい PC で再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/brave.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Brave Browser</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Vivaldi, Arc &amp; Opera" data-rule="mixed" data-status="移行対応 · プロファイルとブックマーク" data-moves="ブラウザープロファイル、ブックマーク、ワークスペース、メモ、サイドバー構成。" data-skips="ブラウザーとグラフィックスキャッシュ、保存済みパスワードと Cookie" data-note="新しい PC で再サインインしてください。"><span class="app-icons app-icons-3" aria-hidden="true"><img src="../assets/icons/vivaldi.svg" alt="" width="24" height="24"><img src="../assets/icons/arc.svg" alt="" width="24" height="24"><img src="../assets/icons/opera.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Vivaldi, Arc &amp; Opera</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="OBS Studio" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves="シーン、プロファイル、参照しているオーバーレイ素材ファイル（新しい PC 向けにパスを更新）。" data-skips="ログ、クラッシュレポート、プラグインキャッシュ、外部プラグイン本体" data-note="シーンを開く前に、サードパーティ製 OBS プラグインを新しい PC に再インストールしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obs-app.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>OBS Studio</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Adobe Premiere Pro" data-rule="manual" data-status="移行対応 · アプリ本体は手動でインストール" data-moves="プロファイル、プリセット、キーボードショートカット、LUT、モーショングラフィックステンプレート。" data-skips="メディアキャッシュとピークプレビューキャッシュ" data-note="新しい PC で Creative Cloud に一度サインインしてください。"><span class="app-icons" aria-hidden="true"><img class="app-dark-badge" src="../assets/icons/adobe-premiere.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Premiere Pro</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="After Effects" data-rule="manual" data-status="移行対応 · アプリ本体は手動でインストール" data-moves="環境設定、ワークスペース、出力モジュールテンプレート、ショートカット、プリセット、スクリプト。" data-skips="ディスクキャッシュおよびメディアキャッシュ" data-note="プロジェクトを開く前にサードパーティ製プラグインをインストールしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/after-effects.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>After Effects</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Photoshop &amp; Lightroom" data-rule="mixed" data-status="移行対応 · Creative Cloud からインストール" data-moves="Photoshop のアクション、ブラシ、グラデーション、ワークスペース、ショートカット、およびスキャンで検出された Lightroom 設定。" data-skips="一時リカバリーファイルとプレビューキャッシュ" data-note="新しい PC で Creative Cloud に一度サインインしてください。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/photoshop.svg" alt="" width="24" height="24"><img src="../assets/icons/lightroom-classic.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Photoshop &amp; Lightroom</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="DaVinci Resolve" data-rule="manual" data-status="移行対応 · アプリ本体は手動でインストール" data-moves="プロジェクトライブラリ、LUT、Fusion テンプレート、ショートカット、環境設定。" data-skips="レンダー・ギャラリー・クリップキャッシュおよびログ（新しい PC で自動再構築されます）"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/davinci-resolve-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>DaVinci Resolve</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Blender" data-rule="autoWhenMatched" data-status="移行対応 · 自動でインストール" data-moves="スタートアップファイル、プリファレンス、アドオン。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/blender.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Blender</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="AutoCAD" data-rule="manual" data-status="移行対応 · アプリ本体は手動でインストール" data-moves="ワークスペース（CUIx）、印刷スタイル（.ctb、.stb）、ユーザープロファイル。" data-note="古い PC を手放す前に AutoCAD からサインアウトしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/autocad.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>AutoCAD</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="GIMP" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves="ブラシ、スクリプト、ツールプリセット、ショートカット。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/gimp.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>GIMP</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Ableton &amp; FL Studio" data-rule="manual" data-status="移行対応 · アプリ本体は手動でインストール" data-moves="Ableton の User Library と環境設定、FL Studio のプリセットと設定。" data-skips="Ableton のデコードキャッシュ、FL Studio の自動保存バックアップ" data-note="セットを開く前にプラグインとオーディオドライバーをインストールしてください。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/ableton.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/ableton-dark.svg" alt="" width="24" height="24"><img src="../assets/icons/fl-studio.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Ableton &amp; FL Studio</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Stream Deck &amp; Wave" data-rule="mixed" data-status="移行対応 · Stream Deck を自動でインストール" data-moves="ボタンプロファイル、アイコンパック、プラグイン、Wave Link ミキサー設定。" data-skips="一時キャッシュとログ" data-note="Stream Deck と Wave Link の設定をまとめて移行します。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/elgato.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Stream Deck &amp; Wave</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Figma &amp; フォント" data-rule="auto" data-status="移行対応 · Figma を自動でインストール" data-moves="Figma デスクトップ設定、およびアカウントに登録されたインストール済みフォント。" data-skips="ブラウザーキャッシュと Figma のサインイン Cookie" data-note="新しい PC で Figma に再サインインしてください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/figma.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Figma &amp; フォント</strong></span></button>
             </div>
           </div>
         </div>
@@ -843,22 +842,22 @@
         <div class="marquee-viewport">
           <div class="marquee-track marquee-left" style="--marquee-duration: 50s;">
             <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-app-name="Cursor" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="設定、キーバインド、スニペット、拡張機能。" data-skips="Cache、CachedData、CachedExtensionVSIXs、Code Cache、GPUCache、logs、workspaceStorage"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/cursor.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Cursor</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Visual Studio Code" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="設定、キーバインド、スニペット、拡張機能。" data-skips="Cache、CachedData、CachedExtensionVSIXs、Code Cache、GPUCache、logs、workspaceStorage"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/visual-studio-code.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Visual Studio Code</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="JetBrains IDEs" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="設定、キーマップ、コードスタイル、ライブテンプレート、カラースキーム。プラグインは Marketplace から再導入されます。" data-skips="インデックス、キャッシュ、ログ" data-note="先に同じバージョンの IDE をインストールし、一度起動してください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/jetbrains.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>JetBrains IDEs</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Docker Desktop" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="Docker Desktop 設定（リソース割り当て、WSL 連携、エンジン設定）。" data-skips="Logs。イメージとボリュームはそのままコピーされない WSL 仮想ディスク内にあるため、事前に保存してください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/docker.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Docker Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Git &amp; OpenSSH" data-rule="manual" data-status="対応ルールあり · アプリ本体は手動でインストール" data-moves="Git ユーザー情報、SSH 鍵とホストエイリアス、PowerShell プロファイル。" data-skips="cache、logs、known_hosts.old"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/git.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Git &amp; OpenSSH</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Terminal &amp; WSL" data-rule="mixed" data-status="対応ルールあり · Windows Terminal は自動でインストール" data-moves="Windows Terminal のプロファイル、カラースキーム、キーバインド。" data-skips="TempState。稼働中の WSL 仮想ディスクは直接コピーせず、KitFerry がエクスポート・インポート用コマンドを案内します。" data-note="WSL はエクスポートとインポートで安全に移行します。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/windows-terminal.svg" alt="" width="24" height="24"><img src="../assets/icons/wsl.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Terminal &amp; WSL</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Postman &amp; Bruno" data-rule="catalog" data-status="スキャン時に自動検出 · Postman は自動でインストール" data-moves="KitFerry が Postman を自動でインストールし、スキャン時に semantic 1:1 matching で Postman と Bruno の設定を検出して移行前に表示します。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/postman.svg" alt="" width="24" height="24"><img src="../assets/icons/bruno.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Postman &amp; Bruno</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="FileZilla &amp; PuTTY" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="FileZilla サイトマネージャーの接続先とレイアウト、PuTTY の保存済み SSH セッションと外観設定。" data-skips="最近の接続履歴"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/filezilla.svg" alt="" width="24" height="24"><img src="../assets/icons/putty.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>FileZilla &amp; PuTTY</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Windsurf" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="設定、ショートカット、スニペット、MCP 設定、ルール、メモリ。" data-skips="CachedData、CachedExtensionVSIXs、logs、ワークスペース別キャッシュ"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/windsurf.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/windsurf-dark.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Windsurf</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Slack" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/slack.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Slack</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Discord" data-rule="catalog" data-status="スキャン時に自動検出 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/discord.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Discord</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Telegram Desktop" data-rule="auto" data-status="対応ルールあり · 自動でインストール" data-moves="サインイン済みセッションとアプリ設定。" data-skips="ダウンロード済みメディア、絵文字キャッシュ、一時ファイル、ログ"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/telegram.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Telegram Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="WeChat Desktop" data-rule="autoWhenMatched" data-status="対応ルールあり · Windows パッケージがあれば自動導入" data-moves="サインイン済みアカウントごとのチャット履歴と受信ファイル。" data-skips="cache、temp" data-note="同じアカウントでサインインしてください。履歴は作成したアカウントでのみ開けます。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wechat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>WeChat Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Steam &amp; セーブデータ" data-rule="mixed" data-status="保存したゲーム：対応ルールあり · Steam：スキャン時に自動検出" data-moves="Windows の「保存したゲーム（Saved Games）」フォルダー。" data-skips="Cache、Temp、Logs、CrashDumps、ShaderCache" data-note="Steam 本体はスキャン時に設定を自動検出します。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/steam.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Steam &amp; セーブデータ</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Tailscale &amp; VPN" data-rule="catalog" data-status="スキャン時に自動検出 · Tailscale は自動でインストール" data-moves="KitFerry が Tailscale を自動でインストールし、スキャン時に semantic 1:1 matching で Tailscale や各種 VPN クライアントの設定を検出して移行前に表示します。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="app-ink" src="../assets/icons/tailscale.svg" alt="" width="24" height="24"><img class="app-ink" src="../assets/icons/wireguard.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Tailscale &amp; VPN</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Wi-Fi とネットワークドライブ" data-rule="files" data-status="対応ルールあり · アプリのインストール不要" data-moves="保存済み Wi-Fi ネットワークと割り当て済みネットワークドライブ文字。" data-note="Wi-Fi パスワードはチェックを入れた場合のみ移行されます。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wifi-network.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Wi-Fi&nbsp;とネットワークドライブ</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Cursor" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves="設定、キーバインド、スニペット、拡張機能。" data-skips="エディターキャッシュ、古い拡張機能インストーラー、ログ"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/cursor.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Cursor</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Visual Studio Code" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves="設定、キーバインド、スニペット、拡張機能。" data-skips="エディターキャッシュ、古い拡張機能インストーラー、ログ"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/visual-studio-code.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Visual Studio Code</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="JetBrains IDEs" data-rule="manual" data-status="移行対応 · アプリ本体は手動でインストール" data-moves="設定、キーマップ、コードスタイル、ライブテンプレート、カラースキーム。プラグインは Marketplace から再導入されます。" data-skips="インデックス、キャッシュ、ログ" data-note="先に同じバージョンの IDE をインストールし、一度起動してください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/jetbrains.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>JetBrains IDEs</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Docker Desktop" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves="Docker Desktop 設定（リソース割り当て、WSL 連携、エンジン設定）。" data-skips="Logs。イメージとボリュームはそのままコピーされない WSL 仮想ディスク内にあるため、事前に保存してください。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/docker.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Docker Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Git &amp; OpenSSH" data-rule="manual" data-status="移行対応 · アプリ本体は手動でインストール" data-moves="Git ユーザー情報、SSH 鍵とホストエイリアス、PowerShell プロファイル。" data-skips="一時キャッシュとログ"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/git.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Git &amp; OpenSSH</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Terminal &amp; WSL" data-rule="mixed" data-status="移行対応 · Windows Terminal を自動でインストール" data-moves="Windows Terminal のプロファイル、カラースキーム、キーバインド。" data-skips="一時状態ファイル（稼働中の Linux 仮想ディスクはエクスポート／インポートで移行します）" data-note="WSL はエクスポートとインポートで安全に移行します。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/windows-terminal.svg" alt="" width="24" height="24"><img src="../assets/icons/wsl.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Terminal &amp; WSL</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Postman &amp; Bruno" data-rule="catalog" data-status="移行対応 · Postman を自動でインストール" data-moves="KitFerry が Postman を自動インストールし、Postman と Bruno のワークスペースや設定を semantic 1:1 matching で検出して、移行前にすべて表示します。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/postman.svg" alt="" width="24" height="24"><img src="../assets/icons/bruno.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Postman &amp; Bruno</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="FileZilla &amp; PuTTY" data-rule="autoWhenMatched" data-status="移行対応 · 自動でインストール" data-moves="FileZilla サイトマネージャーの接続先とレイアウト、PuTTY の保存済み SSH セッションと外観設定。" data-skips="最近の接続履歴"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/filezilla.svg" alt="" width="24" height="24"><img src="../assets/icons/putty.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>FileZilla &amp; PuTTY</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Windsurf" data-rule="autoWhenMatched" data-status="移行対応 · 自動でインストール" data-moves="設定、ショートカット、スニペット、MCP 設定、ルール、メモリ。" data-skips="エディターキャッシュ、古い拡張機能インストーラー、ログ"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/windsurf.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/windsurf-dark.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Windsurf</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Slack" data-rule="catalog" data-status="移行対応 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/slack.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Slack</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Discord" data-rule="catalog" data-status="移行対応 · 自動でインストール"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/discord.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Discord</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Telegram Desktop" data-rule="auto" data-status="移行対応 · 自動でインストール" data-moves="サインイン済みセッションとアプリ設定。" data-skips="ダウンロード済みメディア、絵文字キャッシュ、一時ファイル、ログ"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/telegram.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Telegram Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="WeChat Desktop" data-rule="autoWhenMatched" data-status="移行対応 · 自動でインストール" data-moves="サインイン済みアカウントごとのチャット履歴と受信ファイル。" data-skips="一時メディアキャッシュとログ" data-note="同じアカウントでサインインしてください。履歴は作成したアカウントでのみ開けます。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wechat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>WeChat Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Steam &amp; セーブデータ" data-rule="mixed" data-status="移行対応 · ゲームセーブデータと設定" data-moves="「保存したゲーム」フォルダーと、スキャンで見つかったローカルのゲーム設定。" data-skips="ダウンロードキャッシュ、シェーダーキャッシュ、クラッシュログ" data-note="新しい PC で Steam にサインインして、インストール済みゲームを再ダウンロードしてください。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/steam.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Steam &amp; セーブデータ</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Tailscale &amp; VPN" data-rule="catalog" data-status="移行対応 · Tailscale を自動でインストール" data-moves="KitFerry が Tailscale を自動インストールし、Tailscale やその他の VPN アプリの設定を semantic 1:1 matching で見つけ出し、移行前に一覧で確認できます。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="app-ink" src="../assets/icons/tailscale.svg" alt="" width="24" height="24"><img class="app-ink" src="../assets/icons/wireguard.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Tailscale &amp; VPN</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Wi-Fi とネットワークドライブ" data-rule="files" data-status="移行対応 · アプリのインストール不要" data-moves="保存済み Wi-Fi ネットワークと割り当て済みネットワークドライブ文字。" data-note="Wi-Fi パスワードはチェックを入れた場合のみ移行されます。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wifi-network.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Wi-Fi&nbsp;とネットワークドライブ</strong></span></button>
             </div>
           </div>
         </div>
@@ -870,7 +869,7 @@
           <div class="lookup-bar">
             <label class="module-search lookup-input" for="module-filter">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
-              <input id="module-filter" type="search" placeholder="AutoCAD など任意のアプリ名を入力…" autocomplete="off" spellcheck="false" aria-label="KitFerry に対応ルールがあるかアプリ名で確認" aria-describedby="module-inspector" aria-keyshortcuts="/">
+              <input id="module-filter" type="search" placeholder="AutoCAD など任意のアプリ名を入力…" autocomplete="off" spellcheck="false" aria-label="KitFerry によるこのアプリの移行内容を確認" aria-describedby="module-inspector" aria-keyshortcuts="/">
               <kbd class="search-kbd" aria-hidden="true">/</kbd>
             </label>
             <div class="lookup-samples" role="group" aria-label="アプリ名を試す">
@@ -890,7 +889,7 @@
                 <span class="inspector-status" id="inspector-status">
                   <span class="inspector-state">
                     <span class="state-dot" aria-hidden="true"></span>
-                    <span id="inspector-state-text">対応ルールあり</span>
+                    <span id="inspector-state-text">移行対応</span>
                   </span>
                   <span class="inspector-install" id="inspector-install">アプリ本体は手動でインストール</span>
                 </span>
@@ -903,7 +902,7 @@
             </div>
             <div class="inspector-col inspector-col-skips" id="inspector-skips-col">
               <span class="inspector-label">除外する内容</span>
-              <span class="inspector-path inspector-path-skip" id="inspector-skips">Temp、Logs</span>
+              <span class="inspector-path inspector-path-skip" id="inspector-skips">一時ファイルと動作ログ</span>
             </div>
             <div class="inspector-cta-col">
               <a class="btn btn-secondary inspector-scan-btn" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料で PC&nbsp;をスキャン</span></a>
@@ -978,7 +977,7 @@
               <li>作業台 3&nbsp;台まで同時利用</li>
               <li>顧客 PC&nbsp;の移行台数無制限</li>
               <li>ロゴ・チケット番号・QR 入りレポート</li>
-              <li>非識別化済みの共有用テンプレート</li>
+              <li>ログイン情報を除いたチーム共有セットアップ</li>
               <li>50&nbsp;GB 暗号化クラウド保管庫</li>
             </ul>
 
@@ -1131,7 +1130,7 @@
               <span>プログラムはそのままコピーされますか、それとも再インストールされますか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>再インストールされます。Windows パッケージ マネージャー（WinGet）にパッケージがあるアプリは新しい PC&nbsp;にクリーンインストールされた後、semantic 1:1 matching&nbsp;によって設定やプロファイルが復元されます。QuickBooks Desktop&nbsp;など自動パッケージがないアプリは、データと設定を所定の場所へ配置したうえで手動導入リストに案内されます。自動インストールに失敗した場合は、手動実行用の正確なコマンドも表示されます<span class="cjk-end">。</span></p>
+            <p>新しい PC&nbsp;にクリーン再インストールします。対応アプリは KitFerry&nbsp;が自動で最新版をインストールしたあと、semantic 1:1 matching&nbsp;で設定やプロファイルを復元します。QuickBooks Desktop&nbsp;や Adobe Creative Cloud&nbsp;など専用インストーラーを使うアプリは、必要なデータを所定の位置に配置したうえで完了レポートに分かりやすく案内します<span class="cjk-end">。</span></p>
           </details>
           <details class="faq-item">
             <summary>
@@ -1152,14 +1151,14 @@
               <span>専門的な会計ソフトや CAD ソフトにも対応していますか？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>約 70&nbsp;種類の主要アプリ・フォルダーには事前定義ルールが用意されています。それ以外のソフトについても、無料スキャンが <code class="mono-inline">AppData</code>、<code class="mono-inline">ProgramData</code>、レジストリから設定場所を探索し、semantic 1:1 matching&nbsp;でマッピングした検出内容と容量を移行前に提示します<span class="cjk-end">。</span></p>
+            <p>まずは無料スキャンをお試しください。主要なオフィス・会計・クリエイティブ・ブラウザーアプリに加え、PC 内のあらゆるソフトの設定フォルダーを自動検索し、semantic 1:1 matching&nbsp;で新しい Windows アカウントのパスに合わせ、移行やお支払いの前に検出内容とサイズをすべて表示します<span class="cjk-end">。</span></p>
           </details>
           <details class="faq-item">
             <summary>
               <span>解約や返金の仕組みを教えてください。</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>KitFerry&nbsp;は Afterglow Interactive &amp; Technology Limited&nbsp;が提供するセルフサービス型のデスクトップソフトウェアです。店舗向けサブスクリプションはいつでも解約できます。未使用のキー（<span class="nowrap">複数アプリ</span>の本番移行または顧客引き渡しレポート生成前）や解決できない技術的不具合については、購入後 <span class="nowrap">14&nbsp;日以内</span>の全額返金に対応しています。詳細は<a class="inline-link" href="./refunds.html">返金および解約ポリシー</a>ページをご確認ください<span class="cjk-end">。</span></p>
+            <p>ショップ向けサブスクリプションはいつでも解約できます。未使用のキー（複数アプリの移行や顧客向け引き渡しレポートの作成前）および未解決の技術的な不具合については、<span class="nowrap">14&nbsp;日以内</span>であれば全額返金いたします。詳しくは<a class="inline-link" href="./refunds.html">返金および解約ポリシー</a>のページをご覧ください<span class="cjk-end">。</span></p>
           </details>
         </div>
       </div>

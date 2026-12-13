@@ -56,7 +56,7 @@
               "@type": "HowToStep",
               "position": 2,
               "name": "Elige qué transferir",
-              "text": "Marca QuickBooks Desktop y Microsoft Office & Outlook. Los archivos que las aplicaciones mantengan abiertos se copian mediante una instantánea de volumen de Windows; si alguno sigue bloqueado, aparece listado para que cierres la aplicación y lo vuelvas a copiar. La caché sin conexión .ost de Outlook se queda atrás porque Outlook la descarga de nuevo desde el servidor de correo."
+              "text": "Marca QuickBooks Desktop y Microsoft Office & Outlook. KitFerry copia los archivos de forma segura incluso si la app los tiene abiertos; los que requieran cerrarla se muestran en lista para cerrarla y copiarlos después. La caché sin conexión .ost de Outlook se queda atrás porque se descarga de nuevo del servidor."
             },
             {
               "@type": "HowToStep",
@@ -94,7 +94,7 @@
               "name": "¿Qué ocurre si Outlook o QuickBooks mantienen un archivo abierto?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry copia los archivos abiertos mediante una instantánea de volumen de Windows, sin obligarte a forzar el cierre de nada. Si algún archivo sigue bloqueado en exclusiva, el resumen lo enumera; cierra la aplicación y vuelve a copiarlo."
+                "text": "KitFerry copia archivos de forma segura incluso mientras la aplicación los mantiene abiertos, sin tener que cerrar nada a la fuerza. Si algún archivo necesita que cierres la aplicación, el resumen lo indica para que puedas cerrarla y volver a copiarlo."
               }
             },
             {
@@ -293,15 +293,15 @@
               </tr>
               <tr>
                 <th scope="row">Archivos abiertos en QuickBooks u Outlook</th>
-                <td class="cell-kf" data-label="KitFerry">Copiados desde una instantánea de volumen</td>
+                <td class="cell-kf" data-label="KitFerry">Copiado de forma segura incluso abierto</td>
                 <td data-label="Copia manual por USB">El Explorador se detiene: archivo en uso</td>
                 <td class="no" data-label="Respaldo de OneDrive">No sincroniza mientras el archivo sigue abierto</td>
               </tr>
               <tr>
                 <th scope="row">Firmas y autocompletado de Outlook</th>
-                <td class="cell-kf" data-label="KitFerry">Restaurados en sus carpetas exactas de AppData</td>
-                <td data-label="Copia manual por USB">Ocultos dentro de AppData</td>
-                <td class="no" data-label="Respaldo de OneDrive">AppData queda fuera del respaldo</td>
+                <td class="cell-kf" data-label="KitFerry">Restaurado automáticamente</td>
+                <td data-label="Copia manual por USB">Oculto en carpetas de configuración del sistema</td>
+                <td class="no" data-label="Respaldo de OneDrive">Fuera de las carpetas que sincroniza OneDrive</td>
               </tr>
               <tr>
                 <th scope="row">El PC nuevo solo tiene el nuevo Outlook</th>
@@ -337,7 +337,7 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="artifacts-title">Archivos que una simple copia de carpetas pasa por alto</h2>
-          <p class="section-lead section-desc">Copiar únicamente la carpeta Documentos deja atrás la carpeta compartida de QuickBooks en Documentos públicos, las firmas y el autocompletado de Outlook en AppData, y cualquier archivo que una aplicación mantenga abierto.</p>
+          <p class="section-lead section-desc">Copiar solo la carpeta Documentos deja fuera la carpeta compartida de QuickBooks en Documentos públicos, las firmas y lista de autocompletado ocultas de Outlook, y cualquier archivo que siga abierto.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
@@ -350,7 +350,7 @@
           </article>
           <article class="guide-card">
             <h3>Archivos en uso y el nuevo Outlook</h3>
-            <p>Los archivos que QuickBooks u Outlook mantienen abiertos se copian mediante una instantánea de volumen de Windows. Antes de transferir, KitFerry revisa el PC nuevo; si solo tiene instalada la nueva app Outlook, te indica instalar Outlook clásico para que puedan abrirse tus archivos <code class="mono-inline">.pst</code> y tu autocompletado.</p>
+            <p>KitFerry copia archivos de forma segura incluso mientras QuickBooks o Outlook están abiertos. Antes de empezar, comprueba el PC nuevo: si solo incluye la aplicación del nuevo Outlook, te avisa para que instales el Outlook clásico y así puedan abrirse tus archivos <code class="mono-inline">.pst</code> y el autocompletado.</p>
           </article>
         </div>
       </div>
@@ -389,7 +389,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry copia los archivos abiertos mediante una instantánea de volumen de Windows, sin obligarte a forzar el cierre de nada. Si algún archivo sigue bloqueado en exclusiva, el resumen lo enumera; cierra la aplicación y vuelve a copiarlo.
+              KitFerry copia archivos de forma segura incluso mientras la aplicación los mantiene abiertos, sin tener que cerrar nada a la fuerza. Si algún archivo necesita que cierres la aplicación, el resumen lo indica para que puedas cerrarla y volver a copiarlo.
             </p>
           </details>
           <details class="faq-item">

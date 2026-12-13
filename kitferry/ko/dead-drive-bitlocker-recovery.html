@@ -67,13 +67,13 @@
               "@type": "HowToStep",
               "position": 2,
               "name": "잠금 해제 및 스캔",
-              "text": "KitFerry에서 ‘이 PC에서 받기’를 누른 뒤 ‘기존 드라이브’를 선택합니다. 드라이브에 BitLocker가 걸려 있으면 48자리 복구 키를 입력합니다. KitFerry는 기존 드라이브에 아무것도 쓰지 않고 사용자 폴더와 이전 Windows 레지스트리를 읽어 옵니다."
+              "text": "KitFerry에서 ‘이 PC에서 받기’를 선택한 다음 ‘이전 드라이브’를 고릅니다. BitLocker가 켜져 있으면 48자리 복구 키를 입력합니다. KitFerry는 드라이브에 아무것도 쓰지 않고 사용자 폴더와 저장된 앱 설정을 읽어 옵니다."
             },
             {
               "@type": "HowToStep",
               "position": 3,
               "name": "항목 선택 및 복원",
-              "text": "가져올 앱과 폴더를 선택하고 ‘이 PC에 복원’을 누릅니다. 임시 캐시 파일은 제외되며, Windows 패키지가 있는 지원 앱은 자동으로 새로 설치되고, 시맨틱 1:1 매칭(semantic 1:1 matching)을 통해 새 Windows 사용자 이름에 맞게 경로가 갱신됩니다."
+              "text": "가져올 앱과 폴더를 선택한 뒤 ‘이 PC로 복원’을 누릅니다. 임시 파일은 이전 드라이브에 남고 지원 앱은 자동으로 새로 설치되며, 경로는 시맨틱 1:1 매칭(semantic 1:1 matching)을 통해 새 Windows 사용자 이름에 맞게 자동 갱신됩니다."
             }
           ],
           "inLanguage": "ko"
@@ -105,7 +105,7 @@
               "name": "KitFerry가 기존 드라이브에 데이터를 쓰거나 변경하나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "아니요. KitFerry는 기존 드라이브에서 읽기만 수행하며, 레지스트리 파일도 먼저 별도 사본으로 복사한 뒤에 분석합니다. 원본 드라이브는 처음 상태 그대로 보존되어 안전한 백업으로 남습니다."
+                "text": "아니요, 아무것도 기록하지 않습니다. KitFerry는 이전 드라이브에서 읽기만 수행하며 설정 분석도 새 PC의 임시 사본으로만 처리합니다. 원본 드라이브는 손대지 않고 그대로 보존되어 백업으로 유지됩니다."
               }
             },
             {
@@ -121,7 +121,7 @@
               "name": "파일 탐색기에서 이전 사용자 폴더를 그냥 열면 안 되나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "파일 탐색기에서 다른 PC의 사용자 폴더를 열면 권한 승인을 요구하며, ‘계속’을 누르는 순간 기존 드라이브 폴더의 접근 권한(ACL)을 직접 변경해 버립니다. 또한 레지스트리에 저장된 앱 설정은 탐색기에서 볼 수 없습니다. KitFerry는 원본 권한을 전혀 건드리지 않고 사용자 폴더, AppData, 오프라인 레지스트리를 모두 읽어 옵니다."
+                "text": "파일 탐색기로 열면 관리자 권한을 요구하며 ‘계속’을 누르는 순간 원본 드라이브의 폴더 권한이 영구적으로 변경됩니다. 게다가 숨겨진 앱 설정과 환경 설정도 찾지 못합니다. KitFerry는 드라이브를 전혀 변경하지 않고 폴더와 앱 설정을 깔끔하게 읽어 들입니다."
               }
             },
             {
@@ -129,7 +129,7 @@
               "name": "드라이브 일부 영역이 손상되어 읽히지 않으면 어떻게 되나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry는 멈추지 않고 계속 진행합니다. 읽을 수 없는 파일은 건너뛰고 복사가 끝난 뒤 목록으로 정리해 보여 줍니다. 한 폴더에서 읽기 오류가 세 번 발생하면 손상 구역에서 작업이 멈추지 않도록 해당 폴더의 나머지 파일을 건너뛰고 다음 항목으로 넘어갑니다."
+                "text": "KitFerry는 멈추지 않고 계속 진행합니다. 손상된 드라이브의 읽을 수 없는 파일이나 손상 구역은 자동으로 건너뛰어 전체 작업이 중단되지 않으며, 복사가 끝나면 건너뛴 모든 파일을 명확하게 목록으로 보여 줍니다."
               }
             },
             {
@@ -278,7 +278,7 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="forensics-title">기존 드라이브는 <span class="nowrap">읽기 전용</span>으로</h2>
-          <p class="section-lead section-desc">파일 탐색기에서 <code class="mono-inline">D:\Users</code> 폴더를 그대로 끌어다 복사하면 원본 드라이브의 폴더 권한이 변형되고 레지스트리에 저장된 앱 설정이 모두 누락됩니다.</p>
+          <p class="section-lead section-desc">파일 탐색기에서 <code class="mono-inline">D:\Users</code> 폴더를 그대로 끌어다 복사하면 이전 드라이브의 폴더 권한이 변경되고 숨겨진 앱 설정이 모두 누락됩니다.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
@@ -286,8 +286,8 @@
             <p>Windows&nbsp;11은 많은 노트북에서 기기 암호화를 자동으로 켜 두기 때문에 사용자 본인도 드라이브가 잠겨 있다는 사실을 모르는 경우가 많습니다. KitFerry에 48자리 복구 키를 입력해 잠금을 푸세요. 암호화된 볼륨마다 개별 키 입력을 지원합니다.</p>
           </article>
           <article class="guide-card">
-            <h3>사본으로 읽는 오프라인 레지스트리</h3>
-            <p>KitFerry는 기존 드라이브에 아무것도 기록하지 않고 <code class="mono-inline">NTUSER.DAT</code>와 <code class="mono-inline">SOFTWARE</code> 하이브의 사본을 떠서 분석합니다. 이를 통해 설치되어 있던 앱 목록, 설정 경로, 연결된 네트워크 드라이브 정보를 정확히 파악합니다.</p>
+            <h3>파일 탐색기에 보이지 않는 설정까지 복구</h3>
+            <p>KitFerry는 구 PC의 앱 설정에서 안전한 임시 사본만 읽어 분석하므로, 원본 드라이브에 아무것도 기록하지 않으면서 설치된 프로그램, 기본 설정, 네트워크 드라이브 연결 정보까지 정확히 찾아냅니다.</p>
           </article>
           <article class="guide-card">
             <h3>중간 압축 파일 없이 바로 이전</h3>
@@ -334,10 +334,10 @@
                 <td class="no" data-label="디스크 복제">먼저 Windows에서 수동 해제 필요</td>
               </tr>
               <tr>
-                <th scope="row">레지스트리 내 앱 설정</th>
-                <td class="cell-kf" data-label="KitFerry">오프라인 레지스트리에서 자동 추출</td>
+                <th scope="row">저장된 앱 기본 설정</th>
+                <td class="cell-kf" data-label="KitFerry">이전 드라이브에서 자동으로 읽기</td>
                 <td class="no" data-label="파일 탐색기 복사">파일 탐색기에서 확인 및 복사 불가</td>
-                <td data-label="디스크 복제">고장 난 구형 Windows와 함께 통째 복사</td>
+                <td data-label="디스크 복제">이전 Windows와 함께 통째로 복제</td>
               </tr>
               <tr>
                 <th scope="row">기존 Windows 부팅 불가 시</th>
@@ -346,7 +346,7 @@
                 <td class="no" data-label="디스크 복제">손상된 Windows가 새 PC로 그대로 복제됨</td>
               </tr>
               <tr>
-                <th scope="row">Application Data 등 심볼릭 링크 루프</th>
+                <th scope="row">손상된 Windows 바로 가기 순환 경로</th>
                 <td class="cell-kf" data-label="KitFerry">무한 루프 없이 안전하게 건너뜀</td>
                 <td class="no" data-label="파일 탐색기 복사">접근 거부 및 경로 길이 초과 오류로 중단</td>
                 <td data-label="디스크 복제">그대로 섹터 복제</td>
@@ -359,7 +359,7 @@
               </tr>
               <tr>
                 <th scope="row">새 PC의 앱 설치</th>
-                <td class="cell-kf" data-label="KitFerry">Windows 패키지 지원 앱 자동 재설치 후 설정 복원</td>
+                <td class="cell-kf" data-label="KitFerry">지원 앱을 자동으로 새로 설치한 뒤 설정 복원</td>
                 <td class="no" data-label="파일 탐색기 복사">모든 앱을 일일이 직접 설치하고 수동 설정</td>
                 <td data-label="디스크 복제">구형 하드웨어 드라이버와 예전 프로그램 파일이 함께 넘어옴</td>
               </tr>
@@ -403,7 +403,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              아니요. KitFerry는 기존 드라이브에서 읽기만 수행하며, 레지스트리 파일도 먼저 별도 사본으로 복사한 뒤에 분석합니다. 원본 드라이브는 처음 상태 그대로 보존되어 안전한 백업으로 남습니다.
+              아니요, 아무것도 기록하지 않습니다. KitFerry는 이전 드라이브에서 읽기만 수행하며 설정 분석도 새 PC의 임시 사본으로만 처리합니다. 원본 드라이브는 손대지 않고 그대로 보존되어 백업으로 유지됩니다.
             </p>
           </details>
           <details class="faq-item">
@@ -421,7 +421,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              파일 탐색기에서 다른 PC의 사용자 폴더를 열면 권한 승인을 요구하며, ‘계속’을 누르는 순간 기존 드라이브 폴더의 접근 권한(ACL)을 직접 변경해 버립니다. 또한 레지스트리에 저장된 앱 설정은 탐색기에서 볼 수 없습니다. KitFerry는 원본 권한을 전혀 건드리지 않고 사용자 폴더, AppData, 오프라인 레지스트리를 모두 읽어 옵니다.
+              파일 탐색기로 열면 관리자 권한을 요구하며 ‘계속’을 누르는 순간 원본 드라이브의 폴더 권한이 영구적으로 변경됩니다. 게다가 숨겨진 앱 설정과 환경 설정도 찾지 못합니다. KitFerry는 드라이브를 전혀 변경하지 않고 폴더와 앱 설정을 깔끔하게 읽어 들입니다.
             </p>
           </details>
           <details class="faq-item">
@@ -430,7 +430,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry는 멈추지 않고 계속 진행합니다. 읽을 수 없는 파일은 건너뛰고 복사가 끝난 뒤 목록으로 정리해 보여 줍니다. 한 폴더에서 읽기 오류가 세 번 발생하면 손상 구역에서 작업이 멈추지 않도록 해당 폴더의 나머지 파일을 건너뛰고 다음 항목으로 넘어갑니다.
+              KitFerry는 멈추지 않고 계속 진행합니다. 손상된 드라이브의 읽을 수 없는 파일이나 손상 구역은 자동으로 건너뛰어 전체 작업이 중단되지 않으며, 복사가 끝나면 건너뛴 모든 파일을 명확하게 목록으로 보여 줍니다.
             </p>
           </details>
           <details class="faq-item">

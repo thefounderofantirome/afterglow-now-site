@@ -57,7 +57,7 @@
               "@type": "HowToStep",
               "position": 2,
               "name": "选择要迁移的内容",
-              "text": "勾选 QuickBooks Desktop 与 Microsoft Office & Outlook。仍被程序打开占用的文件将通过 Windows 卷影副本无感读取；仍有独占锁的文件会被列出，方便你关闭软件后补传。Outlook 的离线 .ost 缓存会留在旧电脑上，由邮件服务器在新机自动重新同步。"
+              "text": "勾选 QuickBooks Desktop 与 Microsoft Office & Outlook。即使软件仍保持打开，KitFerry 也能安全复制这些文件；极少数需要关闭软件才能读取的文件会被列在清单中，关闭后即可重新复制。Outlook 的 .ost 离线缓存会留在旧电脑上，新电脑登录后会自动从邮件服务器重新下载。"
             },
             {
               "@type": "HowToStep",
@@ -95,7 +95,7 @@
               "name": "如果迁移时 Outlook 或 QuickBooks 还开着占用文件怎么办？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry 会通过 Windows 卷影副本读取打开中的文件，无需强行结束进程。如果某个文件仍被独占锁定，完成摘要会明确列出该文件，你只需关闭软件重新补传即可。"
+                "text": "即使软件仍处于打开状态，KitFerry 也能安全复制正在使用的文件，您无需强行关闭程序。若遇到极少数必须退出软件才能复制的文件，汇总清单会清楚列出，您关闭对应软件后再补传即可。"
               }
             },
             {
@@ -294,15 +294,15 @@
               </tr>
               <tr>
                 <th scope="row">正被 QuickBooks 或 Outlook 打开的<wbr>文件</th>
-                <td class="cell-kf" data-label="KitFerry">通过<wbr>系统<wbr>卷影<wbr>副本<wbr>无感读取</td>
+                <td class="cell-kf" data-label="KitFerry">软件<wbr>开启中<wbr>也能<wbr>安全<wbr>复制</td>
                 <td data-label="U 盘手动复制">文件资源管理器报错<wbr>中断：文件<wbr>正在<wbr>使用</td>
                 <td class="no" data-label="OneDrive 备份">文件<wbr>打开<wbr>期间<wbr>无法<wbr>完成云同步</td>
               </tr>
               <tr>
                 <th scope="row">Outlook 邮件<wbr>签名<wbr>与收件人<wbr>自动<wbr>完成</th>
-                <td class="cell-kf" data-label="KitFerry">精准<wbr>还原<wbr>到新机<wbr>对应的 AppData 目录</td>
-                <td data-label="U 盘手动复制">深藏<wbr>在隐藏的 AppData 目录里</td>
-                <td class="no" data-label="OneDrive 备份">OneDrive 不备份 AppData 目录</td>
+                <td class="cell-kf" data-label="KitFerry">自动<wbr>精准<wbr>还原<wbr>到位</td>
+                <td data-label="U 盘手动复制">隐藏<wbr>在系统<wbr>深层<wbr>配置<wbr>目录中</td>
+                <td class="no" data-label="OneDrive 备份">不在 OneDrive 默认<wbr>同步<wbr>范围内</td>
               </tr>
               <tr>
                 <th scope="row">新电脑<wbr>仅预装了<wbr>新版 Outlook</th>
@@ -338,7 +338,7 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="artifacts-title">手动拷<wbr>文件夹最容易<wbr>漏掉的<wbr>数据</h2>
-          <p class="section-lead section-desc">只拷个人“文档”文件夹，会漏掉存放在“公用文档”里的共享 QuickBooks 账套目录、藏在 AppData 里的 Outlook 签名与收件人自动完成记录，以及任何正被后台进程占用的文件<span class="cjk-end">。</span></p>
+          <p class="section-lead section-desc">仅手动复制“文档”文件夹，会漏掉公用文档中的 QuickBooks 共享目录、Outlook 隐藏的邮件签名与自动完成联系人列表，以及软件正在占用打开的文件<span class="cjk-end">。</span></p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
@@ -351,7 +351,7 @@
           </article>
           <article class="guide-card">
             <h3>占用<wbr>文件<wbr>读取<wbr>与新版 Outlook</h3>
-            <p>被 QuickBooks 或 Outlook 打开占用的文件会通过 Windows 卷影副本安全复制。开始迁移前，KitFerry 会先检查新电脑环境；如果新机只装了新版 Outlook 应用，软件会提示你先安装经典版 Outlook，确保 <code class="mono-inline">.pst</code> 归档与自动完成列表能正常加载<span class="cjk-end">。</span></p>
+            <p>即使 QuickBooks 或 Outlook 正处于打开状态，KitFerry 也能安全复制相关文件。迁移前还会预先检查新电脑环境：如果发现新机只有新版 Outlook，会提前提醒您先安装经典版 Outlook，确保 <code class="mono-inline">.pst</code> 邮件档案与自动完成列表顺利打开<span class="cjk-end">。</span></p>
           </article>
         </div>
       </div>
@@ -390,7 +390,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry 会通过 Windows 卷影副本读取打开中的文件，无需强行结束进程。如果某个文件仍被独占锁定，完成摘要会明确列出该文件，你只需关闭软件重新补传即可。
+              即使软件仍处于打开状态，KitFerry 也能安全复制正在使用的文件，您无需强行关闭程序。若遇到极少数必须退出软件才能复制的文件，汇总清单会清楚列出，您关闭对应软件后再补传即可。
             </p>
           </details>
           <details class="faq-item">

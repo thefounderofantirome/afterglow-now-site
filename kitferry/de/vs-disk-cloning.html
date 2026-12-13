@@ -102,7 +102,7 @@
               "name": "Warum klone ich das alte Laufwerk nicht einfach auf den neuen PC?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ein Klon überschreibt das vorinstallierte Windows des neuen PCs mit dem alten System samt Treibern für die alte Hardware. Auf abweichender Hardware kann das zu Startfehlern (INACCESSIBLE_BOOT_DEVICE) führen oder Energiesparmodus, WLAN und Chipsatz ohne passende Treiber zurücklassen. KitFerry lässt das Windows und die Treiber des neuen PCs unangetastet."
+                "text": "Ein Klon überschreibt das Windows des neuen PCs mit dem alten System samt Treibern für die alte Hardware. Auf abweichender Hardware führt das oft zu Bluescreen-Startfehlern oder Ausfällen bei WLAN, Energiesparmodus und Audio. KitFerry belässt Windows und die Treiber des neuen PCs im Originalzustand."
               }
             },
             {
@@ -288,7 +288,7 @@
               <tr>
                 <th scope="row">Abweichende Hardware</th>
                 <td class="cell-kf" data-label="KitFerry">Apps und Einstellungen; Treiber des neuen PCs bleiben erhalten</td>
-                <td data-label="Festplatte klonen">Schleppt alte Chipsatz- und Filtertreiber mit</td>
+                <td data-label="Festplatte klonen">Bringt alte Hardwaretreiber auf den neuen PC</td>
                 <td data-label="Ordner manuell kopieren">Nur Dateien ziehen um; Einstellungen fehlen</td>
               </tr>
               <tr>
@@ -299,7 +299,7 @@
               </tr>
               <tr>
                 <th scope="row">Programme</th>
-                <td class="cell-kf" data-label="KitFerry">Frische automatische Installation bei vorhandenem Windows-Paket, danach Einstellungen</td>
+                <td class="cell-kf" data-label="KitFerry">Unterstützte Programme automatisch frisch installieren, dann Einstellungen übernehmen</td>
                 <td data-label="Festplatte klonen">Kopiert den alten Ordner Program Files</td>
                 <td data-label="Ordner manuell kopieren">Jedes Programm einzeln herunterladen und installieren</td>
               </tr>
@@ -313,7 +313,7 @@
                 <th scope="row">Alter PC startet nicht mehr</th>
                 <td class="cell-kf" data-label="KitFerry">Liest das Laufwerk im USB-Dock aus</td>
                 <td data-label="Festplatte klonen">Nur bei lesbarem Laufwerk, und das defekte Windows zieht mit um</td>
-                <td data-label="Ordner manuell kopieren">Von Hand, ohne Einstellungen aus der Registrierung</td>
+                <td data-label="Ordner manuell kopieren">Von Hand, ohne Programmeinstellungen</td>
               </tr>
               <tr>
                 <th scope="row">Rückgängig nach dem Umzug</th>
@@ -342,11 +342,11 @@
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>Passende Treiber für diese Hardware</h3>
-            <p>Ein neuer PC wird ab Werk mit abgestimmten Treibern für Chipsatz, Massenspeicher und Energieverwaltung ausgeliefert. KitFerry lässt diese unberührt und installiert aktuelle Versionen deiner Programme automatisch überall dort, wo ein Windows-Paket verfügbar ist.</p>
+            <p>Ein neuer PC wird mit Treibern ausgeliefert, die exakt auf seinen Prozessor, Speicher und sein Energiemanagement abgestimmt sind. KitFerry lässt diese unangetastet und installiert unterstützte Programme automatisch frisch.</p>
           </article>
           <article class="guide-card">
             <h3>Caches bleiben auf dem alten Laufwerk</h3>
-            <p>Ein Klon kopiert Browser- und Grafik-Caches, den Medien-Cache von Premiere sowie <code class="mono-inline">CachedData</code> von VS Code Byte für Byte mit. KitFerry lässt über 40 bekannte Cache-Verzeichnisse zurück und zeigt im Scan vorab genau an, wie viel Speicherplatz das auf deinem PC ausmacht.</p>
+            <p>Ein Klon kopiert gigabyteweise Browser-Caches, Grafik-Caches und Videotemporärdateien Byte für Byte mit. KitFerry lässt temporäre Caches zurück, und der kostenlose Scan zeigt Ihnen vorher genau, wie viel Ballast Sie einsparen.</p>
           </article>
           <article class="guide-card">
             <h3>Wenn der alte PC nicht mehr startet</h3>
@@ -366,7 +366,7 @@
           </div>
           <article class="guide-card">
             <h3>Was KitFerry von einem alten Laufwerk ausliest</h3>
-            <p>Schließe das Laufwerk über ein beliebiges USB-Gehäuse oder Dock an, ohne eine Archivdatei dazwischenzuschalten. KitFerry liest Benutzerordner, die alte Registrierung, QuickBooks-Firmendateien, Outlook-<code class="mono-inline">.pst</code>-Archive, Browser-Profile, OBS-Szenen, VS-Code-Erweiterungen und installierte Schriften aus und schreibt nichts auf das Laufwerk.</p>
+            <p>Schließen Sie das Laufwerk einfach über ein USB-Gehäuse oder Dock an — ohne Umweg über eine Archivdatei. KitFerry liest Benutzerordner, gespeicherte App-Einstellungen, QuickBooks-Firmendateien, Outlook-<code class="mono-inline">.pst</code>-Archive, Browser-Profile, OBS-Szenen, VS-Code-Erweiterungen und installierte Schriften aus und schreibt nichts auf das Laufwerk.</p>
           </article>
         </div>
       </div>
@@ -394,7 +394,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Ein Klon überschreibt das vorinstallierte Windows des neuen PCs mit dem alten System samt Treibern für die alte Hardware. Auf abweichender Hardware kann das zu Startfehlern (<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>) führen oder Energiesparmodus, WLAN und Chipsatz ohne passende Treiber zurücklassen. KitFerry lässt das Windows und die Treiber des neuen PCs unangetastet.
+              Ein Klon überschreibt das Windows des neuen PCs mit dem alten System samt Treibern für die alte Hardware. Auf abweichender Hardware führt das oft zu Bluescreen-Startfehlern oder Ausfällen bei WLAN, Energiesparmodus und Audio. KitFerry belässt Windows und die Treiber des neuen PCs im Originalzustand.
             </p>
           </details>
           <details class="faq-item">

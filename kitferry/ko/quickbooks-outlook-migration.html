@@ -57,7 +57,7 @@
               "@type": "HowToStep",
               "position": 2,
               "name": "옮길 항목 선택",
-              "text": "QuickBooks Desktop과 Microsoft Office & Outlook을 선택합니다. 앱이 열어 두고 있는 파일은 Windows 볼륨 섀도 복사본에서 안전하게 복사하며, 여전히 잠겨 있는 파일은 목록에 표시해 앱을 닫고 다시 복사할 수 있게 합니다. 메일 서버에서 다시 내려받는 Outlook 오프라인 .ost 캐시는 제외합니다."
+              "text": "QuickBooks Desktop과 Microsoft Office & Outlook을 선택합니다. 실행 중인 앱이 열어 둔 파일도 안전하게 복사되며, 종료가 필요한 파일은 목록에 표시되어 닫고 다시 복사할 수 있습니다. Outlook의 오프라인 .ost 캐시는 메일 서버에서 다시 받아지므로 이전 PC에 남습니다."
             },
             {
               "@type": "HowToStep",
@@ -95,7 +95,7 @@
               "name": "Outlook이나 QuickBooks에서 파일이 아직 열려 있으면 어떻게 되나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry는 열려 있는 파일을 Windows 볼륨 섀도 복사본을 통해 복사하므로 실행 중인 앱을 강제로 종료하지 않아도 됩니다. 그래도 잠겨 있어 복사하지 못한 파일이 있으면 완료 요약에 표시해 주므로 앱을 닫고 다시 복사하면 됩니다."
+                "text": "프로그램이 파일을 열어 두고 있어도 KitFerry가 안전하게 복사하므로 작업을 강제로 종료할 필요가 없습니다. 앱을 꼭 닫아야 복사할 수 있는 파일은 요약 목록에 표시되므로 해당 앱만 닫고 다시 복사하면 됩니다."
               }
             },
             {
@@ -294,15 +294,15 @@
               </tr>
               <tr>
                 <th scope="row">QuickBooks 또는 Outlook에 열려 있는 파일</th>
-                <td class="cell-kf" data-label="KitFerry">볼륨 섀도 복사본에서 안전하게 복사</td>
+                <td class="cell-kf" data-label="KitFerry">실행 중인 상태에서도 안전하게 복사</td>
                 <td data-label="USB 수동 복사">파일 사용 중 오류로 탐색기 복사 중단</td>
                 <td class="no" data-label="OneDrive 백업">파일이 열려 있는 동안 동기화 불가</td>
               </tr>
               <tr>
                 <th scope="row">Outlook 서명 및 자동 완성</th>
-                <td class="cell-kf" data-label="KitFerry">새 PC의 해당 AppData 폴더에 정확히 복원</td>
-                <td data-label="USB 수동 복사">숨김 폴더인 AppData 깊숙이 위치함</td>
-                <td class="no" data-label="OneDrive 백업">AppData 폴더는 백업하지 않음</td>
+                <td class="cell-kf" data-label="KitFerry">자동으로 제자리에 복원</td>
+                <td data-label="USB 수동 복사">시스템 설정 폴더 안에 숨겨져 있음</td>
+                <td class="no" data-label="OneDrive 백업">OneDrive 기본 백업 대상 폴더에 없음</td>
               </tr>
               <tr>
                 <th scope="row">새 PC에 ‘새 Outlook’만 깔려 있을 때</th>
@@ -338,7 +338,7 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="artifacts-title">단순 폴더 복사로는 놓치는 파일들</h2>
-          <p class="section-lead section-desc">개인 문서(Documents) 폴더만 복사하면 공용 문서(Public Documents)에 들어 있는 공유 QuickBooks 폴더, AppData 안의 Outlook 서명과 자동 완성 목록, 그리고 실행 중인 앱이 붙잡고 있는 파일들이 빠집니다.</p>
+          <p class="section-lead section-desc">‘문서’ 폴더만 복사하면 공용 문서에 있는 QuickBooks 공유 폴더, 숨겨져 있는 Outlook 서명 및 자동 완성 목록, 그리고 실행 중인 앱이 열고 있는 파일이 빠지게 됩니다.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
@@ -351,7 +351,7 @@
           </article>
           <article class="guide-card">
             <h3>열려 있는 파일과 새 Outlook 확인</h3>
-            <p>QuickBooks나 Outlook이 열어 두고 있는 파일은 Windows 볼륨 섀도 복사본에서 읽어 옵니다. 또한 이전을 시작하기 전에 새 PC를 확인하여 ‘새 Outlook’ 앱만 있는 경우 <code class="mono-inline">.pst</code> 파일과 자동 완성을 정상적으로 열 수 있도록 클래식 Outlook 설치를 안내합니다.</p>
+            <p>QuickBooks나 Outlook이 열려 있는 상태에서도 KitFerry는 파일을 안전하게 복사합니다. 또한 이전 전에 새 PC를 확인해 새 Outlook 앱만 설치되어 있는 경우, <code class="mono-inline">.pst</code> 파일과 자동 완성 목록이 정상 열리도록 기본 Outlook을 먼저 설치하라고 안내합니다.</p>
           </article>
         </div>
       </div>
@@ -390,7 +390,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry는 열려 있는 파일을 Windows 볼륨 섀도 복사본을 통해 복사하므로 실행 중인 앱을 강제로 종료하지 않아도 됩니다. 그래도 잠겨 있어 복사하지 못한 파일이 있으면 완료 요약에 표시해 주므로 앱을 닫고 다시 복사하면 됩니다.
+              프로그램이 파일을 열어 두고 있어도 KitFerry가 안전하게 복사하므로 작업을 강제로 종료할 필요가 없습니다. 앱을 꼭 닫아야 복사할 수 있는 파일은 요약 목록에 표시되므로 해당 앱만 닫고 다시 복사하면 됩니다.
             </p>
           </details>
           <details class="faq-item">

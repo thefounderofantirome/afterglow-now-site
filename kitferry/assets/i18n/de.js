@@ -113,19 +113,19 @@ window.KITFERRY_I18N = {
   },
   "adapters": {
     "status": {
-      "auto": "Fertige Regel · wird automatisch installiert",
-      "autoWhenMatched": "Fertige Regel · wird installiert, wenn ein Windows-Paket existiert",
-      "manual": "Fertige Regel · App selbst installieren",
-      "files": "Fertige Regel · keine Installation nötig",
-      "catalog": "Beim Scan zugeordnet · wird automatisch installiert",
-      "scan": "Wird beim Scan zugeordnet"
+      "auto": "Unterstützt · wird automatisch installiert",
+      "autoWhenMatched": "Unterstützt · wird automatisch installiert",
+      "manual": "Unterstützt · App selbst installieren",
+      "files": "Unterstützt · keine App-Installation nötig",
+      "catalog": "Unterstützt · wird automatisch installiert",
+      "scan": "Beim Gratis-Scan geprüft · zeigt alles vorab"
     },
     "movesLabel": {
       "listed": "Wird übertragen",
       "unlisted": "Ablauf der Übertragung"
     },
-    "catalogFallback": "KitFerry installiert {name} automatisch und findet die zugehörigen Einstellungen in deinen Benutzerordnern und der Registrierung per semantischem 1:1-Abgleich (semantic 1:1 matching). Du prüfst alles vor der Übertragung.",
-    "scanFallback": "Noch keine fertige Regel hinterlegt. Der kostenlose Scan sucht in deinen Benutzerordnern und der Registrierung nach Einstellungen für {name}, und du prüfst das Ergebnis vor der Übertragung.",
+    "catalogFallback": "KitFerry installiert {name} automatisch, findet alle gespeicherten Einstellungen per semantischem 1:1-Abgleich (semantic 1:1 matching) und zeigt vorab alles an, was übertragen wird.",
+    "scanFallback": "Im kostenlosen Scan enthalten: KitFerry sucht auf deinem PC nach den Einstellungen und Daten von {name} und zeigt dir jeden Fund mit Dateigröße, bevor etwas übertragen wird.",
     "moreRules": [
       {
         "name": "7-Zip",
@@ -227,7 +227,7 @@ window.KITFERRY_I18N = {
         "name": "Dia",
         "rule": "autoWhenMatched",
         "moves": "Jedes Profil: Lesezeichen, Einstellungen und Verlauf.",
-        "skips": "Cache, Code Cache, GPUCache sowie gespeicherte Passwörter und Cookies"
+        "skips": "Browser- und Grafik-Caches sowie gespeicherte Passwörter und Cookies"
       },
       {
         "name": "Affinity",
@@ -256,14 +256,14 @@ window.KITFERRY_I18N = {
       {
         "name": "iLok License Manager",
         "rule": "autoWhenMatched",
-        "moves": "Nichts: iLok-Aktivierungen sind an den alten PC gebunden; die Regel erinnert dich an die Neuaktivierung.",
+        "moves": "Nichts: iLok-Aktivierungen sind an den alten PC gebunden; der Bericht erinnert dich an die Neuaktivierung.",
         "skips": "Die gerätegebundene Aktivierung"
       },
       {
         "name": "Codex",
         "rule": "manual",
         "moves": "Konfiguration, Anmeldesitzung und eigene Skills.",
-        "skips": "Temporäre Dateien, Logs, lokale Backups und Worktrees"
+        "skips": "Temporäre Dateien, Logs und lokale Backups"
       },
       {
         "name": "Microsoft Sticky Notes",
@@ -275,26 +275,26 @@ window.KITFERRY_I18N = {
         "name": "WhatsApp Desktop",
         "rule": "manual",
         "moves": "App-Einstellungen. Du verknüpfst WhatsApp auf dem neuen PC neu.",
-        "skips": "Cache, Logs, Temp, Media, CrashDumps"
+        "skips": "Heruntergeladene Medien, temporäre Caches und Logs"
       },
       {
         "name": "iTerm2, Ghostty & Warp",
         "rule": "manual",
-        "moves": "Farbschemata, Tastenkürzel und Profile auf einem Mac.",
-        "skips": "Cache, Logs, Crash Reports"
+        "moves": "Terminal-Farbschemata, Tastenkürzel und Profile.",
+        "skips": "Cache, Logs und Absturzberichte"
       },
       {
         "name": "AdsPower, DICloak & Dolphin",
         "rule": "mixed",
         "moves": "Lokale Workspace-Profile, Proxy-Einstellungen und Erweiterungspakete.",
         "skips": "Browser-Cache-Ordner",
-        "customStatus": "Fertige Regel · AdsPower wird automatisch installiert; DICloak und Dolphin selbst installieren"
+        "customStatus": "Unterstützt · AdsPower wird automatisch installiert; DICloak und Dolphin selbst installieren"
       },
       {
         "name": "LocalLow app data",
         "rule": "files",
         "moves": "Unity- und VR-Spielstände, Java- und Peripherie-Einstellungen.",
-        "skips": "Temp, Cache, CrashDumps, Logs und weitere Cache-Ordner"
+        "skips": "Temporäre Dateien, Caches, Absturzberichte und Logs"
       }
     ]
   },

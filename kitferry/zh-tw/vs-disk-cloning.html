@@ -103,7 +103,7 @@
               "name": "為什麼不建議把舊硬碟直接對拷到新電腦上？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "硬碟對拷會用舊硬碟上的舊 Windows 覆蓋掉新電腦出廠的系統，連同專屬於舊硬體的底層驅動程式一併搬過去。在硬體架構不同的新主機上，這常會導致無法開機（INACCESSIBLE_BOOT_DEVICE），或造成睡眠電源管理、Wi-Fi 與周邊裝置缺少正確驅動程式。KitFerry 會完整保留新電腦出廠原生的 Windows 與驅動程式。"
+                "text": "整顆對拷會用舊電腦的 Windows 與專為舊硬體編寫的驅動程式覆蓋新電腦，在不同硬體上可能導致開機藍畫面錯誤，或使 Wi-Fi、睡眠與音效無法正常運作。KitFerry 會完整保留新電腦出廠時的 Windows 與驅動程式。"
               }
             },
             {
@@ -289,7 +289,7 @@
               <tr>
                 <th scope="row">新舊<wbr>主機<wbr>硬體<wbr>架構<wbr>不同</th>
                 <td class="cell-kf" data-label="KitFerry">移轉<wbr>應用程式<wbr>與設定；保留<wbr>新電腦<wbr>出廠<wbr>驅動<wbr>程式</td>
-                <td data-label="硬碟對拷克隆">把舊機<wbr>晶片組與底層<wbr>篩選器驅動<wbr>程式<wbr>一併<wbr>帶入</td>
+                <td data-label="硬碟對拷克隆">連同<wbr>舊硬體<wbr>驅動<wbr>程式<wbr>一起<wbr>帶入<wbr>新電腦</td>
                 <td data-label="資料夾手動複製">僅複製<wbr>檔案；軟體<wbr>設定<wbr>全部<wbr>留在<wbr>舊電腦</td>
               </tr>
               <tr>
@@ -300,7 +300,7 @@
               </tr>
               <tr>
                 <th scope="row">應用程式</th>
-                <td class="cell-kf" data-label="KitFerry">有對應 Windows 套件時<wbr>自動<wbr>乾淨<wbr>重裝，再還原<wbr>設定</td>
+                <td class="cell-kf" data-label="KitFerry">支援的<wbr>應用程式<wbr>自動<wbr>全新<wbr>安裝，再還原<wbr>您的<wbr>個人設定</td>
                 <td data-label="硬碟對拷克隆">直接<wbr>複製<wbr>舊機的 Program Files</td>
                 <td data-label="資料夾手動複製">逐一<wbr>手動<wbr>下載並安裝<wbr>每款<wbr>應用程式</td>
               </tr>
@@ -314,7 +314,7 @@
                 <th scope="row">舊電腦<wbr>無法<wbr>開機</th>
                 <td class="cell-kf" data-label="KitFerry">裝入 USB 外接盒唯讀<wbr>提取</td>
                 <td data-label="硬碟對拷克隆">僅在硬碟<wbr>仍可<wbr>讀取時可行，且損毀的舊 Windows 也會跟過來</td>
-                <td data-label="資料夾手動複製">需手動<wbr>翻找<wbr>檔案，無法<wbr>讀取<wbr>登錄檔設定</td>
+                <td data-label="資料夾手動複製">僅能<wbr>手動<wbr>搬移<wbr>檔案，缺少<wbr>軟體<wbr>設定</td>
               </tr>
               <tr>
                 <th scope="row">移轉後的<wbr>復原<wbr>方式</th>
@@ -343,11 +343,11 @@
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>專為<wbr>這套<wbr>新硬體<wbr>調校的<wbr>驅動<wbr>程式</h3>
-            <p>每一台新電腦出廠時都預載了對應其晶片組、儲存控制器與電源管理的原廠驅動程式。KitFerry 完全不會動到這些驅動程式，並會在具備對應 Windows 套件時自動為你的應用程式安裝最新版本<span class="cjk-end">。</span></p>
+            <p>全新電腦出廠時便配有針對其處理器、儲存裝置與電源管理調校好的原廠驅動程式。KitFerry 不會動到系統驅動，並自動為您全新安裝受支援的應用程式<span class="cjk-end">。</span></p>
           </article>
           <article class="guide-card">
             <h3>快取<wbr>與暫<wbr>存檔<wbr>留在<wbr>舊硬碟上</h3>
-            <p>硬碟對拷會把瀏覽器與顯示卡快取、Premiere 媒體快取以及 VS Code 的 <code class="mono-inline">CachedData</code> 逐位元組拷貝到新機。KitFerry 會自動略過超過 40&nbsp;種已知快取資料夾，並在開始複製前先透過掃描列出為你的電腦省下多少空間<span class="cjk-end">。</span></p>
+            <p>整顆對拷會把動輒數 GB 的瀏覽器快取、圖形快取與剪輯暫存檔逐位元組複製過去。KitFerry 會將暫存檔留在舊硬碟，並在免費掃描階段直接算出能為您省下多少無用垃圾空間<span class="cjk-end">。</span></p>
           </article>
           <article class="guide-card">
             <h3>當舊電腦<wbr>已經<wbr>無法<wbr>開機</h3>
@@ -367,7 +367,7 @@
           </div>
           <article class="guide-card">
             <h3>KitFerry 能從舊硬碟<wbr>讀取<wbr>哪些<wbr>內容</h3>
-            <p>透過任何常見的 USB 硬碟外接盒或底座連接即可，中間無須先打包封存檔。KitFerry 會直接讀取使用者資料夾、舊系統登錄檔、QuickBooks 公司帳冊、Outlook <code class="mono-inline">.pst</code> 郵件封存檔、瀏覽器設定檔、OBS 場景、VS Code 擴充功能與已安裝字型，且全程絕不寫入舊硬碟<span class="cjk-end">。</span></p>
+            <p>只需使用常見 USB 硬碟外接盒或底座連接新電腦，不需先建立中繼壓縮檔。KitFerry 可讀取使用者資料夾、軟體設定、QuickBooks 公司帳冊、Outlook <code class="mono-inline">.pst</code> 郵件、瀏覽器設定檔、OBS 場景、VS Code 擴充功能與已安裝字型，且不寫入舊硬碟<span class="cjk-end">。</span></p>
           </article>
         </div>
       </div>
@@ -395,7 +395,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              硬碟對拷會用舊硬碟上的舊 Windows 覆蓋掉新電腦出廠的系統，連同專屬於舊硬體的底層驅動程式一併搬過去。在硬體架構不同的新主機上，這常會導致無法開機（<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>），或造成睡眠電源管理、Wi-Fi 與周邊裝置缺少正確驅動程式。KitFerry 會完整保留新電腦出廠原生的 Windows 與驅動程式。
+              整顆對拷會用舊電腦的 Windows 與專為舊硬體編寫的驅動程式覆蓋新電腦，在不同硬體上可能導致開機藍畫面錯誤，或使 Wi-Fi、睡眠與音效無法正常運作。KitFerry 會完整保留新電腦出廠時的 Windows 與驅動程式。
             </p>
           </details>
           <details class="faq-item">

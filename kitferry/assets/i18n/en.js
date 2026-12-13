@@ -113,19 +113,19 @@ window.KITFERRY_I18N = {
   },
   "adapters": {
     "status": {
-      "auto": "Ready rule · installs automatically",
-      "autoWhenMatched": "Ready rule · installs when a Windows package exists",
-      "manual": "Ready rule · install the app yourself",
-      "files": "Ready rule · nothing to install",
-      "catalog": "Mapped on scan · installs automatically",
-      "scan": "Mapped when you scan"
+      "auto": "Supported · installs automatically",
+      "autoWhenMatched": "Supported · installs automatically",
+      "manual": "Supported · install the app yourself",
+      "files": "Supported · no app to install",
+      "catalog": "Supported · installs automatically",
+      "scan": "Checked on free scan · shows what moves first"
     },
     "movesLabel": {
       "listed": "Moves",
       "unlisted": "How it moves"
     },
-    "catalogFallback": "KitFerry installs {name} automatically and finds its settings in your user folders and the registry with semantic 1:1 matching, showing what it found before anything moves.",
-    "scanFallback": "No ready rule yet. The free scan checks your user folders and the registry for {name} settings, and you review what it found before anything moves.",
+    "catalogFallback": "KitFerry installs {name} automatically and locates its saved settings on your old PC with semantic 1:1 matching, showing everything it found before anything moves.",
+    "scanFallback": "Included in your free scan. KitFerry checks your PC for {name}'s saved settings and data, and lets you review every folder and file size before anything moves.",
     "moreRules": [
       {
         "name": "7-Zip",
@@ -227,7 +227,7 @@ window.KITFERRY_I18N = {
         "name": "Dia",
         "rule": "autoWhenMatched",
         "moves": "Every profile: bookmarks, preferences and history.",
-        "skips": "Cache, Code Cache, GPUCache, plus saved passwords and cookies"
+        "skips": "Browser and graphics caches, plus saved passwords and cookies"
       },
       {
         "name": "Affinity",
@@ -256,14 +256,14 @@ window.KITFERRY_I18N = {
       {
         "name": "iLok License Manager",
         "rule": "autoWhenMatched",
-        "moves": "Nothing: iLok activations belong to the old PC, so the rule reminds you to activate again.",
+        "moves": "Nothing: iLok activations belong to the old PC, so the report reminds you to activate again.",
         "skips": "The machine-bound activation"
       },
       {
         "name": "Codex",
         "rule": "manual",
         "moves": "Configuration, sign-in session and custom skills.",
-        "skips": "Temp files, logs, local backups and worktrees"
+        "skips": "Temp files, logs and local backups"
       },
       {
         "name": "Microsoft Sticky Notes",
@@ -275,26 +275,26 @@ window.KITFERRY_I18N = {
         "name": "WhatsApp Desktop",
         "rule": "manual",
         "moves": "Its app settings. You link WhatsApp again on the new PC.",
-        "skips": "Cache, Logs, Temp, Media, CrashDumps"
+        "skips": "Downloaded media, temporary caches and logs"
       },
       {
         "name": "iTerm2, Ghostty & Warp",
         "rule": "manual",
-        "moves": "Color schemes, keybindings and profiles, on a Mac.",
-        "skips": "Cache, logs, Crash Reports"
+        "moves": "Terminal color schemes, keybindings and profiles.",
+        "skips": "Cache, logs and crash reports"
       },
       {
         "name": "AdsPower, DICloak & Dolphin",
         "rule": "mixed",
         "moves": "Local workspace profiles, proxy settings and extension packs.",
         "skips": "Browser cache folders",
-        "customStatus": "Ready rule · AdsPower installs automatically; install DICloak and Dolphin yourself"
+        "customStatus": "Supported · AdsPower installs automatically; install DICloak and Dolphin yourself"
       },
       {
         "name": "LocalLow app data",
         "rule": "files",
         "moves": "Unity and VR saves, Java and peripheral app settings.",
-        "skips": "Temp, Cache, CrashDumps, Logs and other cache folders"
+        "skips": "Temporary files, caches, crash reports and logs"
       }
     ]
   },

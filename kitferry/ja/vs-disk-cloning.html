@@ -103,7 +103,7 @@
               "name": "なぜ古いドライブを新しい PC にそのままクローンしない方がよいのですか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "クローンは新しい PC に出荷時に入っている Windows を古い Windows と旧ハードウェア用ドライバーで丸ごと上書きします。異なるハードウェア構成では起動エラー（INACCESSIBLE_BOOT_DEVICE）が起きたり、スリープや Wi-Fi などの専用ドライバーが不整合を起こしたりする原因になります。KitFerry は新しい PC の純正 Windows とドライバーをそのまま保ちます。"
+                "text": "クローンを使うと、古いハードウェア向けのドライバーを含めて旧 PC の Windows で新しい PC が上書きされてしまいます。別機種では起動時のブルースクリーンエラーが起きたり、Wi-Fi・スリープ・サウンドのドライバーが合わず正常に動かなくなる原因になります。KitFerry なら新しい PC の純正 Windows とドライバーをそのまま維持できます。"
               }
             },
             {
@@ -289,7 +289,7 @@
               <tr>
                 <th scope="row">異なるハードウェアへの対応</th>
                 <td class="cell-kf" data-label="KitFerry">アプリと設定のみ移行し、新 PC 純正ドライバーを維持</td>
-                <td data-label="ディスククローン">旧チップセットや古いフィルタードライバーを持ち込む</td>
+                <td data-label="ディスククローン">古いハードウェア用のドライバーを持ち込んでしまう</td>
                 <td data-label="手動フォルダーコピー">ファイルのみ移動・アプリ設定は残る</td>
               </tr>
               <tr>
@@ -300,7 +300,7 @@
               </tr>
               <tr>
                 <th scope="row">アプリ本体</th>
-                <td class="cell-kf" data-label="KitFerry">Windows パッケージがあれば自動でクリーン導入＋設定復元</td>
+                <td class="cell-kf" data-label="KitFerry">対応アプリを自動でクリーンインストールし、その後に設定を復元</td>
                 <td data-label="ディスククローン">古い Program Files&nbsp;をそのまま複製</td>
                 <td data-label="手動フォルダーコピー">1&nbsp;つずつ手動でダウンロード・導入</td>
               </tr>
@@ -314,7 +314,7 @@
                 <th scope="row">古い PC&nbsp;が起動しない場合</th>
                 <td class="cell-kf" data-label="KitFerry">USB ドックで旧ドライブを読み取り専用復元</td>
                 <td data-label="ディスククローン">ドライブ全体が読める場合のみ（壊れた Windows&nbsp;も複製）</td>
-                <td data-label="手動フォルダーコピー">レジストリ設定なしで手動回収</td>
+                <td data-label="手動フォルダーコピー">手作業のみでアプリ設定は移行不可</td>
               </tr>
               <tr>
                 <th scope="row">移行後の取り消し（戻す）</th>
@@ -343,11 +343,11 @@
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>そのハードウェア専用の純正ドライバー</h3>
-            <p>新しい PC&nbsp;には、そのチップセット、ストレージ、電源管理に最適化されたドライバーが入っています。KitFerry&nbsp;はそれらに一切手をつけず、Windows パッケージが存在するアプリを最新バージョンで自動インストールします<span class="cjk-end">。</span></p>
+            <p>新しい PC&nbsp;には、そのプロセッサーやストレージ、電源管理に合わせて調整されたドライバーが出荷時から入っています。KitFerry&nbsp;はそれらに触れず、対応アプリの最新版を自動でクリーンインストールします<span class="cjk-end">。</span></p>
           </article>
           <article class="guide-card">
             <h3>キャッシュは旧ドライブに置いていく</h3>
-            <p>クローンはブラウザや GPU&nbsp;のキャッシュ、Premiere&nbsp;のメディアキャッシュ、VS Code&nbsp;の <code class="mono-inline">CachedData</code>&nbsp;まで 1 バイト残らず複製します。KitFerry&nbsp;は 40&nbsp;種類以上の既知キャッシュフォルダーを除外し、どれだけ容量を節約できるかをコピー前のスキャンで表示します<span class="cjk-end">。</span></p>
+            <p>クローンは数 GB&nbsp;にもなるブラウザーキャッシュ、グラフィックスキャッシュ、動画の一時ファイルを丸ごとコピーします。KitFerry&nbsp;は不要な一時キャッシュをすべて旧ドライブに残し、無料スキャンでどれだけ無駄を省けるか事前に表示します<span class="cjk-end">。</span></p>
           </article>
           <article class="guide-card">
             <h3>古い PC&nbsp;が起動しないとき</h3>
@@ -367,7 +367,7 @@
           </div>
           <article class="guide-card">
             <h3>KitFerry&nbsp;が旧ドライブから読み取れる項目</h3>
-            <p>市販の USB 外付けケースやドックで接続するだけで、中間アーカイブファイルを作らずに直接読み取れます。ユーザーフォルダー、旧レジストリ、QuickBooks 会社ファイル、Outlook <code class="mono-inline">.pst</code> アーカイブ、ブラウザプロファイル、OBS シーン、VS Code 拡張機能、インストール済みフォントを検出し、旧ドライブには一切書き込みません<span class="cjk-end">。</span></p>
+            <p>USB 外付けケースやドックでつなぐだけで、中間アーカイブファイルを作らずに直接取り込めます。ユーザーフォルダー、保存されたアプリ設定、QuickBooks 会社ファイル、Outlook <code class="mono-inline">.pst</code> メール、ブラウザープロファイル、OBS シーン、VS Code 拡張機能、インストール済みフォントを読み取り、旧ドライブへは一切書き込みません<span class="cjk-end">。</span></p>
           </article>
         </div>
       </div>
@@ -395,7 +395,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              クローンは新しい PC&nbsp;に出荷時に入っている Windows&nbsp;を古い Windows&nbsp;と旧ハードウェア用ドライバーで丸ごと上書きします。異なるハードウェア構成では起動エラー（<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>）が起きたり、スリープや Wi-Fi&nbsp;などの専用ドライバーが不整合を起こしたりする原因になります。KitFerry&nbsp;は新しい PC&nbsp;の純正 Windows&nbsp;とドライバーをそのまま保ちます。
+              クローンを使うと、古いハードウェア向けのドライバーを含めて旧 PC&nbsp;の Windows&nbsp;で新しい PC&nbsp;が上書きされてしまいます。別機種では起動時のブルースクリーンエラーが起きたり、Wi-Fi・スリープ・サウンドのドライバーが合わず正常に動かなくなる原因になります。KitFerry&nbsp;なら新しい PC&nbsp;の純正 Windows&nbsp;とドライバーをそのまま維持できます。
             </p>
           </details>
           <details class="faq-item">

@@ -103,7 +103,7 @@
               "name": "为什么不建议把旧硬盘直接克隆到一台新买的电脑上？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "硬盘克隆会用旧系统强行覆盖新电脑自带的 Windows，并把针对旧主板与芯片组的底层驱动一并带过去。跨代异构硬件很容易导致蓝屏无法引导（INACCESSIBLE_BOOT_DEVICE），或引起睡眠唤醒异常、Wi-Fi 失灵与驱动缺失。KitFerry 原样保留新电脑出厂自带的 Windows 与原厂驱动。"
+                "text": "整盘克隆会用旧系统的 Windows 和为旧硬件打造的驱动覆盖新电脑。换到全新硬件上，很容易出现开机蓝屏错误，或导致 Wi-Fi、睡眠与音频缺少正常驱动。KitFerry 会原样保留新电脑出厂自带的系统与驱动。"
               }
             },
             {
@@ -289,7 +289,7 @@
               <tr>
                 <th scope="row">跨代异构<wbr>硬件<wbr>驱动</th>
                 <td class="cell-kf" data-label="KitFerry">只迁<wbr>应用<wbr>与设置；保留<wbr>新电脑<wbr>出厂<wbr>原厂<wbr>驱动</td>
-                <td data-label="硬盘对拷克隆">强行<wbr>带入<wbr>旧主<wbr>板芯片组<wbr>与底层<wbr>过滤<wbr>驱动</td>
+                <td data-label="硬盘对拷克隆">将旧硬件<wbr>驱动<wbr>程序<wbr>带到<wbr>新电脑上</td>
                 <td data-label="手动复制文件夹">文件拷过去了，软件<wbr>配置<wbr>全丢</td>
               </tr>
               <tr>
@@ -300,7 +300,7 @@
               </tr>
               <tr>
                 <th scope="row">应用程序<wbr>本体</th>
-                <td class="cell-kf" data-label="KitFerry">存在 Windows 安装<wbr>包时<wbr>自动<wbr>全新<wbr>安装，再还原<wbr>配置</td>
+                <td class="cell-kf" data-label="KitFerry">支持的<wbr>应用<wbr>自动<wbr>全新<wbr>安装，随后<wbr>还原<wbr>您的<wbr>个人<wbr>设置</td>
                 <td data-label="硬盘对拷克隆">直接<wbr>照搬<wbr>旧机<wbr>陈旧的 Program Files</td>
                 <td data-label="手动复制文件夹">逐一<wbr>下载<wbr>安装<wbr>包手动<wbr>重装</td>
               </tr>
@@ -314,7 +314,7 @@
                 <th scope="row">旧电脑<wbr>无法<wbr>开机<wbr>引导</th>
                 <td class="cell-kf" data-label="KitFerry">接上 USB 硬盘盒只读<wbr>提取<wbr>应用<wbr>与文件</td>
                 <td data-label="硬盘对拷克隆">仅当磁盘<wbr>还能<wbr>整盘读出时<wbr>可用，且会<wbr>把坏<wbr>系统<wbr>一并<wbr>克隆<wbr>过去</td>
-                <td data-label="手动复制文件夹">手动翻找<wbr>文件，无法<wbr>带走<wbr>注册表配置</td>
+                <td data-label="手动复制文件夹">手动逐项<wbr>拷贝，且缺少<wbr>软件<wbr>设置</td>
               </tr>
               <tr>
                 <th scope="row">迁移<wbr>完成后<wbr>反悔<wbr>回滚</th>
@@ -343,11 +343,11 @@
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>专为新硬件<wbr>调校的<wbr>原厂<wbr>驱动</h3>
-            <p>新电脑出厂自带了适配其主板芯片组、NVMe 存储控制器与现代电源管理的专属驱动。KitFerry 不触碰底层驱动，并在存在 Windows 安装包时为你自动安装最新版应用程序<span class="cjk-end">。</span></p>
+            <p>全新电脑出厂时就预装了针对自身处理器、存储与电源管理优化好的官方驱动。KitFerry 完整保留它们，并自动为您全新安装受支持的常用软件<span class="cjk-end">。</span></p>
           </article>
           <article class="guide-card">
             <h3>缓存<wbr>垃圾<wbr>全部<wbr>留在<wbr>旧硬盘上</h3>
-            <p>整盘克隆会把浏览器缓存、旧显卡编译缓存、Premiere 媒体缓存和 VS Code 的 <code class="mono-inline">CachedData</code> 逐字节搬进新盘。KitFerry 自动剔除 40&nbsp;余种已知缓存目录，并在扫描阶段提前算清帮你省下了多少空间<span class="cjk-end">。</span></p>
+            <p>整盘克隆会把动辄数十 GB 的浏览器缓存、图形着色缓存和视频临时文件原封不动按字节搬到新硬盘上。KitFerry 只搬真正重要的数据，把临时缓存全部留在旧盘，免费扫描还能在复制前算出您能省下多少无用空间<span class="cjk-end">。</span></p>
           </article>
           <article class="guide-card">
             <h3>当旧电脑<wbr>已经<wbr>无法<wbr>开机</h3>
@@ -367,7 +367,7 @@
           </div>
           <article class="guide-card">
             <h3>KitFerry 能从旧硬盘里<wbr>读出<wbr>什么</h3>
-            <p>用任意 USB 硬盘盒或底座接上即可，中间无需生成庞大的中转归档包。KitFerry 可直接读取用户文件夹、离线注册表、QuickBooks 公司账套、Outlook <code class="mono-inline">.pst</code> 邮件归档、浏览器多用户档案、OBS 直播场景、VS Code 扩展插件与已安装的自定义字体，且不对旧硬盘执行任何写入<span class="cjk-end">。</span></p>
+            <p>用常见 USB 硬盘盒或底座接入新电脑即可，无需中转打包文件。KitFerry 可直接读取用户文件夹、已保存的软件设置、QuickBooks 公司账套、Outlook <code class="mono-inline">.pst</code> 邮件档案、浏览器配置文件、OBS 场景、VS Code 扩展与已安装字体，全程不向旧硬盘写入任何数据<span class="cjk-end">。</span></p>
           </article>
         </div>
       </div>
@@ -395,7 +395,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              硬盘克隆会用旧系统强行覆盖新电脑自带的 Windows，并把针对旧主板与芯片组的底层驱动一并带过去。跨代异构硬件很容易导致蓝屏无法引导（<code class="mono-inline">INACCESSIBLE_BOOT_DEVICE</code>），或引起睡眠唤醒异常、Wi-Fi 失灵与驱动缺失。KitFerry 原样保留新电脑出厂自带的 Windows 与原厂驱动。
+              整盘克隆会用旧系统的 Windows 和为旧硬件打造的驱动覆盖新电脑。换到全新硬件上，很容易出现开机蓝屏错误，或导致 Wi-Fi、睡眠与音频缺少正常驱动。KitFerry 会原样保留新电脑出厂自带的系统与驱动。
             </p>
           </details>
           <details class="faq-item">

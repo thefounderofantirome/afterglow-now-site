@@ -66,13 +66,13 @@
               "@type": "HowToStep",
               "position": 2,
               "name": "Unlock and scan",
-              "text": "In KitFerry, choose Receive on this PC, then Old drive. If the drive uses BitLocker, type its 48-digit recovery key. KitFerry reads the user folders and the old Windows registry without writing to the drive."
+              "text": "In KitFerry, choose Receive on this PC, then Old drive. If the drive uses BitLocker, type its 48-digit recovery key. KitFerry reads user folders and saved app settings without writing anything to the drive."
             },
             {
               "@type": "HowToStep",
               "position": 3,
               "name": "Choose and restore",
-              "text": "Tick the apps and folders to bring over and choose Restore to this PC. Temporary files stay behind, supported apps install fresh automatically where a Windows package exists, and paths follow the new Windows username with semantic 1:1 matching."
+              "text": "Tick the apps and folders to bring over and choose Restore to this PC. Temporary files stay behind, supported apps install fresh automatically, and paths follow the new Windows username with semantic 1:1 matching."
             }
           ]
         },
@@ -103,7 +103,7 @@
               "name": "Does KitFerry write anything to the old drive?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. KitFerry only reads from it, and copies the registry files before reading them. The drive stays as it was and remains a backup."
+                "text": "No. KitFerry only reads from the old drive and works from a temporary copy of its settings on your new PC. The old drive stays untouched and remains your backup."
               }
             },
             {
@@ -119,7 +119,7 @@
               "name": "Why not open the old user folder in File Explorer?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "File Explorer asks for permission and, if you click Continue, changes the folder's permissions on the old drive. It also can't show settings kept in the registry. KitFerry reads user folders, AppData and the old registry without changing permissions."
+                "text": "File Explorer asks for administrator permission and, if you click Continue, permanently alters folder permissions on the old drive. It also misses hidden app settings and saved preferences. KitFerry reads your folders and app settings cleanly without changing anything on the drive."
               }
             },
             {
@@ -127,7 +127,7 @@
               "name": "What if parts of the drive can't be read?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry keeps going. Files it can't read are skipped and listed when the copy finishes. After three read errors in one folder, it skips the rest of that folder so a failing area doesn't stall the copy."
+                "text": "KitFerry keeps going. Unreadable files or damaged spots on a failing drive are skipped automatically so the transfer never freezes, and every skipped file is listed clearly when the copy finishes."
               }
             },
             {
@@ -275,7 +275,7 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="forensics-title"><span class="nowrap">Read-only</span> on the old drive</h2>
-          <p class="section-lead section-desc">Dragging <code class="mono-inline">D:\Users</code> across in File Explorer changes the old folder's permissions and misses every setting kept in the registry.</p>
+          <p class="section-lead section-desc">Dragging <code class="mono-inline">D:\Users</code> across in File Explorer changes the old drive's folder permissions and misses hidden app settings.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
@@ -283,8 +283,8 @@
             <p>Windows 11 turns on device encryption by itself on many laptops, so the owner may not know the drive is locked. Type the 48-digit recovery key into KitFerry; each encrypted volume asks for its own key.</p>
           </article>
           <article class="guide-card">
-            <h3>The registry, read from a copy</h3>
-            <p>KitFerry copies <code class="mono-inline">NTUSER.DAT</code> and the <code class="mono-inline">SOFTWARE</code> hive before reading them, so it learns which apps were installed, where their settings live and which network drives were mapped, without writing to the old drive.</p>
+            <h3>Finds settings File Explorer misses</h3>
+            <p>KitFerry reads a safe temporary copy of the old PC's app settings, so it finds your installed programs, preferences and mapped network drives without writing to the old drive.</p>
           </article>
           <article class="guide-card">
             <h3>No archive in between</h3>
@@ -331,10 +331,10 @@
                 <td class="no" data-label="Disk clone">Unlock it in Windows first</td>
               </tr>
               <tr>
-                <th scope="row">Settings in the registry</th>
-                <td class="cell-kf" data-label="KitFerry">Read from the old registry</td>
+                <th scope="row">Saved app preferences</th>
+                <td class="cell-kf" data-label="KitFerry">Read automatically from the old drive</td>
                 <td class="no" data-label="File Explorer copy">Not visible in File Explorer</td>
-                <td data-label="Disk clone">Copied with the old Windows</td>
+                <td data-label="Disk clone">Copied along with the old Windows</td>
               </tr>
               <tr>
                 <th scope="row">Old Windows won't boot</th>
@@ -343,7 +343,7 @@
                 <td class="no" data-label="Disk clone">The new PC gets the same broken Windows</td>
               </tr>
               <tr>
-                <th scope="row">Folder loops such as Application Data</th>
+                <th scope="row">Broken Windows shortcut loops</th>
                 <td class="cell-kf" data-label="KitFerry">Skipped safely</td>
                 <td class="no" data-label="File Explorer copy">Access-denied and path-too-long errors</td>
                 <td data-label="Disk clone">Copied as is</td>
@@ -356,7 +356,7 @@
               </tr>
               <tr>
                 <th scope="row">Apps on the new PC</th>
-                <td class="cell-kf" data-label="KitFerry">Fresh automatic install where a Windows package exists, then settings</td>
+                <td class="cell-kf" data-label="KitFerry">Fresh automatic install for supported apps, then settings</td>
                 <td class="no" data-label="File Explorer copy">Each app installed and set up by hand</td>
                 <td data-label="Disk clone">Old drivers and app files come along</td>
               </tr>
@@ -400,7 +400,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              No. KitFerry only reads from it, and copies the registry files before reading them. The drive stays as it was and remains a backup.
+              No. KitFerry only reads from the old drive and works from a temporary copy of its settings on your new PC. The old drive stays untouched and remains your backup.
             </p>
           </details>
           <details class="faq-item">
@@ -418,7 +418,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              File Explorer asks for permission and, if you click Continue, changes the folder's permissions on the old drive. It also can't show settings kept in the registry. KitFerry reads user folders, AppData and the old registry without changing permissions.
+              File Explorer asks for administrator permission and, if you click Continue, permanently alters folder permissions on the old drive. It also misses hidden app settings and saved preferences. KitFerry reads your folders and app settings cleanly without changing anything on the drive.
             </p>
           </details>
           <details class="faq-item">
@@ -427,7 +427,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry keeps going. Files it can't read are skipped and listed when the copy finishes. After three read errors in one folder, it skips the rest of that folder so a failing area doesn't stall the copy.
+              KitFerry keeps going. Unreadable files or damaged spots on a failing drive are skipped automatically so the transfer never freezes, and every skipped file is listed clearly when the copy finishes.
             </p>
           </details>
           <details class="faq-item">

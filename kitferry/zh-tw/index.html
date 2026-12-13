@@ -61,12 +61,12 @@
       ],
       "description": "專為個人用戶與電腦維修工作室設計的選擇性電腦換機移轉軟體。可從正常開機的舊電腦或無法開機的舊硬碟移轉應用程式、QuickBooks 帳冊、Outlook 郵件與瀏覽器設定檔，透過語意 1:1 對應（semantic 1:1 matching）將設定自動對應至新使用者資料夾，並將暫存快取留在舊電腦。",
       "featureList": [
-        "內建約 70 項常用應用程式與資料夾現成規則；其餘任意軟體皆可在免費掃描時透過 semantic 1:1 matching 自動對應設定",
+        "移轉日常辦公、創意設計、瀏覽器與會計軟體，並在免費掃描中透過語意 1:1 對應（semantic 1:1 matching）找出其他任何 Windows 應用程式設定",
         "唯讀讀取無法開機電腦的舊硬碟（支援解鎖 BitLocker 加密），絕不寫入原硬碟",
         "透過一次性 6 位數配對碼在同一區域網路內的兩台電腦間點對點加密直傳",
         "提供單一 .kitferry 加密備份檔，無網路環境也能透過隨身碟移轉",
         "自動將瀏覽器快取、顯示卡著色器快取與應用程式暫存檔留在舊電腦",
-        "若有對應 WinGet 套件則於新電腦自動安裝最新版程式，再還原原有設定",
+        "自動全新安裝受支援的應用程式，隨後還原您的個人設定",
         "支援按單一應用程式復原，並可列印換機交付報告"
       ],
       "offers": {
@@ -149,7 +149,7 @@
               "name": "應用程式是直接複製檔案，還是重新安裝？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "重新乾淨安裝。凡是具備 Windows 套件管理員（WinGet）套件的應用程式，都會先在新電腦上安裝全新版本，接著透過語意 1:1 對應（semantic 1:1 matching）將設定與個人設定檔歸位。沒有自動安裝套件的軟體（例如 QuickBooks Desktop），資料與設定檔會先就位，並在報告中提醒你手動安裝主程式。若自動安裝失敗，KitFerry 也會提供完整的手動安裝指令。"
+                "text": "自動重新乾淨安裝。KitFerry 會先在新電腦自動安裝受支援軟體的全新主程式，再透過語意 1:1 對應（semantic 1:1 matching）還原您的設定與設定檔。像 QuickBooks Desktop 或 Adobe Creative Cloud 這類需使用官方專屬安裝程式的軟體，會在交付報告中清楚提醒，而您的資料與設定早已就位。"
               }
             },
             {
@@ -173,7 +173,7 @@
               "name": "冷門的會計軟體或 CAD 工程軟體也支援嗎？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "約 70 項常用應用程式與資料夾已內建現成規則。至於其他軟體，免費掃描會自動檢查 AppData、ProgramData 與 Windows 登錄檔中的設定，透過語意 1:1 對應（semantic 1:1 matching）整理出設定位置與容量，讓你在正式移轉前先確認所有找到的內容。"
+                "text": "請先執行免費掃描。除了主流辦公、會計、影音創作與瀏覽器軟體之外，KitFerry 會檢查電腦中的軟體設定位置，透過語意 1:1 對應（semantic 1:1 matching）自動對應至您的新 Windows 帳戶路徑，並在付款或實際移轉前完整顯示找到的項目與大小。"
               }
             },
             {
@@ -181,7 +181,7 @@
               "name": "如何取消訂閱或申請退款？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry 是由 Afterglow Interactive & Technology Limited 發行的自助式桌面軟體。所有門市訂閱方案皆可隨時取消。未使用的金鑰（尚未完成多應用程式移轉或產生客戶交付報告前）以及無法解決的技術瑕疵，均可在購買後 14 天內申請全額退款。詳細規範請參閱我們的《退款與取消訂閱政策》頁面。"
+                "text": "您可隨時取消任何門市訂閱方案。未使用的授權金鑰（尚未完成多應用程式移轉或產生客戶交付報告前）與未能解決的技術問題，皆可於 14 天內申請全額退款。完整細節請參閱我們的退款與取消訂閱政策頁面。"
               }
             }
           ],
@@ -363,7 +363,7 @@
       </div>
     </section>
 
-    <!-- Section 2: #product The real app on an example PC: two windows stacked in depth, opening into a layered cascade for pairing and transfer. Protocol: src/renderer/demo/demoDesktop.ts -->
+    <!-- Section 2: #product. The real app on an example PC: two windows stacked in depth, opening into a layered cascade for pairing and transfer. -->
     <section class="product" id="product" aria-labelledby="product-title">
       <div class="wrap">
         <header class="section-head">
@@ -531,12 +531,12 @@
       </div>
     </section>
 
-    <!-- Section 4: #features. What moves and what stays, row by row, from site/assets/example-pc.json (app.js keeps the numbers in step). -->
+    <!-- Section 4: #features. What moves and what stays, row by row. -->
     <section class="section section-dark" id="features" aria-labelledby="ledger-title">
       <div class="wrap sieve" id="sieve-ledger">
         <header class="sieve-stat">
           <h2 class="sieve-title" id="ledger-title"><span class="sieve-line-move">移轉 <span data-ledger-move-total>5.3&nbsp;GB</span>。</span> <span class="sieve-line-stay">略過 <span data-ledger-stay-total>8.3&nbsp;GB</span> 暫存檔<span class="cjk-end">。</span></span></h2>
-          <p class="section-lead">在這些應用程式與資料夾總計 <span data-ledger-all-total>13.6&nbsp;GB</span> 的容量中，有 <span data-ledger-stay-share>61%</span> 屬於暫存檔與快取：包含瀏覽器快取、針對舊顯示卡編譯的著色器快取、日誌檔、暫存資料以及 <code class="mono-inline">node_modules</code> 套件目錄。應用程式在啟動時會自動重建這些快取，因此 KitFerry 會將它們留在舊電腦，讓新硬碟從一開始就保持乾淨清爽<span class="cjk-end">。</span></p>
+          <p class="section-lead">在這些應用程式與資料夾合計 <span data-ledger-all-total>13.6&nbsp;GB</span> 的資料中，有 <span data-ledger-stay-share>61%</span> 屬於暫存檔與快取：包含瀏覽器快取、舊顯示卡圖形快取、程式記錄與暫存下載檔。應用程式執行時會自動重建這些資料，因此 KitFerry 會將它們留在舊電腦上，讓新硬碟保持乾淨俐落<span class="cjk-end">。</span></p>
         </header>
 
         <div class="ledger">
@@ -559,8 +559,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-google-chrome" aria-label="查看 Google Chrome 略過的暫存項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-google-chrome" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">略過項目：</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>Service Worker</code> <code>GrShaderCache</code> <code>DawnWebGPUCache</code> <code>component_crx_cache</code> <code>Crashpad</code></p>
-                <p>瀏覽器快取會在瀏覽網頁時自動重新產生，而著色器快取則是針對舊電腦顯示卡所建立的檔案<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">留在舊電腦：</span> 網頁快取、舊顯示卡圖形快取與當機報告<span class="cjk-end">。</span></p>
+                <p>網頁快取會在日常瀏覽時自動重新建立，舊圖形快取則只屬於舊電腦硬體<span class="cjk-end">。</span></p>
                 <p>已儲存的密碼與 Cookie 同樣留在舊電腦，請於新電腦重新登入帳號<span class="cjk-end">。</span></p>
               </div>
             </li>
@@ -577,8 +577,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-microsoft-edge" aria-label="查看 Microsoft Edge 略過的暫存項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-microsoft-edge" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">略過項目：</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>Service Worker</code> <code>ShaderCache</code> <code>Edge Shopping</code> <code>Crashpad</code></p>
-                <p>瀏覽器快取會在瀏覽網頁時自動重新產生，而著色器快取則是針對舊電腦顯示卡所建立的檔案<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">留在舊電腦：</span> 網頁快取、舊顯示卡圖形快取與當機報告<span class="cjk-end">。</span></p>
+                <p>網頁快取會在日常瀏覽時自動重新建立，舊圖形快取則只屬於舊電腦硬體<span class="cjk-end">。</span></p>
                 <p>已儲存的密碼與 Cookie 同樣留在舊電腦，請於新電腦重新登入帳號<span class="cjk-end">。</span></p>
               </div>
             </li>
@@ -595,8 +595,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-obs-studio" aria-label="查看 OBS Studio 略過的暫存項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-obs-studio" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">略過項目：</span> <code>logs</code> <code>crashes</code> <code>plugin_config_cache</code> <code>Cache</code></p>
-                <p>執行日誌與當機傾印檔記錄的是舊電腦硬體狀態；OBS 會在啟動後建立新的日誌<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">留在舊電腦：</span> 工作階段日誌、當機報告與暫存快取<span class="cjk-end">。</span></p>
+                <p>舊日誌與當機紀錄僅反映舊電腦的狀況，OBS 啟動後會自動建立全新的檔案<span class="cjk-end">。</span></p>
               </div>
             </li>
             <li class="ledger-row" data-item="user-custom-fonts" data-move-bytes="195035136" data-stay-bytes="0">
@@ -625,8 +625,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-personal-desktop-documents" aria-label="查看桌面與文件略過的暫存項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-personal-desktop-documents" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">略過項目：</span> <code>node_modules</code></p>
-                <p>node_modules 是隨時可重新下載的前端套件目錄，透過 npm 一行指令即可重新安裝<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">留在舊電腦：</span> Windows 縮圖快取與可自動重建的專案暫存目錄<span class="cjk-end">。</span></p>
+                <p>您的文件、試算表、PDF 與相片都會完整移轉至新電腦；程式可自行重新建立的暫存雜項檔案則留在舊電腦<span class="cjk-end">。</span></p>
               </div>
             </li>
             <li class="ledger-row" data-item="microsoft-outlook-office" data-move-bytes="1283457024" data-stay-bytes="48234496">
@@ -642,8 +642,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-microsoft-outlook-office" aria-label="查看 Microsoft Office &amp; Outlook 略過的暫存項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-microsoft-outlook-office" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">略過項目：</span> <code>Temp</code> <code>Cache</code></p>
-                <p>Outlook 的郵件附件暫存複本會在開啟信件時自動重新建立<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">留在舊電腦：</span> 郵件附件暫存副本與本機快取<span class="cjk-end">。</span></p>
+                <p>當您開啟郵件時，Outlook 會自動重新建立附件的暫存預覽副本<span class="cjk-end">。</span></p>
                 <p>請於新電腦重新登入一次帳號<span class="cjk-end">。</span></p>
               </div>
             </li>
@@ -660,9 +660,9 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-intuit-quickbooks" aria-label="查看 QuickBooks Desktop 略過的暫存項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-intuit-quickbooks" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">略過項目：</span> <code>Temp</code> <code>Logs</code></p>
-                <p>QuickBooks 的運算暫存檔與診斷日誌會在首次啟動時自動重建<span class="cjk-end">。</span></p>
-                <p>QuickBooks Desktop 無自動安裝套件：請自行安裝主程式，你的公司帳冊與附件早已歸位就緒<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">留在舊電腦：</span> 暫存工作檔與診斷日誌<span class="cjk-end">。</span></p>
+                <p>首次啟動 QuickBooks 時，軟體會自動重新建立這些暫存檔<span class="cjk-end">。</span></p>
+                <p>請您於新電腦自行安裝 QuickBooks Desktop，您的公司帳冊檔案屆時已全數歸位<span class="cjk-end">。</span></p>
               </div>
             </li>
             <li class="ledger-row" data-item="mapped-network-drives" data-move-bytes="3072" data-stay-bytes="0">
@@ -691,8 +691,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-cursor-vscode" aria-label="查看 Cursor &amp; VS Code 略過的暫存項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-cursor-vscode" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">略過項目：</span> <code>Cache</code> <code>CachedData</code> <code>CachedExtensionVSIXs</code> <code>Code Cache</code> <code>GPUCache</code> <code>logs</code> <code>workspaceStorage</code></p>
-                <p>已下載的擴充功能安裝包快取與個別資料夾的編輯器暫存狀態，會在 VS Code 首次開啟資料夾時自動重建<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">留在舊電腦：</span> 編輯器快取、舊擴充套件安裝檔與執行日誌<span class="cjk-end">。</span></p>
+                <p>您的擴充套件、主題、快捷鍵與所有個人設定都會移轉至新電腦；暫存編輯器快取會在您開啟專案時自動重建<span class="cjk-end">。</span></p>
               </div>
             </li>
             <li class="ledger-row" data-item="longtail-slack" data-move-bytes="138412032" data-stay-bytes="1289748480">
@@ -708,8 +708,8 @@
                 <button class="ledger-more" type="button" aria-expanded="false" aria-controls="ledger-more-longtail-slack" aria-label="查看 Slack 略過的暫存項目"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></button>
               </div>
               <div class="ledger-detail" id="ledger-more-longtail-slack" hidden>
-                <p class="ledger-folders"><span class="ledger-detail-label">略過項目：</span> <code>Cache</code> <code>Code Cache</code> <code>GPUCache</code> <code>CacheStorage</code> <code>DawnCache</code> <code>logs</code> <code>Crashpad</code></p>
-                <p>登入帳號後，Slack 會自動從伺服器重新同步訊息與圖片快取<span class="cjk-end">。</span></p>
+                <p><span class="ledger-detail-label">留在舊電腦：</span> 訊息與圖片快取及執行日誌<span class="cjk-end">。</span></p>
+                <p>在新電腦登入帳號後，Slack 會立即重新同步您的對話與檔案<span class="cjk-end">。</span></p>
                 <p>請於新電腦重新登入一次帳號<span class="cjk-end">。</span></p>
               </div>
             </li>
@@ -747,7 +747,7 @@
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title section-title-quiet" id="compare-title">為什麼<wbr>不直接<wbr>整顆<wbr>硬碟<wbr>對拷克隆<span class="cjk-end">？</span></h2>
-          <p class="section-lead">硬碟對拷會把舊系統、舊硬體驅動程式與陳年暫存檔一併塞進新電腦；手動複製資料夾則會漏掉深藏在 AppData 與 Windows 登錄檔裡的重要設定<span class="cjk-end">。</span></p>
+          <p class="section-lead">整顆硬碟對拷會把舊 Windows、舊硬體驅動程式與累積多年的雜物一起帶進全新電腦；手動複製資料夾則會遺漏隱藏的應用程式設定、個人設定檔與郵件簽名<span class="cjk-end">。</span></p>
         </header>
         <div class="compare-scroll">
           <table class="compare">
@@ -780,13 +780,12 @@
       </div>
     </section>
 
-    <!-- Section 6: #adapters. "All your apps are on the list." (owner decision): real icons on every card; the inspector says honestly
-         whether an app has a ready rule (src/adapters/registry.mjs, src/server/brain/seedRecipes.json) or is mapped by the scan. -->
+    <!-- Section 6: #adapters. "All your apps are on the list." Real icons on every card, plus live lookup below. -->
     <section class="section" id="adapters" aria-labelledby="modules-title">
       <div class="wrap">
         <header class="section-head section-head-center">
           <h2 class="section-title section-title-statement" id="modules-title">你常用的<wbr>軟體，都在<wbr>清單上<span class="cjk-end">。</span></h2>
-          <p class="section-lead">約 70&nbsp;項常用應用程式與資料夾已內建現成規則，精準掌握設定檔存放位置。至於其他軟體，免費掃描會透過語意 1:1&nbsp;對應（semantic 1:1 matching）在電腦上找出其設定，並在正式移轉前完整列出偵測結果供你確認<span class="cjk-end">。</span></p>
+          <p class="section-lead">常見辦公、影音創作、瀏覽器與開發軟體皆可開箱即支援。面對電腦上的其他任何軟體，免費掃描也能透過語意 1:1&nbsp;對應（semantic 1:1 matching）準確找出其個人設定，並在正式移轉前將找到的內容與大小清楚列出供您確認<span class="cjk-end">。</span></p>
         </header>
       </div>
 
@@ -795,22 +794,22 @@
         <div class="marquee-viewport">
           <div class="marquee-track marquee-left" style="--marquee-duration: 54s;">
             <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-active="true" data-app-name="QuickBooks Desktop" data-rule="manual" data-status="現成規則 · 需自行安裝主程式" data-moves="位於「文件」與「公用文件」中的公司帳冊（.QBW、.TLG）、Attach 附件資料夾，以及最近開啟帳冊清單。" data-skips="Temp、Logs" data-note="QuickBooks 在新電腦首次啟動時會要求輸入一次授權。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/quickbooks.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>QuickBooks Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="傳統版 Outlook" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves=".pst 郵件封存檔、簽名檔、郵件範本、自訂字典與自動完成收件者清單。" data-skips="Temp、Cache，以及可從郵件伺服器自動重建的 .ost 離線快取檔" data-note="請於新電腦為每個電子郵件帳號重新登入一次。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/outlook.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>傳統版 Outlook</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Microsoft 365" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="Word 與 Office 範本、自訂字典，以及 Excel 個人巨集活頁簿。" data-skips="Temp、Cache"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/word.svg" alt="" width="24" height="24"><img src="../assets/icons/excel.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft 365</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="1Password" data-rule="catalog" data-status="掃描時自動對應 · 自動安裝程式"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/1password-v2.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/1password-v2-light.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>1Password</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Bitwarden" data-rule="catalog" data-status="掃描時自動對應 · 自動安裝程式"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/bitwarden-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Bitwarden</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Notion" data-rule="catalog" data-status="掃描時自動對應 · 自動安裝程式"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/notion.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Notion</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Obsidian" data-rule="catalog" data-status="掃描時自動對應 · 自動安裝程式"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obsidian.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Obsidian</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Adobe Acrobat Pro" data-rule="scan" data-status="掃描時自動對應"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/acrobat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Acrobat Pro</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Thunderbird" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="郵件設定檔、本機郵件資料夾與篩選規則。" data-skips="本機啟動快取與著色器快取" data-note="請於新電腦為每個電子郵件帳號重新登入一次。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/thunderbird.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Thunderbird</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Drake Tax &amp; Lacerte" data-rule="scan" data-status="掃描時自動對應"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/drake-tax.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Drake Tax &amp; Lacerte</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Sage 50 Accounting" data-rule="scan" data-status="掃描時自動對應"><span class="app-icons" aria-hidden="true"><img class="icon-wide" src="../assets/icons/sage.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Sage 50 Accounting</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Zoom Workplace" data-rule="catalog" data-status="掃描時自動對應 · 自動安裝程式"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/zoom.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Zoom Workplace</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="VLC media player" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="播放器偏好設定、快捷鍵與工具列配置。" data-skips="專輯封面快取"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/vlcmediaplayer.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>VLC media player</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="KeePassXC" data-rule="autoWhenMatched" data-status="現成規則 · 有對應 Windows 套件時自動安裝" data-moves="密碼資料庫路徑與瀏覽器整合設定。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/keepassxc.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>KeePassXC</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Claude Desktop" data-rule="autoWhenMatched" data-status="現成規則 · 有對應 Windows 套件時自動安裝" data-moves="MCP 伺服器設定。擴充功能可從「設定」重新安裝。" data-skips="Logs"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/claude.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Claude Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="桌面與工作資料夾" data-rule="files" data-status="現成規則 · 無須安裝主程式" data-moves="桌面、「文件」、「下載」、「圖片」，以及你手動加入的任何資料夾。" data-skips="node_modules、.venv、venv、__pycache__、thumbs.db、desktop.ini"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/user-folders.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>桌面與工作資料夾</strong></span></button>
+              <button class="marquee-app-card" type="button" data-active="true" data-app-name="QuickBooks Desktop" data-rule="manual" data-status="支援移轉 · 需自行安裝軟體" data-moves="位於「文件」與「公用文件」中的公司帳冊（.QBW、.TLG）、Attach 附件資料夾，以及最近開啟帳冊清單。" data-skips="暫存檔與執行日誌" data-note="QuickBooks 在新電腦首次啟動時會要求輸入一次授權。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/quickbooks.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>QuickBooks Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="傳統版 Outlook" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves=".pst 郵件封存檔、簽名檔、郵件範本、自訂字典與自動完成收件者清單。" data-skips="暫存檔與 .ost 離線郵件快取（登入後會從郵件伺服器自動重建）" data-note="請於新電腦為每個電子郵件帳號重新登入一次。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/outlook.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>傳統版 Outlook</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Microsoft 365" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves="Word 與 Office 範本、自訂字典，以及 Excel 個人巨集活頁簿。" data-skips="暫存檔與本機快取"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/word.svg" alt="" width="24" height="24"><img src="../assets/icons/excel.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft 365</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="1Password" data-rule="catalog" data-status="支援移轉 · 自動安裝"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/1password-v2.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/1password-v2-light.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>1Password</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Bitwarden" data-rule="catalog" data-status="支援移轉 · 自動安裝"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/bitwarden-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Bitwarden</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Notion" data-rule="catalog" data-status="支援移轉 · 自動安裝"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/notion.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Notion</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Obsidian" data-rule="catalog" data-status="支援移轉 · 自動安裝"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obsidian.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Obsidian</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Adobe Acrobat Pro" data-rule="scan" data-status="免費掃描識別 · 移轉前先預覽明細"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/acrobat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Acrobat Pro</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Thunderbird" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves="郵件設定檔、本機郵件資料夾與篩選規則。" data-skips="本機啟動快取與圖形快取" data-note="請於新電腦為每個電子郵件帳號重新登入一次。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/thunderbird.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Thunderbird</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Drake Tax &amp; Lacerte" data-rule="scan" data-status="免費掃描識別 · 移轉前先預覽明細"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/drake-tax.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Drake Tax &amp; Lacerte</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Sage 50 Accounting" data-rule="scan" data-status="免費掃描識別 · 移轉前先預覽明細"><span class="app-icons" aria-hidden="true"><img class="icon-wide" src="../assets/icons/sage.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Sage 50 Accounting</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Zoom Workplace" data-rule="catalog" data-status="支援移轉 · 自動安裝"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/zoom.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Zoom Workplace</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="VLC media player" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves="播放器偏好設定、快捷鍵與工具列配置。" data-skips="專輯封面快取"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/vlcmediaplayer.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>VLC media player</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="KeePassXC" data-rule="autoWhenMatched" data-status="支援移轉 · 自動安裝" data-moves="密碼資料庫路徑與瀏覽器整合設定。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/keepassxc.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>KeePassXC</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Claude Desktop" data-rule="autoWhenMatched" data-status="支援移轉 · 自動安裝" data-moves="MCP 伺服器設定。擴充功能可從「設定」重新安裝。" data-skips="Logs"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/claude.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Claude Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="桌面與工作資料夾" data-rule="files" data-status="支援移轉 · 無需安裝軟體" data-moves="桌面、「文件」、「下載」、「圖片」，以及你手動加入的任何資料夾。" data-skips="Windows 縮圖快取與可重建的專案暫存目錄"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/user-folders.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>桌面與工作資料夾</strong></span></button>
             </div>
           </div>
         </div>
@@ -819,22 +818,22 @@
         <div class="marquee-viewport">
           <div class="marquee-track marquee-right" style="--marquee-duration: 60s;">
             <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-app-name="Google Chrome" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="所有設定檔：書籤、擴充功能、瀏覽紀錄與設定。" data-skips="Cache、Code Cache、GPUCache、Service Worker 等共 40 個快取資料夾，以及已儲存的密碼與 Cookie" data-note="請於新電腦重新登入帳號。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/chrome.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Google Chrome</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Microsoft Edge" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="工作區、我的最愛、擴充功能與所有瀏覽設定檔。" data-skips="Cache、Code Cache、GPUCache 等共 49 個快取資料夾，以及已儲存的密碼與 Cookie" data-note="請於新電腦重新登入帳號。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/microsoft-edge.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft Edge</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Mozilla Firefox" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="書籤、瀏覽紀錄、附加元件與設定檔。" data-skips="cache2、startupCache、shader-cache、Crash Reports、minidumps，以及已儲存的登入密碼與 Cookie" data-note="請於新電腦重新登入帳號。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/firefox.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Mozilla Firefox</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Brave Browser" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="所有設定檔：書籤、擴充功能、瀏覽紀錄與設定。" data-skips="Cache、Code Cache、GPUCache、GrShaderCache、ShaderCache、Snapshots，以及已儲存的密碼與 Cookie" data-note="請於新電腦重新登入帳號。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/brave.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Brave Browser</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Vivaldi、Arc 與 Opera" data-rule="mixed" data-status="Arc 與 Vivaldi：現成規則 · Opera：掃描時自動對應" data-moves="Vivaldi 設定檔（含筆記與工作區）；Arc 的 Spaces 空間、側邊欄與設定檔。" data-skips="Cache、Code Cache、GPUCache、Snapshots，以及已儲存的密碼與 Cookie" data-note="Arc 與 Vivaldi 在有對應 Windows 套件時會自動安裝；Opera 於掃描時自動對應設定。"><span class="app-icons app-icons-3" aria-hidden="true"><img src="../assets/icons/vivaldi.svg" alt="" width="24" height="24"><img src="../assets/icons/arc.svg" alt="" width="24" height="24"><img src="../assets/icons/opera.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Vivaldi、Arc 與 Opera</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="OBS Studio" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="場景集合、設定檔與參照的疊加素材檔案，並自動更新新機路徑。" data-skips="logs、crashes、plugin_config_cache、Cache，以及二進位外掛檔案" data-note="開啟場景前，請先於新電腦重新安裝第三方 OBS 外掛。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obs-app.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>OBS Studio</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Adobe Premiere Pro" data-rule="manual" data-status="現成規則 · 需自行安裝主程式" data-moves="個人設定檔、效果預設集、鍵盤快捷鍵配置、LUT 與動態圖形範本。" data-skips="Media Cache、Media Cache Files、Peak Files" data-note="請於新電腦登入一次 Creative Cloud。"><span class="app-icons" aria-hidden="true"><img class="app-dark-badge" src="../assets/icons/adobe-premiere.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Premiere Pro</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="After Effects" data-rule="manual" data-status="現成規則 · 需自行安裝主程式" data-moves="偏好設定、工作區版面、輸出範本、快捷鍵、效果預設集與指令碼。" data-skips="磁碟快取與媒體快取" data-note="開啟專案前請先安裝第三方外掛程式。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/after-effects.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>After Effects</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Photoshop 與 Lightroom" data-rule="mixed" data-status="Photoshop：現成規則 · Lightroom：掃描時自動對應" data-moves="Photoshop 動作、筆刷、漸層、工作區版面與快捷鍵。" data-skips="AutoRecover 自動復原暫存檔" data-note="請自行安裝 Photoshop；Lightroom 目前尚無預設規則，KitFerry 會在掃描時自動對應其設定。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/photoshop.svg" alt="" width="24" height="24"><img src="../assets/icons/lightroom-classic.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Photoshop 與 Lightroom</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="DaVinci Resolve" data-rule="manual" data-status="現成規則 · 需自行安裝主程式" data-moves="專案資料庫、LUT、Fusion 範本、快捷鍵與偏好設定。" data-skips="CacheClip、.gallery、logs；算圖快取將於新電腦自動重建"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/davinci-resolve-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>DaVinci Resolve</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Blender" data-rule="autoWhenMatched" data-status="現成規則 · 有對應 Windows 套件時自動安裝" data-moves="啟動預設檔、偏好設定與附加元件（Add-ons）。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/blender.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Blender</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="AutoCAD" data-rule="manual" data-status="現成規則 · 需自行安裝主程式" data-moves="工作區配置（CUIx）、出圖樣式表（.ctb、.stb）與使用者設定檔。" data-note="汰換舊電腦前，請先在舊電腦上登出 AutoCAD 帳號。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/autocad.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>AutoCAD</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="GIMP" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="筆刷、指令碼、工具預設集與快捷鍵。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/gimp.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>GIMP</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Ableton 與 FL Studio" data-rule="manual" data-status="現成規則 · 需自行安裝主程式" data-moves="Ableton 的 User Library 與偏好設定；FL Studio 的音色預設集與設定。" data-skips="Ableton 解碼快取、FL Studio 自動儲存備份" data-note="開啟專案前請先安裝音源外掛與音訊介面驅動程式。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/ableton.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/ableton-dark.svg" alt="" width="24" height="24"><img src="../assets/icons/fl-studio.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Ableton 與 FL Studio</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Stream Deck 與 Wave" data-rule="mixed" data-status="現成規則 · Stream Deck 自動安裝" data-moves="按鍵設定檔、圖示包、外掛程式與 Wave Link 混音器設定。" data-skips="logs、Cache、Temp、TempState" data-note="Stream Deck 會自動安裝；Wave Link 在有對應 Windows 套件時自動安裝。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/elgato.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Stream Deck 與 Wave</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Figma 與專業字型" data-rule="auto" data-status="現成規則 · Figma 自動安裝" data-moves="Figma 桌面版設定，以及你安裝的所有自訂字型（自動註冊至新帳戶）。" data-skips="Cache、Code Cache、GPUCache，以及 Figma 登入 Cookie" data-note="請於新電腦重新登入 Figma。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/figma.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Figma 與專業字型</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Google Chrome" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves="所有設定檔：書籤、擴充功能、瀏覽紀錄與設定。" data-skips="瀏覽器與圖形快取，以及已儲存的密碼與 Cookie" data-note="請於新電腦重新登入帳號。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/chrome.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Google Chrome</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Microsoft Edge" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves="工作區、我的最愛、擴充功能與所有瀏覽設定檔。" data-skips="瀏覽器與圖形快取，以及已儲存的密碼與 Cookie" data-note="請於新電腦重新登入帳號。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/microsoft-edge.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft Edge</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Mozilla Firefox" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves="書籤、瀏覽紀錄、附加元件與設定檔。" data-skips="瀏覽器、啟動與圖形快取，以及已儲存的登入資訊與 Cookie" data-note="請於新電腦重新登入帳號。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/firefox.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Mozilla Firefox</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Brave Browser" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves="所有設定檔：書籤、擴充功能、瀏覽紀錄與設定。" data-skips="瀏覽器與圖形快取，以及已儲存的密碼與 Cookie" data-note="請於新電腦重新登入帳號。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/brave.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Brave Browser</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Vivaldi、Arc 與 Opera" data-rule="mixed" data-status="支援移轉 · 設定檔與書籤" data-moves="瀏覽設定檔、書籤、工作區、筆記與側邊欄版面。" data-skips="瀏覽器與圖形快取，以及已儲存的密碼與 Cookie" data-note="請於新電腦重新登入帳號。"><span class="app-icons app-icons-3" aria-hidden="true"><img src="../assets/icons/vivaldi.svg" alt="" width="24" height="24"><img src="../assets/icons/arc.svg" alt="" width="24" height="24"><img src="../assets/icons/opera.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Vivaldi、Arc 與 Opera</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="OBS Studio" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves="場景集合、設定檔與參照的疊加素材檔案，並自動更新新機路徑。" data-skips="執行日誌、當機報告、外掛快取與影音外掛程式" data-note="開啟場景前，請先於新電腦重新安裝第三方 OBS 外掛。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obs-app.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>OBS Studio</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Adobe Premiere Pro" data-rule="manual" data-status="支援移轉 · 需自行安裝軟體" data-moves="個人設定檔、效果預設集、鍵盤快捷鍵配置、LUT 與動態圖形範本。" data-skips="媒體快取與音訊波形預覽快取" data-note="請於新電腦登入一次 Creative Cloud。"><span class="app-icons" aria-hidden="true"><img class="app-dark-badge" src="../assets/icons/adobe-premiere.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Premiere Pro</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="After Effects" data-rule="manual" data-status="支援移轉 · 需自行安裝軟體" data-moves="偏好設定、工作區版面、輸出範本、快捷鍵、效果預設集與指令碼。" data-skips="磁碟快取與媒體快取" data-note="開啟專案前請先安裝第三方外掛程式。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/after-effects.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>After Effects</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Photoshop 與 Lightroom" data-rule="mixed" data-status="支援移轉 · 透過 Creative Cloud 安裝" data-moves="Photoshop 動作、筆刷、漸層、工作區與快捷鍵，以及在電腦上識別到的 Lightroom 設定。" data-skips="自動復原暫存檔與預覽快取" data-note="請於新電腦登入一次 Creative Cloud。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/photoshop.svg" alt="" width="24" height="24"><img src="../assets/icons/lightroom-classic.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Photoshop 與 Lightroom</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="DaVinci Resolve" data-rule="manual" data-status="支援移轉 · 需自行安裝軟體" data-moves="專案資料庫、LUT、Fusion 範本、快捷鍵與偏好設定。" data-skips="算圖快取、畫廊與片段快取以及執行日誌（新電腦將自動重建）"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/davinci-resolve-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>DaVinci Resolve</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Blender" data-rule="autoWhenMatched" data-status="支援移轉 · 自動安裝" data-moves="啟動預設檔、偏好設定與附加元件（Add-ons）。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/blender.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Blender</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="AutoCAD" data-rule="manual" data-status="支援移轉 · 需自行安裝軟體" data-moves="工作區配置（CUIx）、出圖樣式表（.ctb、.stb）與使用者設定檔。" data-note="汰換舊電腦前，請先在舊電腦上登出 AutoCAD 帳號。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/autocad.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>AutoCAD</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="GIMP" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves="筆刷、指令碼、工具預設集與快捷鍵。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/gimp.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>GIMP</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Ableton 與 FL Studio" data-rule="manual" data-status="支援移轉 · 需自行安裝軟體" data-moves="Ableton 的 User Library 與偏好設定；FL Studio 的音色預設集與設定。" data-skips="Ableton 解碼快取、FL Studio 自動儲存備份" data-note="開啟專案前請先安裝音源外掛與音訊介面驅動程式。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/ableton.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/ableton-dark.svg" alt="" width="24" height="24"><img src="../assets/icons/fl-studio.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Ableton 與 FL Studio</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Stream Deck 與 Wave" data-rule="mixed" data-status="支援移轉 · Stream Deck 自動安裝" data-moves="按鍵設定檔、圖示包、外掛程式與 Wave Link 混音器設定。" data-skips="暫存快取與執行日誌" data-note="Stream Deck 與 Wave Link 混音設定會一併移轉。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/elgato.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Stream Deck 與 Wave</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Figma 與專業字型" data-rule="auto" data-status="支援移轉 · Figma 自動安裝" data-moves="Figma 桌面版設定，以及你安裝的所有自訂字型（自動註冊至新帳戶）。" data-skips="瀏覽器快取與 Figma 登入 Cookie" data-note="請於新電腦重新登入 Figma。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/figma.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Figma 與專業字型</strong></span></button>
             </div>
           </div>
         </div>
@@ -843,22 +842,22 @@
         <div class="marquee-viewport">
           <div class="marquee-track marquee-left" style="--marquee-duration: 50s;">
             <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-app-name="Cursor" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="偏好設定、快捷鍵綁定、程式碼片段（Snippets）與擴充功能。" data-skips="Cache、CachedData、CachedExtensionVSIXs、Code Cache、GPUCache、logs、workspaceStorage"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/cursor.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Cursor</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Visual Studio Code" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="偏好設定、快捷鍵綁定、程式碼片段（Snippets）與擴充功能。" data-skips="Cache、CachedData、CachedExtensionVSIXs、Code Cache、GPUCache、logs、workspaceStorage"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/visual-studio-code.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Visual Studio Code</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="JetBrains IDEs" data-rule="manual" data-status="現成規則 · 需自行安裝主程式" data-moves="偏好設定、快捷鍵配置、程式碼風格、Live Templates 與配色主題。外掛程式可從 Marketplace 重新安裝。" data-skips="索引檔、快取與日誌" data-note="請先安裝相同版本的 IDE 並啟動一次。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/jetbrains.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>JetBrains IDEs</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Docker Desktop" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="Docker Desktop 設定：資源配額、WSL 整合與引擎選項。" data-skips="日誌檔。容器映像檔（Images）與資料卷（Volumes）位於不直接複製的 WSL 虛擬磁碟中，換機前請先另行匯出備份。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/docker.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Docker Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Git 與 OpenSSH" data-rule="manual" data-status="現成規則 · 需自行安裝主程式" data-moves="Git 身分設定、SSH 金鑰與主機別名，以及 PowerShell 設定檔。" data-skips="cache、logs、known_hosts.old"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/git.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Git 與 OpenSSH</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Windows Terminal 與 WSL" data-rule="mixed" data-status="現成規則 · Windows Terminal 自動安裝" data-moves="Windows Terminal 設定檔、配色主題與快捷鍵綁定。" data-skips="TempState。執行中的 WSL 虛擬磁碟不會直接複製；KitFerry 會提供完整的匯出與匯入指令。" data-note="WSL 環境透過匯出與匯入指令完成搬移。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/windows-terminal.svg" alt="" width="24" height="24"><img src="../assets/icons/wsl.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Windows Terminal 與 WSL</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Postman 與 Bruno" data-rule="catalog" data-status="掃描時自動對應 · Postman 自動安裝" data-moves="KitFerry 會自動安裝 Postman，並在掃描時透過語意 1:1 對應（semantic 1:1 matching）找出 Postman 與 Bruno 的設定，在正式移轉前先列出偵測結果供你確認。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/postman.svg" alt="" width="24" height="24"><img src="../assets/icons/bruno.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Postman 與 Bruno</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="FileZilla 與 PuTTY" data-rule="autoWhenMatched" data-status="現成規則 · 有對應 Windows 套件時自動安裝" data-moves="FileZilla 站台管理員清單與版面；PuTTY 已儲存的 SSH 連線工作階段與終端機外觀。" data-skips="近期連線歷史紀錄"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/filezilla.svg" alt="" width="24" height="24"><img src="../assets/icons/putty.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>FileZilla 與 PuTTY</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Windsurf" data-rule="autoWhenMatched" data-status="現成規則 · 有對應 Windows 套件時自動安裝" data-moves="偏好設定、快捷鍵、程式碼片段、MCP 設定、規則與記憶庫。" data-skips="CachedData、CachedExtensionVSIXs、logs 與個別工作區快取"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/windsurf.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/windsurf-dark.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Windsurf</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Slack" data-rule="catalog" data-status="掃描時自動對應 · 自動安裝程式"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/slack.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Slack</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Discord" data-rule="catalog" data-status="掃描時自動對應 · 自動安裝程式"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/discord.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Discord</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Telegram Desktop" data-rule="auto" data-status="現成規則 · 自動安裝程式" data-moves="已登入的工作階段與應用程式設定。" data-skips="已下載媒體快取、表情符號快取、暫存檔與日誌"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/telegram.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Telegram Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="WeChat 電腦版" data-rule="autoWhenMatched" data-status="現成規則 · 有對應 Windows 套件時自動安裝" data-moves="各已登入帳號的聊天紀錄與接收檔案。" data-skips="cache、temp" data-note="請在新電腦登入同一個帳號；聊天紀錄僅能由原建立帳號開啟。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wechat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>WeChat 電腦版</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Steam 與遊戲存檔" data-rule="mixed" data-status="Saved Games 遊戲存檔：現成規則 · Steam：掃描時自動對應" data-moves="你的「儲存的遊戲」（Saved Games）資料夾。" data-skips="Cache、Temp、Logs、CrashDumps、ShaderCache" data-note="Steam 主程式目前尚無預設規則，KitFerry 會在掃描時自動對應其設定。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/steam.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Steam 與遊戲存檔</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Tailscale 與 VPN 工具" data-rule="catalog" data-status="掃描時自動對應 · Tailscale 自動安裝" data-moves="KitFerry 會自動安裝 Tailscale，並在掃描時透過語意 1:1 對應（semantic 1:1 matching）找出 Tailscale 與其他 VPN 用戶端的設定，在正式移轉前先列出偵測結果供你確認。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="app-ink" src="../assets/icons/tailscale.svg" alt="" width="24" height="24"><img class="app-ink" src="../assets/icons/wireguard.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Tailscale 與 VPN 工具</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Wi-Fi 與網路磁碟機" data-rule="files" data-status="現成規則 · 無須安裝主程式" data-moves="已儲存的 Wi-Fi 網路設定與連線網路磁碟機代號。" data-note="Wi-Fi 密碼僅在你有勾選該項目時才會一併移轉。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wifi-network.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Wi-Fi 與網路磁碟機</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Cursor" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves="偏好設定、快捷鍵綁定、程式碼片段（Snippets）與擴充功能。" data-skips="編輯器快取、舊擴充套件安裝檔與執行日誌"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/cursor.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Cursor</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Visual Studio Code" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves="偏好設定、快捷鍵綁定、程式碼片段（Snippets）與擴充功能。" data-skips="編輯器快取、舊擴充套件安裝檔與執行日誌"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/visual-studio-code.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Visual Studio Code</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="JetBrains IDEs" data-rule="manual" data-status="支援移轉 · 需自行安裝軟體" data-moves="偏好設定、快捷鍵配置、程式碼風格、Live Templates 與配色主題。外掛程式可從 Marketplace 重新安裝。" data-skips="索引檔、快取與日誌" data-note="請先安裝相同版本的 IDE 並啟動一次。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/jetbrains.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>JetBrains IDEs</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Docker Desktop" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves="Docker Desktop 設定：資源配額、WSL 整合與引擎選項。" data-skips="日誌檔。容器映像檔（Images）與資料卷（Volumes）位於不直接複製的 WSL 虛擬磁碟中，換機前請先另行匯出備份。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/docker.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Docker Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Git 與 OpenSSH" data-rule="manual" data-status="支援移轉 · 需自行安裝軟體" data-moves="Git 身分設定、SSH 金鑰與主機別名，以及 PowerShell 設定檔。" data-skips="暫存快取與日誌"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/git.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Git 與 OpenSSH</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Windows Terminal 與 WSL" data-rule="mixed" data-status="支援移轉 · Windows Terminal 自動安裝" data-moves="Windows Terminal 設定檔、配色主題與快捷鍵綁定。" data-skips="暫存狀態檔；執行中的 Linux 虛擬磁碟請透過匯出與匯入指令移轉" data-note="WSL 環境透過匯出與匯入指令完成搬移。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/windows-terminal.svg" alt="" width="24" height="24"><img src="../assets/icons/wsl.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Windows Terminal 與 WSL</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Postman 與 Bruno" data-rule="catalog" data-status="支援移轉 · Postman 自動安裝" data-moves="KitFerry 會自動安裝 Postman，並透過語意 1:1 對應（semantic 1:1 matching）找出 Postman 與 Bruno 的工作區與設定，在正式移轉前清楚列出供您確認。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/postman.svg" alt="" width="24" height="24"><img src="../assets/icons/bruno.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Postman 與 Bruno</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="FileZilla 與 PuTTY" data-rule="autoWhenMatched" data-status="支援移轉 · 自動安裝" data-moves="FileZilla 站台管理員清單與版面；PuTTY 已儲存的 SSH 連線工作階段與終端機外觀。" data-skips="近期連線歷史紀錄"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/filezilla.svg" alt="" width="24" height="24"><img src="../assets/icons/putty.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>FileZilla 與 PuTTY</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Windsurf" data-rule="autoWhenMatched" data-status="支援移轉 · 自動安裝" data-moves="偏好設定、快捷鍵、程式碼片段、MCP 設定、規則與記憶庫。" data-skips="編輯器快取、舊擴充套件安裝檔與執行日誌"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/windsurf.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/windsurf-dark.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Windsurf</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Slack" data-rule="catalog" data-status="支援移轉 · 自動安裝"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/slack.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Slack</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Discord" data-rule="catalog" data-status="支援移轉 · 自動安裝"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/discord.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Discord</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Telegram Desktop" data-rule="auto" data-status="支援移轉 · 自動安裝" data-moves="已登入的工作階段與應用程式設定。" data-skips="已下載媒體快取、表情符號快取、暫存檔與日誌"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/telegram.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Telegram Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="WeChat 電腦版" data-rule="autoWhenMatched" data-status="支援移轉 · 自動安裝" data-moves="各已登入帳號的聊天紀錄與接收檔案。" data-skips="暫存媒體快取與執行日誌" data-note="請在新電腦登入同一個帳號；聊天紀錄僅能由原建立帳號開啟。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wechat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>WeChat 電腦版</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Steam 與遊戲存檔" data-rule="mixed" data-status="支援移轉 · 遊戲存檔與設定" data-moves="移轉「已儲存的遊戲」資料夾以及掃描識別到的本機遊戲設定。" data-skips="下載快取、著色器快取與當機紀錄檔" data-note="於新電腦登入 Steam 帳號即可重新下載已安裝過的遊戲。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/steam.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Steam 與遊戲存檔</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Tailscale 與 VPN 工具" data-rule="catalog" data-status="支援移轉 · Tailscale 自動安裝" data-moves="KitFerry 會自動安裝 Tailscale，並透過語意 1:1 對應（semantic 1:1 matching）找出 Tailscale 與其他 VPN 軟體的設定，在正式移轉前清楚列出供您確認。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="app-ink" src="../assets/icons/tailscale.svg" alt="" width="24" height="24"><img class="app-ink" src="../assets/icons/wireguard.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Tailscale 與 VPN 工具</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Wi-Fi 與網路磁碟機" data-rule="files" data-status="支援移轉 · 無需安裝軟體" data-moves="已儲存的 Wi-Fi 網路設定與連線網路磁碟機代號。" data-note="Wi-Fi 密碼僅在你有勾選該項目時才會一併移轉。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wifi-network.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Wi-Fi 與網路磁碟機</strong></span></button>
             </div>
           </div>
         </div>
@@ -870,7 +869,7 @@
           <div class="lookup-bar">
             <label class="module-search lookup-input" for="module-filter">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
-              <input id="module-filter" type="search" placeholder="輸入任意軟體名稱，例如 AutoCAD…" autocomplete="off" spellcheck="false" aria-label="查詢 KitFerry 是否具備該應用程式的現成移轉規則" aria-describedby="module-inspector" aria-keyshortcuts="/">
+              <input id="module-filter" type="search" placeholder="輸入任意軟體名稱，例如 AutoCAD…" autocomplete="off" spellcheck="false" aria-label="查看 KitFerry 如何移轉這款應用程式" aria-describedby="module-inspector" aria-keyshortcuts="/">
               <kbd class="search-kbd" aria-hidden="true">/</kbd>
             </label>
             <div class="lookup-samples" role="group" aria-label="試試查詢這些軟體">
@@ -890,7 +889,7 @@
                 <span class="inspector-status" id="inspector-status">
                   <span class="inspector-state">
                     <span class="state-dot" aria-hidden="true"></span>
-                    <span id="inspector-state-text">現成規則</span>
+                    <span id="inspector-state-text">支援移轉</span>
                   </span>
                   <span class="inspector-install" id="inspector-install">需自行安裝主程式</span>
                 </span>
@@ -903,7 +902,7 @@
             </div>
             <div class="inspector-col inspector-col-skips" id="inspector-skips-col">
               <span class="inspector-label">略過不移轉</span>
-              <span class="inspector-path inspector-path-skip" id="inspector-skips">Temp、Logs</span>
+              <span class="inspector-path inspector-path-skip" id="inspector-skips">暫存檔與執行日誌</span>
             </div>
             <div class="inspector-cta-col">
               <a class="btn btn-secondary inspector-scan-btn" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免費掃描我的電腦</span></a>
@@ -978,7 +977,7 @@
               <li>3&nbsp;台技師工作台同時在線</li>
               <li>不限客戶電腦台數</li>
               <li>門市圖示、工單號與 QR Code 報告</li>
-              <li>團隊共享去識別化裝機範本</li>
+              <li>團隊共享裝機範本（自動移除登入憑證）</li>
               <li>50&nbsp;GB 端到端加密雲端空間</li>
             </ul>
 
@@ -1131,7 +1130,7 @@
               <span>應用程式是直接<wbr>複製<wbr>檔案，還是<wbr>重新<wbr>安裝？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>重新乾淨安裝。凡是具備 Windows 套件管理員（WinGet）套件的應用程式，都會先在新電腦上安裝全新版本，接著透過語意 1:1&nbsp;對應（semantic 1:1 matching）將設定與個人設定檔歸位。沒有自動安裝套件的軟體（例如 QuickBooks Desktop），資料與設定檔會先就位，並在報告中提醒你手動安裝主程式。若自動安裝失敗，KitFerry 也會提供完整的手動安裝指令<span class="cjk-end">。</span></p>
+            <p>自動重新乾淨安裝。KitFerry 會先在新電腦自動安裝受支援軟體的全新主程式，再透過語意 1:1&nbsp;對應（semantic 1:1 matching）還原您的設定與設定檔。像 QuickBooks Desktop 或 Adobe Creative Cloud 這類需使用官方專屬安裝程式的軟體，會在交付報告中清楚提醒，而您的資料與設定早已就位<span class="cjk-end">。</span></p>
           </details>
           <details class="faq-item">
             <summary>
@@ -1152,14 +1151,14 @@
               <span>冷門的<wbr>會計<wbr>軟體或 CAD 工程<wbr>軟體<wbr>也支援嗎？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>約 70&nbsp;項常用應用程式與資料夾已內建現成規則。至於其他軟體，免費掃描會自動檢查 <code class="mono-inline">AppData</code>、<code class="mono-inline">ProgramData</code> 與 Windows 登錄檔中的設定，透過語意 1:1&nbsp;對應（semantic 1:1 matching）整理出設定位置與容量，讓你在正式移轉前先確認所有找到的內容<span class="cjk-end">。</span></p>
+            <p>請先執行免費掃描。除了主流辦公、會計、影音創作與瀏覽器軟體之外，KitFerry 會檢查電腦中的軟體設定位置，透過語意 1:1&nbsp;對應（semantic 1:1 matching）自動對應至您的新 Windows 帳戶路徑，並在付款或實際移轉前完整顯示找到的項目與大小<span class="cjk-end">。</span></p>
           </details>
           <details class="faq-item">
             <summary>
               <span>如何<wbr>取消<wbr>訂閱<wbr>或申請<wbr>退款？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>KitFerry 是由 Afterglow Interactive &amp; Technology Limited 發行的自助式桌面軟體。所有門市訂閱方案皆可隨時取消。未使用的金鑰（尚未完成多應用程式移轉或產生客戶交付報告前）以及無法解決的技術瑕疵，均可在購買後 <span class="nowrap">14&nbsp;天</span>內申請全額退款。詳細規範請參閱我們的<a class="inline-link" href="./refunds.html">《退款與取消訂閱政策》</a>頁面<span class="cjk-end">。</span></p>
+            <p>您可隨時取消任何門市訂閱方案。未使用的授權金鑰（尚未完成多應用程式移轉或產生客戶交付報告前）與未能解決的技術問題，皆可於 <span class="nowrap">14&nbsp;天內</span>申請全額退款。完整細節請參閱我們的<a class="inline-link" href="./refunds.html">退款與取消訂閱政策</a>頁面<span class="cjk-end">。</span></p>
           </details>
         </div>
       </div>

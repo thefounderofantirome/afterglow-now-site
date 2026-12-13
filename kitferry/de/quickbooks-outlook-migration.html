@@ -56,7 +56,7 @@
               "@type": "HowToStep",
               "position": 2,
               "name": "Inhalte auswählen",
-              "text": "Wähle QuickBooks Desktop sowie Microsoft Office & Outlook aus. Noch geöffnete Dateien liest KitFerry über eine Windows-Volumeschattenkopie; verbleibende Dateisperren werden aufgelistet, damit du die App schließen und erneut kopieren kannst. Der Offline-Cache (.ost) von Outlook bleibt zurück, da Outlook ihn frisch vom Mailserver lädt."
+              "text": "Wählen Sie QuickBooks Desktop und Microsoft Office & Outlook aus. Auch geöffnete Dateien kopiert KitFerry sicher; Ausnahmen listet es zum kurzen Schließen und Nachkopieren auf. Der Offline-Cache (.ost) von Outlook bleibt zurück, da er sich neu vom Mailserver lädt."
             },
             {
               "@type": "HowToStep",
@@ -94,7 +94,7 @@
               "name": "Was passiert, wenn Outlook oder QuickBooks noch eine Datei geöffnet hält?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry liest geöffnete Dateien über eine Windows-Volumeschattenkopie, sodass du kein Programm hart beenden musst. Bleibt eine Datei dennoch gesperrt, nennt der Abschlussbericht sie ausdrücklich; schließe dann die App und starte den Vorgang erneut."
+                "text": "KitFerry kopiert geöffnete Dateien sicher, während das Programm noch läuft — Sie müssen nichts gewaltsam schließen. Muss für eine Datei das Programm dennoch kurz beendet werden, listet die Übersicht diese klar auf."
               }
             },
             {
@@ -293,15 +293,15 @@
               </tr>
               <tr>
                 <th scope="row">In QuickBooks oder Outlook geöffnete Dateien</th>
-                <td class="cell-kf" data-label="KitFerry">Wird per Volumeschattenkopie gelesen</td>
+                <td class="cell-kf" data-label="KitFerry">Auch geöffnet sicher kopiert</td>
                 <td data-label="Manuell per USB">Datei-Explorer bricht ab: Datei wird verwendet</td>
                 <td class="no" data-label="OneDrive-Sicherung">Keine Synchronisierung bei geöffneter Datei</td>
               </tr>
               <tr>
                 <th scope="row">Outlook-Signaturen und AutoVervollständigen</th>
-                <td class="cell-kf" data-label="KitFerry">Im passenden AppData-Ordner wiederhergestellt</td>
-                <td data-label="Manuell per USB">Versteckt in AppData</td>
-                <td class="no" data-label="OneDrive-Sicherung">AppData wird von OneDrive nicht gesichert</td>
+                <td class="cell-kf" data-label="KitFerry">Automatisch wiederhergestellt</td>
+                <td data-label="Manuell per USB">In versteckten Systemordnern verborgen</td>
+                <td class="no" data-label="OneDrive-Sicherung">Außerhalb der von OneDrive gesicherten Ordner</td>
               </tr>
               <tr>
                 <th scope="row">Neuer PC hat nur das neue Outlook</th>
@@ -337,7 +337,7 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="artifacts-title">Dateien, die beim reinen Ordnerkopieren übersehen werden</h2>
-          <p class="section-lead section-desc">Wer nur den Ordner „Dokumente“ kopiert, verpasst den gemeinsamen QuickBooks-Ordner unter „Öffentliche Dokumente“, die Outlook-Signaturen und AutoVervollständigen-Daten in AppData sowie jede gerade geöffnete Datei.</p>
+          <p class="section-lead section-desc">Wer nur den Ordner „Dokumente“ kopiert, übersieht den gemeinsamen QuickBooks-Ordner in den Öffentlichen Dokumenten, versteckte Outlook-Signaturen samt AutoVervollständigen-Liste sowie alle gerade geöffneten Dateien.</p>
         </header>
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
@@ -350,7 +350,7 @@
           </article>
           <article class="guide-card">
             <h3>Geöffnete Dateien und das neue Outlook</h3>
-            <p>Dateien, die QuickBooks oder Outlook noch geöffnet halten, liest KitFerry über eine Windows-Volumeschattenkopie. Vor dem Umzug prüft KitFerry den neuen PC: Ist dort nur die neue Outlook-App vorhanden, weist dich KitFerry auf die Installation des klassischen Outlook hin, damit sich deine <code class="mono-inline">.pst</code>-Archive und AutoVervollständigen-Daten öffnen lassen.</p>
+            <p>KitFerry kopiert Dateien auch dann sicher, wenn QuickBooks oder Outlook gerade geöffnet sind. Vorab prüft das Tool Ihren neuen PC: Ist dort nur die neue Outlook-App vorhanden, weist es rechtzeitig auf die Installation des klassischen Outlook hin, damit Ihre <code class="mono-inline">.pst</code>-Archive und das AutoVervollständigen funktionieren.</p>
           </article>
         </div>
       </div>
@@ -389,7 +389,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry liest geöffnete Dateien über eine Windows-Volumeschattenkopie, sodass du kein Programm hart beenden musst. Bleibt eine Datei dennoch gesperrt, nennt der Abschlussbericht sie ausdrücklich; schließe dann die App und starte den Vorgang erneut.
+              KitFerry kopiert geöffnete Dateien sicher, während das Programm noch läuft — Sie müssen nichts gewaltsam schließen. Muss für eine Datei das Programm dennoch kurz beendet werden, listet die Übersicht diese klar auf.
             </p>
           </details>
           <details class="faq-item">
