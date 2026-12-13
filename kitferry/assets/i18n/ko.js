@@ -340,6 +340,24 @@ window.KITFERRY_I18N = {
     "validationError": "매장(또는 팀) 이름, 업무용 이메일, 웹사이트 또는 지도 URL을 확인해 주세요.",
     "requestReceived": "신청이 접수되었습니다({requestId}). 매장 또는 팀 정보가 확인되는 대로 {email} 주소로 7일 무료 수리점·IT 프로(Shop & IT Pro) 키를 보내 드립니다.",
     "requestReceivedNoId": "신청이 접수되었습니다. 매장 또는 팀 정보가 확인되는 대로 {email} 주소로 7일 무료 수리점·IT 프로(Shop & IT Pro) 키를 보내 드립니다."
+  },
+  "tour": {
+    "undo": "되돌리기",
+    "signin": "로그인",
+    "report": "보고서",
+    "restore": "다시 적용",
+    "example": "예시 PC",
+    "onPC": "새 PC의 항목",
+    "undoHelp": "되돌리기를 눌러 보세요. 이 예시에만 적용돼요.",
+    "signinHelp": "다시 로그인한 앱을 하나씩 체크하세요.",
+    "signedIn": "로그인 완료",
+    "view": "원본 화면 보기",
+    "enlarge": "확대해서 보기",
+    "zoom": "확대",
+    "fit": "화면에 맞추기",
+    "close": "닫기",
+    "openReport": "전체 보고서 보기",
+    "collapse": "확대 보기 닫기"
   }
 };
 window.KITFERRY_LANGUAGE_OFFERS = {"en":{"text":"This page is also in English.","action":"Read in English","close":"Close"},"zh-CN":{"text":"此页面也有简体中文版。","action":"切换到简体中文","close":"关闭"},"zh-TW":{"text":"此頁面也有繁體中文版。","action":"切換到繁體中文","close":"關閉"},"ja":{"text":"このページは日本語でもご覧いただけます。","action":"日本語で表示","close":"閉じる"},"ko":{"text":"이 페이지는 한국어로도 볼 수 있습니다.","action":"한국어로 보기","close":"닫기"},"de":{"text":"Diese Seite gibt es auch auf Deutsch.","action":"Auf Deutsch lesen","close":"Schließen"},"es":{"text":"Esta página también está en español.","action":"Ver en español","close":"Cerrar"}};

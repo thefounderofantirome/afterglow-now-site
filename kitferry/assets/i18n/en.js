@@ -340,6 +340,24 @@ window.KITFERRY_I18N = {
     "validationError": "Please check your shop name, email, and website or Google Maps URL.",
     "requestReceived": "Request received ({requestId}). Once we confirm your listing, we will email your 7-day Shop & IT Pro key to {email}.",
     "requestReceivedNoId": "Request received. Once we confirm your listing, we will email your 7-day Shop & IT Pro key to {email}."
+  },
+  "tour": {
+    "undo": "Undo",
+    "signin": "Sign in",
+    "report": "Report",
+    "restore": "Restore",
+    "example": "Example PC",
+    "onPC": "On the new PC",
+    "undoHelp": "Try Undo. Only this example changes.",
+    "signinHelp": "Check off each app as you sign back in.",
+    "signedIn": "Signed in",
+    "view": "View original screen",
+    "enlarge": "Enlarge",
+    "zoom": "Zoom in",
+    "fit": "Fit to screen",
+    "close": "Close",
+    "openReport": "Open full report",
+    "collapse": "Exit expanded view"
   }
 };
 window.KITFERRY_LANGUAGE_OFFERS = {"en":{"text":"This page is also in English.","action":"Read in English","close":"Close"},"zh-CN":{"text":"此页面也有简体中文版。","action":"切换到简体中文","close":"关闭"},"zh-TW":{"text":"此頁面也有繁體中文版。","action":"切換到繁體中文","close":"關閉"},"ja":{"text":"このページは日本語でもご覧いただけます。","action":"日本語で表示","close":"閉じる"},"ko":{"text":"이 페이지는 한국어로도 볼 수 있습니다.","action":"한국어로 보기","close":"닫기"},"de":{"text":"Diese Seite gibt es auch auf Deutsch.","action":"Auf Deutsch lesen","close":"Schließen"},"es":{"text":"Esta página también está en español.","action":"Ver en español","close":"Cerrar"}};

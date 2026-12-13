@@ -132,10 +132,14 @@ syncScrollHeader();
 // Mobile navigation drawer
 const menuToggleBtn = document.getElementById("mobile-menu-toggle");
 const mobileNavPanel = document.getElementById("mobile-nav-panel");
+const menuLabel = menuToggleBtn?.getAttribute("aria-label");
 
 function setMobileMenuOpen(open) {
   if (!menuToggleBtn || !mobileNavPanel) return;
   mobileNavPanel.hidden = !open;
+  if (open) mobileNavPanel.scrollTop = 0;
+  menuToggleBtn.querySelector("path")?.setAttribute("d", open ? "M6 6L18 18M12 12L12 12M6 18L18 6" : "M4 7L20 7M4 12L20 12M4 17L20 17");
+  menuToggleBtn.setAttribute("aria-label", open ? t("tour.close") : menuLabel);
   menuToggleBtn.setAttribute("aria-expanded", String(open));
 }
 
@@ -145,7 +149,19 @@ if (menuToggleBtn && mobileNavPanel) {
     setMobileMenuOpen(!isOpen);
   });
   mobileNavPanel.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setMobileMenuOpen(false));
+    link.addEventListener("click", () => {
+      if (link.hasAttribute("data-download-kind")) menuToggleBtn.focus({ preventScroll: true });
+      setMobileMenuOpen(false);
+    });
+  });
+  const dismissOutside = (event) => {
+    if (mobileNavPanel.hidden || menuToggleBtn.contains(event.target) || mobileNavPanel.contains(event.target)) return;
+    setMobileMenuOpen(false);
+  };
+  document.addEventListener("pointerdown", dismissOutside);
+  document.addEventListener("focusin", dismissOutside);
+  window.matchMedia("(min-width: 1061px)").addEventListener?.("change", (event) => {
+    if (event.matches) setMobileMenuOpen(false);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !mobileNavPanel.hidden) {
@@ -153,6 +169,23 @@ if (menuToggleBtn && mobileNavPanel) {
       menuToggleBtn.focus();
     }
   });
+}
+
+const legalNav = document.querySelector(".legal-nav-links");
+const currentLegalPage = legalNav?.querySelector('[aria-current="page"]');
+if (currentLegalPage) {
+  const showCurrent = () => {
+    const bar = legalNav.getBoundingClientRect();
+    const item = currentLegalPage.getBoundingClientRect();
+    legalNav.scrollLeft += item.left - bar.left - (bar.width - item.width) / 2;
+  };
+  showCurrent();
+  document.fonts?.ready.then(showCurrent);
+  if (typeof ResizeObserver === "function") {
+    const observer = new ResizeObserver(showCurrent);
+    observer.observe(legalNav);
+    legalNav.querySelectorAll("a").forEach(link => observer.observe(link));
+  }
 }
 
 // Header Guides Dropdown Popover (works across index.html and all subpages)
@@ -316,9 +349,21 @@ document.querySelectorAll("a[data-lang-link]").forEach((link) => {
     window.setTimeout(() => bar.remove(), 260);
   });
   bar.append(text, action, close);
-  document.body.append(bar);
-  // After the hero has entered, so the offer never competes with the first read.
-  window.setTimeout(() => requestAnimationFrame(() => (bar.dataset.shown = "true")), 1400);
+  if (header) header.after(bar);
+  else document.body.prepend(bar);
+  // Keep the offer on the opening screen, away from the player's controls and the forms.
+  function syncOffer() {
+    if (!bar.isConnected) {
+      window.removeEventListener("scroll", syncOffer);
+      return;
+    }
+    bar.dataset.shown = String(window.scrollY < window.innerHeight * 0.5 || bar.matches(":focus-within"));
+    bar.inert = bar.dataset.shown !== "true";
+  }
+  if (window.matchMedia("(max-width: 899px)").matches) syncOffer();
+  else bar.inert = true;
+  window.setTimeout(syncOffer, 1400);
+  window.addEventListener("scroll", syncOffer, { passive: true });
 })();
 
 // Reusable ARIA tablist keyboard navigation helper
@@ -393,20 +438,14 @@ function syncRetinaImagesForTheme(theme) {
 }
 
 // Theme switcher (Light / Dark)
-const savedTheme = localStorage.getItem("kitferry-site-theme");
-if (savedTheme === "light" || savedTheme === "dark") {
-  document.documentElement.setAttribute("data-theme", savedTheme);
-}
+const savedTheme = readStored("kitferry-site-theme");
+document.documentElement.dataset.theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : getEffectiveTheme();
 syncRetinaImagesForTheme(getEffectiveTheme());
 
 function toggleSiteTheme() {
   const next = getEffectiveTheme() === "dark" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", next);
-  try {
-    localStorage.setItem("kitferry-site-theme", next);
-  } catch {
-    // Ignore storage errors in restricted browsing modes
-  }
+  writeStored("kitferry-site-theme", next);
   syncRetinaImagesForTheme(next);
 }
 
@@ -423,9 +462,7 @@ themeObserver.observe(document.documentElement, {
   attributeFilter: ["data-theme"]
 });
 
-// Section 2: #product. The real KitFerry app runs in two same-origin iframes (site/app-demo): stacked in depth (old PC in front, new PC behind),
-// opening into a diagonal stacked cascade for pairing and transfer. Under 900px or with reduced motion the same
-// five steps show as real stills of the app instead.
+// Section 2: the two same-origin apps share one story clock at every viewport width.
 const demoRoot = document.querySelector("[data-demo]");
 let openDemoDownloadGate = null;
 if (demoRoot) {
@@ -439,8 +476,12 @@ if (demoRoot) {
   const railButtons = Array.from(demoRoot.querySelectorAll("[data-demo-step]"));
   const resumeAllBtn = demoRoot.querySelector("[data-demo-resume-all]");
   const origin = window.location.origin;
-  const liveQuery = window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)");
-  const mobileStillQuery = window.matchMedia("(max-width: 599px)");
+  const compactQuery = window.matchMedia("(max-width: 899px), (max-height: 520px)");
+  const portraitQuery = window.matchMedia("(max-width: 519px), (max-width: 589px) and (min-height: 521px)");
+  const playBtn = demoRoot.querySelector("[data-demo-play]");
+  const replayBtn = demoRoot.querySelector("[data-demo-replay]");
+  const devices = demoRoot.querySelector(".demo-devices");
+  const deviceButtons = Array.from(devices.querySelectorAll("[data-device]"));
 
   // Five rail steps over the app's six: Choose spans selection through Send choice, Pair lands right on the 6-digit code.
   const RAIL = [
@@ -469,22 +510,29 @@ if (demoRoot) {
   }));
   const sender = wins.find((w) => w.role === "sender");
   const receiver = wins.find((w) => w.role === "receiver");
+  const player = element("dialog", "demo-player");
+  let expanded = false;
+  // Install the player before creating either iframe. Entering the top layer then keeps both documents alive.
+  player.setAttribute("aria-labelledby", "product-title");
+  player.open = true;
+  demoBox.before(player);
+  player.append(demoBox, demoRoot.querySelector(".demo-foot"));
 
   const DEFAULT_STORY_SELECTION = { count: 10, bytes: 5656022016, mode: "personal", size: "5.3 GB" };
 
-  let mode = "";
+  let mode = origin === "null" ? "stills" : "live";
   let started = false;
   let inView = false;
-  let nearView = false;
-  let pendingSeek = -1;
+  let userPaused = reducedMotionQuery.matches;
+  let readyTimer = 0;
+  let pendingSeek = null;
   let gateWin = null;
-  let gatePausedAutoplay = false;
+  let gateTrigger = null;
+  let focusPickerWhenReady = false;
   let railIndex = 1;
-  let manualFocus = false;
+  let manualFocus = null;
   let lastPaintedP = "";
   let latestSelection = { ...DEFAULT_STORY_SELECTION };
-  let lastBoxTop = null;
-  let modeSwitching = false;
 
   // The page keeps one story clock for both windows: it runs while the stage is on screen and a window plays.
   const clock = { base: 0, since: 0, running: false };
@@ -497,6 +545,7 @@ if (demoRoot) {
   const active = () => inView && !document.hidden;
   const anyVisitor = () => wins.some((w) => w.mode === "visitor");
   const anySeeking = () => wins.some((w) => w.seeking);
+  const canPlay = () => mode === "live" && active() && !userPaused && !gateWin && !anyVisitor() && !anySeeking();
 
   function syncPeerSelection(selection) {
     if (!selection || typeof selection !== "object") return;
@@ -523,7 +572,7 @@ if (demoRoot) {
   function syncTimelapse() {
     if (!timelapseBadge) return;
     const factor = Math.max(1, ...wins.map((w) => w.timelapse || 1));
-    const show = mode === "live" && factor > 1 && !anyVisitor() && active() && !gatePausedAutoplay;
+    const show = factor > 1 && clock.running;
     if (show) {
       timelapseBadge.textContent = t("timelapseBadge", { factor });
       timelapseBadge.hidden = false;
@@ -532,34 +581,32 @@ if (demoRoot) {
     }
   }
 
-  function syncFrameInert(layout) {
-    wins.forEach((w) => {
-      if (!w.frame || !w.ready) return;
-      w.frame.inert = layout === "handoff" ? false : !w.el.hasAttribute("data-front");
-    });
-  }
-
   function syncLayout() {
-    if (!demoStage || mode !== "live") return;
-    const prevLayout = demoStage.dataset.layout;
-    const isHandoff = !manualFocus && railIndex >= 2;
-    if (!manualFocus && !anyVisitor()) {
-      if (prevLayout !== "handoff" && isHandoff && receiver) {
-        wins.forEach((w) => w.el.toggleAttribute("data-front", w === receiver));
-      } else if (prevLayout === "handoff" && !isHandoff && sender) {
-        wins.forEach((w) => w.el.toggleAttribute("data-front", w === sender));
-      }
-    }
-    const nextLayout = isHandoff
-      ? "handoff"
-      : receiver?.el.hasAttribute("data-front")
-        ? "focus-receiver"
-        : "focus-sender";
-    if (prevLayout !== nextLayout) {
+    const compact = compactQuery.matches;
+    const both = !compact && !expanded && (manualFocus === "both" || (!manualFocus && railIndex >= 2));
+    const front = receiver.el.hasAttribute("data-front") ? receiver : sender;
+    const moveFocus = wins.some((w) => w !== front && w.expand === document.activeElement);
+    const nextLayout = both ? "handoff" : `focus-${front.role}`;
+    if (demoStage.dataset.layout !== nextLayout) {
       demoStage.dataset.layout = nextLayout;
       if (gateWin) window.requestAnimationFrame(placeGate);
     }
-    syncFrameInert(nextLayout);
+    const selected = both ? "both" : front.role;
+    devices.dataset.selected = selected;
+    deviceButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.device === selected)));
+    const interactive = !compact || anyVisitor();
+    demoRoot.toggleAttribute("data-interactive", interactive);
+    wins.forEach((w) => {
+      const background = !both && w !== front;
+      w.el.querySelector("[data-demo-raise]").disabled = !background || compact || expanded;
+      if (w.frame) w.frame.inert = !interactive || background || !w.ready || w.seeking;
+      if (w.expand) {
+        w.expand.ariaLabel = t(expanded ? "tour.collapse" : "tour.enlarge");
+        w.expand.title = w.expand.ariaLabel;
+        w.expand.setAttribute("aria-expanded", String(expanded));
+      }
+    });
+    if (moveFocus) front.expand?.focus({ preventScroll: true });
   }
 
   function paintRail() {
@@ -585,7 +632,7 @@ if (demoRoot) {
       setClock(storyLength);
       clock.running = false;
       // Each iframe's DemoStory.run() pauses itself once its final resting DOM frame lands (Sent / 92%).
-      if (tryPickingBtn && !anyVisitor()) tryPickingBtn.hidden = false;
+      syncTools();
       syncTimelapse();
     }
   }
@@ -596,8 +643,18 @@ if (demoRoot) {
     if (clock.running) rafId = window.requestAnimationFrame(tick);
   }
 
+  function syncPlayback() {
+    const playing = canPlay() && clockNow() < storyLength;
+    if (started && mode === "live" && !anySeeking() && !anyVisitor()) {
+      wins.forEach((w) => post(w, { type: playing ? "start" : "pause" }));
+    }
+    syncClock();
+    syncTimelapse();
+    syncTools();
+  }
+
   function syncClock() {
-    const run = mode === "live" && started && active() && !anyVisitor() && !gatePausedAutoplay && !anySeeking() && wins.some((w) => w.mode === "autoplay") && clockNow() < storyLength;
+    const run = started && canPlay() && clockNow() < storyLength;
     if (run !== clock.running) {
       setClock(clockNow());
       clock.running = run;
@@ -610,10 +667,8 @@ if (demoRoot) {
   }
 
   function setRail(index) {
-    const prevRail = railIndex;
-    if (!anyVisitor() && prevRail < 2 && index >= 2) {
-      manualFocus = false;
-    }
+    const changeSide = (railIndex >= 2) !== (index >= 2);
+    if (changeSide && !manualFocus && !anyVisitor()) resetFrontForStep(index);
     railIndex = index;
     lastPaintedP = "";
     railButtons.forEach((btn, i) => {
@@ -622,18 +677,19 @@ if (demoRoot) {
       btn.toggleAttribute("data-past", i < index);
       if (i !== index) btn.style.removeProperty("--p");
     });
-    if (mode === "live" && started) {
-      const initial = anyVisitor() ? "1" : "0";
-      railButtons[index]?.style.setProperty("--p", initial);
-      lastPaintedP = initial;
-      paintRail();
-    }
+    if (mode === "live" && started) paintRail();
     syncLayout();
   }
 
   function syncTools() {
-    if (resumeAllBtn) resumeAllBtn.hidden = !(mode === "live" && anyVisitor());
-    if (tryPickingBtn && anyVisitor()) tryPickingBtn.hidden = true;
+    const finished = clockNow() >= storyLength;
+    const watching = mode === "live" && !anyVisitor();
+    const playing = watching && !userPaused && !gateWin && !finished;
+    playBtn.toggleAttribute("data-playing", playing);
+    playBtn.ariaLabel = !watching ? resumeAllBtn.textContent : finished ? replayBtn.ariaLabel : t(playing ? "orbitPause" : "orbitPlay");
+    playBtn.title = playBtn.ariaLabel;
+    resumeAllBtn.hidden = !anyVisitor();
+    tryPickingBtn.hidden = !watching || (!compactQuery.matches && !finished);
   }
 
   function post(win, message) {
@@ -642,33 +698,71 @@ if (demoRoot) {
   }
 
   function setPosterForStep(win, stepName) {
-    if (!win?.poster) return;
-    const theme = getEffectiveTheme();
-    const base = `demo-${win.role}-${stepName}`;
-    win.poster.setAttribute("data-screen-base", base);
-    win.poster.src = screenSrc(base, theme);
+    const base = `demo-${win.role}-${stepName}${portraitQuery.matches ? "-mobile" : ""}`;
+    if (win.poster.dataset.screenBase !== base) {
+      win.poster.dataset.screenBase = base;
+      win.poster.src = screenSrc(base, getEffectiveTheme());
+    }
+    win.poster.alt = win.role === "sender" ? RAIL[railIndex].alt
+      : `${t("demoFrameTitles.receiver")} · ${railButtons[railIndex].textContent.trim()}`;
   }
 
+  function usePosters() {
+    window.clearTimeout(readyTimer);
+    closeGate(false, false, false);
+    mode = "stills";
+    demoRoot.dataset.mode = mode;
+    wins.forEach((win) => {
+      window.clearTimeout(win.seekTimer);
+      win.frame?.remove();
+      win.frame = null;
+      win.ready = false;
+      win.seeking = false;
+      win.el.removeAttribute("data-live");
+      setPosterForStep(win, RAIL[railIndex].still);
+    });
+    setRail(railIndex);
+    syncPlayback();
+  }
+
+  // A seek remounts the app. Keep both old frames covered until the slower PC has reached its target.
   function setWindowSeeking(win, on) {
     window.clearTimeout(win.seekTimer);
-    win.seekTimer = 0;
-    win.seeking = Boolean(on);
+    win.seeking = on;
     if (on) {
       win.el.removeAttribute("data-live");
-      win.seekTimer = window.setTimeout(() => {
-        win.seeking = false;
-        if (win.ready) win.el.setAttribute("data-live", "");
-        syncClock();
-      }, 2500);
-    } else if (win.ready) {
-      window.requestAnimationFrame(() => win.el.setAttribute("data-live", ""));
+      win.frame.inert = true;
+      win.seekTimer = window.setTimeout(usePosters, 15000);
     }
     syncClock();
   }
 
+  function revealWindows() {
+    if (anySeeking() || !wins.every((w) => w.ready)) return;
+    if (pendingSeek) {
+      const { index, opts } = pendingSeek;
+      pendingSeek = null;
+      performSeek(index, opts);
+      return;
+    }
+    wins.forEach((w) => {
+      w.poster.alt = "";
+      w.el.setAttribute("data-live", "");
+    });
+    syncLayout();
+    syncPlayback();
+    if (focusPickerWhenReady) {
+      if (document.activeElement === document.body || document.activeElement === tryPickingBtn) {
+        sender.frame.focus({ preventScroll: true });
+      }
+      focusPickerWhenReady = false;
+    }
+  }
+
   function loadFrames() {
+    if (mode !== "live" || sender.frame) return;
+    readyTimer = window.setTimeout(usePosters, 15000);
     wins.forEach((win) => {
-      if (win.frame || !win.view) return;
       const frame = document.createElement("iframe");
       frame.className = "demo-frame";
       frame.title = t(win.role === "sender" ? "demoFrameTitles.sender" : "demoFrameTitles.receiver");
@@ -676,162 +770,121 @@ if (demoRoot) {
       frame.height = "624";
       frame.inert = true;
       frame.src = `${win.view.getAttribute("data-demo-src")}&theme=${getEffectiveTheme()}`;
+      frame.addEventListener("load", () => {
+        // Let an input or an app dialog consume Escape first, before the app's window-level Back command.
+        const doc = frame.contentDocument;
+        doc?.addEventListener("keydown", (event) => {
+          if (!expanded || event.key !== "Escape" || event.defaultPrevented || doc.querySelector("dialog[open], [aria-modal=true]")) return;
+          event.preventDefault();
+          event.stopPropagation();
+          if (gateWin) closeGate(false, true);
+          else toggleExpansion();
+        });
+      });
       frame.addEventListener("focus", () => {
-        if (demoStage?.dataset.layout === "handoff") {
+        if (demoStage.dataset.layout === "handoff") {
           wins.forEach((w) => w.el.toggleAttribute("data-front", w === win));
-        } else {
+        } else if (!win.el.hasAttribute("data-front")) {
           raise(win, true);
         }
       });
-      win.view.append(frame);
       win.frame = frame;
+      const canvas = element("div", "demo-canvas");
+      canvas.append(frame);
+      win.view.append(canvas);
     });
   }
 
   function raise(win, byUser = false) {
-    const changed = !win.el.hasAttribute("data-front");
-    const leavingHandoff = demoStage?.dataset.layout === "handoff";
-    if (byUser && (changed || leavingHandoff)) manualFocus = true;
-    if (changed) {
+    if (byUser) manualFocus = win.role;
+    if (!win.el.hasAttribute("data-front")) {
       wins.forEach((w) => w.el.toggleAttribute("data-front", w === win));
       if (gateWin && gateWin !== win) closeGate(false, false);
     }
     syncLayout();
-    if (anyVisitor()) {
-      post(win, { type: "sync-step" });
-    }
+    if (anyVisitor() && !win.seeking) post(win, { type: "sync-step" });
   }
 
   function leader() {
-    if (anyVisitor()) {
-      return wins.find((w) => w.el.hasAttribute("data-front")) || sender;
-    }
-    return sender;
+    return anyVisitor() ? wins.find((w) => w.el.hasAttribute("data-front")) || sender : sender;
   }
 
-  function startStoryAt(stepIndex) {
-    const firstColdChoose = !started && stepIndex === 1 && wins.every((w) => w.step === "choose");
-    started = true;
-    manualFocus = false;
-    if (tryPickingBtn) tryPickingBtn.hidden = true;
-    const step = RAIL[stepIndex].seek;
-    const shouldPlay = active();
-    wins.forEach((w) => {
-      w.mode = "autoplay";
-      w.timelapse = 1;
-      if (firstColdChoose) {
-        if (shouldPlay) post(w, { type: "start" });
-      } else {
-        setPosterForStep(w, RAIL[stepIndex].still);
-        post(w, { type: "seek", step, play: shouldPlay });
-      }
-    });
-    setClock(stepTimes[step]);
-    resetFrontForStep(stepIndex);
-    setRail(stepIndex);
-    syncClock();
-    syncTimelapse();
-  }
-
-  function maybeStart() {
-    if (started || mode !== "live" || !active() || !wins.every((w) => w.ready)) return;
-    const target = pendingSeek >= 0 ? pendingSeek : 1;
-    pendingSeek = -1;
-    startStoryAt(target);
-  }
-
-  // On screen the windows play; scrolled away or in a background tab they hold where they are.
   function onViewChange() {
-    if (mode === "stills") {
-      syncStillsTimer();
-      return;
+    if (mode !== "live" || !wins.every((w) => w.ready)) return;
+    if (!started && active()) {
+      started = true;
+      wins.forEach((w) => { w.mode = "autoplay"; });
+      setClock(stepTimes.choose);
+      setRail(1);
     }
-    if (!started) {
-      maybeStart();
-      return;
-    }
-    wins.forEach((w) => {
-      if (w.mode === "autoplay") post(w, { type: active() && !gatePausedAutoplay ? "start" : "pause" });
-    });
-    syncClock();
-    syncTimelapse();
+    syncPlayback();
   }
 
   function keepWatching() {
     if (!anyVisitor()) return;
-    manualFocus = false;
-    gatePausedAutoplay = false;
+    userPaused = false;
+    manualFocus = null;
     resetSelectionToDefault();
-    if (tryPickingBtn) tryPickingBtn.hidden = true;
-    const t = Math.round(clockNow());
-    const targetRail = t < stepTimes.choose ? 0 : t < stepTimes.pair ? 1 : t < stepTimes.transfer ? 2 : t < stepTimes.done ? 3 : 4;
+    const time = Math.round(clockNow());
+    const target = RAIL.findLastIndex(({ seek }) => stepTimes[seek] <= time);
     wins.forEach((w) => {
       w.mode = "autoplay";
-      post(w, { type: "resume", t });
+      setWindowSeeking(w, true);
+      post(w, { type: "resume", t: time, play: false });
     });
-    setClock(t);
-    resetFrontForStep(targetRail);
-    setRail(targetRail);
-    syncLayout();
-    syncClock();
+    resetFrontForStep(target);
+    setRail(target);
     syncTools();
     syncTimelapse();
   }
 
   function seekTo(index, opts = {}) {
-    if (mode === "stills") {
-      showStill(index, true);
-      return;
-    }
     closeGate(false, false, false);
-    gatePausedAutoplay = false;
-    manualFocus = false;
-    if (!opts.visitor) resetSelectionToDefault();
-    if (tryPickingBtn) tryPickingBtn.hidden = true;
+    manualFocus = null;
     resetFrontForStep(index);
+    setClock(stepTimes[RAIL[index].seek]);
     setRail(index);
-    if (!wins.every((w) => w.ready)) {
-      pendingSeek = index;
+    wins.forEach((w) => setPosterForStep(w, RAIL[index].still));
+    if (mode !== "live") return;
+    if (!wins.every((w) => w.ready) || anySeeking()) {
+      pendingSeek = { index, opts };
+      loadFrames();
       return;
     }
+    performSeek(index, opts);
+  }
+
+  // Device selection can change while the other PC loads. Only the seek belongs in the queue.
+  function performSeek(index, opts) {
+    focusPickerWhenReady = Boolean(opts.focusPicker);
     started = true;
-    const step = RAIL[index].seek;
-    const shouldPlay = typeof opts.play === "boolean" ? opts.play : active();
+    if (!opts.visitor) resetSelectionToDefault();
     wins.forEach((w) => {
-      setPosterForStep(w, RAIL[index].still);
       w.mode = opts.visitor ? "visitor" : "autoplay";
       w.timelapse = 1;
-      post(w, { type: "seek", step, play: shouldPlay });
+      setWindowSeeking(w, true);
     });
-    setClock(stepTimes[step]);
-    if (opts.focusSender && sender) raise(sender, true);
+    // Even when in view, start together only after both seeking:false replies.
+    const shouldPlay = canPlay();
+    const step = RAIL[index].seek;
+    wins.forEach((w) => post(w, { type: "seek", step, play: shouldPlay }));
     syncLayout();
-    syncClock();
     syncTools();
     syncTimelapse();
   }
 
   function replay() {
-    closeGate(false, false, false);
-    gatePausedAutoplay = false;
-    if (!wins.every((w) => w.ready)) return;
-    started = true;
-    manualFocus = false;
-    resetSelectionToDefault();
-    if (tryPickingBtn) tryPickingBtn.hidden = true;
-    wins.forEach((w) => {
-      setPosterForStep(w, "scan");
-      w.mode = "autoplay";
-      w.timelapse = 1;
-      post(w, { type: "restart" });
-    });
-    raise(sender, false);
-    setClock(0);
-    setRail(0);
-    syncLayout();
-    syncClock();
-    syncTools();
-    syncTimelapse();
+    userPaused = false;
+    seekTo(0);
+  }
+
+  function revealStage() {
+    if (expanded) return;
+    const top = demoBox.getBoundingClientRect().top;
+    const limit = (header?.getBoundingClientRect().bottom || 0) + 12;
+    if (top < limit - 10) {
+      window.scrollBy({ top: top - limit, behavior: reducedMotionQuery.matches ? "instant" : "smooth" });
+    }
   }
 
   // The gate speaks for the app, with the visitor's own selection on this example PC.
@@ -900,7 +953,7 @@ if (demoRoot) {
     if (!gateWin || !demoBox) return;
     const box = demoBox.getBoundingClientRect();
     const view = gateWin.view.getBoundingClientRect();
-    const width = Math.min(500, Math.max(280, view.width - 16));
+    const width = Math.min(500, view.width - 16, box.width - 16);
     const nextWidth = `${Math.round(width)}px`;
     if (gate.style.width !== nextWidth) gate.style.width = nextWidth;
     const alignRight = gateWin === receiver && gate.getAttribute("data-intent") === "receiveFromPC";
@@ -929,14 +982,6 @@ if (demoRoot) {
 
   function openGate(win, intent, selection, directDownload = null) {
     if (!gate || mode !== "live") return;
-    if (!gatePausedAutoplay && !anyVisitor() && clockNow() < storyLength && wins.some((w) => w.mode === "autoplay")) {
-      gatePausedAutoplay = true;
-      wins.forEach((w) => {
-        if (w.mode === "autoplay") post(w, { type: "pause" });
-      });
-      syncClock();
-      syncTimelapse();
-    }
     if (directDownload) {
       if (gateTitle) gateTitle.textContent = directDownload.title;
       if (gateBody) gateBody.textContent = directDownload.body;
@@ -957,7 +1002,9 @@ if (demoRoot) {
     if (prevLayout !== "handoff" || win === sender) {
       raise(win, true);
     }
+    gateTrigger = directDownload ? win.el.querySelector(".demo-get") : win.frame;
     gateWin = win;
+    syncPlayback();
     gate.setAttribute("data-intent", String(intent || "other"));
     gate.hidden = false;
     broadcastGateState(true);
@@ -987,24 +1034,20 @@ if (demoRoot) {
     if (!gateWin) return;
     window.cancelAnimationFrame(gateTrackRaf);
     gateTrackRaf = 0;
-    const win = gateWin;
-    const shouldRestartAutoplay = gatePausedAutoplay && resumeGateAutoplay && !anyVisitor() && active() && clockNow() < storyLength;
-    gatePausedAutoplay = false;
+    const trigger = gateTrigger;
+    gateTrigger = null;
     gateWin = null;
     gate.hidden = true;
     broadcastGateState(false);
     if (resume && anyVisitor()) {
       keepWatching();
-    } else if (shouldRestartAutoplay) {
-      wins.forEach((w) => {
-        if (w.mode === "autoplay") post(w, { type: "start" });
-      });
-      syncClock();
-      syncTimelapse();
+    } else if (resumeGateAutoplay) {
+      if (resume) userPaused = false;
+      syncPlayback();
     }
-    const targetFocus = resume ? leader() : win;
-    if (returnFocus && targetFocus?.frame && !targetFocus.frame.inert) {
-      targetFocus.frame.focus({ preventScroll: true });
+    if (returnFocus) {
+      const target = !resume && trigger && !trigger.inert && trigger.getClientRects().length ? trigger : playBtn;
+      target.focus({ preventScroll: true });
     }
   }
 
@@ -1022,22 +1065,19 @@ if (demoRoot) {
       }
       if (Number.isFinite(data.duration)) storyLength = data.duration;
       post(win, { type: "theme", theme: getEffectiveTheme() });
-      syncFrameInert(demoStage?.dataset.layout || "focus-sender");
-      if (win === receiver && anyVisitor()) {
-        post(receiver, { type: "peer-selection", selection: latestSelection });
+      if (gateWin) post(win, { type: "gate-state", open: true });
+      if (wins.every((w) => w.ready)) {
+        window.clearTimeout(readyTimer);
+        if (started && !anyVisitor()) {
+          post(win, { type: "resume", t: Math.round(clockNow()), play: false });
+        } else {
+          revealWindows();
+          onViewChange();
+        }
       }
-      // The still under a live window is decoration now; the iframe carries the name.
-      if (win.poster) win.poster.alt = "";
-      window.requestAnimationFrame(() => window.requestAnimationFrame(() => win.el.setAttribute("data-live", "")));
-      if (started) {
-        // A window that loads again after the story began joins it at the page's story time.
-        win.mode = anyVisitor() ? "visitor" : "autoplay";
-        post(win, win.mode === "visitor" ? { type: "pause" } : { type: "resume", t: Math.round(clockNow()) });
-      } else {
-        maybeStart();
-      }
-    } else if (data.type === "seeking") {
+    } else if (data.type === "seeking" && win.ready) {
       setWindowSeeking(win, Boolean(data.on));
+      if (!data.on) revealWindows();
     } else if (data.type === "selection" && data.selection && typeof data.selection === "object") {
       syncPeerSelection(data.selection);
     } else if (data.type === "stream-sync" && typeof data.action === "string") {
@@ -1058,13 +1098,9 @@ if (demoRoot) {
         win.timelapse = data.timelapse;
         syncTimelapse();
       }
+      if (!win.ready || anySeeking()) return;
       const nextRail = RAIL_OF[data.step];
-      if (win === sender && nextRail < 2 && demoStage?.dataset.layout === "handoff") {
-        wins.forEach((w) => w.el.toggleAttribute("data-front", w === sender));
-        if (mode === "live") setRail(nextRail);
-      } else if (win === leader() && mode === "live") {
-        setRail(nextRail);
-      }
+      if (win === leader()) setRail(nextRail);
     } else if (data.type === "active") {
       if (demoStage?.dataset.layout === "handoff") {
         wins.forEach((w) => w.el.toggleAttribute("data-front", w === win));
@@ -1081,7 +1117,6 @@ if (demoRoot) {
       syncTimelapse();
     } else if (data.type === "user") {
       // Pause only the OTHER non-visitor window so the active window never gets frozen mid-transition.
-      gatePausedAutoplay = false;
       win.mode = "visitor";
       win.timelapse = 1;
       wins.forEach((w) => {
@@ -1106,53 +1141,121 @@ if (demoRoot) {
     }
   });
 
+  let inlineTop = 0;
+  function restorePlayerPosition() {
+    if (expanded) return;
+    const box = demoBox.getBoundingClientRect();
+    const minTop = (header?.offsetHeight || 0) + 10;
+    const top = Math.max(minTop, Math.min(inlineTop, window.innerHeight - box.height - 8));
+    if (Math.abs(box.top - top) > 1) window.scrollBy({ top: box.top - top, behavior: "instant" });
+  }
+
+  function toggleExpansion() {
+    if (!expanded) {
+      inlineTop = demoBox.getBoundingClientRect().top;
+      demoRoot.style.minHeight = `${demoRoot.offsetHeight}px`;
+    }
+    player.close();
+    expanded = !expanded;
+    if (expanded) {
+      player.showModal();
+    } else {
+      player.open = true;
+      demoRoot.style.removeProperty("min-height");
+    }
+    syncLayout();
+    placeGate();
+    wins.find(w => w.el.hasAttribute("data-front")).expand.focus({ preventScroll: true });
+    if (!expanded) {
+      restorePlayerPosition();
+      window.requestAnimationFrame(restorePlayerPosition);
+    }
+  }
+  player.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    if (gateWin) closeGate(false, true);
+    else if (expanded) toggleExpansion();
+  });
+
   wins.forEach((win) => {
+    if (typeof player.showModal === "function") {
+      win.expand = element("button", "screen-open demo-expand");
+      win.expand.type = "button";
+      win.expand.dataset.demoExpand = "";
+      win.expand.addEventListener("click", toggleExpansion);
+      win.el.querySelector(".demo-bar").append(win.expand);
+    }
     win.el.addEventListener("transitionend", (e) => {
       if (e.target === win.el && e.propertyName === "transform" && gateWin) placeGate();
     });
     win.el.querySelector("[data-demo-raise]")?.addEventListener("click", () => {
       raise(win, true);
-      win.frame?.focus({ preventScroll: true });
+      if (win.frame && !win.frame.inert) win.frame.focus({ preventScroll: true });
     });
-    win.el.querySelector(".demo-bar")?.addEventListener("pointerdown", (e) => {
+    win.el.querySelector(".demo-bar")?.addEventListener("click", (e) => {
       if (e.target.closest("a, button")) return;
-      if (demoStage?.dataset.layout === "handoff" && railIndex >= 3) {
-        wins.forEach((w) => w.el.toggleAttribute("data-front", w === win));
-        if (gateWin && gateWin !== win) closeGate(false, false);
-        if (anyVisitor()) post(win, { type: "sync-step" });
-      } else {
-        raise(win, true);
-      }
+      raise(win, true);
     });
   });
 
   gate?.querySelector("[data-demo-keep-watching]")?.addEventListener("click", () => closeGate(true, true));
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || !gateWin) return;
-    if (modal && ((isNativeDialog && modal.open) || (!isNativeDialog && !modal.hidden))) return;
+    if (modal?.open) return;
     e.preventDefault();
     closeGate(false, true);
   });
 
-  resumeAllBtn?.addEventListener("click", () => {
+  resumeAllBtn?.addEventListener("click", (event) => {
+    if (event.detail === 0) playBtn.focus({ preventScroll: true });
     if (gateWin) closeGate(true, false);
     else keepWatching();
   });
-  tryPickingBtn?.addEventListener("click", () => {
-    seekTo(1, { play: false, visitor: true, focusSender: true });
-    sender?.frame?.focus({ preventScroll: true });
+  tryPickingBtn?.addEventListener("click", (event) => {
+    seekTo(1, { visitor: true, focusPicker: event.detail === 0 });
+    revealStage();
   });
-  demoRoot.querySelector("[data-demo-replay]")?.addEventListener("click", replay);
+  replayBtn.title = replayBtn.ariaLabel;
+  replayBtn.addEventListener("click", () => {
+    replay();
+    revealStage();
+  });
 
+  // The same localized step text names the compact icons and forms the visible caption.
+  const symbols = [
+    "M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4m-6 0H5a1 1 0 0 1-1-1v-4M4 12h16",
+    "M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M8 11l4 4L21 5",
+    "M10 13.5a4.5 4.5 0 0 1 0-6.5l3-3a4.6 4.6 0 0 1 6.5 6.5l-1.6 1.6M14 10.5a4.5 4.5 0 0 1 0 6.5l-3 3a4.6 4.6 0 0 1-6.5-6.5l1.6-1.6",
+    "M3 8h17m-4-4 4 4-4 4m5 4H4m4-4-4 4 4 4",
+    "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-13 0 3 3 5-6"
+  ];
   railButtons.forEach((btn, i) => {
-    btn.addEventListener("click", () => seekTo(i));
+    const text = document.createElement("span");
+    text.append(...btn.childNodes);
+    const detail = text.cloneNode(true);
+    detail.className = "demo-detail";
+    detail.setAttribute("aria-hidden", "true");
+    btn.after(detail);
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(icon.namespaceURI, "path");
+    path.setAttribute("d", symbols[i]);
+    icon.append(path);
+    btn.append(icon, text);
+    btn.title = text.querySelector("strong").textContent.trim();
+    btn.addEventListener("click", () => {
+      seekTo(i);
+      revealStage();
+    });
     btn.addEventListener("keydown", (e) => {
       const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
       if (!d) return;
       e.preventDefault();
       const j = (i + d + railButtons.length) % railButtons.length;
-      railButtons[j].focus();
+      railButtons[j].focus({ preventScroll: true });
       seekTo(j);
+      revealStage();
     });
   });
 
@@ -1161,64 +1264,90 @@ if (demoRoot) {
     wins.forEach((w) => post(w, { type: "theme", theme }));
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-  // Stills: the same five steps as real screenshots of the app, for phones and for reduced motion.
-  let stillIndex = 1;
-  let stillTimer = 0;
-  let stillsAuto = false;
-
-  function stillBaseFor(stillName) {
-    return mobileStillQuery.matches ? `demo-sender-${stillName}-mobile` : `demo-sender-${stillName}`;
+  // The frame owns input only after an explicit takeover on touch screens. Until then the
+  // browser can scroll vertically or pinch to zoom anywhere over either device.
+  let drag = null;
+  function endSwipe(e) {
+    if (!drag || drag.id !== e.pointerId) return;
+    // Moving implicit touch capture from the view to the stage releases the child first.
+    if (e.type === "lostpointercapture" && e.target !== demoStage) return;
+    const { start, time, dx, front } = drag;
+    drag = null;
+    delete demoStage.dataset.dragging;
+    wins.forEach((w) => w.el.style.removeProperty("transform"));
+    if (e.type !== "pointerup" || !dx) return;
+    const distance = Math.abs(e.clientX - start);
+    const fast = distance / Math.max(1, e.timeStamp - time) > 0.45;
+    if (distance < (fast ? 22 : 48)) return;
+    if (front === sender && dx < 0) raise(receiver, true);
+    else if (front === receiver && dx > 0) raise(sender, true);
   }
 
-  function showStill(index, byVisitor) {
-    stillIndex = (index + RAIL.length) % RAIL.length;
-    const step = RAIL[stillIndex];
-    const theme = getEffectiveTheme();
-    const base = stillBaseFor(step.still);
-    if (sender.poster) {
-      sender.poster.setAttribute("data-screen-base", base);
-      sender.poster.src = screenSrc(base, theme);
-      sender.poster.alt = step.alt;
-    }
-    setRail(stillIndex);
-    if (byVisitor && stillsAuto) {
-      stillsAuto = false;
-      syncStillsTimer();
-    }
-    const next = RAIL[(stillIndex + 1) % RAIL.length];
-    new Image().src = screenSrc(stillBaseFor(next.still), theme);
-  }
-
-  function syncStillsTimer() {
-    window.clearInterval(stillTimer);
-    stillTimer = 0;
-    if (mode === "stills" && stillsAuto && active()) {
-      stillTimer = window.setInterval(() => showStill(stillIndex + 1, false), 4000);
-    }
-  }
-
-  demoRoot.querySelector("[data-demo-prev]")?.addEventListener("click", () => showStill(stillIndex - 1, true));
-  demoRoot.querySelector("[data-demo-next]")?.addEventListener("click", () => showStill(stillIndex + 1, true));
-  if (sender.view) {
-    let swipeFrom = null;
-    sender.view.addEventListener("pointerdown", (e) => {
-      if (mode !== "stills") {
-        swipeFrom = null;
+  demoStage.addEventListener("pointerdown", (e) => {
+    if (drag || !compactQuery.matches || !e.isPrimary || e.button !== 0 || e.target.closest("a")) return;
+    drag = { id: e.pointerId, start: e.clientX, top: e.clientY, time: e.timeStamp, dx: 0,
+      front: sender.el.hasAttribute("data-front") ? sender : receiver };
+  });
+  demoStage.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (e.pointerType === "mouse" && !e.buttons) return endSwipe(e);
+    const dx = e.clientX - drag.start;
+    if (!drag.dx) {
+      if (Math.abs(dx) < 7) return;
+      if (Math.abs(e.clientY - drag.top) > Math.abs(dx)) {
+        drag = null;
         return;
       }
-      if (e.pointerType !== "touch") e.preventDefault();
-      swipeFrom = e.clientX;
+      demoStage.setPointerCapture(e.pointerId);
+      demoStage.dataset.dragging = "";
+    }
+    drag.dx = dx;
+    if (reducedMotionQuery.matches) return;
+    const forward = drag.front === sender ? dx < 0 : dx > 0;
+    const pull = Math.tanh(dx / 175);
+    const depth = forward ? Math.abs(pull) : 0;
+    const back = drag.front === sender ? receiver : sender;
+    drag.front.el.style.transform = `translate3d(${pull * (forward ? 32 : 9)}%, 36px, 0) scale(${1 - depth * 0.04})`;
+    back.el.style.transform = `translate3d(0, ${depth * 16}px, 0) scale(${0.94 + depth * 0.05})`;
+  });
+  demoStage.addEventListener("lostpointercapture", endSwipe);
+  window.addEventListener("pointerup", endSwipe);
+  window.addEventListener("pointercancel", endSwipe);
+  window.addEventListener("blur", () => {
+    if (drag) endSwipe({ pointerId: drag.id, type: "blur" });
+  });
+
+  deviceButtons.forEach((button) => {
+    const select = () => {
+      revealStage();
+      const device = button.dataset.device;
+      if (device === "both") {
+        if (gateWin) closeGate(false, false);
+        manualFocus = "both";
+        syncLayout();
+      } else {
+        raise(device === "sender" ? sender : receiver, true);
+      }
+    };
+    button.addEventListener("click", select);
+    button.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+      const options = deviceButtons.filter((btn) => (!compactQuery.matches && !expanded) || btn.dataset.device !== "both");
+      const delta = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
+      const target = options[(options.indexOf(button) + delta + options.length) % options.length];
+      event.preventDefault();
+      target.focus({ preventScroll: true });
+      target.click();
     });
-    sender.view.addEventListener("pointerup", (e) => {
-      if (swipeFrom === null) return;
-      const dx = e.clientX - swipeFrom;
-      swipeFrom = null;
-      if (Math.abs(dx) > 40) showStill(stillIndex + (dx < 0 ? 1 : -1), true);
-    });
-    sender.view.addEventListener("pointercancel", () => {
-      swipeFrom = null;
-    });
-  }
+  });
+
+  playBtn.addEventListener("click", () => {
+    if (gateWin) return closeGate(true, false);
+    if (anyVisitor()) return keepWatching();
+    if (clockNow() >= storyLength) return replay();
+    userPaused = !userPaused;
+    syncPlayback();
+  });
 
   // Phones can't install it, so the callout hands over a link to open on the PC.
   const copyBtn = demoRoot.querySelector("[data-demo-copy]");
@@ -1239,56 +1368,25 @@ if (demoRoot) {
     });
   }
 
-  function recordStableBoxTop() {
-    if (modeSwitching || !demoBox) return;
-    lastBoxTop = demoBox.getBoundingClientRect().top;
+  demoRoot.dataset.mode = mode;
+  function updatePosters() {
+    wins.forEach((w) => {
+      setPosterForStep(w, RAIL[railIndex].still);
+      if (w.el.hasAttribute("data-live")) w.poster.alt = "";
+    });
   }
-  window.addEventListener("scroll", recordStableBoxTop, { passive: true });
-
-  function applyMode() {
-    const next = liveQuery.matches && origin !== "null" ? "live" : "stills";
-    if (next === mode) return;
-    const prevMode = mode;
-    const savedTop = prevMode ? lastBoxTop : null;
-    modeSwitching = true;
-    mode = next;
-    demoRoot.setAttribute("data-mode", mode);
-    if (mode === "live") {
-      window.clearInterval(stillTimer);
-      stillTimer = 0;
-      if (nearView) loadFrames();
-      setRail(RAIL_OF[leader().step] ?? railIndex);
-      syncLayout();
-      onViewChange();
-    } else {
-      closeGate(false, false);
-      // Pause every window (including visitor-controlled ones) when collapsing into stills mode.
-      wins.forEach((w) => post(w, { type: "pause" }));
-      syncClock();
-      syncTimelapse();
-      stillsAuto = !reducedMotionQuery.matches;
-      showStill(started ? railIndex : 1, false);
-      syncStillsTimer();
-    }
-    syncTools();
-    if (savedTop !== null && demoBox && savedTop > -300 && savedTop < window.innerHeight) {
-      const afterTop = demoBox.getBoundingClientRect().top;
-      const delta = afterTop - savedTop;
-      if (Math.abs(delta) > 20) {
-        window.scrollBy({ top: delta, behavior: "instant" });
-      }
-    }
-    modeSwitching = false;
-    recordStableBoxTop();
-  }
+  updatePosters();
+  portraitQuery.addEventListener?.("change", updatePosters);
+  syncLayout();
+  syncTools();
+  if (mode === "stills") usePosters();
 
   if ("IntersectionObserver" in window && demoBox) {
     new IntersectionObserver(
       (entries) => {
-        nearView = entries.some((entry) => entry.isIntersecting);
-        if (nearView && mode === "live") loadFrames();
+        if (entries.some((entry) => entry.isIntersecting)) loadFrames();
       },
-      { rootMargin: "900px 0px" }
+      { rootMargin: "420px 0px" }
     ).observe(demoBox);
     new IntersectionObserver(
       (entries) => {
@@ -1304,14 +1402,32 @@ if (demoRoot) {
       },
       { threshold: [0, 0.25, 0.5] }
     ).observe(demoBox);
+  } else {
+    inView = true;
+    loadFrames();
   }
   document.addEventListener("visibilitychange", onViewChange);
   if (typeof ResizeObserver === "function" && demoBox) new ResizeObserver(placeGate).observe(demoBox);
-  liveQuery.addEventListener?.("change", applyMode);
-  mobileStillQuery.addEventListener?.("change", () => {
-    if (mode === "stills") showStill(stillIndex, false);
+  compactQuery.addEventListener?.("change", () => {
+    if (drag) endSwipe({ pointerId: drag.id, type: "pointercancel" });
+    syncLayout();
+    syncTools();
+    placeGate();
   });
-  applyMode();
+  reducedMotionQuery.addEventListener?.("change", () => {
+    if (reducedMotionQuery.matches) {
+      userPaused = true;
+      syncPlayback();
+    }
+  });
+}
+
+// The transfer and the receipt both use the app's binary units.
+function formatBytes(bytes) {
+  for (const [size, unit] of [[2 ** 30, "GB"], [2 ** 20, "MB"], [1024, "KB"]]) {
+    if (bytes >= size) return `${Number((bytes / size).toFixed(1))}\u00a0${unit}`;
+  }
+  return `${bytes}\u00a0B`;
 }
 
 // Section 4: #features. Each row carries its own bytes from site/assets/example-pc.json (the one dataset every part of the
@@ -1331,13 +1447,6 @@ if (sieveLedger) {
   const resetBtn = document.getElementById("ledger-reset");
   let bytesPerSecond = 115343360;
 
-  // 1 GB = 2^30 bytes, at most one decimal.
-  const formatBytes = (bytes) => {
-    for (const [size, unit] of [[2 ** 30, "GB"], [2 ** 20, "MB"], [1024, "KB"]]) {
-      if (bytes >= size) return `${Number((bytes / size).toFixed(1))}\u00a0${unit}`;
-    }
-    return `${bytes}\u00a0B`;
-  };
   // Whatever the language's template, a number never wraps away from the unit after it.
   const formatSeconds = (seconds) => {
     const s = Math.round(seconds);
@@ -1511,8 +1620,14 @@ if (sieveLedger) {
       });
       paintBars();
       syncLedger();
+      if (afterFigure) mountReceipt(data, rows);
     })
-    .catch(() => {});
+    .catch(() => {})
+    .finally(() => {
+      if (!afterFigure) return;
+      delete afterFigure.dataset.preparing;
+      if (!afterFigure.hasAttribute("data-receipt")) afterFigure.querySelector(".receipt-hint")?.remove();
+    });
 
   paintBars();
   syncLedger();
@@ -1915,12 +2030,283 @@ if (appWall) {
   }
 }
 
-// Section 7: #after. Three parts of the finish, one real screen each: the per-app Undo, the sign-in list, the report.
+// The guides and the receipt share the uncropped, localized product captures.
+function element(tag, className, text) {
+  const el = document.createElement(tag);
+  el.className = className;
+  if (text) el.textContent = text;
+  return el;
+}
+
+function openScreen(image, trigger) {
+  if (!image) return;
+  const dialog = element("dialog", "screen-viewer");
+  if (!dialog.showModal) {
+    window.open(image.src, "_blank", "noopener");
+    return;
+  }
+  dialog.setAttribute("closedby", "any");
+  dialog.setAttribute("aria-label", t("tour.view"));
+  const tools = element("div", "viewer-tools");
+  const zoom = element("button", "btn btn-secondary", t("tour.zoom"));
+  zoom.dataset.screenZoom = "";
+  zoom.setAttribute("aria-pressed", "false");
+  const close = element("button", "viewer-close");
+  close.ariaLabel = t("tour.close");
+  close.autofocus = true;
+  const viewport = element("div", "viewer-scroll");
+  viewport.tabIndex = 0;
+  const full = new Image();
+  full.alt = image.alt;
+  zoom.disabled = true;
+  full.addEventListener("load", () => { zoom.disabled = false; });
+  full.addEventListener("error", () => {
+    full.hidden = true;
+    viewport.append(element("p", "viewer-alt", full.alt));
+  });
+  full.src = image.src;
+  full.draggable = false;
+  const toggleZoom = (event) => {
+    if (zoom.disabled) return;
+    const box = full.getBoundingClientRect();
+    const tapped = event.currentTarget === full;
+    const x = tapped && box.width ? (event.clientX - box.left) / box.width : 0.5;
+    const y = tapped && box.height ? (event.clientY - box.top) / box.height : 0.5;
+    const readable = Math.max(full.naturalWidth / 2, Math.min(full.naturalWidth, box.width * 1.75));
+    full.style.setProperty("--viewer-width", `${readable}px`);
+    const expanded = dialog.toggleAttribute("data-zoom");
+    zoom.setAttribute("aria-pressed", String(expanded));
+    zoom.textContent = t(expanded ? "tour.fit" : "tour.zoom");
+    viewport.scrollTo(x * full.clientWidth - viewport.clientWidth / 2, y * full.clientHeight - viewport.clientHeight / 2);
+  };
+  let pan = null;
+  let dragged = false;
+  full.addEventListener("pointerdown", (event) => {
+    dragged = false;
+    if (event.pointerType !== "mouse" || event.button !== 0 || !dialog.hasAttribute("data-zoom")) return;
+    pan = { id: event.pointerId, x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+  });
+  full.addEventListener("pointermove", (event) => {
+    if (!pan || pan.id !== event.pointerId || !event.buttons) return;
+    const dx = event.clientX - pan.x;
+    const dy = event.clientY - pan.y;
+    if (!dragged && Math.hypot(dx, dy) < 5) return;
+    if (!dragged) full.setPointerCapture(pan.id);
+    dragged = true;
+    viewport.scrollTo(pan.left - dx, pan.top - dy);
+  });
+  const finishPan = () => { pan = null; };
+  full.addEventListener("pointerup", finishPan);
+  full.addEventListener("pointercancel", finishPan);
+  full.addEventListener("lostpointercapture", finishPan);
+  full.addEventListener("click", (event) => {
+    if (!dragged) toggleZoom(event);
+  });
+  zoom.addEventListener("click", toggleZoom);
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    dialog.remove();
+    trigger.focus({ preventScroll: true });
+  }, { once: true });
+  tools.append(zoom, close);
+  viewport.append(full);
+  dialog.append(tools, viewport);
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
+function addScreenButton(parent, getImage) {
+  const button = element("button", "screen-open");
+  button.type = "button";
+  button.dataset.screenOpen = "";
+  button.setAttribute("aria-haspopup", "dialog");
+  button.ariaLabel = t("tour.enlarge");
+  button.title = button.ariaLabel;
+  button.addEventListener("click", () => openScreen(getImage(), button));
+  parent.append(button);
+  return button;
+}
+
+document.querySelectorAll(".guide-screen-frame").forEach((frame) => {
+  const img = frame.querySelector("img");
+  if (img) addScreenButton(frame, () => img);
+});
+
+// The finish stays independent of the embedded app. Every action here is reversible.
+// Keep the example undo and sign-in list local to this section. The transfer ledger
+// supplies the localized names and artwork, the story supplies membership and sizes.
+function mountReceipt(data, rows) {
+  const items = data.items.filter((item) => item.inStory);
+  const accounts = items.filter((item) => item.requiresSignIn && !item.needsManualAppInstall);
+  const sources = new Map(rows.map((row) => [row.dataset.item, row]));
+  if (!items.length || !accounts.length || !items.every((item) => sources.has(item.id))) return;
+  const nameOf = (item) => sources.get(item.id).querySelector(".ledger-name").textContent;
+  const iconOf = (item) => sources.get(item.id).querySelector(".ledger-pick img").cloneNode();
+  const head = afterFigure.querySelector(".after-bar");
+  const panel = element("div", "receipt");
+  const summary = element("div", "receipt-summary");
+  const status = element("div", "receipt-status");
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-atomic", "true");
+  const size = element("strong", "receipt-size");
+  size.dataset.receiptSize = "";
+  const progress = element("strong", "receipt-checks");
+  const label = element("span", "receipt-label", t("tour.onPC"));
+  const accountLabel = element("span", "receipt-account-label", t("tour.signedIn"));
+  status.append(label, size, accountLabel, progress);
+  const dock = element("div", "receipt-dock");
+  const list = element("div", "receipt-list");
+  list.setAttribute("role", "group");
+  list.ariaLabel = t("tour.undoHelp");
+  const checklist = element("div", "receipt-signins");
+  const undone = new Set();
+  const checked = new Set();
+  const tiles = new Map();
+  const updateTotal = () => {
+    const remaining = items.reduce((sum, item) => sum + (undone.has(item.id) ? 0 : item.moveBytes), 0);
+    size.textContent = formatBytes(remaining);
+  };
+  const updateProgress = () => {
+    progress.textContent = `${checked.size} / ${accounts.length}`;
+  };
+  // Lead with the app that needs a manual install in the original report.
+  const ordered = [...items].sort((a, b) => Number(b.needsManualAppInstall) - Number(a.needsManualAppInstall));
+  for (const item of ordered) {
+    const tile = element("button", "receipt-tile");
+    tile.type = "button";
+    tile.dataset.receiptItem = item.id;
+    tile.ariaLabel = nameOf(item);
+    tile.title = tile.ariaLabel;
+    tile.toggleAttribute("data-account", accounts.includes(item));
+    tile.append(iconOf(item));
+    dock.append(tile);
+    tiles.set(item.id, tile);
+    const row = element("div", "receipt-entry");
+    const name = nameOf(item);
+    const button = element("button", "receipt-undo");
+    button.type = "button";
+    button.dataset.undoItem = item.id;
+    tile.addEventListener("click", () => {
+      const signingIn = afterFigure.dataset.shot === "signin";
+      const target = signingIn ? checklist.querySelector(`[data-account-id="${item.id}"]`) : button;
+      if (!target) return;
+      if (!signingIn) {
+        const offset = row.getBoundingClientRect().top - list.getBoundingClientRect().top;
+        list.scrollBy({ top: offset - (list.clientHeight - row.offsetHeight) / 2, behavior: reducedMotionQuery.matches ? "instant" : "smooth" });
+      }
+      target.focus({ preventScroll: true });
+      if (signingIn) target.click();
+      else if (!reducedMotionQuery.matches && row.animate) {
+        row.getAnimations().forEach((anim) => anim.cancel());
+        row.animate([{ backgroundColor: "var(--accent-soft)" }, { backgroundColor: "transparent" }], { duration: 760 });
+      }
+    });
+    const render = () => {
+      const off = undone.has(item.id);
+      row.toggleAttribute("data-undone", off);
+      tile.toggleAttribute("data-undone", off);
+      button.textContent = t(off ? "tour.restore" : "tour.undo");
+      button.ariaLabel = `${button.textContent} · ${name}`;
+      button.setAttribute("aria-pressed", String(off));
+    };
+    button.addEventListener("click", () => {
+      if (!undone.delete(item.id)) undone.add(item.id);
+      render();
+      updateTotal();
+    });
+    row.append(iconOf(item), element("span", "receipt-name", name), element("span", "receipt-weight", formatBytes(item.moveBytes)), button);
+    list.append(row);
+    render();
+  }
+  for (const item of accounts) {
+    const row = element("label", "receipt-entry");
+    const box = element("input", "receipt-box");
+    box.type = "checkbox";
+    box.dataset.accountId = item.id;
+    box.addEventListener("change", () => {
+      if (box.checked) checked.add(item.id);
+      else checked.delete(item.id);
+      tiles.get(item.id).toggleAttribute("data-checked", box.checked);
+      updateProgress();
+    });
+    row.append(iconOf(item), element("span", "receipt-name", nameOf(item)), box);
+    checklist.append(row);
+  }
+  updateTotal();
+  updateProgress();
+  summary.append(status, dock);
+  panel.append(summary, list, checklist);
+  head.after(panel);
+  afterFigure.dataset.receipt = data.newPc.hostname;
+  afterFigure.dispatchEvent(new Event("receiptchange"));
+}
+
+function afterScreen() {
+  const key = afterFigure.dataset.shot === "undo" ? "undo" : "report";
+  return afterFigure.querySelector(`[data-after-img="${key}"]`);
+}
+
 const afterFigure = document.getElementById("after-figure");
 if (afterFigure) {
   const afterTabs = Array.from(document.querySelectorAll("[data-after-shot]"));
   const afterCaption = afterFigure.querySelector("[data-after-caption]");
   const afterMark = afterFigure.querySelector(".after-mark");
+  const reportImage = afterFigure.querySelector('[data-after-img="report"]');
+  // Hidden lazy images receive no intersection events, even when the receipt is fully visible.
+  const prepareScreens = () => {
+    afterFigure.querySelectorAll("[data-after-img]").forEach((image) => { image.loading = "eager"; });
+  };
+  if ("IntersectionObserver" in window) {
+    const images = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      prepareScreens();
+      images.disconnect();
+    }, { rootMargin: "400px 0px" });
+    images.observe(afterFigure);
+  } else prepareScreens();
+  const open = addScreenButton(afterFigure.querySelector(".after-bar"), afterScreen);
+  afterFigure.dataset.preparing = "";
+  const caption = afterFigure.querySelector(".after-caption");
+  const hint = element("span", "receipt-hint");
+  const original = element("button", "receipt-original");
+  original.type = "button";
+  original.setAttribute("aria-haspopup", "dialog");
+  original.addEventListener("click", () => openScreen(afterScreen(), original));
+  const pdf = element("a", "receipt-pdf", `${t("tour.openReport")} (PDF)`);
+  pdf.href = `${SITE_ROOT}assets/screens/${PAGE_LANG === "en" ? "" : `${PAGE_LANG}/`}KitFerry-4819.pdf`;
+  pdf.target = "_blank";
+  pdf.rel = "noopener";
+  caption.replaceChildren(hint, pdf, original);
+  original.textContent = t("tour.view");
+  const syncReceipt = () => {
+    const { shot, receipt } = afterFigure.dataset;
+    if (receipt && shot !== "report") afterCaption.textContent = `${t("tour.example")} · ${receipt}`;
+    hint.textContent = shot === "report" ? "" : t(shot === "signin" ? "tour.signinHelp" : "tour.undoHelp");
+    pdf.hidden = shot !== "report";
+  };
+  afterFigure.addEventListener("receiptchange", syncReceipt);
+  syncReceipt();
+  const list = document.querySelector(".after-list");
+  const stacked = window.matchMedia("(max-width: 1060px)");
+  const orient = () => list.setAttribute("aria-orientation", stacked.matches ? "horizontal" : "vertical");
+  orient();
+  stacked.addEventListener?.("change", orient);
+  const finePrint = element("div", "after-descriptions");
+  afterFigure.after(finePrint);
+  list.dataset.enhanced = "";
+  afterTabs.forEach((tab) => {
+    const title = tab.querySelector("strong");
+    const label = element("span", "after-short", t(`tour.${tab.dataset.afterShot}`));
+    const detail = element("span", "after-detail");
+    const body = element("span", "after-body");
+    body.append(...Array.from(tab.childNodes).filter((node) => node !== title));
+    detail.append(body);
+    tab.append(label, detail);
+    const text = body.cloneNode(true);
+    text.dataset.description = tab.dataset.afterShot;
+    finePrint.append(text);
+  });
+  afterFigure.querySelector(".after-view").addEventListener("click", () => open.click());
   let markSwitchTimer = 0;
   let markSwitchRaf = 0;
   const CAPTIONS = {
@@ -1929,7 +2315,17 @@ if (afterFigure) {
     report: t("afterCaptions.report")
   };
   if (afterMark) afterMark.dataset.mark = afterFigure.dataset.shot || "undo";
-  const selectShot = (tab, focus = false) => {
+  let requested = null;
+  const selectShot = async (tab, focus = false) => {
+    requested = tab;
+    if (tab.dataset.afterShot === "report" && !reportImage.complete && reportImage.decode) {
+      prepareScreens();
+      afterFigure.setAttribute("aria-busy", "true");
+      // A failed preview still leaves the full, printable report available.
+      await reportImage.decode().catch(() => {});
+      if (requested !== tab) return;
+    }
+    afterFigure.removeAttribute("aria-busy");
     const prevShot = afterFigure.dataset.shot || "undo";
     afterTabs.forEach((t) => {
       const on = t === tab;
@@ -1940,6 +2336,17 @@ if (afterFigure) {
     afterFigure.dataset.shot = shot;
     afterFigure.setAttribute("aria-labelledby", tab.id);
     if (afterCaption) afterCaption.textContent = CAPTIONS[shot] || "";
+    syncReceipt();
+    if (shot !== prevShot && !reducedMotionQuery.matches) {
+      const surface = afterFigure.querySelector(shot === "report" ? ".after-view" : ".receipt");
+      if (surface?.animate) {
+        surface.getAnimations().forEach((anim) => anim.cancel());
+        surface.animate(
+          [{ opacity: 0.45, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+          { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+      }
+    }
     if (afterMark && shot !== prevShot) {
       window.clearTimeout(markSwitchTimer);
       window.cancelAnimationFrame(markSwitchRaf);
@@ -1975,6 +2382,69 @@ if (afterFigure) {
   });
 }
 
+// The billing tabs reveal the same plan and checkout link that sit side by side on a wide screen.
+const shopPlans = document.querySelector(".audience-shop .plans");
+if (shopPlans) {
+  const narrow = window.matchMedia("(max-width: 760px)");
+  const plans = Array.from(shopPlans.querySelectorAll("[data-plan-card]"));
+  const picker = element("div", "plan-picker");
+  picker.setAttribute("role", "tablist");
+  picker.ariaLabel = document.querySelector(".audience-shop-titlegroup .audience-title").textContent;
+  let selected = plans.findIndex((plan) => plan.hasAttribute("data-featured"));
+  const tabs = plans.map((plan, index) => {
+    const name = plan.querySelector(".plan-name").cloneNode(true);
+    name.querySelector(".plan-flag")?.remove();
+    const tab = element("button", "plan-choice");
+    tab.type = "button";
+    tab.id = `choice-${plan.dataset.planCard}`;
+    plan.id = `offer-${plan.dataset.planCard}`;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", plan.id);
+    tab.append(element("span", "", name.textContent.trim()), element("strong", "", plan.querySelector(".plan-price").textContent));
+    tab.addEventListener("click", () => {
+      tab.focus({ preventScroll: true });
+      select(index);
+    });
+    picker.append(tab);
+    return tab;
+  });
+  function select(index) {
+    selected = index;
+    picker.dataset.selected = String(index);
+    picker.hidden = !narrow.matches;
+    plans.forEach((plan, i) => {
+      const active = selected === i;
+      tabs[i].setAttribute("aria-selected", String(active));
+      tabs[i].tabIndex = active ? 0 : -1;
+      plan.inert = narrow.matches && !active;
+      if (narrow.matches) {
+        plan.setAttribute("role", "tabpanel");
+        plan.setAttribute("aria-labelledby", tabs[i].id);
+      } else {
+        plan.removeAttribute("role");
+        plan.removeAttribute("aria-labelledby");
+      }
+    });
+  }
+  shopPlans.before(picker);
+  bindTablistKeyboard(tabs, (button) => select(tabs.indexOf(button)));
+  narrow.addEventListener?.("change", () => {
+    const focusedPlan = plans.findIndex((plan) => plan.contains(document.activeElement));
+    const hadTabFocus = picker.contains(document.activeElement);
+    select(focusedPlan >= 0 ? focusedPlan : selected);
+    if (!hadTabFocus && focusedPlan < 0) return;
+    const target = narrow.matches ? tabs[selected] : plans[selected].querySelector(".plan-cta");
+    target.focus({ preventScroll: true });
+    requestAnimationFrame(() => {
+      const bounds = target.getBoundingClientRect();
+      if (bounds.top < (header?.offsetHeight || 0) || bounds.bottom > window.innerHeight) {
+        target.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+    });
+  });
+  select(selected);
+}
+
 // Repair Shop Economics Calculator (.roi-card on for-repair-shops.html)
 const roiJobsInput = document.getElementById("roi-jobs");
 if (roiJobsInput) {
@@ -1992,6 +2462,9 @@ if (roiJobsInput) {
     return Number(activeBtn?.getAttribute("data-roi-rate")) || 199;
   };
 
+  const showFigure = (el, value) => {
+    if (el && el.textContent !== value) el.textContent = value;
+  };
   const syncRoiCalculator = () => {
     const min = Number(roiJobsInput.min) || 2;
     const max = Number(roiJobsInput.max) || 80;
@@ -2004,11 +2477,11 @@ if (roiJobsInput) {
     const fillPct = `${Math.max(0, Math.min(100, ((jobs - min) / Math.max(1, max - min)) * 100)).toFixed(1)}%`;
     roiJobsInput.style.setProperty("--fill", fillPct);
 
-    if (roiJobsVal) roiJobsVal.textContent = t("roiCalculator.pcsPerMonth", { jobs: formatNumber(jobs) });
-    if (roiCostPerPc) roiCostPerPc.textContent = perPc;
-    if (roiMetricCaption) roiMetricCaption.textContent = t("roiCalculator.caption", { jobs: formatNumber(jobs) });
-    if (roiRevenue) roiRevenue.textContent = t("roiCalculator.revenuePerMo", { revenue: formatNumber(revenue) });
-    if (roiCostPct) roiCostPct.textContent = pct;
+    showFigure(roiJobsVal, t("roiCalculator.pcsPerMonth", { jobs: formatNumber(jobs) }));
+    showFigure(roiCostPerPc, perPc);
+    showFigure(roiMetricCaption, t("roiCalculator.caption", { jobs: formatNumber(jobs) }));
+    showFigure(roiRevenue, t("roiCalculator.revenuePerMo", { revenue: formatNumber(revenue) }));
+    showFigure(roiCostPct, pct);
   };
 
   roiJobsInput.addEventListener("input", syncRoiCalculator);
@@ -2329,17 +2802,6 @@ if (orbitStage && typeof window.KITFERRY_HERO_ORBIT === "function") {
 (() => {
   const root = document.documentElement;
 
-  // Range inputs show their filled share (static styling, runs in every mode).
-  document.querySelectorAll('.roi-controls input[type="range"]').forEach((input) => {
-    const sync = () => {
-      const min = Number(input.min) || 0;
-      const max = Number(input.max) || 100;
-      input.style.setProperty("--fill", `${((Number(input.value) - min) / (max - min)) * 100}%`);
-    };
-    input.addEventListener("input", sync);
-    sync();
-  });
-
   // Shared off-screen pause observer for ambient infinite loops (#how radar and #start bridge).
   const ambientSections = Array.from(document.querySelectorAll("#how, #start"));
   if (ambientSections.length && "IntersectionObserver" in window) {
@@ -2460,6 +2922,7 @@ if (orbitStage && typeof window.KITFERRY_HERO_ORBIT === "function") {
     ".compare-scroll, .compare-wrap",
     ".audience-home",
     ".audience-shop-head",
+    ".plans",
     ".shop-includes",
     ".after-copy",
     ".after-shot",
@@ -2470,7 +2933,7 @@ if (orbitStage && typeof window.KITFERRY_HERO_ORBIT === "function") {
     ".geo-summary",
     ".roi-card",
   ];
-  const staggered = [".channel-grid > .channel-card", ".plans > .plan", ".faq-list > .faq-item", ".guide-grid-3 > .guide-card"];
+  const staggered = [".channel-grid > .channel-card", ".faq-list > .faq-item", ".guide-grid-3 > .guide-card"];
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -2520,20 +2983,23 @@ if (orbitStage && typeof window.KITFERRY_HERO_ORBIT === "function") {
     lookupRevealEls.forEach((el) => lookupIo.observe(el));
   }
 
-  // Number roll: when a live figure changes, the new value rises 0.2em and sharpens in 320ms.
+  // The slider reads continuously. Only settle its result once the thumb is released.
   const rollTargets = document.querySelectorAll(
-    "[data-ledger-move-total], [data-ledger-stay-total], [data-ledger-full-time], [data-ledger-kf-time], #roi-revenue, #roi-jobs-val"
+    "[data-ledger-move-total], [data-ledger-stay-total], [data-ledger-full-time], [data-ledger-kf-time]"
   );
+  const rolls = new WeakMap();
   const roll = (el) => {
-    if (typeof el.animate !== "function") return;
-    el.animate(
+    if (!el?.animate || reducedMotionQuery.matches) return;
+    rolls.get(el)?.cancel();
+    rolls.set(el, el.animate(
       [
-        { transform: "translateY(0.2em)", opacity: 0.25 },
+        { transform: "translateY(0.16em)", opacity: 0.68 },
         { transform: "none", opacity: 1 },
       ],
-      { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
-    );
+      { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+    ));
   };
+  roiJobsInput?.addEventListener("change", () => roll(document.getElementById("roi-revenue")));
   const mo = new MutationObserver((records) => {
     const seen = new Set();
     for (const r of records) {

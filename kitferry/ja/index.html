@@ -41,6 +41,7 @@
   <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="../assets/fonts/noto-sans-jp-site.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/product-tour.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -307,7 +308,7 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
 
-          <h1 class="hero-title" id="hero-title">新しい <span class="nowrap">Windows&nbsp;11 PC</span>&nbsp;へ、いつものアプリと設定を移行<span class="cjk-end">。</span></h1>
+          <h1 class="hero-title" id="hero-title">新しい <span class="nowrap">Windows&nbsp;11 PC</span>&nbsp;へ、<span class="nowrap">いつもの</span><span class="nowrap">アプリと</span><span class="nowrap">設定を移行</span><span class="cjk-end">。</span></h1>
           <p class="hero-lead">ブラウザ、Discord、ゲームのセーブデータ、クリエイティブツール、Office、各種フォルダーを、まだ動く古い PC&nbsp;からも起動しないドライブからも引き継げます。対応アプリはクリーンに再インストールされ、設定は所定の位置へ収まり、古いキャッシュは旧 PC&nbsp;に残します<span class="cjk-end">。</span></p>
           <div class="hero-actions" id="download">
             <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料アプリをダウンロード</span></a>
@@ -368,7 +369,8 @@
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title" id="product-title">サンプル PC&nbsp;を移行する様子を見る<span class="cjk-end">。</span></h2>
-          <p class="section-lead section-lead-live">ブラウザ上で実際の KitFerry アプリがサンプル PC&nbsp;のデータで動作しています。自由にチェックを付け外しでき、実機が必要な操作に進むとアプリが案内します<span class="cjk-end">。</span></p>
+          <p class="section-lead section-lead-live">2&nbsp;台の PC&nbsp;で移行の様子を追えます。ウィンドウを選んで拡大したり、移すアプリを自分で選んだりできます<span class="cjk-end">。</span></p>
+          <p class="section-lead section-lead-touch">左右にスワイプして 2&nbsp;台の PC&nbsp;を切り替えます。下のステップをタップすると、その場面に移ります<span class="cjk-end">。</span></p>
           <p class="section-lead section-lead-stills">サンプル PC&nbsp;から取得した実画面で手順を確認できます。容量、ルール、画面表示はすべて製品版アプリそのものです<span class="cjk-end">。</span></p>
         </header>
       </div>
@@ -382,10 +384,6 @@
                 <span class="demo-bar-label"><img src="../assets/icons/kitferry.svg" alt="" width="14" height="14"><span class="demo-bar-text">古い PC · ARTHUR-OLD</span></span>
                 <a class="demo-get" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download>KitFerry&nbsp;を入手</a>
                 <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
-                <span class="demo-flip">
-                  <button type="button" data-demo-prev aria-label="前のステップ"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
-                  <button type="button" data-demo-next aria-label="次のステップ"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
-                </span>
               </div>
               <button class="demo-raise" type="button" data-demo-raise aria-label="古い PC のウィンドウを前面に表示"></button>
               <div class="demo-view" data-demo-src="../app-demo/index.html?role=sender&amp;lang=ja">
@@ -418,6 +416,28 @@
         </div>
 
         <div class="demo-foot">
+          <div class="demo-controls">
+            <button class="demo-play" type="button" data-demo-play aria-label="アニメーションを再生">
+              <svg class="demo-play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4.7c0-1.2 1.1-1.8 2.1-1.2l9 5.2c1 .6 1 2 0 2.6l-9 5.2c-1 .6-2.1 0-2.1-1.2Z"/></svg>
+              <svg class="demo-pause-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.4" y="3.4" width="4" height="13.2" rx="1.25"/><rect x="11.6" y="3.4" width="4" height="13.2" rx="1.25"/></svg>
+            </button>
+            <div class="demo-devices" role="group" aria-label="表示する PC を選択" data-selected="sender">
+              <button type="button" data-device="sender" aria-pressed="true">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="1.6"/><path d="M1.5 16h17"/></svg>
+                <span>古い PC</span>
+              </button>
+              <button type="button" data-device="both" aria-label="両方の PC を表示" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="4" width="7" height="12" rx="1.5"/><rect x="11.5" y="4" width="7" height="12" rx="1.5"/></svg>
+              </button>
+              <button type="button" data-device="receiver" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3.5" width="16" height="10.5" rx="1.7"/><path d="M10 14v3m-3 0h6"/></svg>
+                <span>新しい PC</span>
+              </button>
+            </div>
+            <button class="demo-replay" type="button" data-demo-replay aria-label="もう一度再生">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8a6.8 6.8 0 1 1 .4 5.4M3.5 3.6V8h4.4"/></svg>
+            </button>
+          </div>
           <ol class="demo-rail" id="demo-rail" aria-label="移行の 5 つのステップ">
             <li><button type="button" data-demo-step="scan"><strong>1. スキャン。</strong> インストール済みの環境を読み取ります。古い PC&nbsp;の内容は一切変更されません。</button></li>
             <li><button type="button" data-demo-step="choose" aria-current="step"><strong>2. 選択。</strong> アプリとフォルダーにチェックを入れると、移行容量と除外される一時ファイル容量がリアルタイムに更新されます。</button></li>
@@ -429,13 +449,12 @@
             <span class="demo-timelapse" data-demo-timelapse aria-hidden="true" hidden></span>
             <button class="demo-tool" type="button" data-demo-try-picking hidden>アプリ選択を試す</button>
             <button class="demo-tool" type="button" data-demo-resume-all hidden>デモを見続ける</button>
-            <button class="demo-tool" type="button" data-demo-replay>もう一度再生</button>
           </p>
         </div>
 
         <div class="demo-note">
           <p class="demo-note-title">ご自身の PC&nbsp;で KitFerry&nbsp;をお試しください<span class="cjk-end">。</span></p>
-          <p class="demo-note-body">この 5&nbsp;画面はサンプル PC（10&nbsp;項目・5.3&nbsp;GB・49&nbsp;秒）の流れです。Windows&nbsp;10 &amp; 11&nbsp;で全体の無料スキャンと 1&nbsp;アプリの無料移行をお試しいただけます<span class="cjk-end">。</span></p>
+          <p class="demo-note-body">Windows&nbsp;10&nbsp;または 11&nbsp;の PC&nbsp;でリンクを開くと、スキャンとアプリ 1&nbsp;本の移行を無料で試せます<span class="cjk-end">。</span></p>
           <div class="demo-note-actions">
             <button class="btn btn-secondary demo-note-copy" type="button" data-demo-copy><span class="btn-label">ダウンロードリンクをコピー</span></button>
             <a class="btn btn-primary demo-note-download" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download><span class="btn-label">Windows 版をダウンロード</span></a>

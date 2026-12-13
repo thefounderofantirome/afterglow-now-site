@@ -40,6 +40,7 @@
   <meta name="twitter:image:alt" content="KitFerry choosing which apps and folders move to a new Windows 11 PC, with temporary files left out.">
   <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/product-tour.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -364,7 +365,8 @@
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title" id="product-title">Watch KitFerry move an example PC.</h2>
-          <p class="section-lead section-lead-live">This is the real app running in your browser on an example PC. Tick and untick anything; when a step needs your own PCs, the app says so.</p>
+          <p class="section-lead section-lead-live">Follow the same move on both PCs. Select a window to look closer, or try choosing the apps yourself.</p>
+          <p class="section-lead section-lead-touch">Swipe between the two PCs as the move happens, or tap a step to jump ahead.</p>
           <p class="section-lead section-lead-stills">Step through real screens from an example PC. Every size, rule and screen comes straight from the shipping app.</p>
         </header>
       </div>
@@ -378,10 +380,6 @@
                 <span class="demo-bar-label"><img src="./assets/icons/kitferry.svg" alt="" width="14" height="14"><span class="demo-bar-text">Old PC · ARTHUR-OLD</span></span>
                 <a class="demo-get" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download>Get KitFerry</a>
                 <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
-                <span class="demo-flip">
-                  <button type="button" data-demo-prev aria-label="Previous step"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
-                  <button type="button" data-demo-next aria-label="Next step"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
-                </span>
               </div>
               <button class="demo-raise" type="button" data-demo-raise aria-label="Bring the old PC window to the front"></button>
               <div class="demo-view" data-demo-src="./app-demo/index.html?role=sender">
@@ -414,6 +412,28 @@
         </div>
 
         <div class="demo-foot">
+          <div class="demo-controls">
+            <button class="demo-play" type="button" data-demo-play aria-label="Play animation">
+              <svg class="demo-play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4.7c0-1.2 1.1-1.8 2.1-1.2l9 5.2c1 .6 1 2 0 2.6l-9 5.2c-1 .6-2.1 0-2.1-1.2Z"/></svg>
+              <svg class="demo-pause-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.4" y="3.4" width="4" height="13.2" rx="1.25"/><rect x="11.6" y="3.4" width="4" height="13.2" rx="1.25"/></svg>
+            </button>
+            <div class="demo-devices" role="group" aria-label="View a PC" data-selected="sender">
+              <button type="button" data-device="sender" aria-pressed="true">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="1.6"/><path d="M1.5 16h17"/></svg>
+                <span>Old PC</span>
+              </button>
+              <button type="button" data-device="both" aria-label="Show both PCs" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="4" width="7" height="12" rx="1.5"/><rect x="11.5" y="4" width="7" height="12" rx="1.5"/></svg>
+              </button>
+              <button type="button" data-device="receiver" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3.5" width="16" height="10.5" rx="1.7"/><path d="M10 14v3m-3 0h6"/></svg>
+                <span>New PC</span>
+              </button>
+            </div>
+            <button class="demo-replay" type="button" data-demo-replay aria-label="Replay">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8a6.8 6.8 0 1 1 .4 5.4M3.5 3.6V8h4.4"/></svg>
+            </button>
+          </div>
           <ol class="demo-rail" id="demo-rail" aria-label="What happens in a move">
             <li><button type="button" data-demo-step="scan"><strong>Scan.</strong> KitFerry reads what's installed. Nothing on the old PC changes.</button></li>
             <li><button type="button" data-demo-step="choose" aria-current="step"><strong>Choose.</strong> Tick apps and folders; the size and what stays behind update as you go.</button></li>
@@ -425,13 +445,12 @@
             <span class="demo-timelapse" data-demo-timelapse aria-hidden="true" hidden></span>
             <button class="demo-tool" type="button" data-demo-try-picking hidden>Try picking apps</button>
             <button class="demo-tool" type="button" data-demo-resume-all hidden>Keep watching</button>
-            <button class="demo-tool" type="button" data-demo-replay>Replay</button>
           </p>
         </div>
 
         <div class="demo-note">
           <p class="demo-note-title">Try KitFerry on your own PCs.</p>
-          <p class="demo-note-body">These five screens follow an example PC (10 items, 5.3&nbsp;GB, 49&nbsp;s). Free scan of everything and one app moved free on Windows&nbsp;10 &amp; 11.</p>
+          <p class="demo-note-body">Open the link on your Windows&nbsp;10 or 11 PC to scan for free and move one app free.</p>
           <div class="demo-note-actions">
             <button class="btn btn-secondary demo-note-copy" type="button" data-demo-copy><span class="btn-label">Copy download link</span></button>
             <a class="btn btn-primary demo-note-download" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download><span class="btn-label">Download for Windows</span></a>

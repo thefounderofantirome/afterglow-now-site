@@ -340,6 +340,24 @@ window.KITFERRY_I18N = {
     "validationError": "请检查门店或团队名称、工作邮箱，以及官网或地图门店链接。",
     "requestReceived": "申请已收到（编号 {requestId}）。核验你的门店或机构链接后，我们会将 7 天维修店与 IT 专业版试用码发送至 {email}。",
     "requestReceivedNoId": "申请已收到。核验你的门店或机构链接后，我们会将 7 天维修店与 IT 专业版试用码发送至 {email}。"
+  },
+  "tour": {
+    "undo": "撤销",
+    "signin": "登录",
+    "report": "报告",
+    "restore": "恢复",
+    "example": "示例电脑",
+    "onPC": "新电脑上的项目",
+    "undoHelp": "试着撤销一项，只会改变这里的示例。",
+    "signinHelp": "每登录一个应用，就在清单上勾掉一项。",
+    "signedIn": "已登录",
+    "view": "查看原始界面",
+    "enlarge": "放大查看",
+    "zoom": "放大",
+    "fit": "适应屏幕",
+    "close": "关闭",
+    "openReport": "查看完整报告",
+    "collapse": "退出放大视图"
   }
 };
 window.KITFERRY_LANGUAGE_OFFERS = {"en":{"text":"This page is also in English.","action":"Read in English","close":"Close"},"zh-CN":{"text":"此页面也有简体中文版。","action":"切换到简体中文","close":"关闭"},"zh-TW":{"text":"此頁面也有繁體中文版。","action":"切換到繁體中文","close":"關閉"},"ja":{"text":"このページは日本語でもご覧いただけます。","action":"日本語で表示","close":"閉じる"},"ko":{"text":"이 페이지는 한국어로도 볼 수 있습니다.","action":"한국어로 보기","close":"닫기"},"de":{"text":"Diese Seite gibt es auch auf Deutsch.","action":"Auf Deutsch lesen","close":"Schließen"},"es":{"text":"Esta página también está en español.","action":"Ver en español","close":"Cerrar"}};

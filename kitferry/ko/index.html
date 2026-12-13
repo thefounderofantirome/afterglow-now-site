@@ -41,6 +41,7 @@
   <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="../assets/fonts/noto-sans-kr-site.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/product-tour.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -368,7 +369,8 @@
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title" id="product-title">KitFerry가 예시 PC를 옮기는 과정을 직접 확인하세요.</h2>
-          <p class="section-lead section-lead-live">브라우저 안에서 예시 PC로 실제 KitFerry 앱이 실행되고 있습니다. 항목을 자유롭게 선택하거나 해제해 보세요. 실제 내 PC가 필요한 단계에서는 앱이 곧바로 안내해 줍니다.</p>
+          <p class="section-lead section-lead-live">두 PC에서 마이그레이션 과정을 함께 살펴보세요. 창을 선택해 크게 보거나 옮길 앱을 직접 골라 보세요.</p>
+          <p class="section-lead section-lead-touch">좌우로 쓸어 넘겨 두 PC를 전환하거나 아래 단계를 눌러 원하는 장면을 보세요.</p>
           <p class="section-lead section-lead-stills">예시 PC에서 캡처한 실제 화면을 단계별로 살펴보세요. 용량, 규칙, 화면 구성 모두 실제 출시된 앱 그대로입니다.</p>
         </header>
       </div>
@@ -382,10 +384,6 @@
                 <span class="demo-bar-label"><img src="../assets/icons/kitferry.svg" alt="" width="14" height="14"><span class="demo-bar-text">이전 PC · ARTHUR-OLD</span></span>
                 <a class="demo-get" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download>KitFerry 받기</a>
                 <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
-                <span class="demo-flip">
-                  <button type="button" data-demo-prev aria-label="이전 단계"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
-                  <button type="button" data-demo-next aria-label="다음 단계"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
-                </span>
               </div>
               <button class="demo-raise" type="button" data-demo-raise aria-label="이전 PC 창을 앞으로 가져오기"></button>
               <div class="demo-view" data-demo-src="../app-demo/index.html?role=sender&amp;lang=ko">
@@ -418,6 +416,28 @@
         </div>
 
         <div class="demo-foot">
+          <div class="demo-controls">
+            <button class="demo-play" type="button" data-demo-play aria-label="애니메이션 재생">
+              <svg class="demo-play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4.7c0-1.2 1.1-1.8 2.1-1.2l9 5.2c1 .6 1 2 0 2.6l-9 5.2c-1 .6-2.1 0-2.1-1.2Z"/></svg>
+              <svg class="demo-pause-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.4" y="3.4" width="4" height="13.2" rx="1.25"/><rect x="11.6" y="3.4" width="4" height="13.2" rx="1.25"/></svg>
+            </button>
+            <div class="demo-devices" role="group" aria-label="표시할 PC 선택" data-selected="sender">
+              <button type="button" data-device="sender" aria-pressed="true">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="1.6"/><path d="M1.5 16h17"/></svg>
+                <span>이전 PC</span>
+              </button>
+              <button type="button" data-device="both" aria-label="두 PC 모두 보기" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="4" width="7" height="12" rx="1.5"/><rect x="11.5" y="4" width="7" height="12" rx="1.5"/></svg>
+              </button>
+              <button type="button" data-device="receiver" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3.5" width="16" height="10.5" rx="1.7"/><path d="M10 14v3m-3 0h6"/></svg>
+                <span>새 PC</span>
+              </button>
+            </div>
+            <button class="demo-replay" type="button" data-demo-replay aria-label="다시 재생">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8a6.8 6.8 0 1 1 .4 5.4M3.5 3.6V8h4.4"/></svg>
+            </button>
+          </div>
           <ol class="demo-rail" id="demo-rail" aria-label="데이터 이전 진행 단계">
             <li><button type="button" data-demo-step="scan"><strong>스캔.</strong> 설치된 앱과 설정을 읽어 들입니다. 이전 PC의 데이터는 전혀 변경되지 않습니다.</button></li>
             <li><button type="button" data-demo-step="choose" aria-current="step"><strong>선택.</strong> 옮길 앱과 폴더를 체크하면 전송 용량과 제외되는 임시 파일 크기가 실시간으로 계산됩니다.</button></li>
@@ -429,13 +449,12 @@
             <span class="demo-timelapse" data-demo-timelapse aria-hidden="true" hidden></span>
             <button class="demo-tool" type="button" data-demo-try-picking hidden>직접 앱 골라보기</button>
             <button class="demo-tool" type="button" data-demo-resume-all hidden>계속 둘러보기</button>
-            <button class="demo-tool" type="button" data-demo-replay>다시 재생</button>
           </p>
         </div>
 
         <div class="demo-note">
           <p class="demo-note-title">내 PC에서 직접 KitFerry를 실행해 보세요.</p>
-          <p class="demo-note-body">위 다섯 화면은 예시 PC(10개 항목, 5.3&nbsp;GB, 49초)를 기준으로 보여 줍니다. Windows&nbsp;10 및 11에서 전체 무료 스캔 후 앱 1개를 무료로 직접 옮겨 볼 수 있습니다.</p>
+          <p class="demo-note-body">Windows&nbsp;10 또는 11 PC에서 링크를 열면 무료로 스캔하고 앱 하나를 무료로 옮길 수 있어요.</p>
           <div class="demo-note-actions">
             <button class="btn btn-secondary demo-note-copy" type="button" data-demo-copy><span class="btn-label">다운로드 링크 복사</span></button>
             <a class="btn btn-primary demo-note-download" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download><span class="btn-label">Windows용 다운로드</span></a>

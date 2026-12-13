@@ -40,6 +40,7 @@
   <meta name="twitter:image:alt" content="KitFerry-Ansicht „Inhalte auswählen“ für den Umzug von Programmen und Ordnern auf einen neuen Windows 11 PC, wobei temporäre Dateien ausgelassen werden.">
   <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/product-tour.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -367,7 +368,8 @@
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title" id="product-title">Sieh zu, wie KitFerry einen Beispiel-PC umzieht.</h2>
-          <p class="section-lead section-lead-live">Hier läuft die echte App direkt im Browser auf einem Beispiel-PC. Wähle beliebige Einträge an oder ab; sobald ein Schritt deine eigenen PCs erfordert, weist dich die App darauf hin.</p>
+          <p class="section-lead section-lead-live">Verfolge den Umzug auf beiden PCs. Wähle ein Fenster für die Großansicht oder such selbst die Apps aus.</p>
+          <p class="section-lead section-lead-touch">Wische zwischen den beiden PCs oder tippe auf einen Schritt, um direkt dorthin zu springen.</p>
           <p class="section-lead section-lead-stills">Klicke dich durch echte Ansichten von einem Beispiel-PC. Jede Dateigröße, Regel und Ansicht stammt direkt aus der ausgelieferten App.</p>
         </header>
       </div>
@@ -381,10 +383,6 @@
                 <span class="demo-bar-label"><img src="../assets/icons/kitferry.svg" alt="" width="14" height="14"><span class="demo-bar-text">Alter PC · ARTHUR-OLD</span></span>
                 <a class="demo-get" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download>KitFerry laden</a>
                 <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
-                <span class="demo-flip">
-                  <button type="button" data-demo-prev aria-label="Vorheriger Schritt"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
-                  <button type="button" data-demo-next aria-label="Nächster Schritt"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
-                </span>
               </div>
               <button class="demo-raise" type="button" data-demo-raise aria-label="Fenster des alten PCs nach vorn holen"></button>
               <div class="demo-view" data-demo-src="../app-demo/index.html?role=sender&amp;lang=de">
@@ -417,6 +415,28 @@
         </div>
 
         <div class="demo-foot">
+          <div class="demo-controls">
+            <button class="demo-play" type="button" data-demo-play aria-label="Animation abspielen">
+              <svg class="demo-play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4.7c0-1.2 1.1-1.8 2.1-1.2l9 5.2c1 .6 1 2 0 2.6l-9 5.2c-1 .6-2.1 0-2.1-1.2Z"/></svg>
+              <svg class="demo-pause-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.4" y="3.4" width="4" height="13.2" rx="1.25"/><rect x="11.6" y="3.4" width="4" height="13.2" rx="1.25"/></svg>
+            </button>
+            <div class="demo-devices" role="group" aria-label="PC-Ansicht wählen" data-selected="sender">
+              <button type="button" data-device="sender" aria-pressed="true">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="1.6"/><path d="M1.5 16h17"/></svg>
+                <span>Alter PC</span>
+              </button>
+              <button type="button" data-device="both" aria-label="Beide PCs anzeigen" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="4" width="7" height="12" rx="1.5"/><rect x="11.5" y="4" width="7" height="12" rx="1.5"/></svg>
+              </button>
+              <button type="button" data-device="receiver" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3.5" width="16" height="10.5" rx="1.7"/><path d="M10 14v3m-3 0h6"/></svg>
+                <span>Neuer PC</span>
+              </button>
+            </div>
+            <button class="demo-replay" type="button" data-demo-replay aria-label="Neu abspielen">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8a6.8 6.8 0 1 1 .4 5.4M3.5 3.6V8h4.4"/></svg>
+            </button>
+          </div>
           <ol class="demo-rail" id="demo-rail" aria-label="Ablauf eines PC-Umzugs">
             <li><button type="button" data-demo-step="scan"><strong>Scannen.</strong> KitFerry liest installierte Programme ein. Auf dem alten PC ändert sich nichts.</button></li>
             <li><button type="button" data-demo-step="choose" aria-current="step"><strong>Auswählen.</strong> Hake Apps und Ordner an; Datenvolumen und ausgelassene Caches aktualisieren sich sofort.</button></li>
@@ -428,13 +448,12 @@
             <span class="demo-timelapse" data-demo-timelapse aria-hidden="true" hidden></span>
             <button class="demo-tool" type="button" data-demo-try-picking hidden>Apps selbst auswählen</button>
             <button class="demo-tool" type="button" data-demo-resume-all hidden>Weiter ansehen</button>
-            <button class="demo-tool" type="button" data-demo-replay>Neu abspielen</button>
           </p>
         </div>
 
         <div class="demo-note">
           <p class="demo-note-title">Teste KitFerry auf deinen eigenen PCs.</p>
-          <p class="demo-note-body">Diese fünf Ansichten begleiten einen Beispiel-PC (10 Elemente, 5.3&nbsp;GB, 49&nbsp;s). Kostenloser Komplett-Scan und eine App gratis übertragen unter Windows&nbsp;10 &amp; 11.</p>
+          <p class="demo-note-body">Öffne den Link auf deinem PC mit Windows&nbsp;10 oder 11. Der Scan und der Umzug einer App sind kostenlos.</p>
           <div class="demo-note-actions">
             <button class="btn btn-secondary demo-note-copy" type="button" data-demo-copy><span class="btn-label">Download-Link kopieren</span></button>
             <a class="btn btn-primary demo-note-download" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download><span class="btn-label">Für Windows herunterladen</span></a>

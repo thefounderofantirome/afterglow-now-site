@@ -41,6 +41,7 @@
   <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preload" href="../assets/fonts/noto-sans-tc-site.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/product-tour.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -307,7 +308,7 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
 
-          <h1 class="hero-title" id="hero-title">將應用程式<wbr>與設定，乾淨<wbr>搬進<wbr>全新 <span class="nowrap">Windows&nbsp;11&nbsp;電腦<span class="cjk-end">。</span></span></h1>
+          <h1 class="hero-title" id="hero-title">將應用程式<wbr>與設定，乾淨<span class="nowrap">搬進全新</span> <span class="nowrap">Windows&nbsp;11&nbsp;電腦<span class="cjk-end">。</span></span></h1>
           <p class="hero-lead">無論舊電腦仍可正常運作，或是硬碟已無法開機，都能把你的瀏覽器、Discord、遊戲存檔、創作工具、Office 與資料夾帶到新電腦。受支援的軟體會自動乾淨重裝，個人設定精準歸位，舊機快取則留在原地<span class="cjk-end">。</span></p>
           <div class="hero-actions" id="download">
             <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免費下載軟體</span></a>
@@ -368,7 +369,8 @@
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title" id="product-title">看看 KitFerry 如何<wbr>移轉<wbr>一台<wbr>範例<wbr>電腦<span class="cjk-end">。</span></h2>
-          <p class="section-lead section-lead-live">下方就是直接在瀏覽器中執行的真實 KitFerry 介面，載入了範例電腦的資料。你可以自由勾選或取消任何項目；當某個步驟需要你自己的實機時，介面會即時提示<span class="cjk-end">。</span></p>
+          <p class="section-lead section-lead-live">兩台電腦同步示範這次移轉。點選視窗就能放大查看，也可以自己勾選要搬的應用程式<span class="cjk-end">。</span></p>
+          <p class="section-lead section-lead-touch">左右滑動切換新舊電腦，輕點下方步驟就能跳到想看的地方<span class="cjk-end">。</span></p>
           <p class="section-lead section-lead-stills">逐步瀏覽範例電腦上的真實操作畫面。每一項容量、規則與介面皆直接取自正式版軟體<span class="cjk-end">。</span></p>
         </header>
       </div>
@@ -382,10 +384,6 @@
                 <span class="demo-bar-label"><img src="../assets/icons/kitferry.svg" alt="" width="14" height="14"><span class="demo-bar-text">舊電腦 · ARTHUR-OLD</span></span>
                 <a class="demo-get" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download>取得 KitFerry</a>
                 <span class="demo-caption" aria-hidden="true"><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5h10"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" rx="1"/></svg><svg viewBox="0 0 10 10" width="10" height="10"><path d="M0.5 0.5l9 9M9.5 0.5l-9 9"/></svg></span>
-                <span class="demo-flip">
-                  <button type="button" data-demo-prev aria-label="上一步"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
-                  <button type="button" data-demo-next aria-label="下一步"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
-                </span>
               </div>
               <button class="demo-raise" type="button" data-demo-raise aria-label="將舊電腦視窗移至最前"></button>
               <div class="demo-view" data-demo-src="../app-demo/index.html?role=sender&amp;lang=zh-TW">
@@ -418,6 +416,28 @@
         </div>
 
         <div class="demo-foot">
+          <div class="demo-controls">
+            <button class="demo-play" type="button" data-demo-play aria-label="播放動畫">
+              <svg class="demo-play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4.7c0-1.2 1.1-1.8 2.1-1.2l9 5.2c1 .6 1 2 0 2.6l-9 5.2c-1 .6-2.1 0-2.1-1.2Z"/></svg>
+              <svg class="demo-pause-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.4" y="3.4" width="4" height="13.2" rx="1.25"/><rect x="11.6" y="3.4" width="4" height="13.2" rx="1.25"/></svg>
+            </button>
+            <div class="demo-devices" role="group" aria-label="切換電腦檢視" data-selected="sender">
+              <button type="button" data-device="sender" aria-pressed="true">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="1.6"/><path d="M1.5 16h17"/></svg>
+                <span>舊電腦</span>
+              </button>
+              <button type="button" data-device="both" aria-label="同時查看兩台電腦" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="4" width="7" height="12" rx="1.5"/><rect x="11.5" y="4" width="7" height="12" rx="1.5"/></svg>
+              </button>
+              <button type="button" data-device="receiver" aria-pressed="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3.5" width="16" height="10.5" rx="1.7"/><path d="M10 14v3m-3 0h6"/></svg>
+                <span>新電腦</span>
+              </button>
+            </div>
+            <button class="demo-replay" type="button" data-demo-replay aria-label="重播">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8a6.8 6.8 0 1 1 .4 5.4M3.5 3.6V8h4.4"/></svg>
+            </button>
+          </div>
           <ol class="demo-rail" id="demo-rail" aria-label="換機移轉的五個步驟">
             <li><button type="button" data-demo-step="scan"><strong>掃描。</strong>KitFerry 讀取已安裝的應用程式，不會更動舊電腦上的任何檔案。</button></li>
             <li><button type="button" data-demo-step="choose" aria-current="step"><strong>選擇。</strong>勾選應用程式與資料夾，預計傳輸容量與略過的暫存檔會即時更新。</button></li>
@@ -429,13 +449,12 @@
             <span class="demo-timelapse" data-demo-timelapse aria-hidden="true" hidden></span>
             <button class="demo-tool" type="button" data-demo-try-picking hidden>試著自己勾選軟體</button>
             <button class="demo-tool" type="button" data-demo-resume-all hidden>繼續觀看</button>
-            <button class="demo-tool" type="button" data-demo-replay>重播</button>
           </p>
         </div>
 
         <div class="demo-note">
           <p class="demo-note-title">在你自己的電腦上試試 KitFerry<span class="cjk-end">。</span></p>
-          <p class="demo-note-body">這五個畫面完整呈現一台範例電腦的移轉過程（共 10&nbsp;項、5.3&nbsp;GB、耗時 49&nbsp;秒）。支援在 Windows&nbsp;10&nbsp;與 11&nbsp;上免費全機掃描，並免費移轉 1&nbsp;款應用程式<span class="cjk-end">。</span></p>
+          <p class="demo-note-body">在 Windows&nbsp;10&nbsp;或 11&nbsp;電腦上開啟連結，即可免費掃描並免費移轉一款應用程式<span class="cjk-end">。</span></p>
           <div class="demo-note-actions">
             <button class="btn btn-secondary demo-note-copy" type="button" data-demo-copy><span class="btn-label">複製下載連結</span></button>
             <a class="btn btn-primary demo-note-download" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download><span class="btn-label">下載 Windows 版</span></a>

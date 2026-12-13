@@ -650,6 +650,8 @@ function createOrbitMotion(orbit, apps, lights) {
       boostUntil: 0,
       dodge: 0,
       dodgeVel: 0,
+      offsetX: 0,
+      offsetY: 0,
       hasTranslate: false,
       lastWakeAt: 0
     };
@@ -659,6 +661,7 @@ function createOrbitMotion(orbit, apps, lights) {
   let coreHalf = 52;
   let halfW = 250;
   let halfH = 250;
+  let compact = false;
   let running = false;
   const now = () => performance.now();
 
@@ -680,13 +683,18 @@ function createOrbitMotion(orbit, apps, lights) {
     coreHalf = (core?.offsetWidth || 104) / 2;
     halfW = (orbit.offsetWidth || 500) / 2;
     halfH = (orbit.offsetHeight || 500) / 2;
+    const wasCompact = compact;
+    compact = halfW < 200 || window.matchMedia("(max-height: 520px) and (pointer: coarse)").matches;
     const t = now();
     for (const rider of riders) {
       const r = parseFloat(getComputedStyle(rider.app).getPropertyValue("--r")) || (rider.ring ? 200 : 138);
       const tileSize = rider.tile?.offsetWidth || (rider.ring ? 44 : 50);
-      if (rider.anim && r === rider.r && tileSize === rider.tileSize) continue;
-      // Rebuilt after a breakpoint changes the ring: carry on from where the app is.
-      const from = rider.anim ? RING_DIR[rider.ring] * along(rider) : rider.a0;
+      if (rider.anim && r === rider.r && tileSize === rider.tileSize && wasCompact === compact) continue;
+      // A phone has no passing lane. Keep each ring evenly spaced and let the two rings counter-rotate.
+      const from = compact && !wasCompact && rider.anim
+        ? parseFloat(rider.app.style.getPropertyValue("--a"))
+        : rider.anim ? RING_DIR[rider.ring] * along(rider) : rider.a0;
+      if (compact) clearDodge(rider);
       rider.anim?.cancel();
       rider.r = r;
       rider.tileSize = tileSize;
@@ -698,7 +706,7 @@ function createOrbitMotion(orbit, apps, lights) {
         easing: "linear"
       });
       if (!rider.nextPaceAt) newPace(rider, t);
-      rider.rate = rider.pace;
+      rider.rate = compact ? 1 : rider.pace;
       rider.lastRate = rider.rate;
       rider.anim.playbackRate = rider.rate;
       if (!running) rider.anim.pause();
@@ -708,6 +716,8 @@ function createOrbitMotion(orbit, apps, lights) {
   function clearDodge(rider) {
     rider.dodge = 0;
     rider.dodgeVel = 0;
+    rider.offsetX = 0;
+    rider.offsetY = 0;
     if (rider.hasTranslate && rider.tile) {
       rider.tile.style.translate = "";
       rider.hasTranslate = false;
@@ -718,9 +728,74 @@ function createOrbitMotion(orbit, apps, lights) {
     for (const fn of wakeListeners) fn(dir);
   }
 
+  // A passing lane can run into an app travelling the other way on the next ring.
+  // Project the eight proposed positions together, then ease the displacement away.
+  function separateTiles(dt) {
+    const release = Math.exp(-7 * dt);
+    for (const r of riders) {
+      const angle = RING_DIR[r.ring] * along(r) * Math.PI / 180;
+      r.baseX = Math.cos(angle) * r.r;
+      r.baseY = Math.sin(angle) * r.r;
+      r.laneX = Math.cos(angle) * r.dodge;
+      r.laneY = Math.sin(angle) * r.dodge;
+      r.x = r.baseX + r.laneX + r.offsetX * release;
+      r.y = r.baseY + r.laneY + r.offsetY * release;
+    }
+    for (let pass = 0; pass < 6; pass++) {
+      let moved = false;
+      for (let i = 0; i < riders.length; i++) {
+        const a = riders[i];
+        for (let j = i + 1; j < riders.length; j++) {
+          const b = riders[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          // Rounded squares need a little more clearance when their corners meet.
+          const gap = (a.tileSize + b.tileSize) * 0.6;
+          const squared = dx * dx + dy * dy;
+          if (squared >= gap * gap) continue;
+          const distance = Math.sqrt(squared);
+          const split = a.held ? 0.1 : b.held ? 0.9 : 0.5;
+          const shiftX = distance ? dx * (gap / distance - 1) : gap;
+          const shiftY = distance ? dy * (gap / distance - 1) : 0;
+          a.x -= shiftX * split;
+          a.y -= shiftY * split;
+          b.x += shiftX * (1 - split);
+          b.y += shiftY * (1 - split);
+          if (gap - distance > 0.1) moved = true;
+        }
+      }
+      for (const r of riders) {
+        const distance = Math.hypot(r.x, r.y);
+        const minRadius = 1.18 * (coreHalf + r.tileSize / 2);
+        const factor = distance < minRadius ? minRadius / Math.max(distance, 1) : 1;
+        const limitX = halfW - r.tileSize / 2 - 3;
+        const limitY = halfH - r.tileSize / 2 - 3;
+        const x = clamp(r.x * factor, -limitX, limitX);
+        const y = clamp(r.y * factor, -limitY, limitY);
+        if (Math.abs(x - r.x) + Math.abs(y - r.y) > 0.1) moved = true;
+        r.x = x;
+        r.y = y;
+      }
+      if (!moved) break;
+    }
+    for (const r of riders) {
+      const dx = r.x - r.baseX;
+      const dy = r.y - r.baseY;
+      r.offsetX = dx - r.laneX;
+      r.offsetY = dy - r.laneY;
+      if (Math.abs(dx) + Math.abs(dy) > 0.05) {
+        r.tile.style.translate = `${dx.toFixed(2)}px ${dy.toFixed(2)}px`;
+        r.hasTranslate = true;
+      } else if (r.hasTranslate) {
+        r.tile.style.translate = "";
+        r.hasTranslate = false;
+      }
+    }
+  }
+
   // Every rAF frame: continuous critically-damped radial overtaking and smooth rate easing.
   function step(dt, t) {
-    if (!running) return;
+    if (!running || compact) return;
     const omega = 10.5;
     const f = omega * dt;
     const expSpring = Math.exp(-f);
@@ -828,30 +903,13 @@ function createOrbitMotion(orbit, apps, lights) {
           rider.anim.playbackRate = rider.rate;
           rider.lastRate = rider.rate;
         }
-        if (item.hidden) {
-          clearDodge(rider);
-          continue;
-        }
-
         const delta = rider.dodge - item.wantDodge;
         const v = rider.dodgeVel;
         rider.dodge = item.wantDodge + (delta + (v + omega * delta) * dt) * expSpring;
         rider.dodgeVel = (v - (v + omega * delta) * f) * expSpring;
-
-        if ((Math.abs(rider.dodge) > 0.05 || Math.abs(rider.dodgeVel) > 0.4) && rider.tile) {
-          const rad = (RING_DIR[rider.ring] * item.at * Math.PI) / 180;
-          const dx = Math.cos(rad) * rider.dodge;
-          const dy = Math.sin(rad) * rider.dodge;
-          rider.tile.style.translate = `${dx.toFixed(2)}px ${dy.toFixed(2)}px`;
-          rider.hasTranslate = true;
-        } else if (rider.hasTranslate && rider.tile) {
-          rider.dodge = 0;
-          rider.dodgeVel = 0;
-          rider.tile.style.translate = "";
-          rider.hasTranslate = false;
-        }
       }
     }
+    separateTiles(dt);
   }
 
   build();
@@ -890,8 +948,8 @@ function createOrbitMotion(orbit, apps, lights) {
       const rad = (RING_DIR[rider.ring] * along(rider) * Math.PI) / 180;
       const dist = rider.r + rider.dodge;
       return {
-        x: halfW + Math.cos(rad) * dist,
-        y: halfH + Math.sin(rad) * dist,
+        x: halfW + Math.cos(rad) * dist + rider.offsetX,
+        y: halfH + Math.sin(rad) * dist + rider.offsetY,
         half: rider.tileSize / 2
       };
     }
