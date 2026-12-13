@@ -805,6 +805,12 @@ ul, ol {
   animation: none;
 }
 
+#guides-menu {
+  max-height: calc(100dvh - 76px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 @keyframes popover-enter {
   from {
     opacity: 0;
@@ -2194,8 +2200,15 @@ body:has(.mobile-nav-panel:not([hidden])) .lang-offer {
 
 /* The pointer never stops the wall: app.js picks up the one app under it and the rows keep flowing.
    Only keyboard focus stops a row, and only the row that holds the focused app, so its ring can be followed. */
+.marquee-viewport:has(.marquee-app-card:focus-visible) {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
 .marquee-viewport:has(.marquee-app-card:focus-visible) .marquee-track {
   animation-play-state: paused;
+  /* Only the first copy is focusable. Its twin may be the one currently on screen. */
+  transform: none !important;
 }
 
 @keyframes kf-marquee-left {
@@ -6795,7 +6808,7 @@ td {
 
 @media (prefers-reduced-motion: no-preference) {
   /* Hero entrance (CSS only, no JS gate needed: it always ends visible). */
-  :root .hero-copy > * {
+  :root:not([data-hero-seen]) .hero-copy > * {
     animation: kf-rise var(--dur-hero) var(--ease-out) both;
   }
 
@@ -6804,11 +6817,11 @@ td {
   :root .hero-copy > :nth-child(4) { animation-delay: 220ms; }
   :root .hero-copy > :nth-child(5) { animation-delay: 260ms; }
 
-  :root .orbit {
+  :root:not([data-hero-seen]) .orbit {
     animation: kf-settle-in 1000ms var(--ease-out) 120ms both;
   }
 
-  :root .orbit-card {
+  :root:not([data-hero-seen]) .orbit-card {
     animation: kf-rise 700ms var(--ease-out) 420ms both;
   }
 

@@ -930,12 +930,11 @@ function createOrbitMotion(orbit, apps, lights) {
       app.classList.toggle("is-hovered", on);
     },
     release() {
-      pairLanes.clear();
+      // The paused frame still needs the displacement separating two overtaking apps.
       for (const rider of riders) {
         rider.held = false;
         rider.boostUntil = 0;
         rider.app.classList.remove("is-hovered");
-        clearDodge(rider);
       }
     },
     onWake(fn) {
@@ -1146,6 +1145,42 @@ function initHeroOrbit(stage, { t }) {
   const kissTimers = new Set();
   const respawnTimers = new Map();
 
+  // Arrival, replacement and shuffle events must stop on the same frame as their animations.
+  const events = new Set();
+  const frozen = new Set();
+  function arm(event) {
+    event.due = performance.now() + event.remaining;
+    event.timer = window.setTimeout(() => {
+      events.delete(event);
+      event.callback();
+    }, event.remaining);
+  }
+
+  function defer(callback, delay) {
+    const event = { callback, remaining: delay };
+    events.add(event);
+    if (boot.playing) arm(event);
+    return event;
+  }
+
+  function unschedule(event) {
+    if (events.delete(event)) window.clearTimeout(event.timer);
+  }
+
+  function freeze() {
+    const now = performance.now();
+    for (const event of events) {
+      window.clearTimeout(event.timer);
+      event.remaining = Math.max(0, event.due - now);
+    }
+    for (const animation of stage.getAnimations({ subtree: true })) {
+      // The orbit driver owns the infinite turns. Hover transitions stay interactive.
+      if (animation.playState !== "running" || "transitionProperty" in animation || "animationName" in animation) continue;
+      animation.pause();
+      frozen.add(animation);
+    }
+  }
+
   // Spring-tethered floating tooltip physics: smooth native-rAF sub-pixel tracking + gentle sway + wake/periodic flutter.
   let tipX = 0;
   let tipY = 0;
@@ -1176,7 +1211,7 @@ function initHeroOrbit(stage, { t }) {
   bindWake();
 
   function clearKissTimers() {
-    for (const id of kissTimers) window.clearTimeout(id);
+    for (const id of kissTimers) unschedule(id);
     kissTimers.clear();
     for (const el of orbit.querySelectorAll("[data-wave-kiss]")) delete el.dataset.waveKiss;
     delete card.dataset.waveKiss;
@@ -1191,6 +1226,7 @@ function initHeroOrbit(stage, { t }) {
     tile.setAttribute("aria-label", entry.name);
     tile.replaceChildren(...makeIconElements(entry.icons, 22));
     delete tile.dataset.docking;
+    if (hovered === tile) updateTooltip(entry);
 
     if (animate && canAnimate && !reducedMotionQuery.matches) {
       tile.animate(
@@ -1202,7 +1238,7 @@ function initHeroOrbit(stage, { t }) {
         { duration: 400, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
       );
       tile.dataset.waveKiss = "true";
-      const endTimer = window.setTimeout(() => {
+      const endTimer = defer(() => {
         kissTimers.delete(endTimer);
         delete tile.dataset.waveKiss;
       }, 380);
@@ -1213,7 +1249,7 @@ function initHeroOrbit(stage, { t }) {
   function respawnSlot(slotIndex, animate) {
     const timerId = respawnTimers.get(slotIndex);
     if (timerId !== undefined) {
-      window.clearTimeout(timerId);
+      unschedule(timerId);
       respawnTimers.delete(slotIndex);
     }
     const previous = slotEntries[slotIndex];
@@ -1398,6 +1434,12 @@ function initHeroOrbit(stage, { t }) {
 
   lights.addFrameHook(stepTooltip);
 
+  function updateTooltip(entry) {
+    tooltip.textContent = entry.size ? t("orbitTooltip", { name: entry.name, size: entry.size }) : entry.name;
+    tooltip.hidden = false;
+    placeTooltipStatic();
+  }
+
   function hideTooltip() {
     hovered = null;
     hoveredApp = null;
@@ -1409,7 +1451,15 @@ function initHeroOrbit(stage, { t }) {
   }
 
   function cancelDock(animateRespawns = false) {
-    window.clearTimeout(impactTimer);
+    for (const animation of frozen) animation.cancel();
+    frozen.clear();
+    if (events.has(impactTimer)) {
+      // An interrupted flight never reached the boat. Put the original icon back in its slot.
+      unschedule(respawnTimers.get(index));
+      respawnTimers.delete(index);
+      delete apps[index].querySelector(".orbit-tile").dataset.docking;
+    }
+    unschedule(impactTimer);
     if (flight) {
       flight.cancel();
       flight = null;
@@ -1427,9 +1477,9 @@ function initHeroOrbit(stage, { t }) {
       meterAnim.cancel();
       meterAnim = null;
     }
-    window.clearTimeout(coreDockTimer);
-    window.clearTimeout(corePierceTimer);
-    window.clearTimeout(cardKissTimer);
+    unschedule(coreDockTimer);
+    unschedule(corePierceTimer);
+    unschedule(cardKissTimer);
     clearKissTimers();
     flushPendingRespawns(animateRespawns);
     core.classList.remove("is-docked", "is-piercing");
@@ -1455,7 +1505,7 @@ function initHeroOrbit(stage, { t }) {
       const staggerMs = Math.round((rawDiff / Math.PI) * 95);
 
       if (respawnTimers.has(slotIndex)) {
-        const spawnTimer = window.setTimeout(() => {
+        const spawnTimer = defer(() => {
           kissTimers.delete(spawnTimer);
           if (respawnTimers.has(slotIndex)) respawnSlot(slotIndex, true);
         }, staggerMs);
@@ -1463,14 +1513,14 @@ function initHeroOrbit(stage, { t }) {
         return;
       }
 
-      const startTimer = window.setTimeout(() => {
+      const startTimer = defer(() => {
         kissTimers.delete(startTimer);
         tile.dataset.waveKiss = "true";
         tile.animate([{ scale: "1" }, { scale: "1.032", offset: 0.34 }, { scale: "1" }], {
           duration: 420,
           easing: "cubic-bezier(0.22, 1, 0.36, 1)"
         });
-        const endTimer = window.setTimeout(() => {
+        const endTimer = defer(() => {
           kissTimers.delete(endTimer);
           delete tile.dataset.waveKiss;
         }, 380);
@@ -1481,8 +1531,8 @@ function initHeroOrbit(stage, { t }) {
 
     if (ringIndex === 1) {
       card.dataset.waveKiss = "true";
-      window.clearTimeout(cardKissTimer);
-      cardKissTimer = window.setTimeout(() => {
+      unschedule(cardKissTimer);
+      cardKissTimer = defer(() => {
         delete card.dataset.waveKiss;
       }, 540);
     }
@@ -1516,10 +1566,10 @@ function initHeroOrbit(stage, { t }) {
     pushDockedTrail(entry, true);
     showOnCard(entry, true);
 
-    window.clearTimeout(corePierceTimer);
-    corePierceTimer = window.setTimeout(() => core.classList.remove("is-piercing"), 440);
-    window.clearTimeout(coreDockTimer);
-    coreDockTimer = window.setTimeout(() => core.classList.remove("is-docked"), 620);
+    unschedule(corePierceTimer);
+    corePierceTimer = defer(() => core.classList.remove("is-piercing"), 440);
+    unschedule(coreDockTimer);
+    coreDockTimer = defer(() => core.classList.remove("is-docked"), 620);
   }
 
   function dock(nextIndex) {
@@ -1596,7 +1646,7 @@ function initHeroOrbit(stage, { t }) {
     // Fallback respawn in case the wave is skipped or interrupted.
     respawnTimers.set(
       index,
-      window.setTimeout(() => respawnSlot(index, true), 1850)
+      defer(() => respawnSlot(index, true), 1850)
     );
 
     const anim = flyer.animate(keyframes, { duration: FLIGHT_MS, easing: "linear", fill: "forwards" });
@@ -1610,7 +1660,7 @@ function initHeroOrbit(stage, { t }) {
       flyer.remove();
       if (activeFlyer === flyer) activeFlyer = null;
     };
-    impactTimer = window.setTimeout(() => {
+    impactTimer = defer(() => {
       const endTan = quadTangent(p0, ctrl, p3, 0.97);
       const tLen = Math.hypot(endTan.x, endTan.y) || 1;
       triggerCoreImpact(endTan.x / tLen, endTan.y / tLen, entry);
@@ -1620,7 +1670,7 @@ function initHeroOrbit(stage, { t }) {
   function shuffleOrbit() {
     cancelDock(false);
     hideTooltip();
-    if (canAnimate && !reducedMotionQuery.matches) {
+    if (boot.playing) {
       shuffleBtn.animate(
         [{ transform: "scale(1)" }, { transform: "scale(0.84)", offset: 0.3 }, { transform: "scale(1.08)", offset: 0.7 }, { transform: "scale(1)" }],
         { duration: 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
@@ -1660,7 +1710,7 @@ function initHeroOrbit(stage, { t }) {
         const tileAngle = Math.atan2(pt.y - cy, pt.x - cx);
         const rawDiff = Math.abs(((tileAngle - exitAngle + Math.PI * 3) % TAU) - Math.PI);
         const staggerMs = Math.round((rawDiff / Math.PI) * 90);
-        const swapTimer = window.setTimeout(() => {
+        const swapTimer = defer(() => {
           kissTimers.delete(swapTimer);
           applyEntryToSlot(slotIndex, entry, true);
         }, staggerMs);
@@ -1686,9 +1736,9 @@ function initHeroOrbit(stage, { t }) {
   }
 
   function schedule(delay = 4200) {
-    window.clearTimeout(nextAppTimer);
+    unschedule(nextAppTimer);
     if (boot.playing) {
-      nextAppTimer = window.setTimeout(() => {
+      nextAppTimer = defer(() => {
         dock(pickNext());
         schedule(3800 + Math.random() * 1000);
       }, delay);
@@ -1700,16 +1750,23 @@ function initHeroOrbit(stage, { t }) {
     bindWake();
     shuffleBtn.hidden = catalog.length <= apps.length;
     shuffleBtn.setAttribute("aria-label", t("orbitShuffle"));
-    if (playing === wasPlaying) return;
+    if (playing === wasPlaying && boot.allowMotion) return;
     wasPlaying = playing;
     if (!playing) {
-      window.clearTimeout(nextAppTimer);
-      cancelDock(false);
+      if (boot.allowMotion) {
+        freeze();
+      } else {
+        unschedule(nextAppTimer);
+        cancelDock(false);
+      }
       hideTooltip();
       boot.motion.release();
-      showOnCard(slotEntries[index], false);
       return;
     }
+    for (const animation of frozen) animation.play();
+    frozen.clear();
+    for (const event of events) arm(event);
+    if (events.has(nextAppTimer)) return;
     // The first arrival keeps its time from the first paint, however late the page's strings arrived.
     schedule(firstArrival ? Math.max(300, FIRST_ARRIVAL_MS - (performance.now() - boot.startedAt)) : FIRST_ARRIVAL_MS);
     firstArrival = false;
@@ -1725,10 +1782,7 @@ function initHeroOrbit(stage, { t }) {
       hoveredApp = app;
       tipReady = false;
       tipClock = 0;
-      const entry = slotEntries[i];
-      tooltip.textContent = entry.size ? t("orbitTooltip", { name: entry.name, size: entry.size }) : entry.name;
-      tooltip.hidden = false;
-      placeTooltipStatic();
+      updateTooltip(slotEntries[i]);
       triggerTooltipFlutter(0, 0.65);
       requestAnimationFrame(() => {
         if (hovered === tile) tooltip.dataset.visible = "true";

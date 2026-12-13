@@ -13,6 +13,9 @@ const cfg = window.KITFERRY_SITE_CONFIG || {};
 const header = document.querySelector(".site-header");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointerQuery = window.matchMedia("(pointer: fine)");
+// Re-enabling motion should not hide and replay a hero that is already on screen.
+if (reducedMotionQuery.matches) document.documentElement.dataset.heroSeen = "";
+reducedMotionQuery.addEventListener?.("change", () => { document.documentElement.dataset.heroSeen = ""; });
 
 // Localized pages sit one folder down (data-site-root="../") and name their language in <html lang>.
 const SITE_ROOT = document.documentElement.dataset.siteRoot || "./";
@@ -492,7 +495,7 @@ if (demoRoot) {
     { seek: "done", still: "done", alt: t("railStillsAlt.done") }
   ];
   const RAIL_OF = { scan: 0, choose: 1, send: 1, pair: 2, transfer: 3, done: 4 };
-  const stepTimes = { scan: 0, choose: 1200, send: 6800, pair: 9000, transfer: 13500, done: 23700 };
+  const stepTimes = { scan: 0, choose: 1200, send: 6800, pair: 9000, transfer: 13500, done: 28000 };
   let storyLength = 28000;
 
   const wins = Array.from(demoRoot.querySelectorAll("[data-demo-win]")).map((el) => ({
@@ -572,6 +575,8 @@ if (demoRoot) {
   const active = () => inView && !document.hidden;
   const anyVisitor = () => wins.some((w) => w.mode === "visitor");
   const anySeeking = () => wins.some((w) => w.seeking);
+  // Sending finishes first. Both apps must have rendered their results before Replay is offered.
+  const finishedStory = () => railIndex === RAIL_OF.done && wins.every(w => w.step === "done" && !w.seeking);
   const canPlay = () => mode === "live" && active() && !userPaused && !gateWin && !anyVisitor() && !anySeeking();
 
   function syncPeerSelection(selection) {
@@ -654,7 +659,7 @@ if (demoRoot) {
     const now = clockNow();
     const from = stepTimes[RAIL[railIndex].seek];
     const to = railIndex + 1 < RAIL.length ? stepTimes[RAIL[railIndex + 1].seek] : storyLength;
-    const share = Math.max(0, Math.min(1, (now - from) / Math.max(1, to - from)));
+    const share = railIndex === RAIL_OF.done ? 1 : Math.max(0, Math.min(1, (now - from) / Math.max(1, to - from)));
     const formatted = share.toFixed(3);
     if (formatted !== lastPaintedP) {
       btn.style.setProperty("--p", formatted);
@@ -663,7 +668,6 @@ if (demoRoot) {
     if (now >= storyLength) {
       setClock(storyLength);
       clock.running = false;
-      // Each iframe's DemoStory.run() pauses itself once its final resting DOM frame lands (Sent / 92%).
       syncTools();
       syncTimelapse();
     }
@@ -676,7 +680,7 @@ if (demoRoot) {
   }
 
   function syncPlayback() {
-    const playing = canPlay() && clockNow() < storyLength;
+    const playing = canPlay() && !finishedStory();
     if (started && mode === "live" && !anySeeking() && !anyVisitor()) {
       wins.forEach((w) => post(w, { type: playing ? "start" : "pause" }));
     }
@@ -715,7 +719,7 @@ if (demoRoot) {
   }
 
   function syncTools() {
-    const finished = clockNow() >= storyLength;
+    const finished = finishedStory();
     const watching = mode === "live" && !anyVisitor();
     const playing = watching && !userPaused && !gateWin && !finished;
     playBtn.toggleAttribute("data-playing", playing);
@@ -1113,7 +1117,9 @@ if (demoRoot) {
     const win = wins.find((w) => w.frame && event.source === w.frame.contentWindow);
     const data = event.data;
     if (!win || !data || typeof data !== "object" || data.kf !== "demo" || data.role !== win.role) return;
-    if (data.type === "ready") {
+    if (data.type === "unavailable") {
+      usePosters();
+    } else if (data.type === "ready") {
       win.ready = true;
       if (data.steps && typeof data.steps === "object") {
         Object.keys(stepTimes).forEach((key) => {
@@ -1159,7 +1165,11 @@ if (demoRoot) {
       }
       if (!win.ready || anySeeking()) return;
       const nextRail = RAIL_OF[data.step];
-      if (win === leader()) setRail(nextRail);
+      if (data.step === "done" && !anyVisitor()) {
+        if (!wins.every(w => w.step === "done")) return;
+        setClock(storyLength);
+        setRail(nextRail);
+      } else if (win === leader()) setRail(nextRail);
     } else if (data.type === "active") {
       if (demoStage?.dataset.layout === "handoff") {
         wins.forEach((w) => w.el.toggleAttribute("data-front", w === win));
@@ -1424,7 +1434,7 @@ if (demoRoot) {
       return;
     }
     if (anyVisitor()) return keepWatching();
-    if (clockNow() >= storyLength) return replay();
+    if (finishedStory()) return replay();
     userPaused = !userPaused;
     syncPlayback();
   });
@@ -1531,6 +1541,7 @@ if (sieveLedger) {
   balance.append(measure, sieveLedger.querySelector(".ledger-time"));
   sieveLedger.querySelector(".sieve-stat").append(balance);
   const resetBtn = document.getElementById("ledger-reset");
+  const totalRow = sieveLedger.querySelector(".ledger-total-row");
   let bytesPerSecond = 115343360;
 
   // Whatever the language's template, a number never wraps away from the unit after it.
@@ -1593,6 +1604,18 @@ if (sieveLedger) {
     let detailAnim = null;
     let detailTextAnims = [];
     let detailToken = 0;
+    function revealDetail() {
+      if (detail.hidden || more.getAttribute("aria-expanded") !== "true") return;
+      const top = (header?.getBoundingClientRect().bottom || 0) + 8;
+      const button = more.getBoundingClientRect();
+      if (button.bottom < top || button.top >= innerHeight) return;
+      const bottom = Math.min(innerHeight, totalRow?.getBoundingClientRect().top ?? innerHeight);
+      const obscured = detail.getBoundingClientRect().bottom - bottom;
+      const distance = Math.min(obscured + 8, button.top - top);
+      if (obscured > 0 && distance > 0) {
+        window.scrollBy({ top: distance, behavior: reducedMotionQuery.matches ? "instant" : "smooth" });
+      }
+    }
 
     more?.addEventListener("click", () => {
       const open = more.getAttribute("aria-expanded") !== "true";
@@ -1612,6 +1635,7 @@ if (sieveLedger) {
         detailTextAnims = [];
         detail.style.overflow = "";
         detail.hidden = !open;
+        if (open) revealDetail();
         return;
       }
 
@@ -1654,6 +1678,7 @@ if (sieveLedger) {
           detailTextAnims.forEach((a) => a.cancel());
           detailTextAnims = [];
           detailAnim = null;
+          revealDetail();
         };
       } else {
         detail.style.overflow = "hidden";
@@ -2118,6 +2143,21 @@ if (appWall) {
   });
 
   appWall.querySelectorAll(".marquee-viewport").forEach((viewport) => {
+    viewport.addEventListener("focusin", (event) => {
+      const card = event.target.closest(".marquee-app-card:focus-visible");
+      if (!card) return;
+      const bounds = viewport.getBoundingClientRect();
+      const item = card.getBoundingClientRect();
+      if (item.left < bounds.left || item.right > bounds.right) {
+        viewport.scrollLeft += item.left - bounds.left - (bounds.width - item.width) / 2;
+      }
+    });
+    viewport.addEventListener("focusout", (event) => {
+      if (!reducedMotionQuery.matches && !viewport.contains(event.relatedTarget)) viewport.scrollLeft = 0;
+    });
+    reducedMotionQuery.addEventListener?.("change", () => {
+      if (!reducedMotionQuery.matches && !viewport.contains(document.activeElement)) viewport.scrollLeft = 0;
+    });
     viewport.addEventListener("pointerleave", () => {
       clearHeldCard(viewport);
       const track = viewport.querySelector(".marquee-track");
@@ -2201,7 +2241,6 @@ function openScreen(image, trigger) {
     full.hidden = true;
     viewport.append(element("p", "viewer-alt", full.alt));
   });
-  full.src = image.src;
   full.draggable = false;
   const toggleZoom = (event) => {
     if (!full.naturalWidth) return;
@@ -2241,6 +2280,14 @@ function openScreen(image, trigger) {
   full.tabIndex = 0;
   full.setAttribute("role", "button");
   full.setAttribute("aria-pressed", "false");
+  full.addEventListener("load", () => {
+    // On short or narrow screens fitting the whole capture can make it smaller than the page image.
+    if (!dialog.open || full.clientWidth > image.clientWidth * 1.15) return;
+    toggleZoom({});
+    const left = full.clientWidth * .075;
+    const top = full.clientHeight * .53 - viewport.clientHeight / 2;
+    viewport.scrollTo(left, top);
+  }, { once: true });
   full.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
@@ -2256,6 +2303,7 @@ function openScreen(image, trigger) {
   dialog.append(tools, viewport);
   document.body.append(dialog);
   dialog.showModal();
+  full.src = image.src;
 }
 
 document.querySelectorAll(".guide-screen-frame").forEach(frame => {
@@ -2541,6 +2589,11 @@ function mountReceipt(data, rows) {
 
   // Keep the menu out of the moving paper's stacking context and the figure's size container.
   const menu = element("div", "nav-popover rewind-menu");
+  function settleRewind() {
+    for (const node of [stack, restored, moved, feedback, size]) {
+      node.getAnimations().forEach(animation => animation.cancel());
+    }
+  }
   menu.id = "restore-items";
   menu.hidden = true;
   menu.setAttribute("role", "menu");
@@ -2558,6 +2611,7 @@ function mountReceipt(data, rows) {
     button.addEventListener("click", () => {
       closeMenu(true);
       if (item === selected) return;
+      settleRewind();
       choices[items.indexOf(selected)].setAttribute("aria-checked", "false");
       selected = item;
       button.setAttribute("aria-checked", "true");
@@ -2577,7 +2631,7 @@ function mountReceipt(data, rows) {
   function placeMenu() {
     if (menu.hidden) return;
     const rect = choose.getBoundingClientRect();
-    const top = ((dock.open ? expandedHead : header)?.getBoundingClientRect().bottom || 0) + 10;
+    const top = ((dock.open ? tabs : header)?.getBoundingClientRect().bottom || 0) + 10;
     const edge = document.documentElement.clientWidth - 12;
     const above = rect.top - top - 6;
     const below = innerHeight - rect.bottom - 18;
@@ -2632,7 +2686,7 @@ function mountReceipt(data, rows) {
   };
   document.addEventListener("pointerdown", dismiss);
   document.addEventListener("focusin", dismiss);
-  dock.addEventListener("scroll", placeMenu, { passive: true });
+  afterFigure.addEventListener("scroll", placeMenu, { passive: true });
   window.addEventListener("resize", placeMenu);
   window.addEventListener("scroll", placeMenu, { passive: true });
   undo.addEventListener("click", () => {
@@ -2669,7 +2723,8 @@ function mountReceipt(data, rows) {
     afterFigure.setAttribute("aria-labelledby", tab.id);
     for (const panel of Object.values(panels)) panel.inert = panel !== next;
     if (key !== active) {
-      if (dock.open) dock.scrollTop = 0;
+      if (active === "undo") settleRewind();
+      if (dock.open) afterFigure.scrollTop = 0;
       const direction = options.indexOf(tab) > options.findIndex(o => o.dataset.afterShot === active) ? 1 : -1;
       animate(next, [{ opacity: .12, transform: "translateX(" + direction * 12 + "px)" }, { opacity: 1, transform: "none" }], 280);
     }
@@ -2689,19 +2744,23 @@ function mountReceipt(data, rows) {
   }
   let trigger = open;
   function expand(from) {
+    settleRewind();
+    closeMenu();
     trigger = from;
     layout.style.minHeight = layout.offsetHeight + "px";
     dock.append(tabs, afterFigure, menu);
     dock.showModal();
-    dock.scrollTop = 0;
+    afterFigure.scrollTop = 0;
     close.focus({ preventScroll: true });
     orient();
     render();
-    animate(dock, [{ opacity: .4, transform: "translateY(14px) scale(.977)" }, { opacity: 1, transform: "none" }]);
+    // A transform on the dialog would temporarily shift the fixed menu's containing block.
+    animate(dock, [{ opacity: .4 }, { opacity: 1 }], 210);
   }
   open.addEventListener("click", () => expand(open));
   close.addEventListener("click", () => dock.close());
   dock.addEventListener("close", () => {
+    settleRewind();
     closeMenu();
     document.body.append(menu);
     copy.append(tabs);
@@ -2709,7 +2768,7 @@ function mountReceipt(data, rows) {
     layout.style.removeProperty("min-height");
     orient();
     render();
-    (trigger.getClientRects().length ? trigger : open).focus({ preventScroll: true });
+    (trigger === action && active === "report" ? action : open).focus({ preventScroll: true });
   });
   action.addEventListener("click", () => expand(action));
   printButton.addEventListener("click", () => {
