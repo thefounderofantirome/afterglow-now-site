@@ -64,6 +64,16 @@ function screenSrc(base, theme) {
   return `${SITE_ROOT}assets/screens/${folder}${base}-${theme}.webp`;
 }
 
+async function copyToClipboard(text) {
+  if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") return false;
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // Detect macOS once across the entire site, and only route generic download CTAs to macOS when a Mac build URL is published.
 const onMac = (() => {
   const uad = navigator.userAgentData?.platform || "";
@@ -1218,13 +1228,7 @@ if (demoRoot) {
     copyBtn.addEventListener("click", async () => {
       const page = document.querySelector('link[rel="canonical"]')?.href || window.location.href.split("#")[0];
       const url = `${page}#download`;
-      let copied = false;
-      try {
-        await navigator.clipboard.writeText(url);
-        copied = true;
-      } catch {
-        copied = false;
-      }
+      const copied = await copyToClipboard(url);
       setButtonLabel(copyBtn, copied ? t("demoCopyLink.copiedBtn") : url);
       if (copyStatus) copyStatus.textContent = copied ? t("demoCopyLink.copiedStatus") : "";
       window.clearTimeout(copyTimer);
@@ -2053,19 +2057,20 @@ if (modalCopyEmailBtn) {
     if (!modalCopyEmailAddr) return;
     const expectedAddr = modalCopyEmailAddr;
     clearModalCopyTimer();
-    try {
-      await navigator.clipboard?.writeText(expectedAddr);
-    } catch {
-      // Clipboard API may be unavailable in restricted contexts; continue calmly.
-    }
-    setButtonLabel(modalCopyEmailBtn, t("modals.emailCopied") || expectedAddr);
+    const copied = await copyToClipboard(expectedAddr);
+    if (modalCopyEmailAddr !== expectedAddr) return;
+    setButtonLabel(modalCopyEmailBtn, copied ? (t("modals.emailCopied") || expectedAddr) : expectedAddr);
     modalCopyResetTimer = window.setTimeout(() => {
       modalCopyResetTimer = 0;
       if (modalCopyEmailAddr === expectedAddr) {
         setButtonLabel(modalCopyEmailBtn, t("modals.copyEmail", { email: expectedAddr }) || expectedAddr);
       }
-    }, 1800);
+    }, copied ? 1800 : 4000);
   });
+}
+
+if (modal) {
+  modal.addEventListener("close", clearModalCopyTimer);
 }
 
 function closeModal() {
@@ -2141,7 +2146,7 @@ document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
     const email = cfg.salesEmail || "support@kitferry.app";
     const subject = encodeURIComponent(t("modals.purchaseSubject", { label }));
     const isShopPlan = Boolean(basePlan && basePlan !== "personal_30d");
-    const hasInstaller = Boolean(cfg.downloads && cfg.downloads.windowsInstallerUrl);
+    const hasInstaller = Boolean(cfg.downloads && (cfg.downloads.windowsInstallerUrl || cfg.downloads.macUniversalUrl));
     const copy = isShopPlan
       ? t("modals.shopCheckoutOpeningSoon", { email })
       : t(hasInstaller ? "modals.checkoutOpeningSoon" : "modals.checkoutOpeningSoonNoDownload", { email });
