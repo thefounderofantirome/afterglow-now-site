@@ -41,6 +41,9 @@ window.KITFERRY_I18N = {
   "orbitTotal": "サンプル PC · 合計 {size}",
   "orbitPause": "アニメーションを一時停止",
   "orbitPlay": "アニメーションを再生",
+  "orbitShuffle": "別のアプリを表示",
+  "orbitMoved": "{count} 件を移行済み",
+  "orbitAnyApp": "あらゆるアプリに対応",
   "demoFrameTitles": {
     "sender": "Arthur の古い PC 上の KitFerry",
     "receiver": "Arthur の新しい PC 上の KitFerry"

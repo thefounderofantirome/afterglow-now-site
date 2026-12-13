@@ -41,6 +41,9 @@ window.KITFERRY_I18N = {
   "orbitTotal": "PC de ejemplo · {size} en total",
   "orbitPause": "Pausar la animación",
   "orbitPlay": "Reanudar la animación",
+  "orbitShuffle": "Mostrar otras aplicaciones",
+  "orbitMoved": "{count} transferidos",
+  "orbitAnyApp": "Cualquier app",
   "demoFrameTitles": {
     "sender": "KitFerry en el PC anterior de Arthur",
     "receiver": "KitFerry en el PC nuevo de Arthur"

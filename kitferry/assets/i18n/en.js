@@ -41,6 +41,9 @@ window.KITFERRY_I18N = {
   "orbitTotal": "Example PC · {size} in all",
   "orbitPause": "Pause animation",
   "orbitPlay": "Play animation",
+  "orbitShuffle": "Show different apps",
+  "orbitMoved": "{count} moved",
+  "orbitAnyApp": "Any Windows app",
   "demoFrameTitles": {
     "sender": "KitFerry on Arthur's old PC",
     "receiver": "KitFerry on Arthur's new PC"

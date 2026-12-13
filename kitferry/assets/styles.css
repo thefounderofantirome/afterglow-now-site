@@ -1162,11 +1162,11 @@ ul, ol {
 .orbit-ring-near { --diameter: calc(var(--ring-2) * 2); }
 .orbit-ring-far { --diameter: calc(var(--ring-3) * 2); border-style: dashed; opacity: 0.6; }
 
+/* The apps move one by one, each at its own pace (assets/hero-orbit.js animates every .orbit-app about the hub). */
 .orbit-spin {
   position: absolute;
   inset: 0;
   z-index: 2;
-  animation: orbit-turn 124s linear -5.86s infinite;
   pointer-events: none;
 }
 
@@ -1182,6 +1182,10 @@ ul, ol {
 
 .orbit-app-far {
   --orbit-tile: var(--orbit-far-tile);
+}
+
+.orbit-app.is-hovered {
+  z-index: 4;
 }
 
 .orbit-tile,
@@ -1201,10 +1205,10 @@ ul, ol {
   padding: 0;
   border: 0;
   cursor: pointer;
-  animation: orbit-turn 124s linear -5.86s infinite reverse;
   transition:
     scale 220ms var(--ease-spring),
-    opacity 320ms var(--ease-out);
+    opacity 240ms var(--ease-out);
+  will-change: translate;
 }
 
 /* A warm rim, painted once and shown by opacity alone: on hover, and when the ring of light passes. */
@@ -1219,19 +1223,10 @@ ul, ol {
   transition: opacity 220ms var(--ease-out);
 }
 
-/* The orbit holds still off-screen, when paused, and while a tile is being read. */
-.orbit-stage:not([data-playing="true"]) :is(.orbit-spin, .orbit-tile),
-.orbit:focus-within :is(.orbit-spin, .orbit-tile) {
-  animation-play-state: paused;
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .orbit:hover :is(.orbit-spin, .orbit-tile) {
-    animation-play-state: paused;
-  }
-
   .orbit-tile:hover {
-    scale: 1.065;
+    scale: 1.09;
+    z-index: 4;
   }
 
   .orbit-tile:hover::after {
@@ -1240,12 +1235,17 @@ ul, ol {
 }
 
 .orbit-tile:active {
-  scale: 0.975;
+  scale: 0.96;
 }
 
+/* The departing tile shrinks and vanishes as its flyer takes off; a fresh app blooms into its place when the wave arrives. */
 .orbit-tile[data-docking="true"] {
-  opacity: 0.24;
-  scale: 0.92;
+  opacity: 0;
+  scale: 0.62;
+  pointer-events: none;
+  transition:
+    opacity 180ms var(--ease-out),
+    scale 180ms var(--ease-out);
 }
 
 .orbit-tile[data-wave-kiss="true"]::after {
@@ -1256,7 +1256,23 @@ ul, ol {
 .orbit-flyer img {
   width: 52%;
   height: auto;
+  max-height: 56%;
+  object-fit: contain;
   pointer-events: none;
+}
+
+.orbit-tile img.icon-wide,
+.orbit-flyer img.icon-wide {
+  width: 64%;
+}
+
+.orbit-stage .icon-on-dark,
+:root[data-theme="dark"] .orbit-stage .icon-on-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .orbit-stage .icon-on-dark {
+  display: block;
 }
 
 .orbit-flyer {
@@ -1354,6 +1370,8 @@ ul, ol {
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
   transition: opacity 140ms var(--ease-out);
 }
 
@@ -1416,19 +1434,32 @@ ul, ol {
   white-space: nowrap;
 }
 
-.orbit-card-head img {
+.orbit-card-icon {
   flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+}
+
+.orbit-card-icon img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
 }
 
 .orbit-card-head [data-orbit-size] {
-  min-width: 4.4rem;
   color: var(--ink-3);
   font-weight: 480;
   text-align: right;
   white-space: nowrap;
 }
 
-.orbit-play {
+.orbit-card-head [data-orbit-size]:empty {
+  display: none;
+}
+
+.orbit-shuffle {
   flex: none;
   display: grid;
   place-items: center;
@@ -1443,30 +1474,24 @@ ul, ol {
   transition:
     background-color 150ms var(--ease-out),
     color 150ms var(--ease-out),
-    transform 120ms var(--ease-out);
+    transform 160ms var(--ease-spring);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .orbit-play:hover {
+  .orbit-shuffle:hover {
     background: var(--well);
     color: var(--ink);
   }
 }
 
-.orbit-play:active {
-  transform: scale(0.94);
+.orbit-shuffle:active {
+  transform: scale(0.9);
 }
 
 .orbit-card[hidden],
-.orbit-play[hidden],
-.orbit-tooltip[hidden],
-.orbit-play-mark,
-.orbit-stage[data-user-paused="true"] .orbit-pause-mark {
+.orbit-shuffle[hidden],
+.orbit-tooltip[hidden] {
   display: none;
-}
-
-.orbit-stage[data-user-paused="true"] .orbit-play-mark {
-  display: block;
 }
 
 .orbit-meter {
@@ -1483,7 +1508,16 @@ ul, ol {
   border-radius: inherit;
   background: var(--meter-fill);
   transform-origin: left;
-  transition: transform 420ms var(--ease-out);
+  transform: scaleX(0);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-meter span {
+    transform: scaleX(1);
+    opacity: 0.45;
+  }
 }
 
 .orbit-card-foot {
@@ -1494,6 +1528,91 @@ ul, ol {
 
 .orbit-card-foot span {
   white-space: nowrap;
+}
+
+.orbit-card-moved {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.orbit-docked-trail {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.orbit-docked-trail:empty {
+  display: none;
+}
+
+.orbit-trail-chip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--tile-bg);
+  box-shadow:
+    0 0 0 1.5px var(--surface),
+    inset 0 0 0 1px rgba(24, 28, 38, 0.09);
+}
+
+:root[data-theme="dark"] .orbit-trail-chip {
+  box-shadow:
+    0 0 0 1.5px var(--surface),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.orbit-trail-chip + .orbit-trail-chip {
+  margin-left: -2px;
+}
+
+.orbit-trail-chip:nth-child(1) { z-index: 4; }
+.orbit-trail-chip:nth-child(2) { z-index: 3; }
+.orbit-trail-chip:nth-child(3) { z-index: 2; }
+.orbit-trail-chip:nth-child(4) { z-index: 1; }
+
+.orbit-trail-chip img {
+  width: 11px;
+  height: 11px;
+  object-fit: contain;
+}
+
+.orbit-card-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-3);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms var(--ease-out);
+}
+
+.orbit-inf {
+  flex: none;
+  color: #c87b42;
+  opacity: 0.88;
+  transition:
+    transform 240ms var(--ease-spring),
+    opacity 160ms var(--ease-out);
+}
+
+:root[data-theme="dark"] .orbit-inf {
+  color: #f0ab78;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .orbit-card-all:hover {
+    color: var(--ink);
+  }
+
+  .orbit-card-all:hover .orbit-inf {
+    opacity: 1;
+    transform: scale(1.1);
+  }
 }
 
 @keyframes orbit-turn {
@@ -4769,6 +4888,15 @@ main:has(.guide-hero) .closing-title {
   mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent);
 }
 
+/* The report page fills only two thirds of its still; at 1.28 from the top, as on the home page, it reads. The fade
+   moves up with it: the frame shows the top 78% of the scaled still, and 75px there is the same 96px on screen. */
+.guide-screen-frame img[data-screen-key="report-handoff"] {
+  transform: scale(1.28);
+  transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(78% - 75px), transparent 78%);
+  mask-image: linear-gradient(to bottom, #000 calc(78% - 75px), transparent 78%);
+}
+
 .guide-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -5485,8 +5613,9 @@ main:has(.guide-hero) .closing-title {
     margin-top: 32px;
   }
 
+  /* Both buttons take the full width in every language: side by side they split by label length, unevenly. */
   .hero-actions .btn {
-    flex: 1 1 auto;
+    flex: 1 1 100%;
   }
 
   /* The outer ring's 36px tiles reach 150px from the centre; the orbit is tall enough to hold them and their shadow. */
@@ -6523,12 +6652,58 @@ main:has(.guide-hero) .closing-title {
   padding-bottom: var(--sp-m);
 }
 
-/* ---------- 11. Footer: balanced legal base with no decorative gradient watermark ---------- */
+/* ---------- 11. Footer: a signature wordmark, cropped by the page edge ---------- */
 .site-footer {
   position: relative;
   overflow: clip;
-  padding-bottom: clamp(44px, 4.5vw, 60px);
+  padding-bottom: clamp(96px, 13vw, 200px);
   box-shadow: none;
+}
+
+.site-footer::after {
+  content: "KitFerry" / "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 34%);
+  font-family: var(--font-display);
+  font-size: clamp(96px, 23.2vw, 334px);
+  font-weight: 640;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  /* Right side measured: trailing tracking plus the y's open side put the ink 0.026em right of centre. */
+  padding-inline: 0.12em 0.227em;
+  white-space: nowrap;
+  color: transparent;
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--ink) 10%, transparent) 0%, color-mix(in srgb, var(--ink) 2.5%, transparent) 72%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 760px) {
+  .site-footer::after {
+    transform: translate(-50%, 26%);
+  }
+}
+
+/* A footer link that wraps splits into even lines, never leaving one short word (MSP) below. text-wrap acts on the
+   block that holds the line, so it sits on the list item, not the link. */
+.footer-col-links li,
+th {
+  text-wrap: balance;
+}
+
+.legal-prose :is(p, li),
+.legal-translation-note,
+.roi-metric-caption,
+.sieve-footnote,
+.footer-marks,
+.guide-checklist li,
+td {
+  text-wrap: pretty;
 }
 
 /* ---------- 12. Landing pages: the spec card and the numbered cards go frameless ---------- */
@@ -6794,6 +6969,11 @@ main:has(.guide-hero) .closing-title {
     background: color-mix(in srgb, var(--accent) 5.5%, var(--surface));
   }
 
+  /* The KitFerry label starts where its tinted values' text starts. */
+  .compare thead .is-us {
+    padding-inline: 8px;
+  }
+
   :root[data-theme="dark"] .compare tbody .is-us {
     background: color-mix(in srgb, var(--accent) 10%, var(--surface));
   }
@@ -7049,7 +7229,7 @@ main:has(.guide-hero) .closing-title {
   }
 
   .ledger-time-row {
-    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) max-content 32px;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 7.5rem 32px;
     column-gap: clamp(16px, 2.2vw, 32px);
   }
 
@@ -7064,7 +7244,7 @@ main:has(.guide-hero) .closing-title {
 
 @media (min-width: 761px) and (max-width: 1060px) {
   .ledger-time-row {
-    grid-template-columns: minmax(0, 16.5rem) minmax(0, 1fr) max-content 32px;
+    grid-template-columns: minmax(0, 16.5rem) minmax(0, 1fr) 7.5rem 32px;
   }
 }
 
@@ -7634,6 +7814,11 @@ main:has(.guide-hero) .closing-title {
   line-height: 1.75;
 }
 
+/* An opening bracket that starts a wrapped line sits on the column edge, not half an em inside it. */
+:root:is(:lang(zh-CN), :lang(zh-TW), :lang(ja)) body {
+  text-spacing-trim: trim-start;
+}
+
 /* Statements stay in the second voice only where it has the glyphs: a sentence never mixes a serif and a CJK sans. */
 :root:is(:lang(zh-CN), :lang(zh-TW), :lang(ja), :lang(ko)) :is(.sieve-title, .section-title-statement, .closing-title) {
   font-family: var(--font-display);
@@ -7662,8 +7847,22 @@ main:has(.guide-hero) .closing-title {
   overflow-wrap: anywhere;
 }
 
+/* Table cells, footer links and the closing shop line wrap the same way, at the word breaks the build inserts, and
+   even out their lines, so no character is left alone on the last one. */
+:root:is(:lang(zh-CN), :lang(zh-TW)) :is(td, th, .footer-col-links li, .closing-shop, .compare-links a, .closing-desc, .sieve-cta > span, .form-note, .faq-item summary) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
 :root:is(:lang(zh-CN), :lang(zh-TW), :lang(ja), :lang(ko)) :is(.section-title, .sieve-title, .section-title-statement, .closing-title, .legal-title) {
   line-height: 1.24;
+}
+
+/* Centred blocks: the stop that ends them takes its half-width form, so the last line centres on its ink. The build
+   marks the stop (scripts/build-site-i18n.ts); outside a centred block the mark changes nothing. */
+:root:is(:lang(zh-CN), :lang(zh-TW), :lang(ja)) :is(.closing-body, .section-head-center) .cjk-end {
+  font-feature-settings: "halt";
 }
 
 :root:is(:lang(zh-CN), :lang(zh-TW), :lang(ja), :lang(ko)) :is(.step-title, .guide-card h3, .inspector-name, .audience-title, .legal-prose h2) {
@@ -7676,7 +7875,7 @@ main:has(.guide-hero) .closing-title {
   line-break: strict;
 }
 
-:root:lang(ja) :is(h1, h2, h3, .btn-label, .nav-popover-title) {
+:root:lang(ja) :is(h1, h2, h3, .btn-label, .nav-popover-title, td, th, .footer-col-links a, .closing-shop, .compare-links a) {
   word-break: auto-phrase;
 }
 

@@ -2258,7 +2258,8 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
   });
 }
 
-// Section 1: the transfer orbit lives in assets/hero-orbit.js, loaded before this module; it borrows t() from here.
+// Section 1: the transfer orbit lives in assets/hero-orbit.js, which starts itself right after the stage; it borrows t()
+// from here for the card, the tooltips and the arrivals.
 const orbitStage = document.getElementById("orbit-stage");
 if (orbitStage && typeof window.KITFERRY_HERO_ORBIT === "function") {
   window.KITFERRY_HERO_ORBIT(orbitStage, { t, reducedMotionQuery });

@@ -41,6 +41,9 @@ window.KITFERRY_I18N = {
   "orbitTotal": "예시 PC · 총 {size}",
   "orbitPause": "애니메이션 일시 정지",
   "orbitPlay": "애니메이션 재생",
+  "orbitShuffle": "다른 앱 보기",
+  "orbitMoved": "{count}개 이전 완료",
+  "orbitAnyApp": "모든 Windows 앱",
   "demoFrameTitles": {
     "sender": "Arthur의 이전 PC에서 실행 중인 KitFerry",
     "receiver": "Arthur의 새 PC에서 실행 중인 KitFerry"

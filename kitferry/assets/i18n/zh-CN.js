@@ -41,6 +41,9 @@ window.KITFERRY_I18N = {
   "orbitTotal": "示例电脑 · 共 {size}",
   "orbitPause": "暂停动画",
   "orbitPlay": "继续播放动画",
+  "orbitShuffle": "换一批应用",
+  "orbitMoved": "已迁移 {count} 项",
+  "orbitAnyApp": "支持任意应用",
   "demoFrameTitles": {
     "sender": "Arthur 旧电脑上的 KitFerry",
     "receiver": "Arthur 新电脑上的 KitFerry"
