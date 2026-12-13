@@ -41,12 +41,12 @@ window.KITFERRY_I18N = {
   "orbitTotal": "範例電腦 · 共 {size}",
   "orbitPause": "暫停動畫",
   "orbitPlay": "繼續播放動畫",
-  "orbitShuffle": "換一批應用",
+  "orbitShuffle": "換一批軟體",
   "orbitMoved": "已移轉 {count} 項",
-  "orbitAnyApp": "支援任意應用",
+  "orbitAnyApp": "支援任意 Windows 軟體",
   "demoFrameTitles": {
-    "sender": "Arthur 舊電腦上的 KitFerry",
-    "receiver": "Arthur 新電腦上的 KitFerry"
+    "sender": "範例舊電腦上的 KitFerry",
+    "receiver": "範例新電腦上的 KitFerry"
   },
   "demoReadyLine": {
     "shareableTag": "分享範本",
@@ -109,7 +109,7 @@ window.KITFERRY_I18N = {
     "seconds": "{s} 秒",
     "minSec": "{m} 分 {s} 秒",
     "minOnly": "{m} 分鐘",
-    "nothing": "0 B"
+    "nothing": "無"
   },
   "adapters": {
     "status": {
@@ -124,8 +124,8 @@ window.KITFERRY_I18N = {
       "listed": "會移轉",
       "unlisted": "移轉方式"
     },
-    "catalogFallback": "KitFerry 會自動為您安裝 {name}，並透過語意 1:1 對應（semantic 1:1 matching）在舊電腦中找出它的個人設定與資料，在正式移轉前完整列出供您核對。",
-    "scanFallback": "支援在免費掃描中自動識別。KitFerry 會在電腦中找出 {name} 的個人設定與資料，並在正式移轉前清楚顯示各項目與檔案大小，確認後再開始移轉。",
+    "catalogFallback": "KitFerry 會自動安裝 {name}，並在舊電腦上找出它已儲存的個人設定，自動對應至新電腦的使用者資料夾，在正式移轉前完整列出所有找到的項目供你確認。",
+    "scanFallback": "已納入免費掃描範圍。KitFerry 會檢查電腦中 {name} 已儲存的個人設定與資料，讓你在正式移轉前先看清所有資料夾與檔案大小。",
     "moreRules": [
       {
         "name": "7-Zip",
@@ -239,13 +239,13 @@ window.KITFERRY_I18N = {
         "name": "Streamer.bot",
         "rule": "manual",
         "moves": "自訂動作、觸發條件、OBS WebSocket 規則與備份檔。",
-        "skips": "日誌檔"
+        "skips": "工作階段記錄檔"
       },
       {
         "name": "VTube Studio",
         "rule": "manual",
         "moves": "校正參數、快捷鍵、追蹤預設集與模型綁定設定。",
-        "skips": "日誌檔"
+        "skips": "工作階段記錄檔"
       },
       {
         "name": "Waves Central",
@@ -256,14 +256,14 @@ window.KITFERRY_I18N = {
       {
         "name": "iLok License Manager",
         "rule": "autoWhenMatched",
-        "moves": "不移轉檔案：iLok 授權綁定舊電腦硬體，交付報告會提醒您於新電腦重新啟用。",
+        "moves": "不移轉檔案：iLok 授權綁定舊電腦硬體，交付報告會提醒你於新電腦重新啟用。",
         "skips": "綁定舊機硬體的啟用憑證"
       },
       {
         "name": "Codex",
         "rule": "manual",
         "moves": "設定檔、登入工作階段與自訂技能。",
-        "skips": "暫存檔、日誌與本機備份"
+        "skips": "暫存檔、記錄檔與本機備份"
       },
       {
         "name": "Microsoft Sticky Notes",
@@ -275,13 +275,13 @@ window.KITFERRY_I18N = {
         "name": "WhatsApp Desktop",
         "rule": "manual",
         "moves": "應用程式設定。請於新電腦重新連結 WhatsApp 帳號。",
-        "skips": "已下載媒體、暫存快取與日誌"
+        "skips": "已下載媒體、暫存快取與記錄檔"
       },
       {
-        "name": "iTerm2, Ghostty & Warp",
+        "name": "WezTerm, Alacritty & Hyper",
         "rule": "manual",
         "moves": "終端機配色主題、快捷鍵綁定與設定檔。",
-        "skips": "快取、日誌與當機報告"
+        "skips": "快取、記錄檔與當機報告"
       },
       {
         "name": "AdsPower, DICloak & Dolphin",
@@ -294,7 +294,7 @@ window.KITFERRY_I18N = {
         "name": "LocalLow app data",
         "rule": "files",
         "moves": "Unity 與 VR 遊戲存檔、Java 與周邊硬體工具設定。",
-        "skips": "暫存檔、快取、當機報告與日誌"
+        "skips": "暫存檔、快取、當機報告與記錄檔"
       }
     ]
   },
@@ -312,14 +312,20 @@ window.KITFERRY_I18N = {
   "modals": {
     "defaultPlanLabel": "KitFerry 授權",
     "purchaseSubject": "購買 {label}",
-    "checkoutOpeningSoon": "線上刷卡結帳即將開放。請來信索取付款連結，或先下載免費試用版掃描電腦並免費移轉一款應用程式。",
+    "checkoutOpeningSoon": "線上刷卡結帳即將開放。請寄信至 {email} 索取付款連結，或先下載免費版軟體掃描全機並免費移轉 1 款應用程式。",
+    "checkoutOpeningSoonNoDownload": "線上刷卡結帳與直接下載連結即將開放。請寄信至 {email} 索取付款或下載連結。",
+    "shopCheckoutOpeningSoon": "維修店與 IT 專業版（Shop & IT Pro）及多店連鎖版（Multi-Store）的線上刷卡結帳即將開放。請寄信至 {email} 索取即時付款帳單連結，或填寫本頁表單申請免費 7 天門市試用金鑰。",
     "emailForPaymentLink": "來信索取付款連結",
+    "copyEmail": "複製 {email}",
+    "emailCopied": "已複製信箱",
     "platformWindows": "Windows 10 與 11",
     "platformMac": "macOS",
     "installerSubject": "索取 KitFerry v{ver}（{platform}）安裝程式連結",
+    "portableSubject": "索取 KitFerry v{ver}（{platform}）隨身碟可攜版連結",
     "installerModalTitle": "KitFerry v{ver}（{platform}）",
-    "downloadPublishingShort": "公開下載連結正在發佈中。請寄信至 {email} 索取最新的 {platform} 安裝程式連結。",
-    "downloadPublishingWithShop": "公開下載連結正在發佈中。請寄信至 {email} 索取最新的 {platform} 安裝程式連結；若你經營電腦維修門市或 IT 團隊，也可填寫下方表單申請 7 天門市試用金鑰。",
+    "portableModalTitle": "KitFerry v{ver} 隨身碟可攜版（{platform}）",
+    "downloadPublishingShort": "公開下載連結正在發佈中。請寄信至 {email} 索取目前的 {platform} 安裝程式連結。",
+    "downloadPublishingWithShop": "公開下載連結正在發佈中。請寄信至 {email} 索取目前的 {platform} 安裝程式連結；若你經營電腦維修門市或 IT 團隊，也可填寫下方表單申請免費 7 天門市試用金鑰。",
     "emailForInstallerLink": "來信索取安裝程式連結"
   },
   "benchTrial": {

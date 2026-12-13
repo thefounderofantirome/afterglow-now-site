@@ -43,10 +43,10 @@ window.KITFERRY_I18N = {
   "orbitPlay": "Reanudar la animación",
   "orbitShuffle": "Mostrar otras aplicaciones",
   "orbitMoved": "{count} transferidos",
-  "orbitAnyApp": "Cualquier app",
+  "orbitAnyApp": "Cualquier app de Windows",
   "demoFrameTitles": {
-    "sender": "KitFerry en el PC anterior de Arthur",
-    "receiver": "KitFerry en el PC nuevo de Arthur"
+    "sender": "KitFerry en el PC antiguo de ejemplo",
+    "receiver": "KitFerry en el PC nuevo de ejemplo"
   },
   "demoReadyLine": {
     "shareableTag": "Plantilla",
@@ -124,8 +124,8 @@ window.KITFERRY_I18N = {
       "listed": "Transfiere",
       "unlisted": "Cómo se transfiere"
     },
-    "catalogFallback": "KitFerry instala {name} automáticamente y localiza sus ajustes guardados en tu PC anterior mediante coincidencia semántica 1:1 (semantic 1:1 matching), mostrándote todo antes de transferir nada.",
-    "scanFallback": "Incluido en el escaneo gratuito: KitFerry busca en tu PC los ajustes y datos de {name} y te muestra cada elemento y su tamaño para revisarlo antes de mover nada.",
+    "catalogFallback": "KitFerry instala {name} automáticamente, localiza sus ajustes guardados en tu PC antiguo, los adapta a tu nueva carpeta de usuario y te muestra todo lo encontrado antes de transferir nada.",
+    "scanFallback": "Incluido en tu escaneo gratuito. KitFerry busca en tu PC los ajustes y datos guardados de {name} y te permite revisar cada carpeta y tamaño de archivo antes de transferir nada.",
     "moreRules": [
       {
         "name": "7-Zip",
@@ -239,13 +239,13 @@ window.KITFERRY_I18N = {
         "name": "Streamer.bot",
         "rule": "manual",
         "moves": "Acciones, disparadores, reglas de OBS WebSocket y copias de seguridad.",
-        "skips": "Registros (Logs)"
+        "skips": "Registros de sesión"
       },
       {
         "name": "VTube Studio",
         "rule": "manual",
         "moves": "Calibración, atajos, preajustes de seguimiento y vínculos de modelos.",
-        "skips": "Registros (Logs)"
+        "skips": "Registros de sesión"
       },
       {
         "name": "Waves Central",
@@ -278,7 +278,7 @@ window.KITFERRY_I18N = {
         "skips": "Archivos multimedia descargados, cachés temporales y registros"
       },
       {
-        "name": "iTerm2, Ghostty & Warp",
+        "name": "WezTerm, Alacritty & Hyper",
         "rule": "manual",
         "moves": "Esquemas de color, atajos de teclado y perfiles de terminal.",
         "skips": "Caché, registros e informes de fallos"
@@ -288,7 +288,7 @@ window.KITFERRY_I18N = {
         "rule": "mixed",
         "moves": "Perfiles locales de trabajo, configuración de proxy y paquetes de extensiones.",
         "skips": "Carpetas de caché del navegador",
-        "customStatus": "Compatible · AdsPower se instala automáticamente; instala DICloak y Dolphin tú mismo"
+        "customStatus": "Compatible · AdsPower se instala automáticamente; instala DICloak y Dolphin por tu cuenta"
       },
       {
         "name": "LocalLow app data",
@@ -312,14 +312,20 @@ window.KITFERRY_I18N = {
   "modals": {
     "defaultPlanLabel": "Licencia de KitFerry",
     "purchaseSubject": "Comprar {label}",
-    "checkoutOpeningSoon": "El pago con tarjeta en línea abrirá pronto. Escríbenos para recibir un enlace de pago, o empieza con la prueba gratuita para analizar tu PC y transferir una aplicación.",
+    "checkoutOpeningSoon": "El pago con tarjeta en línea abrirá pronto. Escribe a {email} para recibir un enlace de pago, o descarga primero la aplicación gratuita para escanear todo tu PC y transferir una aplicación gratis.",
+    "checkoutOpeningSoonNoDownload": "El pago con tarjeta en línea y los enlaces de descarga directa abrirán pronto. Escribe a {email} para recibir un enlace de pago o de descarga.",
+    "shopCheckoutOpeningSoon": "El pago con tarjeta en línea para Taller e IT Pro y Multitienda abrirá pronto. Escribe a {email} para recibir un enlace de factura al instante, o rellena el formulario gratuito de clave de taller de 7 días en esta página.",
     "emailForPaymentLink": "Solicitar enlace de pago por correo",
+    "copyEmail": "Copiar {email}",
+    "emailCopied": "Correo copiado",
     "platformWindows": "Windows 10 y 11",
     "platformMac": "macOS",
     "installerSubject": "Enlace del instalador de KitFerry v{ver} para {platform}",
+    "portableSubject": "Versión portátil USB de KitFerry v{ver} para {platform}",
     "installerModalTitle": "KitFerry v{ver} para {platform}",
+    "portableModalTitle": "KitFerry v{ver} Portátil USB ({platform})",
     "downloadPublishingShort": "El enlace de descarga pública se está publicando. Escribe a {email} para recibir el enlace actual del instalador para {platform}.",
-    "downloadPublishingWithShop": "El enlace de descarga pública se está publicando. Escribe a {email} para recibir el enlace actual del instalador para {platform}, o usa el formulario de clave de taller de 7 días abajo si tienes un taller de reparación.",
+    "downloadPublishingWithShop": "El enlace de descarga pública se está publicando. Escribe a {email} para recibir el enlace actual del instalador para {platform}, o usa el formulario de clave de taller de 7 días abajo si gestionas un taller de reparación.",
     "emailForInstallerLink": "Solicitar instalador por correo"
   },
   "benchTrial": {

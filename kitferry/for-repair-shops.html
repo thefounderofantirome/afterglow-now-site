@@ -6,8 +6,8 @@
   <title>PC Migration Software for Repair Shops &amp; MSPs · KitFerry</title>
   <meta name="description" content="Move customer PCs from one USB stick: pair the old and new PC with a 6-digit code or read a dead PC's drive in a dock, then print a report with your logo and ticket number. Shop &amp; IT Pro is $149 a quarter, free for 7 days.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kitferry.app/for-repair-shops.html">
   <link rel="alternate" hreflang="en" href="https://kitferry.app/for-repair-shops.html">
   <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/for-repair-shops.html">
@@ -130,7 +130,7 @@
   <header class="site-header" data-scrolled="false">
     <div class="wrap topbar-inner">
       <a class="brand-link" href="./index.html" aria-label="KitFerry Home">
-        <img src="./assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <img src="./assets/icons/kitferry.svg" alt="" width="22" height="22">
         <span>KitFerry</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -233,8 +233,9 @@
             <p class="guide-lead">Your license stays on the stick, so no key or license file is left on the customer's PC. Pair the old and new PC with a 6-digit code, or read the old drive in a USB dock. At pickup, print a report with your logo, the ticket number, what moved and what the customer still has to sign in to.</p>
             <div class="hero-actions" id="download">
               <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a <span class="nowrap">7-day</span> shop key</span></a>
-              <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
+              <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsPortableUrl"><span class="btn-label">Download portable USB (.exe)</span></a>
             </div>
+            <p class="hero-shop"><a class="inline-link" href="#download" data-download-kind="windowsInstallerUrl">Need the standard desktop installer instead? Download installer</a></p>
           </div>
           <div class="guide-screen-frame">
             <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="./assets/screens/report-handoff-light.webp" width="2150" height="1550" alt="Sample handoff report from Northside PC Repair for ticket #4819, with a support QR code: 10 items now on this PC, 5.3 GB, and a Still to do list: install QuickBooks Desktop yourself, sign in to Google Chrome, Microsoft Edge, Microsoft Office &amp; Outlook and Slack, and open classic Outlook for restored mail archives and autocomplete." loading="eager" fetchpriority="high">
@@ -375,8 +376,74 @@
               </tr>
               <tr>
                 <th scope="row">Trial and refunds</th>
-                <td class="cell-kf" data-label="Shop &amp; IT Pro"><span>7&nbsp;days free; <span class="nowrap">14-day</span> refund before <span class="nowrap">multi-app</span> use</span></td>
-                <td data-label="Multi-Store"><span>Try Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro free for 7&nbsp;days; <span class="nowrap">14-day</span> refund before <span class="nowrap">multi-app</span> use</span></td>
+                <td class="cell-kf" data-label="Shop &amp; IT Pro"><span>7&nbsp;days free; <span class="nowrap">14-day</span> refund on unused keys or unresolved migration issues</span></td>
+                <td data-label="Multi-Store"><span>Try Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro free for 7&nbsp;days; <span class="nowrap">14-day</span> refund on unused keys or unresolved migration issues</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="bench-compare-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="bench-compare-title">KitFerry vs folder scripts &amp; manual USB copies</h2>
+          <p class="section-lead section-desc">Why benches replace folder-copy batch scripts and manual drags before handing the PC back.</p>
+        </header>
+        <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="bench-compare-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">Comparison between KitFerry Shop &amp; IT Pro, folder backup scripts, and manual USB copying</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">On the bench</th>
+                <th scope="col" class="cell-kf">KitFerry Shop &amp; IT Pro</th>
+                <th scope="col">Folder backup scripts (e.g. Fab's AutoBackup)</th>
+                <th scope="col">Manual USB copy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Installs fresh copies of supported apps</th>
+                <td class="cell-kf" data-label="KitFerry Shop &amp; IT Pro">Yes, automatically before restoring settings</td>
+                <td class="no" data-label="Folder backup scripts (e.g. Fab's AutoBackup)">No</td>
+                <td data-label="Manual USB copy">By hand</td>
+              </tr>
+              <tr>
+                <th scope="row">Reads BitLocker drives in a USB dock</th>
+                <td class="cell-kf" data-label="KitFerry Shop &amp; IT Pro">Inline 48-digit unlock, <span class="nowrap">read-only</span></td>
+                <td data-label="Folder backup scripts (e.g. Fab's AutoBackup)">Needs Windows Explorer unlock first</td>
+                <td data-label="Manual USB copy">Alters drive ACLs if clicked through</td>
+              </tr>
+              <tr>
+                <th scope="row">Leaves browser &amp; shader caches behind</th>
+                <td class="cell-kf" data-label="KitFerry Shop &amp; IT Pro">Yes, automatic</td>
+                <td data-label="Folder backup scripts (e.g. Fab's AutoBackup)">Partly</td>
+                <td class="no" data-label="Manual USB copy">No</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="nowrap">Per-app</span> <span class="nowrap">1-click</span> undo on the new PC</th>
+                <td class="cell-kf" data-label="KitFerry Shop &amp; IT Pro">Yes</td>
+                <td class="no" data-label="Folder backup scripts (e.g. Fab's AutoBackup)">No</td>
+                <td class="no" data-label="Manual USB copy">No</td>
+              </tr>
+              <tr>
+                <th scope="row">Branded PDF report with QR &amp; <span class="nowrap">sign-off</span></th>
+                <td class="cell-kf" data-label="KitFerry Shop &amp; IT Pro">Yes, logo, ticket number &amp; checklist</td>
+                <td class="no" data-label="Folder backup scripts (e.g. Fab's AutoBackup)">Plain text log</td>
+                <td class="no" data-label="Manual USB copy">No</td>
+              </tr>
+              <tr>
+                <th scope="row">License stays on the technician's USB stick</th>
+                <td class="cell-kf" data-label="KitFerry Shop &amp; IT Pro">Yes</td>
+                <td data-label="Folder backup scripts (e.g. Fab's AutoBackup)">Yes</td>
+                <td data-label="Manual USB copy">No license</td>
               </tr>
             </tbody>
           </table>
@@ -468,19 +535,19 @@
     </section>
   </main>
 
-  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-panel">
-      <div class="modal-head">
-        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
-        <button class="btn btn-ghost" type="button" data-close-modal aria-label="Close dialog"><span class="btn-label">Close</span></button>
-      </div>
-      <div class="modal-body" id="modal-copy"></div>
-      <div class="modal-foot">
-        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">Cancel</span></button>
-        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">Continue</span></a>
-      </div>
+  <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="Close dialog">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
     </div>
-  </div>
+    <div class="modal-body" id="modal-copy"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" id="modal-copy-email" type="button" hidden><span class="btn-label">Copy email</span></button>
+      <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">Continue</span></a>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="wrap">

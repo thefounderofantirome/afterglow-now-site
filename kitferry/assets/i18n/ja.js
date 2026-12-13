@@ -43,10 +43,10 @@ window.KITFERRY_I18N = {
   "orbitPlay": "アニメーションを再生",
   "orbitShuffle": "別のアプリを表示",
   "orbitMoved": "{count} 件を移行済み",
-  "orbitAnyApp": "あらゆるアプリに対応",
+  "orbitAnyApp": "あらゆる Windows アプリ",
   "demoFrameTitles": {
-    "sender": "Arthur の古い PC 上の KitFerry",
-    "receiver": "Arthur の新しい PC 上の KitFerry"
+    "sender": "サンプルの旧 PC 上の KitFerry",
+    "receiver": "サンプルの新 PC 上の KitFerry"
   },
   "demoReadyLine": {
     "shareableTag": "共有用",
@@ -124,8 +124,8 @@ window.KITFERRY_I18N = {
       "listed": "移行する内容",
       "unlisted": "移行の仕組み"
     },
-    "catalogFallback": "KitFerry が {name} を自動でインストールし、旧 PC 内の設定やデータを semantic 1:1 matching で見つけ出します。移行を実行する前に検出内容を一覧で確認できます。",
-    "scanFallback": "無料スキャンで自動確認できます。KitFerry が旧 PC 内から {name} の設定や保存データを探し出し、移行前に項目とサイズを一覧で確認できます。",
+    "catalogFallback": "KitFerry が {name} を自動でインストールし、旧 PC 内の保存済み設定を見つけ出して新しいユーザーフォルダーに合わせて配置します。移行を実行する前に検出内容をすべて確認できます。",
+    "scanFallback": "無料スキャンで自動確認できます。KitFerry が PC 内から {name} の保存済み設定やデータを探し出し、移行を実行する前にすべてのフォルダーとファイルサイズを確認できます。",
     "moreRules": [
       {
         "name": "7-Zip",
@@ -239,13 +239,13 @@ window.KITFERRY_I18N = {
         "name": "Streamer.bot",
         "rule": "manual",
         "moves": "アクション、トリガー、OBS WebSocket ルール、バックアップ。",
-        "skips": "ログ"
+        "skips": "セッションログ"
       },
       {
         "name": "VTube Studio",
         "rule": "manual",
         "moves": "キャリブレーション、ホットキー、トラッキングプリセット、モデル紐付け設定。",
-        "skips": "ログ"
+        "skips": "セッションログ"
       },
       {
         "name": "Waves Central",
@@ -278,7 +278,7 @@ window.KITFERRY_I18N = {
         "skips": "ダウンロード済みメディア、一時キャッシュ、ログ"
       },
       {
-        "name": "iTerm2, Ghostty & Warp",
+        "name": "WezTerm, Alacritty & Hyper",
         "rule": "manual",
         "moves": "ターミナルのカラースキーム、キーバインド、プロファイル。",
         "skips": "キャッシュ、ログ、クラッシュレポート"
@@ -312,12 +312,18 @@ window.KITFERRY_I18N = {
   "modals": {
     "defaultPlanLabel": "KitFerry ライセンス",
     "purchaseSubject": "{label} のご購入",
-    "checkoutOpeningSoon": "オンラインカード決済はまもなく公開されます。お支払いリンクをご希望の場合はメールでご連絡いただくか、まずは無料版で PC をスキャンして 1 アプリの無料移行をお試しください。",
+    "checkoutOpeningSoon": "オンラインカード決済はまもなく公開されます。お支払いリンクをご希望の場合は {email} までメールでご連絡いただくか、まずは無料アプリをダウンロードして全体の無料スキャンと 1 アプリの無料移行をお試しください。",
+    "checkoutOpeningSoonNoDownload": "オンラインカード決済および直接ダウンロードリンクはまもなく公開されます。お支払いリンクまたはダウンロードリンクをご希望の場合は {email} までメールでご連絡ください。",
+    "shopCheckoutOpeningSoon": "修理店・IT プロ版（Shop & IT Pro）および多店舗版（Multi-Store）のオンラインカード決済はまもなく公開されます。請求書・お支払いリンクをご希望の場合は {email} までメールでご連絡いただくか、このページの 7 日間無料ショップキー申請フォームをご利用ください。",
     "emailForPaymentLink": "支払いリンクをメールで受け取る",
+    "copyEmail": "{email} をコピー",
+    "emailCopied": "メールアドレスをコピーしました",
     "platformWindows": "Windows 10 & 11",
     "platformMac": "macOS",
     "installerSubject": "KitFerry v{ver}（{platform} 用）インストーラーリンクのリクエスト",
+    "portableSubject": "KitFerry v{ver} ポータブル USB 版（{platform} 用）のリクエスト",
     "installerModalTitle": "KitFerry v{ver}（{platform} 用）",
+    "portableModalTitle": "KitFerry v{ver} ポータブル USB 版（{platform}）",
     "downloadPublishingShort": "一般公開ダウンロードリンクを準備中です。最新の {platform} 用インストーラーリンクは {email} までメールでご請求ください。",
     "downloadPublishingWithShop": "一般公開ダウンロードリンクを準備中です。最新の {platform} 用インストーラーリンクは {email} までメールでご請求いただくか、PC 修理店・IT 部門の方は下の 7 日間無料ショップキー申請フォームをご利用ください。",
     "emailForInstallerLink": "インストーラーリンクをメールで受け取る"

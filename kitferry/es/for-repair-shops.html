@@ -6,8 +6,8 @@
   <title>Software de migración para talleres de reparación de PC y MSP · KitFerry</title>
   <meta name="description" content="Migra los PC de tus clientes desde una sola memoria USB: enlaza el PC anterior y el nuevo con un código de 6 dígitos o lee en una base USB el disco de un PC que no enciende, e imprime un informe con tu logo y número de ticket. Taller e IT Pro (Shop &amp; IT Pro) cuesta $149 al trimestre, gratis durante 7 días.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kitferry.app/es/for-repair-shops.html">
   <link rel="alternate" hreflang="en" href="https://kitferry.app/for-repair-shops.html">
   <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/for-repair-shops.html">
@@ -49,7 +49,7 @@
           "softwareVersion": "1.1.0",
           "url": "https://kitferry.app/es/for-repair-shops.html",
           "image": "https://kitferry.app/assets/og/kitferry-og.png",
-          "description": "Software de migración de PC para talleres de reparación, ensambladores de equipos y proveedores MSP. Se ejecuta desde la memoria USB del técnico, transfiere aplicaciones, ajustes y archivos entre PC de clientes o desde el disco de un equipo que no arranca, adapta las rutas con coincidencia semántica 1:1 (semantic 1:1 matching) e imprime un informe de entrega con el logo del taller y el número de ticket.",
+          "description": "Software de migración de PC para talleres de reparación, ensambladores de equipos y proveedores MSP. Se ejecuta desde la memoria USB del técnico, transfiere aplicaciones, ajustes y archivos entre PC de clientes o desde el disco de un equipo que no arranca, adapta las rutas mediante coincidencia semántica 1:1 e imprime un informe de entrega con el logo del taller y el número de ticket.",
           "offers": {
             "@type": "AggregateOffer",
             "lowPrice": "79",
@@ -132,7 +132,7 @@
   <header class="site-header" data-scrolled="false">
     <div class="wrap topbar-inner">
       <a class="brand-link" href="./index.html" aria-label="Inicio de KitFerry">
-        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <img src="../assets/icons/kitferry.svg" alt="" width="22" height="22">
         <span>KitFerry</span>
       </a>
       <nav class="nav-links" aria-label="Navegación principal">
@@ -235,8 +235,9 @@
             <p class="guide-lead">Tu licencia permanece en la memoria USB, de modo que nunca queda ninguna clave ni archivo de licencia en el PC del cliente. Enlaza el PC anterior y el nuevo con un código de 6 dígitos, o lee el disco anterior en una base USB. En el momento de la entrega, imprime un informe con tu logo, el número de ticket, lo transferido y las aplicaciones donde el cliente debe iniciar sesión.</p>
             <div class="hero-actions" id="download">
               <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Obtener clave de taller de <span class="nowrap">7 días</span></span></a>
-              <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Descargar prueba gratis</span></a>
+              <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsPortableUrl"><span class="btn-label">Descargar versión portátil USB (.exe)</span></a>
             </div>
+            <p class="hero-shop"><a class="inline-link" href="#download" data-download-kind="windowsInstallerUrl">¿Prefieres el instalador estándar de escritorio? Descargar instalador</a></p>
           </div>
           <div class="guide-screen-frame">
             <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="../assets/screens/es/report-handoff-light.webp" width="2150" height="1550" alt="Informe de entrega de muestra de Northside PC Repair para el ticket #4819 con código QR de soporte: 10 elementos ya en este PC, 5.3 GB, y una lista de tareas pendientes: instalar QuickBooks Desktop manualmente, iniciar sesión en Google Chrome, Microsoft Edge, Microsoft Office &amp; Outlook y Slack, y abrir Outlook clásico para acceder a los archivos de correo restaurados y al autocompletado." loading="eager" fetchpriority="high">
@@ -377,8 +378,74 @@
               </tr>
               <tr>
                 <th scope="row">Prueba y reembolsos</th>
-                <td class="cell-kf" data-label="Taller e IT Pro"><span>7&nbsp;días gratis; reembolso de <span class="nowrap">14 días</span> antes de migrar varias apps</span></td>
-                <td data-label="Multitienda"><span>Prueba Taller&nbsp;e&nbsp;IT&nbsp;Pro gratis 7&nbsp;días; reembolso de <span class="nowrap">14 días</span> antes de migrar varias apps</span></td>
+                <td class="cell-kf" data-label="Taller e IT Pro"><span>7&nbsp;días gratis; reembolso de <span class="nowrap">14 días</span> en claves sin usar o incidencias de migración no resueltas</span></td>
+                <td data-label="Multitienda"><span>Prueba Taller&nbsp;e&nbsp;IT&nbsp;Pro gratis 7&nbsp;días; reembolso de <span class="nowrap">14 días</span> en claves sin usar o incidencias de migración no resueltas</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="bench-compare-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="bench-compare-title">KitFerry frente a scripts de carpetas y copias manuales por USB</h2>
+          <p class="section-lead section-desc">Por qué los talleres sustituyen los scripts por lotes de copia de carpetas y el arrastre manual antes de entregar el PC.</p>
+        </header>
+        <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="bench-compare-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">Comparación entre KitFerry Taller e IT Pro, scripts de copia de carpetas y copia manual por USB</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">En el banco de trabajo</th>
+                <th scope="col" class="cell-kf">KitFerry Taller e IT Pro</th>
+                <th scope="col">Scripts de copia de carpetas (p. ej., Fab's AutoBackup)</th>
+                <th scope="col">Copia manual por USB</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Instala copias limpias de las apps compatibles</th>
+                <td class="cell-kf" data-label="KitFerry Taller e IT Pro">Sí, automáticamente antes de restaurar ajustes</td>
+                <td class="no" data-label="Scripts de copia de carpetas (p. ej., Fab's AutoBackup)">No</td>
+                <td data-label="Copia manual por USB">A mano</td>
+              </tr>
+              <tr>
+                <th scope="row">Lee unidades BitLocker en una base USB</th>
+                <td class="cell-kf" data-label="KitFerry Taller e IT Pro">Desbloqueo integrado de 48 dígitos, <span class="nowrap">solo lectura</span></td>
+                <td data-label="Scripts de copia de carpetas (p. ej., Fab's AutoBackup)">Requiere desbloquear antes en el Explorador de Windows</td>
+                <td data-label="Copia manual por USB">Altera los permisos ACL del disco al aceptar avisos</td>
+              </tr>
+              <tr>
+                <th scope="row">Deja atrás cachés de navegador y sombreadores</th>
+                <td class="cell-kf" data-label="KitFerry Taller e IT Pro">Sí, automático</td>
+                <td data-label="Scripts de copia de carpetas (p. ej., Fab's AutoBackup)">En parte</td>
+                <td class="no" data-label="Copia manual por USB">No</td>
+              </tr>
+              <tr>
+                <th scope="row">Deshacer <span class="nowrap">por app</span> en <span class="nowrap">1 clic</span> en el PC nuevo</th>
+                <td class="cell-kf" data-label="KitFerry Taller e IT Pro">Sí</td>
+                <td class="no" data-label="Scripts de copia de carpetas (p. ej., Fab's AutoBackup)">No</td>
+                <td class="no" data-label="Copia manual por USB">No</td>
+              </tr>
+              <tr>
+                <th scope="row">Informe PDF con tu marca, QR y <span class="nowrap">firmas</span></th>
+                <td class="cell-kf" data-label="KitFerry Taller e IT Pro">Sí, con logo, número de ticket y lista de tareas</td>
+                <td class="no" data-label="Scripts de copia de carpetas (p. ej., Fab's AutoBackup)">Registro en texto plano</td>
+                <td class="no" data-label="Copia manual por USB">No</td>
+              </tr>
+              <tr>
+                <th scope="row">La licencia permanece en el USB del técnico</th>
+                <td class="cell-kf" data-label="KitFerry Taller e IT Pro">Sí</td>
+                <td data-label="Scripts de copia de carpetas (p. ej., Fab's AutoBackup)">Sí</td>
+                <td data-label="Copia manual por USB">Sin licencia</td>
               </tr>
             </tbody>
           </table>
@@ -470,19 +537,19 @@
     </section>
   </main>
 
-  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-panel">
-      <div class="modal-head">
-        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
-        <button class="btn btn-ghost" type="button" data-close-modal aria-label="Cerrar ventana"><span class="btn-label">Cerrar</span></button>
-      </div>
-      <div class="modal-body" id="modal-copy"></div>
-      <div class="modal-foot">
-        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">Cancelar</span></button>
-        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">Continuar</span></a>
-      </div>
+  <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="Cerrar ventana">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
     </div>
-  </div>
+    <div class="modal-body" id="modal-copy"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" id="modal-copy-email" type="button" hidden><span class="btn-label">Copiar correo</span></button>
+      <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">Continuar</span></a>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="wrap">

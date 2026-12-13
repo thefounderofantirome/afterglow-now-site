@@ -45,8 +45,8 @@ window.KITFERRY_I18N = {
   "orbitMoved": "{count}개 이전 완료",
   "orbitAnyApp": "모든 Windows 앱",
   "demoFrameTitles": {
-    "sender": "Arthur의 이전 PC에서 실행 중인 KitFerry",
-    "receiver": "Arthur의 새 PC에서 실행 중인 KitFerry"
+    "sender": "예시 이전 PC에서 실행 중인 KitFerry",
+    "receiver": "예시 새 PC에서 실행 중인 KitFerry"
   },
   "demoReadyLine": {
     "shareableTag": "공유용",
@@ -124,8 +124,8 @@ window.KITFERRY_I18N = {
       "listed": "이전 항목",
       "unlisted": "이전 방식"
     },
-    "catalogFallback": "KitFerry가 {name} 앱을 자동으로 새로 설치하고 시맨틱 1:1 매칭(semantic 1:1 matching)으로 이전 PC의 설정과 데이터를 찾아내어, 실제 이전 전에 찾은 항목을 먼저 보여 줍니다.",
-    "scanFallback": "무료 스캔으로 바로 확인할 수 있습니다. KitFerry가 이전 PC에서 {name}의 설정과 데이터를 찾아내어, 실제 이전 전에 항목과 용량을 먼저 보여 드립니다.",
+    "catalogFallback": "KitFerry가 {name} 앱을 자동으로 새로 설치하고 이전 PC에 저장된 설정을 찾아 새 사용자 폴더 경로에 맞게 매핑하며, 실제 이전 전에 찾은 모든 항목을 먼저 보여 줍니다.",
+    "scanFallback": "무료 스캔에 기본 포함됩니다. KitFerry가 내 PC에서 {name}의 저장된 설정과 데이터를 찾아내며, 실제 이전 전에 모든 폴더와 파일 용량을 직접 검토할 수 있습니다.",
     "moreRules": [
       {
         "name": "7-Zip",
@@ -239,13 +239,13 @@ window.KITFERRY_I18N = {
         "name": "Streamer.bot",
         "rule": "manual",
         "moves": "액션, 트리거, OBS WebSocket 규칙 및 백업.",
-        "skips": "로그 파일"
+        "skips": "세션 로그"
       },
       {
         "name": "VTube Studio",
         "rule": "manual",
         "moves": "보정값, 단축키, 트래킹 프리셋 및 모델 바인딩.",
-        "skips": "로그 파일"
+        "skips": "세션 로그"
       },
       {
         "name": "Waves Central",
@@ -278,7 +278,7 @@ window.KITFERRY_I18N = {
         "skips": "다운로드한 미디어, 임시 캐시 및 로그"
       },
       {
-        "name": "iTerm2, Ghostty & Warp",
+        "name": "WezTerm, Alacritty & Hyper",
         "rule": "manual",
         "moves": "터미널 색상 테마, 키 바인딩 및 프로필.",
         "skips": "캐시, 로그 및 충돌 보고서"
@@ -312,19 +312,25 @@ window.KITFERRY_I18N = {
   "modals": {
     "defaultPlanLabel": "KitFerry 라이선스",
     "purchaseSubject": "{label} 구매 문의",
-    "checkoutOpeningSoon": "온라인 카드 결제가 곧 열립니다. 이메일로 결제 링크를 요청하시거나, 무료 체험판으로 먼저 PC를 스캔하고 앱 1개를 무료로 옮겨 보세요.",
+    "checkoutOpeningSoon": "온라인 카드 결제가 곧 열립니다. {email} 주소로 결제 링크를 요청하시거나, 무료 앱을 먼저 다운로드해 전체 스캔과 앱 1개 무료 이전을 경험해 보세요.",
+    "checkoutOpeningSoonNoDownload": "온라인 카드 결제와 직접 다운로드 링크가 곧 열립니다. 결제 또는 다운로드 링크가 필요하시면 {email} 주소로 메일을 보내 주세요.",
+    "shopCheckoutOpeningSoon": "수리점·IT 프로 및 멀티 스토어의 온라인 카드 결제가 곧 열립니다. 즉시 청구서 링크가 필요하시면 {email} 주소로 문의하시거나, 이 페이지의 무료 7일 매장 키 신청 폼을 작성해 주세요.",
     "emailForPaymentLink": "이메일로 결제 링크 받기",
+    "copyEmail": "{email} 복사",
+    "emailCopied": "이메일 복사됨",
     "platformWindows": "Windows 10 및 11",
     "platformMac": "macOS",
     "installerSubject": "{platform}용 KitFerry v{ver} 설치 파일 링크 요청",
+    "portableSubject": "{platform}용 KitFerry v{ver} 포터블 USB 빌드 요청",
     "installerModalTitle": "{platform}용 KitFerry v{ver}",
+    "portableModalTitle": "KitFerry v{ver} 포터블 USB ({platform})",
     "downloadPublishingShort": "공개 다운로드 링크를 배포 준비 중입니다. {email} 주소로 메일을 보내 주시면 현재 {platform} 설치 파일 링크를 보내 드립니다.",
-    "downloadPublishingWithShop": "공개 다운로드 링크를 배포 준비 중입니다. {email} 주소로 메일을 보내 현재 {platform} 설치 파일 링크를 받거나, 수리점을 운영 중이라면 아래 양식으로 7일 매장 체험 키를 신청하세요.",
+    "downloadPublishingWithShop": "공개 다운로드 링크를 배포 준비 중입니다. {email} 주소로 메일을 보내 현재 {platform} 설치 파일 링크를 받으시거나, 수리점을 운영 중이라면 아래 양식으로 7일 매장 키를 신청하세요.",
     "emailForInstallerLink": "이메일로 설치 링크 받기"
   },
   "benchTrial": {
     "mailSubject": "7일 매장 체험 키 신청: {shopName}",
-    "mailBody": "매장 또는 IT 팀 이름: {shopName}\n업무용 이메일: {email}\n웹사이트 또는 지도 링크: {url}\n월평균 작업량: {migrations}",
+    "mailBody": "매장 또는 IT 팀 이름: {shopName}\n업무용 이메일: {email}\n웹사이트 / 지도 링크: {url}\n월평균 이전 대수: {migrations}",
     "emailDraftReady": "이메일 초안이 준비되었습니다: ",
     "sendRequestTo": "{email}(으)로 신청 보내기",
     "submitting": "제출 중...",

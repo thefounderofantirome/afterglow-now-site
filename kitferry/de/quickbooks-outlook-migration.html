@@ -6,8 +6,8 @@
   <title>QuickBooks und Outlook PST auf neuen Windows&nbsp;11 PC umziehen · KitFerry</title>
   <meta name="description" content="QuickBooks-Desktop-Firmendateien samt Anhängen sowie Outlook-.pst-Archive, Signaturen, Vorlagen und AutoVervollständigen auf einen neuen Windows 11 PC übertragen, selbst bei geöffneten Programmen. Pfade passen sich einem neuen Windows-Benutzernamen automatisch an.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kitferry.app/de/quickbooks-outlook-migration.html">
   <link rel="alternate" hreflang="en" href="https://kitferry.app/quickbooks-outlook-migration.html">
   <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html">
@@ -56,13 +56,13 @@
               "@type": "HowToStep",
               "position": 2,
               "name": "Inhalte auswählen",
-              "text": "Wählen Sie QuickBooks Desktop und Microsoft Office & Outlook aus. Auch geöffnete Dateien kopiert KitFerry sicher; Ausnahmen listet es zum kurzen Schließen und Nachkopieren auf. Der Offline-Cache (.ost) von Outlook bleibt zurück, da er sich neu vom Mailserver lädt."
+              "text": "Wähle QuickBooks Desktop und Microsoft Office & Outlook aus. Auch geöffnete Dateien kopiert KitFerry sicher; falls eine App für eine Datei doch geschlossen werden muss, listet KitFerry sie zum kurzen Schließen und Nachkopieren auf. Der Offline-Cache (.ost) von Outlook bleibt zurück, da Outlook ihn frisch vom Mailserver lädt."
             },
             {
               "@type": "HowToStep",
               "position": 3,
               "name": "Auf den neuen PC übertragen",
-              "text": "Kopple beide PCs per 6-stelligem Code oder nimm eine verschlüsselte .kitferry Backup-Datei auf einem USB-Stick mit. Microsoft 365 wird bei verfügbarem Paket automatisch neu installiert (zur Aktivierung anmelden); QuickBooks installierst du selbst und gibst die Lizenz beim Start ein. Dateipfade folgen dem neuen Windows-Benutzernamen per semantischem 1:1-Abgleich (semantic 1:1 matching), und der Bericht führt alle offenen Schritte auf."
+              "text": "Kopple beide PCs per 6-stelligem Code oder nimm eine verschlüsselte .kitferry Backup-Datei auf einem USB-Stick mit. Microsoft 365 wird bei verfügbarem Paket automatisch neu installiert (zur Aktivierung anmelden); QuickBooks installierst du selbst und gibst die Lizenz beim Start ein. Dateipfade folgen automatisch dem neuen Windows-Benutzernamen, und der Bericht führt alle offenen Schritte auf."
             }
           ],
           "inLanguage": "de"
@@ -94,7 +94,7 @@
               "name": "Was passiert, wenn Outlook oder QuickBooks noch eine Datei geöffnet hält?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry kopiert geöffnete Dateien sicher, während das Programm noch läuft — Sie müssen nichts gewaltsam schließen. Muss für eine Datei das Programm dennoch kurz beendet werden, listet die Übersicht diese klar auf."
+                "text": "KitFerry kopiert geöffnete Dateien sicher, während das Programm noch läuft, sodass du nichts hart beenden musst. Muss für eine Datei die App dennoch kurz geschlossen werden, führt die Übersicht sie klar auf, damit du das Programm schließen und erneut kopieren kannst."
               }
             },
             {
@@ -110,7 +110,7 @@
               "name": "Kommen Beleg-Anhänge und Transaktionsprotokolle vollständig mit?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Ja. KitFerry überträgt die QuickBooks-Ordner aus Dokumente und Öffentliche Dokumente komplett, sodass Firmendateien (.QBW), Transaktionsprotokolle (.TLG) und der zugehörige Attach-Ordner gemeinsam umziehen. Die Liste zuletzt geöffneter Firmen wird per semantic 1:1 matching an den neuen Windows-Benutzernamen angepasst. Liegen Firmendateien an einem anderen Speicherort, fügst du diesen Ordner vorab über „Ordner hinzufügen“ hinzu."
+                "text": "Ja. KitFerry kopiert die QuickBooks-Ordner in Dokumente und Öffentliche Dokumente komplett, sodass Firmendateien (.QBW), Transaktionsprotokolle (.TLG) und der zugehörige Attach-Ordner gemeinsam umziehen. Die Liste zuletzt geöffneter Firmen wird automatisch an deinen neuen Windows-Benutzernamen angepasst. Bewahrst du Firmendateien an einem anderen Ort auf, füge diesen Ordner vor dem Kopieren hinzu."
               }
             },
             {
@@ -134,7 +134,7 @@
   <header class="site-header" data-scrolled="false">
     <div class="wrap topbar-inner">
       <a class="brand-link" href="./index.html" aria-label="KitFerry Startseite">
-        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22" decoding="async">
+        <img src="../assets/icons/kitferry.svg" alt="" width="22" height="22" decoding="async">
         <span>KitFerry</span>
       </a>
       <nav class="nav-links" aria-label="Hauptnavigation">
@@ -217,7 +217,7 @@
           <a data-lang-link="es" href="../es/quickbooks-outlook-migration.html" hreflang="es" lang="es" translate="no">Español</a>
         </nav>
         <div class="mobile-nav-cta">
-          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlose App laden</span></a>
         </div>
       </div>
     </div>
@@ -234,11 +234,11 @@
               <span>QuickBooks &amp; klassisches Outlook</span>
             </nav>
             <h1 class="guide-title">QuickBooks und Outlook sauber auf Windows&nbsp;11 umziehen.</h1>
-            <p class="guide-lead">KitFerry kopiert QuickBooks-Firmendateien samt Beleg-Anhängen sowie Outlook-<code class="mono-inline">.pst</code>-Archive, Signaturen, Vorlagen und AutoVervollständigen, selbst wenn die Programme noch geöffnet sind. Sollte eine Datei weiterhin gesperrt sein, wird sie klar aufgelistet, damit du die App schließen und erneut übertragen kannst.</p>
+            <p class="guide-lead">KitFerry kopiert QuickBooks-Firmendateien samt Anhängen sowie Outlook-<code class="mono-inline">.pst</code>-Archive, Signaturen, Vorlagen und AutoVervollständigen, selbst wenn die Programme noch geöffnet sind. Falls für eine Datei das Programm doch kurz geschlossen werden muss, führt KitFerry sie übersichtlich auf, damit du sie schließen und nachkopieren kannst.</p>
             <div class="hero-actions" id="download">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlose App laden</span></a>
             </div>
+            <p class="hero-shop"><a class="inline-link" href="./index.html#bench-trial">PC-Werkstatt oder IT-Team? Kostenlosen <span class="nowrap">7-Tage-Werkstatt-Key</span> sichern</a></p>
           </div>
           <div class="guide-screen-frame">
             <img data-screen-base="app-selection-office" data-screen-key="app-selection-office" src="../assets/screens/de/app-selection-office-light.webp" width="2400" height="1550" alt="KitFerry-Ansicht „Inhalte auswählen“ im Bereich Büro &amp; Finanzen: Desktop &amp; Dokumente, Microsoft Office &amp; Outlook (1.2 GB) und QuickBooks Desktop (968 MB) ausgewählt, temporäre Dateien ausgelassen." decoding="async" fetchpriority="high">
@@ -305,13 +305,13 @@
               </tr>
               <tr>
                 <th scope="row">Neuer PC hat nur das neue Outlook</th>
-                <td class="cell-kf" data-label="KitFerry">Warnung vor Beginn der Übertragung</td>
+                <td class="cell-kf" data-label="KitFerry">Warnt dich vor dem Umzug</td>
                 <td data-label="Manuell per USB">Fällt erst auf, wenn .pst-Dateien fehlen</td>
                 <td class="no" data-label="OneDrive-Sicherung">Keine Prüfung</td>
               </tr>
               <tr>
                 <th scope="row">Abweichender Windows-Benutzername</th>
-                <td class="cell-kf" data-label="KitFerry">Pfade per semantic 1:1 matching angepasst</td>
+                <td class="cell-kf" data-label="KitFerry">Pfade werden automatisch angepasst</td>
                 <td data-label="Manuell per USB">Verweise auf letzte Firmen und .pst brechen</td>
                 <td class="no" data-label="OneDrive-Sicherung">Lokale Dateipfade brechen</td>
               </tr>
@@ -350,7 +350,7 @@
           </article>
           <article class="guide-card">
             <h3>Geöffnete Dateien und das neue Outlook</h3>
-            <p>KitFerry kopiert Dateien auch dann sicher, wenn QuickBooks oder Outlook gerade geöffnet sind. Vorab prüft das Tool Ihren neuen PC: Ist dort nur die neue Outlook-App vorhanden, weist es rechtzeitig auf die Installation des klassischen Outlook hin, damit Ihre <code class="mono-inline">.pst</code>-Archive und das AutoVervollständigen funktionieren.</p>
+            <p>KitFerry kopiert Dateien auch dann sicher, wenn QuickBooks oder Outlook gerade geöffnet sind. Vorab prüft das Tool deinen neuen PC: Ist dort nur die neue Outlook-App vorhanden, weist es dich rechtzeitig auf die Installation des klassischen Outlook hin, damit sich deine <code class="mono-inline">.pst</code>-Archive und das AutoVervollständigen öffnen lassen.</p>
           </article>
         </div>
       </div>
@@ -380,7 +380,7 @@
       <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
           <h2 class="section-title section-title-quiet" id="faq-title">Fragen zu QuickBooks &amp; Outlook</h2>
-          <p class="section-lead section-desc">Du planst den Umzug für mehrere Büroarbeitsplätze? Schreib uns an <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
+          <p class="section-lead section-desc">Du ziehst mehrere Büro-PCs um? Schreib an <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>.</p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
@@ -389,7 +389,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry kopiert geöffnete Dateien sicher, während das Programm noch läuft — Sie müssen nichts gewaltsam schließen. Muss für eine Datei das Programm dennoch kurz beendet werden, listet die Übersicht diese klar auf.
+              KitFerry kopiert geöffnete Dateien sicher, während das Programm noch läuft, sodass du nichts hart beenden musst. Muss für eine Datei die App dennoch kurz geschlossen werden, führt die Übersicht sie klar auf, damit du das Programm schließen und erneut kopieren kannst.
             </p>
           </details>
           <details class="faq-item">
@@ -407,7 +407,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Ja. KitFerry überträgt die QuickBooks-Ordner aus Dokumente und Öffentliche Dokumente komplett, sodass Firmendateien (<code class="mono-inline">.QBW</code>), Transaktionsprotokolle (<code class="mono-inline">.TLG</code>) und der zugehörige <code class="mono-inline">Attach</code>-Ordner gemeinsam umziehen. Die Liste zuletzt geöffneter Firmen wird per semantic 1:1 matching an den neuen Windows-Benutzernamen angepasst. Liegen Firmendateien an einem anderen Speicherort, fügst du diesen Ordner vorab über „Ordner hinzufügen“ hinzu.
+              Ja. KitFerry kopiert die QuickBooks-Ordner in Dokumente und Öffentliche Dokumente komplett, sodass Firmendateien (<code class="mono-inline">.QBW</code>), Transaktionsprotokolle (<code class="mono-inline">.TLG</code>) und der zugehörige <code class="mono-inline">Attach</code>-Ordner gemeinsam umziehen. Die Liste zuletzt geöffneter Firmen wird automatisch an deinen neuen Windows-Benutzernamen angepasst. Bewahrst du Firmendateien an einem anderen Ort auf, füge diesen Ordner vor dem Kopieren hinzu.
             </p>
           </details>
           <details class="faq-item">
@@ -453,11 +453,11 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Scanne deine QuickBooks- und Outlook-Dateien kostenlos.</h2>
-            <p class="closing-desc">Sieh jede gefundene Firmendatei und jedes .pst-Archiv samt Größe vorab. Der Scan ist gratis, und eine App zieht kostenlos echt auf den neuen PC um.</p>
+            <p class="closing-desc">Sieh jede gefundene Firmendatei und jedes .pst-Archiv samt Dateigröße vorab. Der Scan ist kostenlos, eine App zieht gratis um, und mit deinem Pass-Schlüssel direkt in der App auf dem neuen PC schaltest du alles Weitere ohne erneutes Scannen frei.</p>
             <div class="hero-actions closing-actions">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlose App laden</span></a>
             </div>
+            <p class="closing-shop"><a class="inline-link" href="./index.html#bench-trial">Du betreibst eine PC-Werkstatt oder IT-Abteilung? Hol dir den <span class="nowrap">7-Tage-Werkstatt-Key</span></a></p>
           </div>
         </div>
       </div>
@@ -467,11 +467,13 @@
   <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
     <div class="modal-head">
       <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
-      <button class="btn btn-ghost" type="button" data-close-modal aria-label="Dialog schließen"><span class="btn-label">Schließen</span></button>
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="Dialog schließen">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
     </div>
     <div class="modal-body" id="modal-copy"></div>
     <div class="modal-foot">
-      <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">Abbrechen</span></button>
+      <button class="btn btn-secondary" id="modal-copy-email" type="button" hidden><span class="btn-label">E-Mail kopieren</span></button>
       <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">Weiter</span></a>
     </div>
   </dialog>

@@ -6,8 +6,8 @@
   <title>PC-Migrationssoftware für PC-Werkstätten &amp; Systemhäuser · KitFerry</title>
   <meta name="description" content="Kunden-PCs von einem USB-Stick umziehen: alten und neuen PC per 6-stelligem Kopplungscode verbinden oder defekte Festplatten per USB-Dock auslesen und einen Übergabebericht mit Werkstatt-Logo und Ticketnummer drucken. Werkstatt &amp; IT Pro kostet $149 pro Quartal, 7 Tage kostenlos testen.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kitferry.app/de/for-repair-shops.html">
   <link rel="alternate" hreflang="en" href="https://kitferry.app/for-repair-shops.html">
   <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/for-repair-shops.html">
@@ -132,7 +132,7 @@
   <header class="site-header" data-scrolled="false">
     <div class="wrap topbar-inner">
       <a class="brand-link" href="./index.html" aria-label="KitFerry Startseite">
-        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <img src="../assets/icons/kitferry.svg" alt="" width="22" height="22">
         <span>KitFerry</span>
       </a>
       <nav class="nav-links" aria-label="Hauptnavigation">
@@ -235,8 +235,9 @@
             <p class="guide-lead">Deine Lizenz bleibt auf dem USB-Stick, sodass weder Lizenzschlüssel noch Lizenzdatei auf dem Kunden-PC zurückbleiben. Kopple den alten und neuen PC per 6-stelligem Code oder lies das ausgebaute Laufwerk in einem USB-Dock aus. Bei der Abholung druckst du einen Übergabebericht mit deinem Logo, der Ticketnummer, allen übertragenen Inhalten und den Apps, bei denen sich der Kunde noch anmeldet.</p>
             <div class="hero-actions" id="download">
               <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
-              <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
+              <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsPortableUrl"><span class="btn-label">Portable USB-Version laden (.exe)</span></a>
             </div>
+            <p class="hero-shop"><a class="inline-link" href="#download" data-download-kind="windowsInstallerUrl">Du suchst den normalen Desktop-Installer? Installer herunterladen</a></p>
           </div>
           <div class="guide-screen-frame">
             <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="../assets/screens/de/report-handoff-light.webp" width="2150" height="1550" alt="Beispiel-Übergabebericht von Northside PC Repair für Ticket #4819 mit Support-QR-Code: 10 Elemente jetzt auf diesem PC, 5.3 GB, sowie offene Schritte: QuickBooks Desktop selbst installieren, bei Google Chrome, Microsoft Edge, Microsoft Office &amp; Outlook sowie Slack anmelden und das klassische Outlook für wiederhergestellte E-Mail-Archive und AutoVervollständigen öffnen." loading="eager" fetchpriority="high">
@@ -367,7 +368,7 @@
               </tr>
               <tr>
                 <th scope="row">Geteilte Vorlagen</th>
-                <td class="cell-kf" data-label="Werkstatt &amp; IT Pro">Gemeinsame Standard-App-Setups für Ihre Techniker (ohne Anmeldedaten)</td>
+                <td class="cell-kf" data-label="Werkstatt &amp; IT Pro">Gemeinsame Standard-App-Setups für deine Techniker (ohne Anmeldedaten)</td>
                 <td data-label="Multi-Store">Geteilte Cloud-Profile plus Kommandozeilen-Tools für die Werkbank</td>
               </tr>
               <tr>
@@ -377,8 +378,74 @@
               </tr>
               <tr>
                 <th scope="row">Testphase &amp; Rückerstattung</th>
-                <td class="cell-kf" data-label="Werkstatt &amp; IT Pro"><span>7&nbsp;Tage kostenlos; <span class="nowrap">14&nbsp;Tage</span> Rückerstattung vor Migration mehrerer Apps</span></td>
-                <td data-label="Multi-Store"><span>Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro 7&nbsp;Tage kostenlos testen; <span class="nowrap">14&nbsp;Tage</span> Rückerstattung vor Migration mehrerer Apps</span></td>
+                <td class="cell-kf" data-label="Werkstatt &amp; IT Pro"><span>7&nbsp;Tage kostenlos; <span class="nowrap">14 Tage</span> Rückerstattung bei ungenutzten Keys oder ungelösten Migrationsproblemen</span></td>
+                <td data-label="Multi-Store"><span>Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro 7&nbsp;Tage kostenlos testen; <span class="nowrap">14 Tage</span> Rückerstattung bei ungenutzten Keys oder ungelösten Migrationsproblemen</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="bench-compare-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="bench-compare-title">KitFerry vs. Ordner-Skripte &amp; manuelles USB-Kopieren</h2>
+          <p class="section-lead section-desc">Warum Werkstätten Batch-Skripte zum Ordnerkopieren und manuelles Hinüberziehen vor der Übergabe an den Kunden ersetzen.</p>
+        </header>
+        <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="bench-compare-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">Vergleich zwischen KitFerry Werkstatt &amp; IT Pro, Ordner-Backup-Skripten und manuellem USB-Kopieren</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">An der Werkbank</th>
+                <th scope="col" class="cell-kf">KitFerry Werkstatt &amp; IT Pro</th>
+                <th scope="col">Ordner-Backup-Skripte (z. B. Fab's AutoBackup)</th>
+                <th scope="col">Manuell per USB</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Installiert unterstützte Programme frisch neu</th>
+                <td class="cell-kf" data-label="KitFerry Werkstatt &amp; IT Pro">Ja, automatisch vor Wiederherstellung der Einstellungen</td>
+                <td class="no" data-label="Ordner-Backup-Skripte (z. B. Fab's AutoBackup)">Nein</td>
+                <td data-label="Manuell per USB">Von Hand</td>
+              </tr>
+              <tr>
+                <th scope="row">Liest BitLocker-Laufwerke im USB-Dock aus</th>
+                <td class="cell-kf" data-label="KitFerry Werkstatt &amp; IT Pro">Direkte 48-Ziffern-Entsperrung, <span class="nowrap">nur Lesezugriff</span></td>
+                <td data-label="Ordner-Backup-Skripte (z. B. Fab's AutoBackup)">Muss vorab im Windows-Explorer entsperrt werden</td>
+                <td data-label="Manuell per USB">Überschreibt NTFS-Rechte (ACLs) beim Durchklicken</td>
+              </tr>
+              <tr>
+                <th scope="row">Lässt Browser- &amp; Shader-Caches zurück</th>
+                <td class="cell-kf" data-label="KitFerry Werkstatt &amp; IT Pro">Ja, automatisch</td>
+                <td data-label="Ordner-Backup-Skripte (z. B. Fab's AutoBackup)">Teilweise</td>
+                <td class="no" data-label="Manuell per USB">Nein</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="nowrap">1-Klick-Rückgängig</span> <span class="nowrap">pro App</span> auf dem neuen PC</th>
+                <td class="cell-kf" data-label="KitFerry Werkstatt &amp; IT Pro">Ja</td>
+                <td class="no" data-label="Ordner-Backup-Skripte (z. B. Fab's AutoBackup)">Nein</td>
+                <td class="no" data-label="Manuell per USB">Nein</td>
+              </tr>
+              <tr>
+                <th scope="row">PDF-Bericht mit eigenem Logo, QR &amp; <span class="nowrap">Unterschriftszeilen</span></th>
+                <td class="cell-kf" data-label="KitFerry Werkstatt &amp; IT Pro">Ja, mit Logo, Ticketnummer &amp; Checkliste</td>
+                <td class="no" data-label="Ordner-Backup-Skripte (z. B. Fab's AutoBackup)">Reines Textprotokoll</td>
+                <td class="no" data-label="Manuell per USB">Nein</td>
+              </tr>
+              <tr>
+                <th scope="row">Lizenz bleibt auf dem USB-Stick des Technikers</th>
+                <td class="cell-kf" data-label="KitFerry Werkstatt &amp; IT Pro">Ja</td>
+                <td data-label="Ordner-Backup-Skripte (z. B. Fab's AutoBackup)">Ja</td>
+                <td data-label="Manuell per USB">Keine Lizenz</td>
               </tr>
             </tbody>
           </table>
@@ -470,19 +537,19 @@
     </section>
   </main>
 
-  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-panel">
-      <div class="modal-head">
-        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
-        <button class="btn btn-ghost" type="button" data-close-modal aria-label="Dialog schließen"><span class="btn-label">Schließen</span></button>
-      </div>
-      <div class="modal-body" id="modal-copy"></div>
-      <div class="modal-foot">
-        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">Abbrechen</span></button>
-        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">Weiter</span></a>
-      </div>
+  <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="Dialog schließen">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
     </div>
-  </div>
+    <div class="modal-body" id="modal-copy"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" id="modal-copy-email" type="button" hidden><span class="btn-label">E-Mail kopieren</span></button>
+      <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">Weiter</span></a>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="wrap">

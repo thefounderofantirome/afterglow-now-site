@@ -9,28 +9,28 @@ window.KITFERRY_I18N = {
   "heroScreens": {
     "selection": {
       "title": "KitFerry · Inhalte auswählen",
-      "alt": "KitFerry-Ansicht „Inhalte auswählen“ für Arthur: Google Chrome und Microsoft Edge ausgewählt, Firefox abgewählt, Microsoft Office & Outlook sowie QuickBooks Desktop ausgewählt, insgesamt 10 gewählt, 5.3 GB, wobei 8.3 GB temporäre Dateien ausgelassen werden."
+      "alt": "KitFerry-Ansicht „Inhalte auswählen“ für Arthur: Google Chrome und Microsoft Edge ausgewählt, Firefox abgewählt, Microsoft Office & Outlook sowie QuickBooks Desktop ausgewählt, insgesamt 10 gewählt, 5,3 GB, wobei 8,3 GB temporäre Dateien ausgelassen werden."
     },
     "drive": {
       "title": "KitFerry · Vom alten Laufwerk empfangen",
-      "alt": "KitFerry liest auf dem neuen PC Arthurs altes Laufwerk unter D:\\Users\\Arthur: Google Chrome, Microsoft Edge und OBS Studio ausgewählt, Firefox abgewählt, 10 gewählt, 5.3 GB, mit dem Hinweis, dass das ursprüngliche Laufwerk unverändert bleibt."
+      "alt": "KitFerry liest auf dem neuen PC Arthurs altes Laufwerk unter D:\\Users\\Arthur: Google Chrome, Microsoft Edge und OBS Studio ausgewählt, Firefox abgewählt, 10 gewählt, 5,3 GB, mit dem Hinweis, dass das ursprüngliche Laufwerk unverändert bleibt."
     },
     "lan": {
       "title": "KitFerry · Neuen PC koppeln",
-      "alt": "KitFerry-Ansicht „Neuen PC koppeln“: Kopplungscode 482 915 für 10 gewählte Elemente, 5.3 GB, 6 Apps mit automatischer Installation und der Status „Warte auf Empfangs-PC…“."
+      "alt": "KitFerry-Ansicht „Neuen PC koppeln“: Kopplungscode 482 915 für 10 gewählte Elemente, 5,3 GB, 6 Apps mit automatischer Installation und der Status „Warte auf Empfangs-PC…“."
     },
     "cloud": {
       "title": "KitFerry · Cloud-Profile",
-      "alt": "KitFerry-Ansicht „Cloud-Profile“, verbunden mit dem Northside PC Repair Vault: Arthurs gespeichertes Profil, Ticket #4819 · ARTHUR-OLD, Version 2 mit 10 Objekten und 5.3 GB, Firefox ausgelassen, bereit zum Anwenden."
+      "alt": "KitFerry-Ansicht „Cloud-Profile“, verbunden mit dem Northside PC Repair Vault: Arthurs gespeichertes Profil, Ticket #4819 · ARTHUR-OLD, Version 2 mit 10 Objekten und 5,3 GB, Firefox ausgelassen, bereit zum Anwenden."
     },
     "report-handoff": {
       "title": "Northside PC Repair · Übergabebericht zur PC-Migration",
-      "alt": "Übergabebericht von Northside PC Repair für Ticket #4819 mit Support-QR-Code: 10 übertragene Elemente auf diesem PC, 5.3 GB, sowie offene Schritte: QuickBooks Desktop selbst installieren und bei Google Chrome, Microsoft Edge, Microsoft Office & Outlook sowie Slack anmelden."
+      "alt": "Übergabebericht von Northside PC Repair für Ticket #4819 mit Support-QR-Code: 10 übertragene Elemente auf diesem PC, 5,3 GB, sowie offene Schritte: QuickBooks Desktop selbst installieren und bei Google Chrome, Microsoft Edge, Microsoft Office & Outlook sowie Slack anmelden."
     }
   },
   "railStillsAlt": {
     "scan": "KitFerry prüft auf Arthurs altem PC jedes installierte Programm",
-    "choose": "KitFerry auf Arthurs altem PC mit 10 ausgewählten Apps und Ordnern, 5.3 GB zur Übertragung",
+    "choose": "KitFerry auf Arthurs altem PC mit 10 ausgewählten Apps und Ordnern, 5,3 GB zur Übertragung",
     "pair": "KitFerry zeigt auf Arthurs altem PC den Kopplungscode 482 915",
     "transfer": "KitFerry sendet Arthurs Apps und Ordner an den neuen PC",
     "done": "KitFerry auf Arthurs altem PC nach dem Umzug: 1 Übertragung abgeschlossen und geprüft"
@@ -45,8 +45,8 @@ window.KITFERRY_I18N = {
   "orbitMoved": "{count} übertragen",
   "orbitAnyApp": "Jede Windows-App",
   "demoFrameTitles": {
-    "sender": "KitFerry auf Arthurs altem PC",
-    "receiver": "KitFerry auf Arthurs neuem PC"
+    "sender": "KitFerry auf dem alten Beispiel-PC",
+    "receiver": "KitFerry auf dem neuen Beispiel-PC"
   },
   "demoReadyLine": {
     "shareableTag": "Teilbar",
@@ -124,8 +124,8 @@ window.KITFERRY_I18N = {
       "listed": "Wird übertragen",
       "unlisted": "Ablauf der Übertragung"
     },
-    "catalogFallback": "KitFerry installiert {name} automatisch, findet alle gespeicherten Einstellungen per semantischem 1:1-Abgleich (semantic 1:1 matching) und zeigt vorab alles an, was übertragen wird.",
-    "scanFallback": "Im kostenlosen Scan enthalten: KitFerry sucht auf deinem PC nach den Einstellungen und Daten von {name} und zeigt dir jeden Fund mit Dateigröße, bevor etwas übertragen wird.",
+    "catalogFallback": "KitFerry installiert {name} automatisch, findet die gespeicherten Einstellungen auf deinem alten PC, ordnet sie deinem neuen Benutzerordner zu und zeigt dir vor der Übertragung alles an.",
+    "scanFallback": "Im kostenlosen Scan enthalten. KitFerry sucht auf deinem PC nach den gespeicherten Einstellungen und Daten von {name} und zeigt dir jeden Ordner samt Dateigröße, bevor etwas übertragen wird.",
     "moreRules": [
       {
         "name": "7-Zip",
@@ -239,13 +239,13 @@ window.KITFERRY_I18N = {
         "name": "Streamer.bot",
         "rule": "manual",
         "moves": "Aktionen, Trigger, OBS-WebSocket-Regeln und Backups.",
-        "skips": "Protokolldateien (Logs)"
+        "skips": "Sitzungsprotokolle"
       },
       {
         "name": "VTube Studio",
         "rule": "manual",
         "moves": "Kalibrierung, Hotkeys, Tracking-Presets und Modell-Zuordnungen.",
-        "skips": "Protokolldateien (Logs)"
+        "skips": "Sitzungsprotokolle"
       },
       {
         "name": "Waves Central",
@@ -263,7 +263,7 @@ window.KITFERRY_I18N = {
         "name": "Codex",
         "rule": "manual",
         "moves": "Konfiguration, Anmeldesitzung und eigene Skills.",
-        "skips": "Temporäre Dateien, Logs und lokale Backups"
+        "skips": "Temporäre Dateien, Protokolle und lokale Backups"
       },
       {
         "name": "Microsoft Sticky Notes",
@@ -275,13 +275,13 @@ window.KITFERRY_I18N = {
         "name": "WhatsApp Desktop",
         "rule": "manual",
         "moves": "App-Einstellungen. Du verknüpfst WhatsApp auf dem neuen PC neu.",
-        "skips": "Heruntergeladene Medien, temporäre Caches und Logs"
+        "skips": "Heruntergeladene Medien, temporäre Caches und Protokolle"
       },
       {
-        "name": "iTerm2, Ghostty & Warp",
+        "name": "WezTerm, Alacritty & Hyper",
         "rule": "manual",
         "moves": "Terminal-Farbschemata, Tastenkürzel und Profile.",
-        "skips": "Cache, Logs und Absturzberichte"
+        "skips": "Cache, Protokolle und Absturzberichte"
       },
       {
         "name": "AdsPower, DICloak & Dolphin",
@@ -294,7 +294,7 @@ window.KITFERRY_I18N = {
         "name": "LocalLow app data",
         "rule": "files",
         "moves": "Unity- und VR-Spielstände, Java- und Peripherie-Einstellungen.",
-        "skips": "Temporäre Dateien, Caches, Absturzberichte und Logs"
+        "skips": "Temporäre Dateien, Caches, Absturzberichte und Protokolle"
       }
     ]
   },
@@ -312,12 +312,18 @@ window.KITFERRY_I18N = {
   "modals": {
     "defaultPlanLabel": "KitFerry-Lizenz",
     "purchaseSubject": "Kauf: {label}",
-    "checkoutOpeningSoon": "Die direkte Online-Kartenzahlung wird in Kürze freigeschaltet. Schreib uns kurz per E-Mail für einen Zahlungslink oder starte mit der kostenlosen Testversion, um deinen PC zu scannen und eine App kostenlos zu übertragen.",
+    "checkoutOpeningSoon": "Die direkte Online-Kartenzahlung wird in Kürze freigeschaltet. Schreib an {email} für einen Zahlungslink oder lade zuerst die kostenlose App herunter, um alles zu scannen und eine App gratis umzuziehen.",
+    "checkoutOpeningSoonNoDownload": "Die direkte Online-Kartenzahlung und die direkten Download-Links werden in Kürze freigeschaltet. Schreib an {email} für einen Zahlungs- oder Download-Link.",
+    "shopCheckoutOpeningSoon": "Die direkte Online-Kartenzahlung für Werkstatt & IT Pro und Multi-Store wird in Kürze freigeschaltet. Schreib an {email} für einen direkten Rechnungslink oder fülle auf dieser Seite das Formular für den kostenlosen 7-Tage-Werkstattschlüssel aus.",
     "emailForPaymentLink": "Zahlungslink per E-Mail anfordern",
+    "copyEmail": "{email} kopieren",
+    "emailCopied": "E-Mail kopiert",
     "platformWindows": "Windows 10 & 11",
     "platformMac": "macOS",
     "installerSubject": "KitFerry v{ver} für {platform}: Installer-Link",
+    "portableSubject": "KitFerry v{ver} portable USB-Version für {platform}",
     "installerModalTitle": "KitFerry v{ver} für {platform}",
+    "portableModalTitle": "KitFerry v{ver} Portable USB-Version ({platform})",
     "downloadPublishingShort": "Der öffentliche Download-Link wird gerade veröffentlicht. Schreib an {email}, um den aktuellen Installer-Link für {platform} zu erhalten.",
     "downloadPublishingWithShop": "Der öffentliche Download-Link wird gerade veröffentlicht. Schreib an {email} für den aktuellen Installer-Link für {platform} oder nutze unten das Formular für den 7-Tage-Werkstattschlüssel, falls du eine PC-Werkstatt oder ein Systemhaus betreibst.",
     "emailForInstallerLink": "Installer-Link per E-Mail anfordern"

@@ -6,8 +6,8 @@
   <title>QuickBooks Desktop&nbsp;と Outlook&nbsp;を新しい Windows&nbsp;11 PC&nbsp;へ移行 · KitFerry</title>
   <meta name="description" content="QuickBooks Desktop の会社ファイルと添付フォルダー、Outlook の .pst メールアーカイブ、署名、テンプレート、オートコンプリートをアプリ起動中でも新しい Windows 11 PC へ移行。Windows ユーザー名が変わってもパスを自動更新します。">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kitferry.app/ja/quickbooks-outlook-migration.html">
   <link rel="alternate" hreflang="en" href="https://kitferry.app/quickbooks-outlook-migration.html">
   <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/quickbooks-outlook-migration.html">
@@ -63,7 +63,7 @@
               "@type": "HowToStep",
               "position": 3,
               "name": "新しい PC へ移行する",
-              "text": "6 桁のペアリングコードで 2 台の PC をつなぐか、USB ドライブで .kitferry バックアップファイルを運びます。Microsoft 365 はパッケージが利用可能な環境で自動再インストールされ（サインインで有効化）、QuickBooks 本体は手動でインストールしてライセンスを入力します。ファイルパスは semantic 1:1 matching で新しい Windows ユーザー名に合わせて更新され、残りの確認作業がレポートに出力されます。"
+              "text": "6 桁のペアリングコードで 2 台の PC をつなぐか、USB ドライブで .kitferry バックアップファイルを運びます。Microsoft 365 はパッケージが利用可能な環境で自動再インストールされ（サインインで有効化）、QuickBooks 本体は手動でインストールしてライセンスを入力します。ファイルパスは新しい Windows ユーザー名に合わせて自動更新され、残りの確認作業がレポートに出力されます。"
             }
           ],
           "inLanguage": "ja"
@@ -111,7 +111,7 @@
               "name": "添付書類フォルダーやトランザクションログも一緒に移行されますか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "はい。KitFerry はドキュメントおよびパブリックのドキュメント内の QuickBooks フォルダーを丸ごとコピーするため、会社ファイル（.QBW）、トランザクションログ（.TLG）、同じ階層にある Attach フォルダーが一緒に移行されます。最近開いた会社ファイルの履歴も semantic 1:1 matching で新しい Windows ユーザー名へ更新されます。別の独自フォルダーに会社データを置いている場合は、移行前に「フォルダ追加」で指定してください。"
+                "text": "はい。KitFerry はドキュメントおよびパブリックのドキュメント内の QuickBooks フォルダーを丸ごとコピーするため、会社ファイル（.QBW）、トランザクションログ（.TLG）、同じ階層にある Attach フォルダーが一緒に移行されます。最近開いた会社ファイルの履歴も新しい Windows ユーザー名へ自動で更新されます。別の場所に会社ファイルを保存している場合は、コピー前にそのフォルダーを追加してください。"
               }
             },
             {
@@ -135,7 +135,7 @@
   <header class="site-header" data-scrolled="false">
     <div class="wrap topbar-inner">
       <a class="brand-link" href="./index.html" aria-label="KitFerry ホーム">
-        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22" decoding="async">
+        <img src="../assets/icons/kitferry.svg" alt="" width="22" height="22" decoding="async">
         <span>KitFerry</span>
       </a>
       <nav class="nav-links" aria-label="メインナビゲーション">
@@ -218,7 +218,7 @@
           <a data-lang-link="es" href="../es/quickbooks-outlook-migration.html" hreflang="es" lang="es" translate="no">Español</a>
         </nav>
         <div class="mobile-nav-cta">
-          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料アプリをダウンロード</span></a>
         </div>
       </div>
     </div>
@@ -235,11 +235,11 @@
               <span>QuickBooks&nbsp;と従来の Outlook</span>
             </nav>
             <h1 class="guide-title">QuickBooks&nbsp;と Outlook&nbsp;を Windows&nbsp;11&nbsp;へ確実に移行<span class="cjk-end">。</span></h1>
-            <p class="guide-lead">QuickBooks&nbsp;の会社ファイルと添付フォルダー、さらに Outlook&nbsp;の <code class="mono-inline">.pst</code> アーカイブ、署名、テンプレート、オートコンプリートを、アプリが開いたままでもコピーできます。ロックが残っているファイルがあれば一覧表示されるため、アプリを閉じて再コピーできます<span class="cjk-end">。</span></p>
+            <p class="guide-lead">QuickBooks&nbsp;の会社ファイルと添付フォルダー、さらに Outlook&nbsp;の <code class="mono-inline">.pst</code> アーカイブ、署名、テンプレート、オートコンプリートを、アプリが開いたままでもコピーできます。アプリを終了する必要があるファイルがあれば一覧表示されるため、閉じてから再コピーできます<span class="cjk-end">。</span></p>
             <div class="hero-actions" id="download">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料アプリをダウンロード</span></a>
             </div>
+            <p class="hero-shop"><a class="inline-link" href="./index.html#bench-trial">PC 修理店・社内 IT 部門の方はこちら：<span class="nowrap">7日間</span>無料ショップキーを申請</a></p>
           </div>
           <div class="guide-screen-frame">
             <img data-screen-base="app-selection-office" data-screen-key="app-selection-office" src="../assets/screens/ja/app-selection-office-light.webp" width="2400" height="1550" alt="オフィス・会計項目を表示した KitFerry の『移行する項目を選択』画面：デスクトップとドキュメント、Microsoft Office &amp; Outlook（1.2 GB）、QuickBooks Desktop（968 MB）にチェックが入り、一時ファイルが除外されている状態。" decoding="async" fetchpriority="high">
@@ -312,7 +312,7 @@
               </tr>
               <tr>
                 <th scope="row">Windows ユーザー名の変更</th>
-                <td class="cell-kf" data-label="KitFerry">semantic 1:1 matching&nbsp;でパスを自動更新</td>
+                <td class="cell-kf" data-label="KitFerry">参照パスを自動更新</td>
                 <td data-label="USB 手動コピー">最近開いた会社データや .pst&nbsp;の参照がリンク切れ</td>
                 <td class="no" data-label="OneDrive バックアップ">ローカル絶対パスがリンク切れ</td>
               </tr>
@@ -366,7 +366,7 @@
             <p class="guide-related">関連ガイド：<a href="./dead-drive-bitlocker-recovery.html">起動しない PC・BitLocker 復元</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC 修理店・MSP 向け</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry&nbsp;とディスククローンの違い</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry&nbsp;と従来の PC 引越しソフト比較</a></span></p>
           </div>
           <article class="guide-card">
-            <h3>PC 入れ替え当日の 3 ステップ</h3>
+            <h3>PC 引越し当日の 3 ステップ</h3>
             <ol class="guide-checklist guide-steps">
               <li><strong>事前スキャン。</strong> 新しい PC&nbsp;に手をつける前に、すべての会社ファイルと <code class="mono-inline">.pst</code> アーカイブを容量付きで一覧確認します。スキャンは無料です。</li>
               <li><strong>移行を実行。</strong> Microsoft 365&nbsp;は対応環境で自動再インストールされ（サインインで有効化）、QuickBooks 本体は手動で導入します。パスは新しい Windows ユーザー名へ自動追従します。</li>
@@ -381,7 +381,7 @@
       <div class="wrap-text faq-layout">
         <div class="faq-head" data-reveal>
           <h2 class="section-title section-title-quiet" id="faq-title">QuickBooks&nbsp;と Outlook&nbsp;の移行に関する質問</h2>
-          <p class="section-lead section-desc">複数台の事務 PC&nbsp;の一斉入れ替えをご検討中ですか？ <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>&nbsp;までお気軽にご相談ください<span class="cjk-end">。</span></p>
+          <p class="section-lead section-desc">複数台のオフィス PC&nbsp;の移行をご検討中ですか？ <a class="inline-link" href="mailto:support@kitferry.app">support@kitferry.app</a>&nbsp;までお気軽にご相談ください<span class="cjk-end">。</span></p>
         </div>
         <div class="faq-list" data-reveal>
           <details class="faq-item">
@@ -408,7 +408,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              はい。KitFerry&nbsp;はドキュメントおよびパブリックのドキュメント内の QuickBooks フォルダーを丸ごとコピーするため、会社ファイル（<code class="mono-inline">.QBW</code>）、トランザクションログ（<code class="mono-inline">.TLG</code>）、同じ階層にある <code class="mono-inline">Attach</code> フォルダーが一緒に移行されます。最近開いた会社ファイルの履歴も semantic 1:1 matching&nbsp;で新しい Windows ユーザー名へ更新されます。別の独自フォルダーに会社データを置いている場合は、移行前に「フォルダ追加」で指定してください。
+              はい。KitFerry&nbsp;はドキュメントおよびパブリックのドキュメント内の QuickBooks フォルダーを丸ごとコピーするため、会社ファイル（<code class="mono-inline">.QBW</code>）、トランザクションログ（<code class="mono-inline">.TLG</code>）、同じ階層にある <code class="mono-inline">Attach</code> フォルダーが一緒に移行されます。最近開いた会社ファイルの履歴も新しい Windows ユーザー名へ自動で更新されます。別の場所に会社ファイルを保存している場合は、コピー前にそのフォルダーを追加してください。
             </p>
           </details>
           <details class="faq-item">
@@ -454,11 +454,11 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">QuickBooks&nbsp;と Outlook&nbsp;のデータを無料でスキャン<span class="cjk-end">。</span></h2>
-            <p class="closing-desc">検出されたすべての会社ファイルと .pst アーカイブを容量付きで確認できます。スキャンは無料で、1 アプリの移行も無料でお試しいただけます<span class="cjk-end">。</span></p>
+            <p class="closing-desc">スキャンで見つかったすべての会社ファイルと .pst アーカイブを容量付きで確認できます。スキャンは無料、1 アプリの移行も無料で、残りの項目は新しい PC&nbsp;のアプリ内にパスキーを貼り付けるだけで再スキャンなしですぐ解放できます<span class="cjk-end">。</span></p>
             <div class="hero-actions closing-actions">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料版をダウンロード</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7日間</span>無料ショップキーを申請</span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">無料アプリをダウンロード</span></a>
             </div>
+            <p class="closing-shop"><a class="inline-link" href="./index.html#bench-trial">PC 修理店・社内 IT 部門の方はこちら：<span class="nowrap">7日間</span>無料ショップキーを申請</a></p>
           </div>
         </div>
       </div>
@@ -468,11 +468,13 @@
   <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
     <div class="modal-head">
       <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
-      <button class="btn btn-ghost" type="button" data-close-modal aria-label="ダイアログを閉じる"><span class="btn-label">閉じる</span></button>
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="ダイアログを閉じる">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
     </div>
     <div class="modal-body" id="modal-copy"></div>
     <div class="modal-foot">
-      <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">キャンセル</span></button>
+      <button class="btn btn-secondary" id="modal-copy-email" type="button" hidden><span class="btn-label">メールアドレスをコピー</span></button>
       <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">次へ</span></a>
     </div>
   </dialog>

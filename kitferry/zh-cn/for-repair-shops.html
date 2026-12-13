@@ -6,8 +6,8 @@
   <title>电脑维修店与 MSP 数据迁移工具 · U&nbsp;盘便携运行与交付报告 · KitFerry</title>
   <meta name="description" content="用一支技师 U 盘完成客户电脑换机迁移：输入 6 位配对码连接新旧电脑，或用硬盘盒只读提取不开机旧硬盘，完工打印带门店图标与工单号的交付报告。维修店与 IT 专业版（Shop &amp; IT Pro）每季 $149，提供 7 天免费试用。">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kitferry.app/zh-cn/for-repair-shops.html">
   <link rel="alternate" hreflang="en" href="https://kitferry.app/for-repair-shops.html">
   <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/for-repair-shops.html">
@@ -133,7 +133,7 @@
   <header class="site-header" data-scrolled="false">
     <div class="wrap topbar-inner">
       <a class="brand-link" href="./index.html" aria-label="KitFerry 首页">
-        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <img src="../assets/icons/kitferry.svg" alt="" width="22" height="22">
         <span>KitFerry</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
@@ -236,8 +236,9 @@
             <p class="guide-lead">商业授权保存在你的 U&nbsp;盘上，绝不会把激活码或授权文件遗留在客户电脑里。输入 6&nbsp;位配对码即可连接新旧电脑传输，也可以把旧硬盘插上 USB 硬盘盒只读提取。客户取机时，打印一份印有你门店图标、工单号、已迁移清单与待重新登录软件列表的交付报告<span class="cjk-end">。</span></p>
             <div class="hero-actions" id="download">
               <a class="btn btn-primary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申请 <span class="nowrap">7&nbsp;天</span>门店试用码</span></a>
-              <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
+              <a class="btn btn-secondary btn-lg" href="#download" data-download-kind="windowsPortableUrl"><span class="btn-label">下载 U&nbsp;盘便携版（.exe）</span></a>
             </div>
+            <p class="hero-shop"><a class="inline-link" href="#download" data-download-kind="windowsInstallerUrl">需要<wbr>标准<wbr>桌面<wbr>安装<wbr>程序？下载<wbr>安装包</a></p>
           </div>
           <div class="guide-screen-frame">
             <img data-screen-base="report-handoff" data-screen-key="report-handoff" src="../assets/screens/zh-CN/report-handoff-light.webp" width="2150" height="1550" alt="Northside PC Repair 出具的工单 #4819 迁移交付报告示例，附带售后支持二维码：本机已还原 10 项（5.3 GB），并在待办事项中列出：请自行安装 QuickBooks Desktop，重新登录 Google Chrome、Microsoft Edge、Microsoft Office &amp; Outlook 与 Slack，并打开经典版 Outlook 查看已还原的邮件归档与收件人自动完成列表。" loading="eager" fetchpriority="high">
@@ -378,8 +379,74 @@
               </tr>
               <tr>
                 <th scope="row">试用<wbr>与退款<wbr>保障</th>
-                <td class="cell-kf" data-label="维修店与 IT 专业版"><span>免费<wbr>试用 7&nbsp;天；未执行多应用<wbr>正式<wbr>迁移前享 <span class="nowrap">14&nbsp;天</span>全额<wbr>退款</span></td>
-                <td data-label="多店连锁版（Multi-Store）"><span>可先<wbr>免费<wbr>试用<wbr>维修店与 IT 专业版 7&nbsp;天；未执行多应用<wbr>正式<wbr>迁移前享 <span class="nowrap">14&nbsp;天</span>全额<wbr>退款</span></td>
+                <td class="cell-kf" data-label="维修店与 IT 专业版"><span>免费<wbr>试用 7&nbsp;天；未使用<wbr>授权码或未<wbr>解决的<wbr>迁移<wbr>故障享 <span class="nowrap">14&nbsp;天</span>退款</span></td>
+                <td data-label="多店连锁版（Multi-Store）"><span>可先<wbr>免费<wbr>试用<wbr>维修店与 IT 专业版 7&nbsp;天；未使用<wbr>授权码或未<wbr>解决的<wbr>迁移<wbr>故障享 <span class="nowrap">14&nbsp;天</span>退款</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" aria-labelledby="bench-compare-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="bench-compare-title">KitFerry 对比<wbr>脚本<wbr>备份与 U&nbsp;盘手动复制</h2>
+          <p class="section-lead section-desc">为什么装机与维修台在交机前不再依赖批处理拷文件夹脚本和手工拖拽<span class="cjk-end">。</span></p>
+        </header>
+        <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="bench-compare-title" data-reveal>
+          <table class="compare-table">
+            <caption class="visually-hidden">KitFerry 维修店与 IT 专业版、文件夹备份脚本与 U&nbsp;盘手动复制的对比</caption>
+            <colgroup>
+              <col class="col-topic">
+              <col class="col-kf">
+              <col class="col-other">
+              <col class="col-other">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">维修<wbr>台实操维度</th>
+                <th scope="col" class="cell-kf">KitFerry 维修店与 IT 专业版</th>
+                <th scope="col">文件夹备份<wbr>脚本（如 Fab's AutoBackup）</th>
+                <th scope="col">U&nbsp;盘手动复制</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">自动<wbr>全新<wbr>安装受支持的<wbr>软件</th>
+                <td class="cell-kf" data-label="KitFerry 维修店与 IT 专业版">是，还原<wbr>配置前<wbr>自动<wbr>全新<wbr>安装</td>
+                <td class="no" data-label="文件夹备份脚本（如 Fab's AutoBackup）">否</td>
+                <td data-label="U 盘手动复制">逐个手动<wbr>安装</td>
+              </tr>
+              <tr>
+                <th scope="row">通过 USB 硬盘<wbr>盒读取 BitLocker 加密盘</th>
+                <td class="cell-kf" data-label="KitFerry 维修店与 IT 专业版">软件内<wbr>输入 48&nbsp;位密钥解锁，全程<span class="nowrap">只读访问</span></td>
+                <td data-label="文件夹备份脚本（如 Fab's AutoBackup）">需先在 Windows 资源<wbr>管理<wbr>器中<wbr>手动解锁</td>
+                <td data-label="U 盘手动复制">点击“继续”会改写<wbr>旧盘<wbr>文件夹权限</td>
+              </tr>
+              <tr>
+                <th scope="row">自动<wbr>剔除<wbr>浏览器与着色<wbr>器缓存</th>
+                <td class="cell-kf" data-label="KitFerry 维修店与 IT 专业版">是，自动<wbr>剔除</td>
+                <td data-label="文件夹备份脚本（如 Fab's AutoBackup）">仅部分</td>
+                <td class="no" data-label="U 盘手动复制">否</td>
+              </tr>
+              <tr>
+                <th scope="row">新电脑<wbr>支持<span class="nowrap">按单款应用</span><span class="nowrap">一键撤销</span></th>
+                <td class="cell-kf" data-label="KitFerry 维修店与 IT 专业版">是</td>
+                <td class="no" data-label="文件夹备份脚本（如 Fab's AutoBackup）">否</td>
+                <td class="no" data-label="U 盘手动复制">否</td>
+              </tr>
+              <tr>
+                <th scope="row">带门店图标、二维码与<span class="nowrap">签字栏</span>的 PDF 报告</th>
+                <td class="cell-kf" data-label="KitFerry 维修店与 IT 专业版">是，含店标、工单号<wbr>与核对<wbr>清单</td>
+                <td class="no" data-label="文件夹备份脚本（如 Fab's AutoBackup）">仅纯<wbr>文本<wbr>运行<wbr>日志</td>
+                <td class="no" data-label="U 盘手动复制">否</td>
+              </tr>
+              <tr>
+                <th scope="row">授权只留在<wbr>技师 U&nbsp;盘上</th>
+                <td class="cell-kf" data-label="KitFerry 维修店与 IT 专业版">是</td>
+                <td data-label="文件夹备份脚本（如 Fab's AutoBackup）">是</td>
+                <td data-label="U 盘手动复制">无授权<wbr>机制</td>
               </tr>
             </tbody>
           </table>
@@ -471,19 +538,19 @@
     </section>
   </main>
 
-  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-panel">
-      <div class="modal-head">
-        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
-        <button class="btn btn-ghost" type="button" data-close-modal aria-label="关闭弹窗"><span class="btn-label">关闭</span></button>
-      </div>
-      <div class="modal-body" id="modal-copy"></div>
-      <div class="modal-foot">
-        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">取消</span></button>
-        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">继续</span></a>
-      </div>
+  <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="关闭弹窗">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
     </div>
-  </div>
+    <div class="modal-body" id="modal-copy"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" id="modal-copy-email" type="button" hidden><span class="btn-label">复制邮箱</span></button>
+      <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">继续</span></a>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="wrap">

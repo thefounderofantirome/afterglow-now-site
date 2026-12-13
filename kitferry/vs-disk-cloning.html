@@ -6,8 +6,8 @@
   <title>Disk Clone or KitFerry: Which to Use for a New Windows 11 PC</title>
   <meta name="description" content="Clone when you put a bigger SSD in the same PC. Use KitFerry when the PC is new or the old one won't start: apps install fresh on the new PC's own Windows and their settings and files move over.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kitferry.app/vs-disk-cloning.html">
   <link rel="alternate" hreflang="en" href="https://kitferry.app/vs-disk-cloning.html">
   <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-disk-cloning.html">
@@ -105,10 +105,10 @@
             },
             {
               "@type": "Question",
-              "name": "How are QuickBooks and Outlook files handled?",
+              "name": "How are app settings, browsers and business files handled?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry finds QuickBooks company files (.QBW) with their transaction logs and Attach folders, and Outlook .pst archives. It checks each file after the copy and updates paths with semantic 1:1 matching when the Windows username changes."
+                "text": "KitFerry moves browser profiles, game saves, OBS scenes and VS Code setups alongside QuickBooks company files and Outlook .pst archives. It checks each file after copying and maps folder paths automatically when your Windows username changes."
               }
             },
             {
@@ -131,7 +131,7 @@
   <header class="site-header" data-scrolled="false">
     <div class="wrap topbar-inner">
       <a class="brand-link" href="./index.html" aria-label="KitFerry Home">
-        <img src="./assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <img src="./assets/icons/kitferry.svg" alt="" width="22" height="22">
         <span>KitFerry</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -214,7 +214,7 @@
           <a data-lang-link="es" href="./es/vs-disk-cloning.html" hreflang="es" lang="es" translate="no">Español</a>
         </nav>
         <div class="mobile-nav-cta">
-          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free app</span></a>
         </div>
       </div>
     </div>
@@ -233,9 +233,9 @@
             <h1 class="guide-title">Clone or KitFerry: which to use when.</h1>
             <p class="guide-lead">Clone when you put a bigger SSD in the same PC. Use KitFerry when the PC itself is new, or the old one won't start.</p>
             <div class="hero-actions" id="download">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a <span class="nowrap">7-day</span> shop key</span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free app</span></a>
             </div>
+            <p class="hero-shop"><a class="inline-link" href="./index.html#bench-trial">Run a repair shop or IT desk? Get a free <span class="nowrap">7-day</span> shop key</a></p>
           </div>
           <div class="guide-screen-frame">
             <img data-screen-base="app-drive" data-screen-key="app-drive" src="./assets/screens/app-drive-light.webp" width="2400" height="1590" alt="KitFerry reading the old drive of a PC that won't start, Arthur at D:\Users\Arthur, with a note that the original drive stays untouched: Google Chrome, Microsoft Edge and OBS Studio ticked, Firefox left unticked, and 10 selected, 5.3 GB." loading="eager" fetchpriority="high">
@@ -302,7 +302,7 @@
               </tr>
               <tr>
                 <th scope="row">Different Windows username</th>
-                <td class="cell-kf" data-label="KitFerry">Paths updated with semantic 1:1 matching</td>
+                <td class="cell-kf" data-label="KitFerry">Paths mapped automatically</td>
                 <td data-label="Disk clone">Keeps the old account</td>
                 <td data-label="Manual folder copy">Hard-coded C:\Users paths break</td>
               </tr>
@@ -319,8 +319,8 @@
                 <td data-label="Manual folder copy">Delete files by hand</td>
               </tr>
               <tr>
-                <th scope="row">Record for the customer</th>
-                <td class="cell-kf" data-label="KitFerry">Printable report</td>
+                <th scope="row">Summary &amp; checklist</th>
+                <td class="cell-kf" data-label="KitFerry">Printable report &amp; sign-in list</td>
                 <td data-label="Disk clone">Clone log only</td>
                 <td data-label="Manual folder copy">None</td>
               </tr>
@@ -363,7 +363,7 @@
           </div>
           <article class="guide-card">
             <h3>What KitFerry reads from an old drive</h3>
-            <p>Connect it with any USB enclosure or dock, with no archive file in between. KitFerry reads user folders, saved app settings, QuickBooks company files, Outlook <code class="mono-inline">.pst</code> archives, browser profiles, OBS scenes, VS Code extensions and installed fonts, and writes nothing to the drive.</p>
+            <p>Connect it with any USB enclosure or dock, with no archive file in between. KitFerry reads user folders, browser profiles, game saves, OBS scenes, VS Code extensions, installed fonts, Outlook <code class="mono-inline">.pst</code> archives and QuickBooks company files, and writes nothing to the drive.</p>
           </article>
         </div>
       </div>
@@ -396,11 +396,11 @@
           </details>
           <details class="faq-item">
             <summary>
-              <span>How are QuickBooks and Outlook files handled?</span>
+              <span>How are app settings, browsers and business files handled?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry finds QuickBooks company files (<code class="mono-inline">.QBW</code>) with their transaction logs and Attach folders, and Outlook <code class="mono-inline">.pst</code> archives. It checks each file after the copy and updates paths with semantic 1:1 matching when the Windows username changes.
+              KitFerry moves browser profiles, game saves, OBS scenes and VS Code setups alongside QuickBooks company files and Outlook <code class="mono-inline">.pst</code> archives. It checks each file after copying and maps folder paths automatically when your Windows username changes.
             </p>
           </details>
           <details class="faq-item">
@@ -442,30 +442,30 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Scan your old PC free.</h2>
-            <p class="closing-desc">See every app KitFerry finds and how much cache stays behind before you pay. One app moves for real at no cost. Repair shops and IT teams can get a <span class="nowrap">7-day</span> Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro key.</p>
+            <p class="closing-desc">See every app KitFerry finds and how much cache stays behind before you pay; move one app free, or paste a pass key right in the app on the new PC to restore everything else without rescanning.</p>
             <div class="hero-actions closing-actions">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free trial</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Get a <span class="nowrap">7-day</span> shop key</span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Download free app</span></a>
             </div>
+            <p class="closing-shop"><a class="inline-link" href="./index.html#bench-trial">Run a repair shop or IT desk? Get a <span class="nowrap">7-day</span> shop key</a></p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-panel">
-      <div class="modal-head">
-        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
-        <button class="btn btn-ghost" type="button" data-close-modal aria-label="Close dialog"><span class="btn-label">Close</span></button>
-      </div>
-      <div class="modal-body" id="modal-copy"></div>
-      <div class="modal-foot">
-        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">Cancel</span></button>
-        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">Continue</span></a>
-      </div>
+  <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="Close dialog">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
     </div>
-  </div>
+    <div class="modal-body" id="modal-copy"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" id="modal-copy-email" type="button" hidden><span class="btn-label">Copy email</span></button>
+      <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">Continue</span></a>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="wrap">

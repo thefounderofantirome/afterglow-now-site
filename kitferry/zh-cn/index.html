@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KitFerry · Windows&nbsp;11&nbsp;新电脑换机迁移软件，把旧电脑软件和设置搬到新电脑</title>
-  <meta name="description" content="将 QuickBooks 账套、Outlook 邮件、浏览器配置与各类软件设置迁移到全新 Windows 11 电脑，支持从正常开机的旧电脑传输，或从不开机旧笔记本硬盘及 BitLocker 加密盘只读提取数据。软件自动全新安装，临时缓存与垃圾文件自动留在旧电脑。">
+  <meta name="description" content="将浏览器配置、微信与聊天软件、游戏存档、创作软件、Office 与个人文件迁移到全新 Windows 11 电脑，支持从正常运行的旧电脑或不开机的旧硬盘只读提取。免费扫描全盘并免费迁移 1 款应用，自动跳过缓存垃圾。">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0d11" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kitferry.app/zh-cn/">
   <link rel="alternate" hreflang="en" href="https://kitferry.app/">
   <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/">
@@ -27,7 +27,7 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="KitFerry">
   <meta property="og:title" content="KitFerry · Windows 11 新电脑换机迁移软件，把旧电脑软件和设置搬到新电脑">
-  <meta property="og:description" content="从正常运行的旧电脑或不开机旧硬盘迁移 QuickBooks 账套、Outlook 邮件、浏览器配置与软件设置，自动跳过缓存垃圾。电脑维修店可打印带门店图标的迁移交付报告。">
+  <meta property="og:description" content="将浏览器配置、聊天软件、Steam 游戏存档、创作软件、Office 与文件夹搬到全新 Windows 11 电脑，支持旧电脑直传或不开机旧硬盘提取。免费全盘扫描，免费迁移 1 款应用。">
   <meta property="og:url" content="https://kitferry.app/zh-cn/">
   <meta property="og:image" content="https://kitferry.app/assets/og/kitferry-og.png">
   <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
   <meta property="og:image:alt" content="KitFerry 正在选择要迁移到全新 Windows 11 电脑的应用与文件夹，并自动略过临时文件。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="KitFerry · Windows 11 新电脑换机迁移软件，把旧电脑软件和设置搬到新电脑">
-  <meta name="twitter:description" content="从正常运行的旧电脑或不开机旧硬盘迁移 QuickBooks 账套、Outlook 邮件、浏览器配置与软件设置，自动跳过缓存垃圾。电脑维修店可打印带门店图标的迁移交付报告。">
+  <meta name="twitter:description" content="将浏览器配置、聊天软件、Steam 游戏存档、创作软件、Office 与文件夹搬到全新 Windows 11 电脑，支持旧电脑直传或不开机旧硬盘提取。免费全盘扫描，免费迁移 1 款应用。">
   <meta name="twitter:image" content="https://kitferry.app/assets/og/kitferry-og.png">
   <meta name="twitter:image:alt" content="KitFerry 正在选择要迁移到全新 Windows 11 电脑的应用与文件夹，并自动略过临时文件。">
   <script>try{var t=localStorage.getItem("kitferry-site-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -59,14 +59,14 @@
         "https://kitferry.app/assets/screens/app-lan-light.png",
         "https://kitferry.app/assets/screens/report-handoff-light.png"
       ],
-      "description": "面向个人换机与电脑维修店的选择性 PC 迁移桌面软件。支持从正常运行的旧电脑或拆下的旧硬盘中迁移应用、QuickBooks 账套、Outlook 邮件与浏览器配置，通过语义 1:1 匹配（semantic 1:1 matching）将设置映射到新电脑用户目录，并把临时缓存留在旧电脑上。",
+      "description": "面向个人用户与电脑维修店的选择性 Windows 电脑换机迁移软件。支持从正常运行的旧电脑或无法启动的旧硬盘中迁移浏览器、聊天软件、游戏存档、创作工具、Office、Outlook 与财务文件，通过语义 1:1 匹配（semantic 1:1 matching）将设置映射到新的用户文件夹，并把临时缓存留在旧电脑上。",
       "featureList": [
-        "支持迁移日常办公、创意设计、浏览器与财务账套软件，并在免费扫描中通过语义 1:1 匹配（semantic 1:1 matching）识别电脑上的其他任意 Windows 应用",
+        "迁移浏览器、聊天软件、游戏存档、创作套件、Office 与财务软件，并在免费扫描时通过语义 1:1 匹配（semantic 1:1 matching）自动检查你电脑上的其他任意 Windows 应用",
         "只读提取不开机旧电脑硬盘数据（支持解锁 BitLocker 加密分区），绝不向旧盘写入任何内容",
         "同一局域网下使用一次性 6 位配对码在两台电脑间直接加密传输",
         "无网络环境下可导出加密的 .kitferry 备份文件通过 U 盘迁移",
         "自动跳过浏览器缓存、显卡着色器缓存与应用临时文件，不带入新电脑",
-        "自动全新安装受支持的应用，随后还原您的个人设置",
+        "自动全新安装受支持的应用，随后还原你的个人设置",
         "支持按单个软件独立撤销还原，并生成可打印的迁移交付报告"
       ],
       "offers": {
@@ -93,7 +93,7 @@
           "@type": "WebSite",
           "name": "KitFerry",
           "url": "https://kitferry.app/zh-cn/",
-          "dateModified": "2026-12-09",
+          "dateModified": "2026-12-13",
           "publisher": {
             "@type": "Organization",
             "name": "Afterglow Interactive & Technology Limited",
@@ -106,10 +106,10 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "付费前可以先免费试用吗？",
+              "name": "免费应用与付费通行证怎么配合使用？激活码填在哪台电脑上？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "可以。你可以免费扫描整台电脑，逐项查看所有软件、文件夹与占用体积，并免费真实迁移 1 款应用。迁移个人文件夹或更多应用需要激活授权；通过核验的电脑维修店与企业 IT 团队可免费申请 7 天维修店与 IT 专业版门店试用码。"
+                "text": "所有人都是从同一款免费 Windows 应用开始，无需注册账号，也无需绑卡。你可以免费扫描全盘，并完整免费迁移 1 款真实应用。你的旧电脑无论是通过局域网发送，还是打包保存加密的 .kitferry 备份文件，都完全免费且无需激活。当你想继续迁移其余应用、个人文件夹，或通过 USB 硬盘盒恢复旧硬盘时，在软件内或本页购买通行证，把邮件收到的授权码粘贴到新电脑的 KitFerry 里，无需重新扫描就能直接继续。每台接收还原的新电脑占用个人 30 天换机通行证 3 个名额中的 1 个。"
               }
             },
             {
@@ -117,31 +117,7 @@
               "name": "新电脑还没到货，可以先买通行证吗？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "可以。30 天有效期从你第一次在 KitFerry 软件内激活授权码时才开始计算，未激活的授权码永不过期。你可以随时提前购买，等新电脑到货后再激活使用。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "哪些内容不会迁移到新电脑？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "浏览器中保存的密码和 Cookie、与旧电脑硬件绑定的软件授权（例如 QuickBooks 在新机上会要求重新输入授权码）、旧硬件驱动程序以及旧 Windows 系统本身。迁移报告会完整列出需要在新电脑上重新登录的软件及其他待办事项。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "迁移时两台电脑必须同时开机吗？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "只有局域网直传需要两台电脑同时开机。如果无法同时开机，你可以先在旧电脑上生成一份 .kitferry 加密备份文件带到新电脑打开，或者把旧电脑的硬盘装进 USB 硬盘盒插到新电脑上直接读取。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "万一还原后发现有问题怎么办？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "每次还原前都会自动保存还原点。点击“撤销还原”即可移除本次新增的文件并恢复被替换的原文件，既可以撤销整次还原，也可以只撤销某一款软件。如果迁移后你修改过某个文件，KitFerry 在触碰该文件前会先弹窗征求你的确认。"
+                "text": "可以。30 天有效期从你首次在目标新电脑的 KitFerry 中激活授权码时才开始计算，未激活的授权码永不过期。你可以提前买好，等新电脑摆上桌面后再粘贴激活。"
               }
             },
             {
@@ -149,15 +125,7 @@
               "name": "软件程序是直接复制过去，还是重新安装？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "自动全新重装。KitFerry 会自动为您在新电脑上安装受支持软件的最新版主程序，再通过语义 1:1 匹配（semantic 1:1 matching）把您的个人设置与配置文件一一还原到位。需要使用独立安装包的软件（如 QuickBooks Desktop 或 Adobe Creative Cloud），也会在迁移交付报告中清楚列明，您的相关文件与配置届时已全部就位。"
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "维修店使用时，授权码会留在客户的电脑上吗？",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "不会。授权凭证只保存在你的技师 U 盘里。配对传输期间，客户电脑只会获得仅限当次任务有效的一次性许可，任务结束即失效。KitFerry 在客户新电脑上唯一留存的是供回滚使用的还原点副本，你也可以随时在“还原历史”中将其清理。"
+                "text": "重新安装。KitFerry 会在你的新电脑上自动全新安装受支持的软件，随后把你的配置档案与个人设置放进新的 Windows 用户文件夹。需要使用专属安装程序的软件（例如 Adobe Creative Cloud 系列、AutoCAD 或 QuickBooks Desktop）会在迁移摘要报告中清楚列出，而你的设置与文件早已提前归位。"
               }
             },
             {
@@ -165,15 +133,47 @@
               "name": "浏览器的账号登录状态会一起搬过去吗？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Chrome 与 Edge 会将保存的密码和 Cookie 加密绑定在旧电脑的 Windows 系统账户下，无法跨机直接复制。KitFerry 会完整迁移你的多用户配置文件、书签、扩展插件与标签页分组，并在交付报告中列出需要重新登录的浏览器。"
+                "text": "Chrome、Edge、Brave 等 Chromium 内核浏览器会将已保存的密码和 Cookie 加密绑定在旧电脑的 Windows 账户下，任何迁移工具都无法安全跨机直接复制。KitFerry 会完整迁移你的所有配置档案、书签、扩展插件与浏览历史，并生成一份清晰的账号重新登录清单。"
               }
             },
             {
               "@type": "Question",
-              "name": "小众财务软件、行业软件或 CAD 软件支持吗？",
+              "name": "哪些内容不会迁移到新电脑？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "欢迎先用免费扫描直接检测您的旧电脑。除了热门的办公、财务、创作与浏览器应用外，KitFerry 会扫描电脑中的软件设置目录，通过语义 1:1 匹配（semantic 1:1 matching）将路径自动适配到您的新 Windows 账户，并在您付费或开始迁移之前，将找到的每一项软件与文件大小完整展示给您核对。"
+                "text": "浏览器中保存的密码和 Cookie、绑定旧电脑硬件的软件激活凭据、硬件驱动程序、临时缓存以及旧 Windows 系统本身。迁移摘要报告会列出每一款需要在新电脑上重新登录或重新激活授权的软件。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "迁移时两台电脑必须同时开机吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "只有局域网直传需要两台电脑同时开机。其他情况下，你可以在旧电脑上将加密的 .kitferry 备份文件存进 U 盘带到新电脑打开，或者把旧电脑的硬盘装进 USB 硬盘盒直接插在新电脑上读取。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "如果我用的某款软件不在清单里怎么办？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "先运行一次免费扫描。除了常用浏览器、聊天软件、游戏、创作套件与办公软件外，KitFerry 还会检查你已安装软件在 Windows 配置目录中的数据，将路径映射到新的用户文件夹，并在你付款或开始迁移前列出找到的每一个文件夹与文件大小。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "万一还原后发现有问题怎么办？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "每次还原都会在新电脑上创建还原点。点击撤销即可移除本次新增的内容并恢复被替换的原文件，既可以撤销整次迁移，也可以只撤销某一款应用。如果你在迁移后修改过某个文件，KitFerry 在改动它之前会先询问你。"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "电脑维修店场景：授权码会留在客户的电脑上吗？",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不会。从你的技师 U 盘运行便携版 KitFerry，门店商业授权全程留在 U 盘上。配对局域网传输期间，客户电脑只会获得仅限当次任务有效的临时会话许可，完工即失效。新电脑上仅保留本地撤销还原点，你也可以在“还原历史”中随时将其删除。"
               }
             },
             {
@@ -181,7 +181,7 @@
               "name": "订阅取消与退款规则是怎样的？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "您可随时取消任何门店订阅。未使用的授权码（尚未完成多应用迁移或生成客户交付报告前）以及未能解决的技术问题，均可于 14 天内申请全额退款。详情请参阅我们的退款与取消政策页面。"
+                "text": "你可以随时取消任何商业门店订阅。未使用的授权码（尚未执行多应用正式迁移，也未生成客户交付报告）以及客服支持无法解决的迁移故障，均可在购买后 14 天内申请全额退款。完整细则请参阅《退款与取消政策》页面。"
               }
             }
           ],
@@ -295,7 +295,7 @@
           <a data-lang-link="es" href="../es/index.html" hreflang="es" lang="es" translate="no">Español</a>
         </nav>
         <div class="mobile-nav-cta">
-          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免费下载应用</span></a>
         </div>
       </div>
     </div>
@@ -308,12 +308,12 @@
         <div class="hero-copy">
 
           <h1 class="hero-title" id="hero-title">把旧电脑的<wbr>软件和设置，搬到<wbr>全新 <span class="nowrap">Windows&nbsp;11&nbsp;电脑<span class="cjk-end">。</span></span></h1>
-          <p class="hero-lead">无论是仍在运行的旧电脑，还是无法开机的旧硬盘，都能将 QuickBooks 账套、Outlook 邮件、浏览器配置与各类应用设置完整搬过来。应用在新电脑上全新重装，旧机上的缓存与临时文件全部留在原地<span class="cjk-end">。</span></p>
+          <p class="hero-lead">把你的浏览器、微信与 Discord、游戏存档、创作工具、Office 与常用文件夹，从仍在运行的旧电脑或无法开机的旧硬盘搬过来。受支持的软件全新重装，个人设置原样就位，旧电脑上的缓存垃圾全部留在原地<span class="cjk-end">。</span></p>
           <div class="hero-actions" id="download">
-            <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
-            <a class="btn btn-secondary btn-lg" href="#bench-trial"><span class="btn-label">申请 <span class="nowrap">7&nbsp;天</span>门店试用码</span></a>
+            <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免费下载应用</span></a>
           </div>
-          <p class="hero-meta"><span class="hero-meta-item">免费全盘扫描 · 免费迁移 1&nbsp;款应用 · 无需绑卡</span><span class="hero-meta-item">Windows&nbsp;10&nbsp;与 11</span></p>
+          <p class="hero-meta"><span class="hero-meta-item">免费全盘扫描并免费迁 1&nbsp;款应用 · 免注册免绑卡 · 对旧电脑全程只读</span><span class="hero-meta-item">Windows&nbsp;10&nbsp;与 11</span></p>
+          <p class="hero-shop"><a class="inline-link" href="#bench-trial">经营<wbr>电脑<wbr>维修店或负责<wbr>企业 IT？免费<wbr>领取 <span class="nowrap">7&nbsp;天</span>门店<wbr>试用码</a></p>
         </div>
 
         <div class="orbit-stage" id="orbit-stage" role="group" aria-label="示例迁移动画">
@@ -323,13 +323,13 @@
             <span class="orbit-ring orbit-ring-far"></span>
             <div class="orbit-spin">
               <span class="orbit-app" style="--a: 200deg; --r: var(--ring-2);" data-name="Google Chrome" data-size="586&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/chrome.svg" alt="" width="22" height="22"></button></span>
-              <span class="orbit-app orbit-app-far" style="--a: 245deg; --r: var(--ring-3);" data-name="Microsoft Edge" data-size="262&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/microsoft-edge.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app orbit-app-far" style="--a: 245deg; --r: var(--ring-3);" data-name="Mozilla Firefox"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/firefox.svg" alt="" width="22" height="22"></button></span>
               <span class="orbit-app" style="--a: 290deg; --r: var(--ring-2);" data-name="OBS Studio" data-size="214&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/obs-app.svg" alt="" width="22" height="22"></button></span>
               <span class="orbit-app orbit-app-far" style="--a: 335deg; --r: var(--ring-3);" data-name="桌面与文档" data-size="1.4&nbsp;GB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/user-folders.svg" alt="" width="22" height="22"></button></span>
               <span class="orbit-app" style="--a: 110deg; --r: var(--ring-2);" data-name="Microsoft Office &amp; Outlook" data-size="1.2&nbsp;GB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/outlook.svg" alt="" width="22" height="22"></button></span>
-              <span class="orbit-app" style="--a: 20deg; --r: var(--ring-2);" data-name="QuickBooks Desktop" data-size="968&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/quickbooks.svg" alt="" width="22" height="22"></button></span>
-              <span class="orbit-app orbit-app-far" style="--a: 65deg; --r: var(--ring-3);" data-name="Cursor &amp; VS Code" data-size="386&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/visual-studio-code.svg" alt="" width="22" height="22"></button></span>
-              <span class="orbit-app orbit-app-far" style="--a: 155deg; --r: var(--ring-3);" data-name="Slack" data-size="132&nbsp;MB"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/slack.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app" style="--a: 20deg; --r: var(--ring-2);" data-name="Steam 与游戏存档"><button class="orbit-tile" type="button" disabled><img class="app-ink" src="../assets/icons/steam.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app orbit-app-far" style="--a: 65deg; --r: var(--ring-3);" data-name="Photoshop &amp; Lightroom"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/photoshop.svg" alt="" width="22" height="22"></button></span>
+              <span class="orbit-app orbit-app-far" style="--a: 155deg; --r: var(--ring-3);" data-name="Discord"><button class="orbit-tile" type="button" disabled><img src="../assets/icons/discord.svg" alt="" width="22" height="22"></button></span>
             </div>
             <span class="orbit-core">
               <span class="orbit-core-gleam" aria-hidden="true"></span>
@@ -367,9 +367,9 @@
     <section class="product" id="product" aria-labelledby="product-title">
       <div class="wrap">
         <header class="section-head">
-          <h2 class="section-title" id="product-title">看 KitFerry 如何<wbr>迁移 Arthur 的旧电脑<span class="cjk-end">。</span></h2>
+          <h2 class="section-title" id="product-title">看 KitFerry 如何<wbr>迁移<wbr>一台<wbr>示例<wbr>电脑<span class="cjk-end">。</span></h2>
           <p class="section-lead section-lead-live">下方是直接在你浏览器中运行的真实软件界面，加载了一台示例电脑的数据。你可以任意勾选或取消项目；当某一步需要连接你自己的真机时，软件会如实提示<span class="cjk-end">。</span></p>
-          <p class="section-lead section-lead-stills">逐步查看 Arthur 示例电脑上的真实运行画面。每一项体积、规则与界面均直接取自正式版软件<span class="cjk-end">。</span></p>
+          <p class="section-lead section-lead-stills">逐步查看这台示例电脑上的真实运行画面。每一项体积、规则与界面均直接取自正式版软件<span class="cjk-end">。</span></p>
         </header>
       </div>
 
@@ -435,7 +435,7 @@
 
         <div class="demo-note">
           <p class="demo-note-title">在你自己的电脑上试用 KitFerry<span class="cjk-end">。</span></p>
-          <p class="demo-note-body">以上五个画面展示了 Arthur 示例电脑的完整迁移过程（共 10&nbsp;项，5.3&nbsp;GB，耗时 49&nbsp;秒）。支持 Windows&nbsp;10&nbsp;与 11，免费扫描全盘，并可免费真实迁移 1&nbsp;款应用<span class="cjk-end">。</span></p>
+          <p class="demo-note-body">以上五个画面展示了一台示例电脑的完整迁移过程（共 10&nbsp;项，5.3&nbsp;GB，耗时 49&nbsp;秒）。支持 Windows&nbsp;10&nbsp;与 11，免费扫描全盘，并可免费真实迁移 1&nbsp;款应用<span class="cjk-end">。</span></p>
           <div class="demo-note-actions">
             <button class="btn btn-secondary demo-note-copy" type="button" data-demo-copy><span class="btn-label">复制下载链接</span></button>
             <a class="btn btn-primary demo-note-download" href="#download" data-download-kind="windowsInstallerUrl" data-demo-download><span class="btn-label">下载 Windows 版</span></a>
@@ -471,7 +471,7 @@
             </div>
             <div class="channel-body">
               <h3 class="step-title">同一<wbr>局域网<wbr>直传</h3>
-              <p class="step-desc">在两台电脑上打开 KitFerry，输入旧电脑显示的 <span class="nowrap">6&nbsp;位</span>配对码。文件在两机之间直接加密传输，中途断连也能从停下的位置接着传<span class="cjk-end">。</span></p>
+              <p class="step-desc">在两台电脑上打开免费应用，输入旧电脑显示的 <span class="nowrap">6&nbsp;位</span>配对码。旧电脑免费发送免激活；只有迁移超过一款应用时才需在新电脑上激活通行证。中途断连也能从停下的位置接着传<span class="cjk-end">。</span></p>
             </div>
           </article>
 
@@ -500,7 +500,7 @@
             </div>
             <div class="channel-body">
               <h3 class="step-title">从不开机的<wbr>旧硬盘<wbr>提取</h3>
-              <p class="step-desc">把旧硬盘装进 USB 硬盘盒连到新电脑。输入 <span class="nowrap">48&nbsp;位</span>恢复密钥即可解锁 BitLocker，勾选应用与文件夹直接复制。KitFerry 对旧硬盘全程只读访问，并会如实列出任何无法读取的文件<span class="cjk-end">。</span></p>
+              <p class="step-desc">在新电脑上安装 KitFerry，把旧硬盘装进 USB 硬盘盒接好。输入 <span class="nowrap">48&nbsp;位</span>恢复密钥解锁 BitLocker，以只读方式预览所有应用与文件夹，再在新电脑上激活通行证完成还原<span class="cjk-end">。</span></p>
             </div>
           </article>
 
@@ -519,12 +519,12 @@
                     </svg>
                   </span>
                 </div>
-                <span class="route-caption route-caption-mono">Arthur.kitferry</span>
+                <span class="route-caption route-caption-mono">Old-PC-Backup.kitferry</span>
               </div>
             </div>
             <div class="channel-body">
               <h3 class="step-title">用加密<wbr>备份<wbr>文件<wbr>搬家</h3>
-              <p class="step-desc">将所选内容打包成一个加密的 .kitferry 备份文件存入 U&nbsp;盘，带到新电脑上打开即可还原，两台电脑之间无需联网<span class="cjk-end">。</span></p>
+              <p class="step-desc">在旧电脑上免费打包保存一个加密的 .kitferry 备份文件到 U&nbsp;盘，带到新电脑的 KitFerry 中打开即可还原，两台电脑之间无需联网<span class="cjk-end">。</span></p>
             </div>
           </article>
         </div>
@@ -536,12 +536,12 @@
       <div class="wrap sieve" id="sieve-ledger">
         <header class="sieve-stat">
           <h2 class="sieve-title" id="ledger-title"><span class="sieve-line-move">迁移 <span data-ledger-move-total>5.3&nbsp;GB</span>。</span> <span class="sieve-line-stay">留在<wbr>旧机 <span data-ledger-stay-total>8.3&nbsp;GB</span><span class="cjk-end">。</span></span></h2>
-          <p class="section-lead">在这些应用与文件夹合计的 <span data-ledger-all-total>13.6&nbsp;GB</span> 中，有 <span data-ledger-stay-share>61%</span> 属于临时文件与缓存：包括网页缓存、旧显卡图形缓存、运行日志与临时下载文件。软件运行后会自动重建这些数据，KitFerry 会将它们留在旧电脑上，让您的新电脑硬盘从头保持清爽<span class="cjk-end">。</span></p>
+          <p class="section-lead">在这些应用与文件夹合计的 <span data-ledger-all-total>13.6&nbsp;GB</span> 中，有 <span data-ledger-stay-share>61%</span> 属于临时文件与缓存：包括网页缓存、旧显卡图形缓存、运行日志与临时下载文件。软件运行后会自动重建这些数据，KitFerry 会将它们留在旧电脑上，让你的新电脑硬盘从头保持清爽<span class="cjk-end">。</span></p>
         </header>
 
         <div class="ledger">
           <div class="ledger-legend">
-            <span class="ledger-legend-title">Arthur 的应用与文件夹</span>
+            <span class="ledger-legend-title">示例电脑 · 应用与文件夹</span>
             <span class="ledger-legend-item"><span class="ledger-swatch ledger-swatch-move" aria-hidden="true"></span>迁移</span>
             <span class="ledger-legend-item"><span class="ledger-swatch ledger-swatch-stay" aria-hidden="true"></span>留在旧电脑</span>
           </div>
@@ -626,7 +626,7 @@
               </div>
               <div class="ledger-detail" id="ledger-more-personal-desktop-documents" hidden>
                 <p><span class="ledger-detail-label">留在旧电脑：</span> Windows 缩略图缓存与可自动重建的项目临时目录<span class="cjk-end">。</span></p>
-                <p>您的文档、表格、PDF 与照片都会完整迁入新机；各类应用自己就能重新生成的文件夹临时冗余文件则留在旧电脑<span class="cjk-end">。</span></p>
+                <p>你的文档、表格、PDF 与照片都会完整迁入新机；各类应用自己就能重新生成的文件夹临时冗余文件则留在旧电脑<span class="cjk-end">。</span></p>
               </div>
             </li>
             <li class="ledger-row" data-item="microsoft-outlook-office" data-move-bytes="1283457024" data-stay-bytes="48234496">
@@ -643,7 +643,7 @@
               </div>
               <div class="ledger-detail" id="ledger-more-microsoft-outlook-office" hidden>
                 <p><span class="ledger-detail-label">留在旧电脑：</span> 邮件附件临时副本与本地缓存<span class="cjk-end">。</span></p>
-                <p>当您打开邮件时，Outlook 会自动重新生成附件的临时预览副本<span class="cjk-end">。</span></p>
+                <p>当你打开邮件时，Outlook 会自动重新生成附件的临时预览副本<span class="cjk-end">。</span></p>
                 <p>迁移后请在新电脑上登录一次账号<span class="cjk-end">。</span></p>
               </div>
             </li>
@@ -662,7 +662,7 @@
               <div class="ledger-detail" id="ledger-more-intuit-quickbooks" hidden>
                 <p><span class="ledger-detail-label">留在旧电脑：</span> 临时工作文件与诊断日志<span class="cjk-end">。</span></p>
                 <p>首次启动 QuickBooks 时，软件会自动重新生成这些临时文件<span class="cjk-end">。</span></p>
-                <p>请您在新电脑上自行安装 QuickBooks Desktop，您的公司账套文件届时已全部就位<span class="cjk-end">。</span></p>
+                <p>请在新电脑上自行安装 QuickBooks Desktop，你的公司账套文件届时已全部就位<span class="cjk-end">。</span></p>
               </div>
             </li>
             <li class="ledger-row" data-item="mapped-network-drives" data-move-bytes="3072" data-stay-bytes="0">
@@ -692,7 +692,7 @@
               </div>
               <div class="ledger-detail" id="ledger-more-cursor-vscode" hidden>
                 <p><span class="ledger-detail-label">留在旧电脑：</span> 编辑器缓存、旧扩展安装包与运行日志<span class="cjk-end">。</span></p>
-                <p>您的扩展插件、主题、快捷键和全部个人设置都会迁入新机；临时编辑器缓存在您打开项目时会自动重建<span class="cjk-end">。</span></p>
+                <p>你的扩展插件、主题、快捷键和全部个人设置都会迁入新机；临时编辑器缓存在你打开项目时会自动重建<span class="cjk-end">。</span></p>
               </div>
             </li>
             <li class="ledger-row" data-item="longtail-slack" data-move-bytes="138412032" data-stay-bytes="1289748480">
@@ -709,7 +709,7 @@
               </div>
               <div class="ledger-detail" id="ledger-more-longtail-slack" hidden>
                 <p><span class="ledger-detail-label">留在旧电脑：</span> 消息与图片缓存及运行日志<span class="cjk-end">。</span></p>
-                <p>在新电脑登录账号后，Slack 会立即重新同步您的对话记录与文件<span class="cjk-end">。</span></p>
+                <p>在新电脑登录账号后，Slack 会立即重新同步你的对话记录与文件<span class="cjk-end">。</span></p>
                 <p>迁移后请在新电脑上登录一次账号<span class="cjk-end">。</span></p>
               </div>
             </li>
@@ -729,7 +729,7 @@
             <div class="ledger-time-row ledger-time-kf">
               <span class="ledger-time-label">KitFerry</span>
               <span class="ledger-time-bar" aria-hidden="true"><span data-ledger-kf-bar style="width: 38.76%"></span></span>
-              <strong data-ledger-kf-time>49&nbsp;s</strong>
+              <strong data-ledger-kf-time>49&nbsp;秒</strong>
             </div>
             <p class="ledger-assume">两项均按千兆局域网满速 110&nbsp;MB/s&nbsp;计算上方已勾选应用的传输耗时<span class="cjk-end">。</span></p>
           </div>
@@ -737,7 +737,7 @@
 
         <div class="sieve-foot">
           <p class="sieve-note">浏览器中保存的密码和 Cookie 同样留在旧电脑上。这些凭据仅在旧电脑的 Windows 账户下有效，迁移报告会列出需要重新登录的每一款浏览器与应用<span class="cjk-end">。</span></p>
-          <p class="sieve-cta"><span>免费<wbr>扫描会为你<wbr>电脑上的<wbr>每一款软件<wbr>列出<wbr>这项<wbr>体积<wbr>对比。</span> <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a></p>
+          <p class="sieve-cta"><span>免费<wbr>扫描会为你<wbr>电脑上的<wbr>每一款软件<wbr>列出<wbr>这项<wbr>体积<wbr>对比。</span> <a class="btn btn-primary" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免费下载应用</span></a></p>
         </div>
       </div>
     </section>
@@ -764,11 +764,11 @@
               <tr><th scope="row">保留<wbr>新硬件<wbr>原厂<wbr>纯净<wbr>系统</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td data-label="手动复制文件">是</td></tr>
               <tr><th scope="row">应用<wbr>配置<wbr>与用户<wbr>档案</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td data-label="硬盘对拷克隆">是</td><td data-label="手动复制文件">仅部分</td></tr>
               <tr><th scope="row">自动<wbr>把缓存垃圾<wbr>留在<wbr>旧机</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td data-label="手动复制文件">仅部分</td></tr>
-              <tr><th scope="row">自动<wbr>重装受支持的<wbr>软件</th><td class="is-us" data-label="KitFerry"><span class="yes">是，自动<wbr>安装</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td data-label="手动复制文件">逐个手动<wbr>安装</td></tr>
+              <tr><th scope="row">自动<wbr>全新<wbr>安装受支持的<wbr>软件</th><td class="is-us" data-label="KitFerry"><span class="yes">是，自动<wbr>安装</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td data-label="手动复制文件">逐个手动<wbr>安装</td></tr>
               <tr><th scope="row">适配<wbr>新电脑<wbr>不同的<wbr>用户名</th><td class="is-us" data-label="KitFerry"><span class="yes">是</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td class="no" data-label="手动复制文件">否</td></tr>
               <tr><th scope="row">旧电脑<wbr>无法<wbr>开机<wbr>启动</th><td class="is-us" data-label="KitFerry"><span class="yes">USB 硬盘盒只读<wbr>提取</span></td><td data-label="硬盘对拷克隆">仅限<wbr>硬盘<wbr>未坏</td><td data-label="手动复制文件">逐个手动翻找</td></tr>
               <tr><th scope="row">迁移后<wbr>撤销<wbr>还原</th><td class="is-us" data-label="KitFerry"><span class="yes">是，支持<wbr>按单款<wbr>应用<wbr>撤销</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td class="no" data-label="手动复制文件">否</td></tr>
-              <tr><th scope="row">客户<wbr>迁移<wbr>交付<wbr>报告</th><td class="is-us" data-label="KitFerry"><span class="yes">是，可带<wbr>你的<wbr>门店图标</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td class="no" data-label="手动复制文件">否</td></tr>
+              <tr><th scope="row">迁移<wbr>摘要<wbr>与重新<wbr>登录<wbr>清单</th><td class="is-us" data-label="KitFerry"><span class="yes">是（门店版<wbr>支持自定义<wbr>图标）</span></td><td class="no" data-label="硬盘对拷克隆">否</td><td class="no" data-label="手动复制文件">否</td></tr>
             </tbody>
           </table>
         </div>
@@ -785,79 +785,79 @@
       <div class="wrap">
         <header class="section-head section-head-center">
           <h2 class="section-title section-title-statement" id="modules-title">你常用的<wbr>软件，都在<wbr>清单里<span class="cjk-end">。</span></h2>
-          <p class="section-lead">常用办公、设计创作、浏览器与开发工具开箱即支持。面对电脑上安装的其余任何软件，免费扫描也能通过语义 1:1&nbsp;匹配（semantic 1:1 matching）精准找出它们的个人设置，并在正式迁移前把每一项内容与体积清楚列出来让您先核对<span class="cjk-end">。</span></p>
+          <p class="section-lead">常用浏览器、聊天软件、游戏、创作套件、办公软件与开发工具均已开箱支持。对于你电脑上的其他任何 Windows 软件，免费扫描也会自动检查它的配置目录，在付款或开始迁移前先完整列出找到的内容与体积<span class="cjk-end">。</span></p>
         </header>
       </div>
 
       <div class="app-wall" id="app-wall" aria-label="KitFerry 支持迁移的应用">
-        <!-- Row 1: Office, accounting and everyday apps -->
+        <!-- Row 1: Browsers, chat, gaming, media and personal folders -->
         <div class="marquee-viewport">
           <div class="marquee-track marquee-left" style="--marquee-duration: 54s;">
             <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-active="true" data-app-name="QuickBooks Desktop" data-rule="manual" data-status="支持迁移 · 需自行安装软件" data-moves="“文档”与“公用文档”中的公司账套文件（.QBW、.TLG）及同级 Attach 附件目录，外加最近打开的账套列表。" data-skips="临时文件与运行日志" data-note="首次在新电脑打开 QuickBooks 时需输入一次授权码。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/quickbooks.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>QuickBooks Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="经典版 Outlook" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves=".pst 邮件归档、邮件签名、模板、自定义词典与收件人自动完成列表。" data-skips="临时文件与 .ost 离线邮件缓存（登录邮箱后自动重新同步）" data-note="迁移后请在新电脑上登录一次各邮箱账户。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/outlook.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>经典版 Outlook</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Microsoft 365" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="Word 与 Office 模板、自定义词典以及 Excel 个人宏工作簿。" data-skips="临时文件与本地缓存"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/word.svg" alt="" width="24" height="24"><img src="../assets/icons/excel.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft 365</strong></span></button>
+              <button class="marquee-app-card" type="button" data-active="true" data-app-name="Google Chrome" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="全部用户配置文件：书签、扩展插件、浏览历史与设置。" data-skips="浏览器与图形缓存，以及已保存的密码和 Cookie" data-note="迁移后请在新电脑上重新登录账号。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/chrome.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Google Chrome</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Mozilla Firefox" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="书签、浏览历史、附加组件与用户配置文件。" data-skips="浏览器、启动与图形缓存，以及已保存的登录信息与 Cookie" data-note="迁移后请在新电脑上重新登录账号。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/firefox.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Mozilla Firefox</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Microsoft Edge" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="工作区、收藏夹、扩展插件与全部浏览配置文件。" data-skips="浏览器与图形缓存，以及已保存的密码和 Cookie" data-note="迁移后请在新电脑上重新登录账号。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/microsoft-edge.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft Edge</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Brave Browser" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="全部用户配置文件：书签、扩展插件、浏览历史与设置。" data-skips="浏览器与图形缓存，以及已保存的密码和 Cookie" data-note="迁移后请在新电脑上重新登录账号。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/brave.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Brave Browser</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Vivaldi, Arc &amp; Opera" data-rule="mixed" data-status="支持迁移 · 配置文件与书签" data-moves="浏览配置文件、书签、工作区、笔记与侧边栏布局。" data-skips="浏览器与图形缓存，以及已保存的密码和 Cookie" data-note="迁移后请在新电脑上重新登录账号。"><span class="app-icons app-icons-3" aria-hidden="true"><img src="../assets/icons/vivaldi.svg" alt="" width="24" height="24"><img src="../assets/icons/arc.svg" alt="" width="24" height="24"><img src="../assets/icons/opera.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Vivaldi、Arc 与 Opera</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Discord" data-rule="catalog" data-status="支持迁移 · 自动安装"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/discord.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Discord</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Steam 与游戏存档" data-rule="mixed" data-status="支持迁移 · 游戏存档与设置" data-moves="迁移“保存的游戏”文件夹以及扫描到的本地游戏配置文件。" data-skips="下载缓存、着色器缓存与崩溃记录文件" data-note="在新电脑登录 Steam 即可重新下载游戏；支持 Steam 云存档的游戏会自动同步。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/steam.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Steam 与游戏存档</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Telegram Desktop" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="已登录的会话状态与应用设置。" data-skips="已下载的群组媒体文件、表情缓存、临时文件与日志"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/telegram.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Telegram Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="微信电脑版（WeChat）" data-rule="autoWhenMatched" data-status="支持迁移 · 自动安装" data-moves="各已登录微信号的本地聊天记录与接收到的文件。" data-skips="临时媒体缓存与运行日志" data-note="迁移后请用同一微信号登录；聊天记录仅对原所属账号加密可读。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wechat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>微信电脑版（WeChat）</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Slack" data-rule="catalog" data-status="支持迁移 · 自动安装"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/slack.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Slack</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Zoom Workplace" data-rule="catalog" data-status="支持迁移 · 自动安装"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/zoom.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Zoom Workplace</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="1Password" data-rule="catalog" data-status="支持迁移 · 自动安装"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/1password-v2.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/1password-v2-light.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>1Password</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Bitwarden" data-rule="catalog" data-status="支持迁移 · 自动安装"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/bitwarden-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Bitwarden</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Notion" data-rule="catalog" data-status="支持迁移 · 自动安装"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/notion.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Notion</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Obsidian" data-rule="catalog" data-status="支持迁移 · 自动安装"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obsidian.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Obsidian</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Adobe Acrobat Pro" data-rule="scan" data-status="免费扫描识别 · 迁移前先预览明细"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/acrobat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Acrobat Pro</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Thunderbird" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="邮件配置文件、本地邮件夹与过滤规则。" data-skips="本地启动缓存与图形缓存" data-note="迁移后请在新电脑上登录一次各邮箱账户。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/thunderbird.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Thunderbird</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Drake Tax &amp; Lacerte" data-rule="scan" data-status="免费扫描识别 · 迁移前先预览明细"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/drake-tax.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Drake Tax &amp; Lacerte</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Sage 50 Accounting" data-rule="scan" data-status="免费扫描识别 · 迁移前先预览明细"><span class="app-icons" aria-hidden="true"><img class="icon-wide" src="../assets/icons/sage.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Sage 50 Accounting</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Zoom Workplace" data-rule="catalog" data-status="支持迁移 · 自动安装"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/zoom.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Zoom Workplace</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="VLC media player" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="播放器首选项、快捷键与工具栏布局。" data-skips="专辑封面缓存"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/vlcmediaplayer.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>VLC media player</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="KeePassXC" data-rule="autoWhenMatched" data-status="支持迁移 · 自动安装" data-moves="密码库文件位置记录与浏览器集成配置。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/keepassxc.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>KeePassXC</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Claude Desktop" data-rule="autoWhenMatched" data-status="支持迁移 · 自动安装" data-moves="MCP 服务器配置。扩展可在“设置”中重新安装。" data-skips="Logs"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/claude.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Claude Desktop</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="桌面与工作文件夹" data-rule="files" data-status="支持迁移 · 无需安装软件" data-moves="桌面与“文档”，外加“下载”、“图片”及你手动添加的任意文件夹。" data-skips="Windows 缩略图缓存与可重建的项目临时目录"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/user-folders.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>桌面与工作文件夹</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Wi-Fi 与网络驱动器" data-rule="files" data-status="支持迁移 · 无需安装软件" data-moves="已保存的 Wi-Fi 网络配置与映射网络驱动器盘符。" data-note="Wi-Fi 密码仅在你主动勾选时才会迁移。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wifi-network.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Wi-Fi 与网络驱动器</strong></span></button>
             </div>
           </div>
         </div>
 
-        <!-- Row 2: Browsers, video, design and CAD -->
+        <!-- Row 2: Creative, streaming, notes and office -->
         <div class="marquee-viewport">
           <div class="marquee-track marquee-right" style="--marquee-duration: 60s;">
             <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-app-name="Google Chrome" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="全部用户配置文件：书签、扩展插件、浏览历史与设置。" data-skips="浏览器与图形缓存，以及已保存的密码和 Cookie" data-note="迁移后请在新电脑上重新登录账号。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/chrome.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Google Chrome</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Microsoft Edge" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="工作区、收藏夹、扩展插件与全部浏览配置文件。" data-skips="浏览器与图形缓存，以及已保存的密码和 Cookie" data-note="迁移后请在新电脑上重新登录账号。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/microsoft-edge.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft Edge</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Mozilla Firefox" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="书签、浏览历史、附加组件与用户配置文件。" data-skips="浏览器、启动与图形缓存，以及已保存的登录信息与 Cookie" data-note="迁移后请在新电脑上重新登录账号。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/firefox.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Mozilla Firefox</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Brave Browser" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="全部用户配置文件：书签、扩展插件、浏览历史与设置。" data-skips="浏览器与图形缓存，以及已保存的密码和 Cookie" data-note="迁移后请在新电脑上重新登录账号。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/brave.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Brave Browser</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Vivaldi, Arc &amp; Opera" data-rule="mixed" data-status="支持迁移 · 配置文件与书签" data-moves="浏览配置文件、书签、工作区、笔记与侧边栏布局。" data-skips="浏览器与图形缓存，以及已保存的密码和 Cookie" data-note="迁移后请在新电脑上重新登录账号。"><span class="app-icons app-icons-3" aria-hidden="true"><img src="../assets/icons/vivaldi.svg" alt="" width="24" height="24"><img src="../assets/icons/arc.svg" alt="" width="24" height="24"><img src="../assets/icons/opera.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Vivaldi、Arc 与 Opera</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="OBS Studio" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="场景集合、配置文件及引用的画面叠层素材，并按新电脑自动更新路径。" data-skips="运行日志、崩溃报告、插件缓存与音视频插件包" data-note="打开场景前，请先在新电脑上重新安装第三方 OBS 插件。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obs-app.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>OBS Studio</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Adobe Premiere Pro" data-rule="manual" data-status="支持迁移 · 需自行安装软件" data-moves="用户配置、预设、快捷键布局、LUT 调色包与动态图形模板。" data-skips="媒体缓存与音频波形预览缓存" data-note="迁移后请在新电脑上登录一次 Creative Cloud。"><span class="app-icons" aria-hidden="true"><img class="app-dark-badge" src="../assets/icons/adobe-premiere.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Premiere Pro</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="After Effects" data-rule="manual" data-status="支持迁移 · 需自行安装软件" data-moves="首选项、工作区布局、渲染输出模板、快捷键、预设与脚本。" data-skips="磁盘缓存与媒体缓存" data-note="打开工程前请先安装第三方特效插件。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/after-effects.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>After Effects</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Photoshop &amp; Lightroom" data-rule="mixed" data-status="支持迁移 · 通过 Creative Cloud 安装" data-moves="Photoshop 动作、画笔、渐变、工作区与快捷键，以及在旧电脑上识别到的 Lightroom 设置。" data-skips="自动恢复临时文件与预览缓存" data-note="迁移后请在新电脑上登录一次 Creative Cloud。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/photoshop.svg" alt="" width="24" height="24"><img src="../assets/icons/lightroom-classic.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Photoshop 与 Lightroom</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Adobe Premiere Pro" data-rule="manual" data-status="支持迁移 · 需自行安装软件" data-moves="用户配置、预设、快捷键布局、LUT 调色包与动态图形模板。" data-skips="媒体缓存与音频波形预览缓存" data-note="迁移后请在新电脑上登录一次 Creative Cloud。"><span class="app-icons" aria-hidden="true"><img class="app-dark-badge" src="../assets/icons/adobe-premiere.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Premiere Pro</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="DaVinci Resolve" data-rule="manual" data-status="支持迁移 · 需自行安装软件" data-moves="本地项目库、LUT、Fusion 模板、快捷键与首选项。" data-skips="渲染缓存、画廊与片段缓存以及运行日志（新电脑会在剪辑时自动重建）"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/davinci-resolve-app.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>DaVinci Resolve</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="OBS Studio" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="场景集合、配置文件及引用的画面叠层素材，并按新电脑自动更新路径。" data-skips="运行日志、崩溃报告、插件缓存与音视频插件包" data-note="打开场景前，请先在新电脑上重新安装第三方 OBS 插件。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obs-app.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>OBS Studio</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Blender" data-rule="autoWhenMatched" data-status="支持迁移 · 自动安装" data-moves="启动文件、用户首选项与已安装的插件（Add-ons）。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/blender.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Blender</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="AutoCAD" data-rule="manual" data-status="支持迁移 · 需自行安装软件" data-moves="工作空间（CUIx）、打印样式表（.ctb、.stb）与用户配置档案。" data-note="停用旧电脑前，请先在旧电脑上退出 AutoCAD 账号授权。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/autocad.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>AutoCAD</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="GIMP" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="画笔、脚本、工具预设与快捷键。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/gimp.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>GIMP</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="After Effects" data-rule="manual" data-status="支持迁移 · 需自行安装软件" data-moves="首选项、工作区布局、渲染输出模板、快捷键、预设与脚本。" data-skips="磁盘缓存与媒体缓存" data-note="打开工程前请先安装第三方特效插件。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/after-effects.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>After Effects</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Ableton &amp; FL Studio" data-rule="manual" data-status="支持迁移 · 需自行安装软件" data-moves="Ableton 用户音色库（User Library）与首选项；FL Studio 预设与软件设置。" data-skips="Ableton 解码缓存、FL Studio 自动保存备份" data-note="打开工程前请先安装音频插件与声卡驱动。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/ableton.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/ableton-dark.svg" alt="" width="24" height="24"><img src="../assets/icons/fl-studio.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Ableton 与 FL Studio</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Stream Deck &amp; Wave" data-rule="mixed" data-status="支持迁移 · Stream Deck 自动安装" data-moves="按键配置文件、图标包、插件以及 Wave Link 混音台设置。" data-skips="临时缓存与运行日志" data-note="Stream Deck 与 Wave Link 混音台设置会一并迁移。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/elgato.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Stream Deck 与 Wave</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Figma 与专业字体" data-rule="auto" data-status="支持迁移 · Figma 自动安装" data-moves="Figma 桌面端设置，以及你安装的全部自定义字体（自动注册到新电脑当前账户）。" data-skips="浏览器缓存与 Figma 登录 Cookie" data-note="迁移后请在新电脑上重新登录 Figma。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/figma.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Figma 与专业字体</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="GIMP" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="画笔、脚本、工具预设与快捷键。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/gimp.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>GIMP</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Stream Deck &amp; Wave" data-rule="mixed" data-status="支持迁移 · Stream Deck 自动安装" data-moves="按键配置文件、图标包、插件以及 Wave Link 混音台设置。" data-skips="临时缓存与运行日志" data-note="Stream Deck 与 Wave Link 混音台设置会一并迁移。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/elgato.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Stream Deck 与 Wave</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Notion" data-rule="catalog" data-status="支持迁移 · 自动安装"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/notion.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Notion</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Obsidian" data-rule="catalog" data-status="支持迁移 · 自动安装"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/obsidian.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Obsidian</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Microsoft 365" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="Word 与 Office 模板、自定义词典以及 Excel 个人宏工作簿。" data-skips="临时文件与本地缓存"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/word.svg" alt="" width="24" height="24"><img src="../assets/icons/excel.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Microsoft 365</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="经典版 Outlook" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves=".pst 邮件归档、邮件签名、模板、自定义词典与收件人自动完成列表。" data-skips="临时文件与 .ost 离线邮件缓存（登录邮箱后自动重新同步）" data-note="迁移后请在新电脑上登录一次各邮箱账户。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/outlook.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>经典版 Outlook</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Thunderbird" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="邮件配置文件、本地邮件夹与过滤规则。" data-skips="本地启动缓存与图形缓存" data-note="迁移后请在新电脑上登录一次各邮箱账户。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/thunderbird.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Thunderbird</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Adobe Acrobat Pro" data-rule="scan" data-status="免费扫描识别 · 迁移前先预览明细"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/acrobat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Adobe Acrobat Pro</strong></span></button>
             </div>
           </div>
         </div>
 
-        <!-- Row 3: Developer tools, chat and network -->
+        <!-- Row 3: Developer tools, power utilities and specialist software -->
         <div class="marquee-viewport">
           <div class="marquee-track marquee-left" style="--marquee-duration: 50s;">
             <div class="marquee-group">
-              <button class="marquee-app-card" type="button" data-app-name="Cursor" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="编辑器设置、快捷键绑定、代码片段与扩展插件。" data-skips="编辑器缓存、旧扩展安装包与运行日志"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/cursor.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Cursor</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Visual Studio Code" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="编辑器设置、快捷键绑定、代码片段与扩展插件。" data-skips="编辑器缓存、旧扩展安装包与运行日志"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/visual-studio-code.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Visual Studio Code</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Cursor" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="编辑器设置、快捷键绑定、代码片段与扩展插件。" data-skips="编辑器缓存、旧扩展安装包与运行日志"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/cursor.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Cursor</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Windsurf" data-rule="autoWhenMatched" data-status="支持迁移 · 自动安装" data-moves="设置、快捷键、代码片段、MCP 配置、规则（Rules）与记忆。" data-skips="编辑器缓存、旧扩展安装包与运行日志"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/windsurf.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/windsurf-dark.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Windsurf</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="JetBrains IDEs" data-rule="manual" data-status="支持迁移 · 需自行安装软件" data-moves="全局设置、快捷键方案、代码风格、实时模板与配色方案。插件将从插件市场自动重装。" data-skips="本地索引、缓存与日志" data-note="请先安装对应版本的 IDE 并启动一次。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/jetbrains.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>JetBrains IDEs</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Docker Desktop" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="Docker Desktop 设置：资源配额、WSL 集成开关与引擎选项。" data-skips="日志。容器镜像与数据卷位于不直接复制的 WSL 虚拟磁盘内，请提前导出备份。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/docker.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Docker Desktop</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Git &amp; OpenSSH" data-rule="manual" data-status="支持迁移 · 需自行安装软件" data-moves="Git 身份配置、SSH 密钥对与主机别名配置，以及 PowerShell 配置文件。" data-skips="临时缓存与日志"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/git.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Git 与 OpenSSH</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="Terminal &amp; WSL" data-rule="mixed" data-status="支持迁移 · Windows Terminal 自动安装" data-moves="Windows Terminal 配置文件、配色方案与快捷键绑定。" data-skips="临时状态文件；运行中的 Linux 虚拟磁盘可通过导出与导入命令迁移" data-note="WSL 环境通过导出与导入方式安全迁移。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/windows-terminal.svg" alt="" width="24" height="24"><img src="../assets/icons/wsl.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Windows Terminal 与 WSL</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Postman &amp; Bruno" data-rule="catalog" data-status="支持迁移 · Postman 自动安装" data-moves="KitFerry 会自动安装 Postman，并通过语义 1:1 匹配（semantic 1:1 matching）为您定位 Postman 与 Bruno 的工作区及设置，并在正式迁移前全部展示供您核对。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/postman.svg" alt="" width="24" height="24"><img src="../assets/icons/bruno.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Postman 与 Bruno</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Docker Desktop" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="Docker Desktop 设置：资源配额、WSL 集成开关与引擎选项。" data-skips="日志。容器镜像与数据卷位于不直接复制的 WSL 虚拟磁盘内，请提前导出备份。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/docker.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Docker Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Claude Desktop" data-rule="autoWhenMatched" data-status="支持迁移 · 自动安装" data-moves="MCP 服务器配置。扩展可在“设置”中重新安装。" data-skips="会话日志"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/claude.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Claude Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Postman &amp; Bruno" data-rule="catalog" data-status="支持迁移 · Postman 自动安装" data-moves="KitFerry 会自动安装 Postman，并将你的 Postman 与 Bruno 工作区及设置映射到新的用户文件夹，在正式迁移前先完整展示找到的内容。"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/postman.svg" alt="" width="24" height="24"><img src="../assets/icons/bruno.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Postman 与 Bruno</strong></span></button>
               <button class="marquee-app-card" type="button" data-app-name="FileZilla &amp; PuTTY" data-rule="autoWhenMatched" data-status="支持迁移 · 自动安装" data-moves="FileZilla 站点管理器主机与界面布局；PuTTY 已保存的 SSH 会话与终端外观。" data-skips="近期临时连接历史"><span class="app-icons app-icons-2" aria-hidden="true"><img src="../assets/icons/filezilla.svg" alt="" width="24" height="24"><img src="../assets/icons/putty.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>FileZilla 与 PuTTY</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Windsurf" data-rule="autoWhenMatched" data-status="支持迁移 · 自动安装" data-moves="设置、快捷键、代码片段、MCP 配置、规则（Rules）与记忆。" data-skips="编辑器缓存、旧扩展安装包与运行日志"><span class="app-icons" aria-hidden="true"><img class="icon-on-light" src="../assets/icons/windsurf.svg" alt="" width="24" height="24"><img class="icon-on-dark" src="../assets/icons/windsurf-dark.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Windsurf</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Slack" data-rule="catalog" data-status="支持迁移 · 自动安装"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/slack.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Slack</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Discord" data-rule="catalog" data-status="支持迁移 · 自动安装"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/discord.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Discord</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Telegram Desktop" data-rule="auto" data-status="支持迁移 · 自动安装" data-moves="已登录的会话状态与应用设置。" data-skips="已下载的群组媒体文件、表情缓存、临时文件与日志"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/telegram.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Telegram Desktop</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="微信电脑版（WeChat）" data-rule="autoWhenMatched" data-status="支持迁移 · 自动安装" data-moves="各已登录微信号的本地聊天记录与接收到的文件。" data-skips="临时媒体缓存与运行日志" data-note="迁移后请用同一微信号登录；聊天记录仅对原所属账号加密可读。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wechat.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>微信电脑版（WeChat）</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Steam 与游戏存档" data-rule="mixed" data-status="支持迁移 · 游戏存档与设置" data-moves="迁移“保存的游戏”文件夹以及扫描到的本地游戏配置文件。" data-skips="下载缓存、着色器缓存与崩溃记录文件" data-note="在新电脑登录 Steam 账号即可重新下载已购买的游戏主程序。"><span class="app-icons" aria-hidden="true"><img class="app-ink" src="../assets/icons/steam.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Steam 与游戏存档</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Tailscale 与 VPN" data-rule="catalog" data-status="支持迁移 · Tailscale 自动安装" data-moves="KitFerry 会自动安装 Tailscale，并通过语义 1:1 匹配（semantic 1:1 matching）为您定位 Tailscale 与其他 VPN 软件的配置，在正式迁移前全部展示供您确认。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="app-ink" src="../assets/icons/tailscale.svg" alt="" width="24" height="24"><img class="app-ink" src="../assets/icons/wireguard.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Tailscale 与 VPN 工具</strong></span></button>
-              <button class="marquee-app-card" type="button" data-app-name="Wi-Fi 与网络驱动器" data-rule="files" data-status="支持迁移 · 无需安装软件" data-moves="已保存的 Wi-Fi 网络配置与映射网络驱动器盘符。" data-note="Wi-Fi 密码仅在你主动勾选时才会迁移。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/wifi-network.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Wi-Fi 与网络驱动器</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Tailscale 与 VPN" data-rule="catalog" data-status="支持迁移 · Tailscale 自动安装" data-moves="KitFerry 会自动安装 Tailscale，并将 Tailscale 及其他 VPN 工具的设置映射到新的用户文件夹，在正式迁移前先完整展示找到的内容。"><span class="app-icons app-icons-2" aria-hidden="true"><img class="app-ink" src="../assets/icons/tailscale.svg" alt="" width="24" height="24"><img class="app-ink" src="../assets/icons/wireguard.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Tailscale 与 VPN 工具</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="KeePassXC" data-rule="autoWhenMatched" data-status="支持迁移 · 自动安装" data-moves="密码库文件位置记录与浏览器集成配置。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/keepassxc.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>KeePassXC</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="AutoCAD" data-rule="manual" data-status="支持迁移 · 需自行安装软件" data-moves="工作空间（CUIx）、打印样式表（.ctb、.stb）与用户配置档案。" data-note="停用旧电脑前，请先在旧电脑上退出 AutoCAD 账号授权。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/autocad.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>AutoCAD</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="QuickBooks Desktop" data-rule="manual" data-status="支持迁移 · 需自行安装软件" data-moves="“文档”与“公用文档”中的公司账套文件（.QBW、.TLG）及同级 Attach 附件目录，外加最近打开的账套列表。" data-skips="临时文件与运行日志" data-note="北美常用桌面记账财务软件；在新电脑重装后需重新激活一次授权。"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/quickbooks.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>QuickBooks Desktop</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Sage 50 Accounting" data-rule="scan" data-status="免费扫描识别 · 迁移前先预览明细"><span class="app-icons" aria-hidden="true"><img class="icon-wide" src="../assets/icons/sage.svg" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Sage 50 Accounting</strong></span></button>
+              <button class="marquee-app-card" type="button" data-app-name="Drake Tax &amp; Lacerte" data-rule="scan" data-status="免费扫描识别 · 迁移前先预览明细"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/drake-tax.png" alt="" width="24" height="24"></span><span class="marquee-app-text"><strong>Drake Tax &amp; Lacerte</strong></span></button>
             </div>
           </div>
         </div>
@@ -869,40 +869,40 @@
           <div class="lookup-bar">
             <label class="module-search lookup-input" for="module-filter">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
-              <input id="module-filter" type="search" placeholder="输入任意软件名称，例如 AutoCAD…" autocomplete="off" spellcheck="false" aria-label="查看 KitFerry 如何迁移这款应用" aria-describedby="module-inspector" aria-keyshortcuts="/">
+              <input id="module-filter" type="search" placeholder="输入任意软件，如微信、Steam 或 Photoshop…" autocomplete="off" spellcheck="false" aria-label="查看 KitFerry 如何迁移这款应用" aria-describedby="module-inspector" aria-keyshortcuts="/">
               <kbd class="search-kbd" aria-hidden="true">/</kbd>
             </label>
             <div class="lookup-samples" role="group" aria-label="试试查询这些软件">
               <span class="lookup-samples-label" aria-hidden="true">试试</span>
-              <button class="lookup-sample" type="button" data-lookup-sample="QuickBooks">QuickBooks</button>
-              <button class="lookup-sample" type="button" data-lookup-sample="AutoCAD">AutoCAD</button>
-              <button class="lookup-sample" type="button" data-lookup-sample="Drake Tax">Drake Tax</button>
-              <button class="lookup-sample" type="button" data-lookup-sample="Dentrix">Dentrix</button>
+              <button class="lookup-sample" type="button" data-lookup-sample="微信">微信</button>
+              <button class="lookup-sample" type="button" data-lookup-sample="Steam">Steam</button>
+              <button class="lookup-sample" type="button" data-lookup-sample="Photoshop">Photoshop</button>
+              <button class="lookup-sample" type="button" data-lookup-sample="SolidWorks">SolidWorks</button>
             </div>
           </div>
 
-          <div class="module-inspector" id="module-inspector" data-rule="manual" data-state="ready" aria-live="polite">
+          <div class="module-inspector" id="module-inspector" data-rule="auto" data-state="ready" aria-live="polite">
             <div class="inspector-identity">
-              <span class="inspector-icon-box" id="inspector-icon-box"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/quickbooks.svg" alt="" width="24" height="24"></span></span>
+              <span class="inspector-icon-box" id="inspector-icon-box"><span class="app-icons" aria-hidden="true"><img src="../assets/icons/chrome.svg" alt="" width="24" height="24"></span></span>
               <div class="inspector-title-stack">
-                <strong class="inspector-name" id="inspector-name">QuickBooks Desktop</strong>
+                <strong class="inspector-name" id="inspector-name">Google Chrome</strong>
                 <span class="inspector-status" id="inspector-status">
                   <span class="inspector-state">
                     <span class="state-dot" aria-hidden="true"></span>
                     <span id="inspector-state-text">支持迁移</span>
                   </span>
-                  <span class="inspector-install" id="inspector-install">需自行安装软件</span>
+                  <span class="inspector-install" id="inspector-install">自动安装</span>
                 </span>
               </div>
             </div>
             <div class="inspector-col inspector-col-moves">
               <span class="inspector-label" id="inspector-moves-label">迁移内容</span>
-              <span class="inspector-path" id="inspector-moves">“文档”与“公用文档”中的公司账套文件（.QBW、.TLG）及同级 Attach 附件目录，外加最近打开的账套列表。</span>
-              <span class="inspector-note" id="inspector-note">首次在新电脑打开 QuickBooks 时需输入一次授权码。</span>
+              <span class="inspector-path" id="inspector-moves">全部用户配置文件：书签、扩展插件、浏览历史与设置。</span>
+              <span class="inspector-note" id="inspector-note">迁移后请在新电脑上重新登录账号。</span>
             </div>
             <div class="inspector-col inspector-col-skips" id="inspector-skips-col">
               <span class="inspector-label">略过不迁</span>
-              <span class="inspector-path inspector-path-skip" id="inspector-skips">临时文件与运行日志</span>
+              <span class="inspector-path inspector-path-skip" id="inspector-skips">浏览器与图形缓存，以及已保存的密码和 Cookie</span>
             </div>
             <div class="inspector-cta-col">
               <a class="btn btn-secondary inspector-scan-btn" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免费扫描我的电脑</span></a>
@@ -920,8 +920,8 @@
           <p class="section-lead">每次还原都会为各款软件单独保留还原点。完成页面会清楚列出已迁移的内容、需要重新登录的应用，以及其余待办事项<span class="cjk-end">。</span></p>
           <div class="after-list" role="tablist" aria-label="迁移完成之后" aria-orientation="vertical">
             <button class="after-item" type="button" role="tab" id="after-tab-undo" aria-selected="true" aria-controls="after-figure" data-after-shot="undo"><strong>单应用独立撤销。</strong>“还原历史”会记录每一次迁移。你可以撤销整次还原，也可以只撤销某一款软件；如果迁移后你编辑过某个文件，KitFerry 在改动它之前会先询问你。</button>
-            <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>重新登录清单。</strong>保存的密码和 Cookie 留在旧电脑上，因此完成界面会列出所有需要重新登录的应用。在 Arthur 的示例电脑上是：Chrome、Edge、Outlook 与 Slack。</button>
-            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>迁移交付报告。</strong>支持直接打印或导出 PDF。电脑维修店可加上门店图标、工单号与带二维码的售后支持链接，打印版或 PDF 底部附带技师与客户双<span class="nowrap">签字确认</span>栏。</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-signin" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="signin"><strong>重新登录清单。</strong>保存的密码和 Cookie 留在旧电脑上，因此完成页面会列出所有需要重新登录的应用。在这台示例电脑上是：Chrome、Edge、Outlook 与 Slack。</button>
+            <button class="after-item" type="button" role="tab" id="after-tab-report" aria-selected="false" tabindex="-1" aria-controls="after-figure" data-after-shot="report"><strong>迁移摘要报告。</strong>支持导出 PDF 或直接打印清单，完整记录已迁移的项目与待重新登录的账号。电脑维修店还可加上门店图标、工单号、二维码售后链接与<span class="nowrap">签字确认栏</span>。</button>
           </div>
         </div>
         <figure class="after-shot" id="after-figure" role="tabpanel" aria-labelledby="after-tab-undo" data-shot="undo">
@@ -943,6 +943,7 @@
       <div class="wrap">
         <header class="section-head">
           <h2 class="section-title section-title-quiet pricing-title" id="pricing-title"><span class="title-line">个人<wbr>换机<wbr>一次<wbr>买断<span class="cjk-end">，</span></span><span class="title-line">门店<wbr>与团队<wbr>按月、按季<wbr>或按年灵活<wbr>订阅<span class="cjk-end">。</span></span></h2>
+          <p class="section-lead">先下载免费应用，无需注册账号。在软件内或网页上购买通行证后，我们会立即把授权码发到你的邮箱：在新电脑上粘贴激活，即可直接解锁刚才扫描出的全部内容，无需重新扫描<span class="cjk-end">。</span></p>
         </header>
 
         <div class="audiences" id="who">
@@ -950,17 +951,17 @@
             <div class="audience-home-head">
               <h3 class="plan-name" id="home-plan-title">个人电脑<wbr>换机</h3>
               <p class="plan-price-line"><span class="plan-price">$69</span><span class="plan-period">一次性买断</span></p>
-              <p class="plan-billed-note">个人 30&nbsp;天换机通行证 · 不限重传次数</p>
+              <p class="plan-billed-note">邮箱即时发码 · 无自动续费订阅</p>
             </div>
             <ul class="plan-features">
-              <li>首次激活设备起 30&nbsp;天有效</li>
-              <li>最多用于本人 3&nbsp;台电脑</li>
-              <li>含不开机旧硬盘与 BitLocker 只读提取</li>
-              <li>迁移全部应用与用户文件夹</li>
+              <li>最多可迁入 3&nbsp;台新电脑（旧电脑免费发送）</li>
+              <li>首次激活起 <span class="nowrap">30&nbsp;天</span>有效（未激活永不过期）</li>
+              <li>迁移全部应用与文件夹，支持单应用<span class="nowrap">一键撤销</span></li>
+              <li>支持<span class="nowrap">不开机旧硬盘</span>与 BitLocker 只读提取</li>
             </ul>
             <div class="audience-home-cta">
               <a class="btn btn-primary" href="#download" data-checkout-plan="personal_30d" data-plan-label="个人 30 天换机通行证（$69 USD）"><span class="btn-label">购买 30&nbsp;天通行证</span></a>
-              <p class="audience-note">也可先免费开始：扫描全部内容，并免费迁移 1&nbsp;款应用<span class="cjk-end">。</span></p>
+              <p class="audience-note">先从免费应用开始：扫描全部内容，并免费迁移 1&nbsp;款应用<span class="cjk-end">。</span></p>
             </div>
           </article>
 
@@ -1041,7 +1042,7 @@
             </div>
           </article>
         </div>
-        <p class="pricing-footnote">价格以美元（USD）计价。商业订阅方案可随时取消。<a class="inline-link" href="./refunds.html">未执行<span class="nowrap">多应用</span>正式迁移前享 <span class="nowrap">14&nbsp;天</span>全额退款</a></p>
+        <p class="pricing-footnote">价格以美元（USD）计价。商业订阅方案可随时取消。<a class="inline-link" href="./refunds.html">未使用授权码或未解决的迁移故障享 <span class="nowrap">14&nbsp;天</span>退款</a></p>
       </div>
     </section>
 
@@ -1092,73 +1093,73 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>
-              <span>付费前<wbr>可以先免费<wbr>试用吗？</span>
+              <span>免费<wbr>应用<wbr>与付费通行证怎么<wbr>配合<wbr>使用？激活<wbr>码填<wbr>在哪台电脑上？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>可以。你可以免费扫描整台电脑，逐项查看所有软件、文件夹与占用体积，并免费真实迁移 1&nbsp;款应用。迁移个人文件夹或更多应用需要激活授权；通过核验的电脑维修店与企业 IT 团队可免费申请 <span class="nowrap">7&nbsp;天</span>维修店与 IT 专业版门店试用码<span class="cjk-end">。</span></p>
+            <p>所有人都是从同一款免费 Windows 应用开始，无需注册账号，也无需绑卡。你可以免费扫描全盘，并完整免费迁移 1&nbsp;款真实应用。你的旧电脑无论是通过局域网发送，还是打包保存加密的 .kitferry 备份文件，都完全免费且无需激活。当你想继续迁移其余应用、个人文件夹，或通过 USB 硬盘盒恢复旧硬盘时，在软件内或本页购买通行证，把邮件收到的授权码粘贴到新电脑的 KitFerry 里，无需重新扫描就能直接继续。每台接收还原的新电脑占用<span class="nowrap">个人 30&nbsp;天</span>换机通行证 3&nbsp;个名额中的 1&nbsp;个<span class="cjk-end">。</span></p>
           </details>
           <details class="faq-item">
             <summary>
               <span>新电脑<wbr>还没<wbr>到货，可以<wbr>先买<wbr>通行<wbr>证吗？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>可以。30&nbsp;天有效期从你第一次在 KitFerry 软件内激活授权码时才开始计算，未激活的授权码永不过期。你可以随时提前购买，等新电脑到货后再激活使用<span class="cjk-end">。</span></p>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span>哪些<wbr>内容<wbr>不会<wbr>迁移<wbr>到新电脑？</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </summary>
-            <p>浏览器中保存的密码和 Cookie、与旧电脑硬件绑定的软件授权（例如 QuickBooks 在新机上会要求重新输入授权码）、旧硬件驱动程序以及旧 Windows 系统本身。迁移报告会完整列出需要在新电脑上重新登录的软件及其他待办事项<span class="cjk-end">。</span></p>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span>迁移<wbr>时两台<wbr>电脑<wbr>必须<wbr>同时<wbr>开机吗？</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </summary>
-            <p>只有局域网直传需要两台电脑同时开机。如果无法同时开机，你可以先在旧电脑上生成一份 .kitferry 加密备份文件带到新电脑打开，或者把旧电脑的硬盘装进 USB 硬盘盒插到新电脑上直接读取<span class="cjk-end">。</span></p>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span>万一<wbr>还原后<wbr>发现<wbr>有问题<wbr>怎么办？</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </summary>
-            <p>每次还原前都会自动保存还原点。点击“撤销还原”即可移除本次新增的文件并恢复被替换的原文件，既可以撤销整次还原，也可以只撤销某一款软件。如果迁移后你修改过某个文件，KitFerry 在触碰该文件前会先弹窗征求你的确认<span class="cjk-end">。</span></p>
+            <p>可以。<span class="nowrap">30&nbsp;天</span>有效期从你首次在目标新电脑的 KitFerry 中激活授权码时才开始计算，未激活的授权码永不过期。你可以提前买好，等新电脑摆上桌面后再粘贴激活<span class="cjk-end">。</span></p>
           </details>
           <details class="faq-item">
             <summary>
               <span>软件<wbr>程序是直接<wbr>复制<wbr>过去，还是<wbr>重新<wbr>安装？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>自动全新重装。KitFerry 会自动为您在新电脑上安装受支持软件的最新版主程序，再通过语义 1:1&nbsp;匹配（semantic 1:1 matching）把您的个人设置与配置文件一一还原到位。需要使用独立安装包的软件（如 QuickBooks Desktop 或 Adobe Creative Cloud），也会在迁移交付报告中清楚列明，您的相关文件与配置届时已全部就位<span class="cjk-end">。</span></p>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span>维修店使用时，授权<wbr>码会<wbr>留在<wbr>客户的<wbr>电脑上吗？</span>
-              <span class="faq-plus" aria-hidden="true"></span>
-            </summary>
-            <p>不会。授权凭证只保存在你的技师 U&nbsp;盘里。配对传输期间，客户电脑只会获得仅限当次任务有效的一次性许可，任务结束即失效。KitFerry 在客户新电脑上唯一留存的是供回滚使用的还原点副本，你也可以随时在“还原历史”中将其清理<span class="cjk-end">。</span></p>
+            <p>重新安装。KitFerry 会在你的新电脑上自动全新安装受支持的软件，随后把你的配置档案与个人设置放进新的 Windows 用户文件夹。需要使用专属安装程序的软件（例如 Adobe Creative Cloud 系列、AutoCAD 或 QuickBooks Desktop）会在迁移摘要报告中清楚列出，而你的设置与文件早已提前归位<span class="cjk-end">。</span></p>
           </details>
           <details class="faq-item">
             <summary>
               <span>浏览<wbr>器的<wbr>账号<wbr>登录<wbr>状态会一起搬过去吗？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>Chrome 与 Edge 会将保存的密码和 Cookie 加密绑定在旧电脑的 Windows 系统账户下，无法跨机直接复制。KitFerry 会完整迁移你的多用户配置文件、书签、扩展插件与标签页分组，并在交付报告中列出需要重新登录的浏览器<span class="cjk-end">。</span></p>
+            <p>Chrome、Edge、Brave 等 Chromium 内核浏览器会将已保存的密码和 Cookie 加密绑定在旧电脑的 Windows 账户下，任何迁移工具都无法安全跨机直接复制。KitFerry 会完整迁移你的所有配置档案、书签、扩展插件与浏览历史，并生成一份清晰的账号重新登录清单<span class="cjk-end">。</span></p>
           </details>
           <details class="faq-item">
             <summary>
-              <span>小众<wbr>财务<wbr>软件、行业<wbr>软件或 CAD 软件<wbr>支持吗？</span>
+              <span>哪些<wbr>内容<wbr>不会<wbr>迁移<wbr>到新电脑？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>欢迎先用免费扫描直接检测您的旧电脑。除了热门的办公、财务、创作与浏览器应用外，KitFerry 会扫描电脑中的软件设置目录，通过语义 1:1&nbsp;匹配（semantic 1:1 matching）将路径自动适配到您的新 Windows 账户，并在您付费或开始迁移之前，将找到的每一项软件与文件大小完整展示给您核对<span class="cjk-end">。</span></p>
+            <p>浏览器中保存的密码和 Cookie、绑定旧电脑硬件的软件激活凭据、硬件驱动程序、临时缓存以及旧 Windows 系统本身。迁移摘要报告会列出每一款需要在新电脑上重新登录或重新激活授权的软件<span class="cjk-end">。</span></p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>迁移<wbr>时两台<wbr>电脑<wbr>必须<wbr>同时<wbr>开机吗？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>只有局域网直传需要两台电脑同时开机。其他情况下，你可以在旧电脑上将加密的 .kitferry 备份文件存进 U&nbsp;盘带到新电脑打开，或者把旧电脑的硬盘装进 USB 硬盘盒直接插在新电脑上读取<span class="cjk-end">。</span></p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>如果<wbr>我用的<wbr>某款<wbr>软件<wbr>不在<wbr>清单里<wbr>怎么办？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>先运行一次免费扫描。除了常用浏览器、聊天软件、游戏、创作套件与办公软件外，KitFerry 还会检查你已安装软件在 Windows 配置目录中的数据，将路径映射到新的用户文件夹，并在你付款或开始迁移前列出找到的每一个文件夹与文件大小<span class="cjk-end">。</span></p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>万一<wbr>还原后<wbr>发现<wbr>有问题<wbr>怎么办？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>每次还原都会在新电脑上创建还原点。点击撤销即可移除本次新增的内容并恢复被替换的原文件，既可以撤销整次迁移，也可以只撤销某一款应用。如果你在迁移后修改过某个文件，KitFerry 在改动它之前会先询问你<span class="cjk-end">。</span></p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>电脑<wbr>维修店场景：授权<wbr>码会<wbr>留在<wbr>客户的<wbr>电脑上吗？</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p>不会。从你的技师 U&nbsp;盘运行便携版 KitFerry，门店商业授权全程留在 U&nbsp;盘上。配对局域网传输期间，客户电脑只会获得仅限当次任务有效的临时会话许可，完工即失效。新电脑上仅保留本地撤销还原点，你也可以在“还原历史”中随时将其删除<span class="cjk-end">。</span></p>
           </details>
           <details class="faq-item">
             <summary>
               <span>订阅<wbr>取消<wbr>与退款<wbr>规则是怎样的？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
-            <p>您可随时取消任何门店订阅。未使用的授权码（尚未完成多应用迁移或生成客户交付报告前）以及未能解决的技术问题，均可于 <span class="nowrap">14&nbsp;天内</span>申请全额退款。详情请参阅我们的<a class="inline-link" href="./refunds.html">退款与取消政策</a>页面<span class="cjk-end">。</span></p>
+            <p>你可以随时取消任何商业门店订阅。未使用的授权码（尚未执行<span class="nowrap">多应用</span>正式迁移，也未生成客户交付报告）以及客服支持无法解决的迁移故障，均可在购买后 <span class="nowrap">14&nbsp;天</span>内申请全额退款。完整细则请参阅<a class="inline-link" href="./refunds.html">《退款与取消政策》</a>页面<span class="cjk-end">。</span></p>
           </details>
         </div>
       </div>
@@ -1200,9 +1201,9 @@
 
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">先给你的<wbr>旧电脑做一次<wbr>免费<wbr>扫描<span class="cjk-end">。</span></h2>
-            <p class="closing-desc">看清扫<wbr>出的<wbr>每一项<wbr>应用<wbr>与体积，再免费<wbr>真实<wbr>迁移<wbr>一款<wbr>软件<span class="cjk-end">。</span></p>
+            <p class="closing-desc">免费<wbr>扫描<wbr>全部<wbr>内容，并免费<wbr>迁移 1&nbsp;款应用。想把剩下的<wbr>也搬完？直接<wbr>在软件内<wbr>粘贴<wbr>通行证激活码，无需<wbr>重新<wbr>扫描<span class="cjk-end">。</span></p>
             <div class="hero-actions closing-actions">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">下载免费试用版</span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免费下载应用</span></a>
             </div>
             <p class="closing-shop"><a class="inline-link" href="#bench-trial">经营<wbr>电脑<wbr>维修店或负责<wbr>企业 IT？免费<wbr>领取 <span class="nowrap">7&nbsp;天</span>门店<wbr>试用码</a></p>
           </div>
@@ -1214,11 +1215,13 @@
   <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
     <div class="modal-head">
       <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
-      <button class="btn btn-ghost" type="button" data-close-modal aria-label="关闭弹窗"><span class="btn-label">关闭</span></button>
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="关闭弹窗">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
     </div>
     <div class="modal-body" id="modal-copy"></div>
     <div class="modal-foot">
-      <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">取消</span></button>
+      <button class="btn btn-secondary" id="modal-copy-email" type="button" hidden><span class="btn-label">复制邮箱</span></button>
       <a class="btn btn-primary" id="modal-primary-link" href="#bench-trial" autofocus><span class="btn-label">继续</span></a>
     </div>
   </dialog>

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daten &amp; Programme von defektem PC oder BitLocker-Festplatte auslesen · KitFerry</title>
-  <meta name="description" content="Alte SSD oder Festplatte in ein USB-Dock einsetzen, BitLocker mit dem 48-stelligen Wiederherstellungsschlüssel entsperren und Programme, Einstellungen, Outlook und QuickBooks auf den neuen Windows 11 PC kopieren. Reiner Lesezugriff auf das alte Laufwerk.">
+  <meta name="description" content="Setze das alte Laufwerk in ein USB-Dock ein, entsperre BitLocker mit deinem 48-stelligen Wiederherstellungsschlüssel und kopiere Programme, Browser-Profile, Spielstände, Kreativ-Tools, Office und Dateien auf deinen neuen Windows 11 PC. KitFerry greift nur lesend auf das alte Laufwerk zu.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kitferry.app/de/dead-drive-bitlocker-recovery.html">
   <link rel="alternate" hreflang="en" href="https://kitferry.app/dead-drive-bitlocker-recovery.html">
   <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html">
@@ -44,7 +44,7 @@
           "@type": "HowTo",
           "@id": "https://kitferry.app/de/dead-drive-bitlocker-recovery.html#howto",
           "name": "Programme und Dateien von einem nicht mehr startenden PC auf einen neuen Windows 11 PC übertragen",
-          "description": "Das ausgebaute Laufwerk eines defekten PCs per USB-Dock auslesen, BitLocker entsperren und Programme, Einstellungen, QuickBooks, Outlook sowie Browser-Profile mit KitFerry auf einen neuen Windows 11 PC übertragen.",
+          "description": "Lies das Laufwerk eines nicht mehr startenden PCs im USB-Dock aus, entsperre BitLocker und kopiere deine Programme, Einstellungen, Browser, Kreativ-Tools, Office und Dateien mit KitFerry auf einen neuen Windows 11 PC.",
           "supply": [
             {
               "@type": "HowToSupply",
@@ -66,13 +66,13 @@
               "@type": "HowToStep",
               "position": 2,
               "name": "Entsperren und scannen",
-              "text": "Wählen Sie in KitFerry „Auf diesem PC empfangen“ und dann „Altes Laufwerk“. Ist BitLocker aktiv, geben Sie den 48-stelligen Wiederherstellungsschlüssel ein. KitFerry liest Benutzerordner und gespeicherte App-Einstellungen aus, ohne auf das Laufwerk zu schreiben."
+              "text": "Wähle in KitFerry „Auf diesem PC empfangen“ und dann „Altes Laufwerk“. Ist BitLocker aktiv, gib den 48-stelligen Wiederherstellungsschlüssel ein. KitFerry liest Benutzerordner und gespeicherte App-Einstellungen aus, ohne auf das Laufwerk zu schreiben."
             },
             {
               "@type": "HowToStep",
               "position": 3,
               "name": "Inhalte auswählen und wiederherstellen",
-              "text": "Haken Sie die gewünschten Programme und Ordner an und wählen Sie „Auf diesem PC wiederherstellen“. Temporäre Dateien bleiben zurück, unterstützte Apps installieren sich automatisch neu, und Pfade folgen per semantischem 1:1-Abgleich (semantic 1:1 matching) dem neuen Windows-Benutzernamen."
+              "text": "Hake die gewünschten Programme und Ordner an und wähle „Auf diesem PC wiederherstellen“. Temporäre Dateien bleiben zurück, unterstützte Apps werden automatisch frisch installiert, und alle Pfade folgen automatisch dem neuen Windows-Benutzernamen."
             }
           ],
           "inLanguage": "de"
@@ -104,7 +104,7 @@
               "name": "Schreibt KitFerry irgendetwas auf das alte Laufwerk?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Nein. KitFerry liest das alte Laufwerk ausschließlich und arbeitet auf Ihrem neuen PC nur mit einer temporären Kopie der Einstellungen. Das alte Laufwerk bleibt unangetastet und dient weiter als Backup."
+                "text": "Nein. KitFerry liest das alte Laufwerk ausschließlich aus und arbeitet auf deinem neuen PC nur mit einer temporären Kopie der Einstellungen. Das alte Laufwerk bleibt unangetastet und dient weiter als Backup."
               }
             },
             {
@@ -112,7 +112,7 @@
               "name": "Was mache ich, wenn das Laufwerk mit BitLocker verschlüsselt ist?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Windows 11 aktiviert die Geräteverschlüsselung auf vielen Notebooks automatisch im Hintergrund. Rufe den 48-stelligen Wiederherstellungsschlüssel im Microsoft-Konto des Eigentümers unter aka.ms/myrecoverykey oder über die Unternehmens-IT ab und gib ihn direkt in KitFerry ein. Jede verschlüsselte Partition fragt bei Bedarf nach ihrem eigenen Schlüssel."
+                "text": "Windows 11 aktiviert die Geräteverschlüsselung auf vielen Laptops automatisch im Hintergrund. Rufe den 48-stelligen Wiederherstellungsschlüssel in deinem Microsoft-Konto unter aka.ms/myrecoverykey oder bei deiner IT-Abteilung ab, falls es ein Firmen-PC ist, und gib ihn in KitFerry ein, um das Laufwerk zu entsperren. Jedes verschlüsselte Volume fragt nach seinem eigenen Schlüssel."
               }
             },
             {
@@ -120,7 +120,7 @@
               "name": "Warum öffne ich den alten Benutzerordner nicht einfach im Windows-Explorer?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Der Explorer fordert Administratorrechte an und ändert bei Klick auf „Fortfahren“ dauerhaft die Ordnerberechtigungen auf dem alten Laufwerk — versteckte App-Einstellungen erfasst er trotzdem nicht. KitFerry liest Ordner und Einstellungen sauber aus, ohne etwas am Laufwerk zu verändern."
+                "text": "Der Datei-Explorer fordert Administratorrechte an und ändert nach Klick auf „Fortsetzen“ dauerhaft die Ordnerberechtigungen auf dem alten Laufwerk. Versteckte App-Einstellungen und gespeicherte Vorgaben erfasst er trotzdem nicht. KitFerry liest deine Ordner und Einstellungen sauber aus, ohne etwas am Laufwerk zu verändern."
               }
             },
             {
@@ -152,7 +152,7 @@
   <header class="site-header" data-scrolled="false">
     <div class="wrap topbar-inner">
       <a class="brand-link" href="./index.html" aria-label="KitFerry Startseite">
-        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22" decoding="async">
+        <img src="../assets/icons/kitferry.svg" alt="" width="22" height="22" decoding="async">
         <span>KitFerry</span>
       </a>
       <nav class="nav-links" aria-label="Hauptnavigation">
@@ -235,7 +235,7 @@
           <a data-lang-link="es" href="../es/dead-drive-bitlocker-recovery.html" hreflang="es" lang="es" translate="no">Español</a>
         </nav>
         <div class="mobile-nav-cta">
-          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlose App laden</span></a>
         </div>
       </div>
     </div>
@@ -254,9 +254,9 @@
             <h1 class="guide-title">Programme und Dateien von einem PC holen, der nicht mehr startet.</h1>
             <p class="guide-lead">Setze das alte Laufwerk am neuen PC in ein USB-Dock ein, entsperre BitLocker mit dem Wiederherstellungsschlüssel und wähle aus, was mitkommen soll. KitFerry liest ausschließlich vom alten Laufwerk und überträgt direkt auf den neuen PC, ganz ohne Platzbedarf für ein Zwischenarchiv.</p>
             <div class="hero-actions" id="download">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlose App laden</span></a>
             </div>
+            <p class="hero-shop"><a class="inline-link" href="./index.html#bench-trial">PC-Werkstatt oder IT-Team? Kostenlosen <span class="nowrap">7-Tage-Werkstatt-Key</span> sichern</a></p>
           </div>
           <div class="guide-screen-frame">
             <img data-screen-base="app-bitlocker" data-screen-key="app-bitlocker" src="../assets/screens/de/app-bitlocker-light.webp" width="2400" height="1550" alt="KitFerry-Ansicht „Altes Laufwerk“ mit der Eingabemaske für den 48-stelligen BitLocker-Wiederherstellungsschlüssel für Laufwerk D: und reinem Lesezugriff als Hauptaktion." decoding="async" fetchpriority="high">
@@ -282,7 +282,7 @@
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>BitLocker direkt entsperren</h3>
-            <p>Windows&nbsp;11 schaltet die Geräteverschlüsselung auf vielen Laptops von selbst ein, sodass der Besitzer oft gar nichts von der Sperre weiß. Gib den 48-stelligen Wiederherstellungsschlüssel in KitFerry ein; jedes verschlüsselte Volume fragt nach seinem eigenen Schlüssel.</p>
+            <p>Windows&nbsp;11 aktiviert die Geräteverschlüsselung auf vielen Laptops automatisch im Hintergrund, sodass dir die Sperre oft erst am Umzugstag auffällt. Gib den 48-stelligen Wiederherstellungsschlüssel direkt in KitFerry ein; jedes verschlüsselte Volume fragt nach seinem eigenen Schlüssel.</p>
           </article>
           <article class="guide-card">
             <h3>Findet Einstellungen, die der Explorer übersieht</h3>
@@ -290,7 +290,7 @@
           </article>
           <article class="guide-card">
             <h3>Kein Zwischenarchiv nötig</h3>
-            <p>Die Dateien wandern direkt aus dem USB-Dock an ihren Zielort auf dem neuen PC, sodass du nur Platz für deine Auswahl brauchst. Alle Pfade folgen dem neuen Windows-Benutzernamen per semantischem 1:1-Abgleich (semantic 1:1 matching).</p>
+            <p>Die Dateien wandern direkt aus dem USB-Dock an ihren Zielort auf dem neuen PC, sodass du nur Speicherplatz für deine Auswahl benötigst. Alle Pfade folgen deinem neuen Windows-Benutzerordner automatisch.</p>
           </article>
         </div>
       </div>
@@ -300,7 +300,7 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="rescue-matrix-title">KitFerry, Datei-Explorer oder Festplatte klonen</h2>
-          <p class="section-lead section-desc">Wie jede Methode mit dem Laufwerk eines defekten PCs umgeht, wenn bereits ein neuer Windows&nbsp;11 PC bereitsteht.</p>
+          <p class="section-lead section-desc">Wie jede Methode mit dem Laufwerk eines nicht mehr startenden PCs umgeht, wenn du auf einen neuen Windows&nbsp;11 PC wechselst.</p>
         </header>
         <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="rescue-matrix-title" data-reveal>
           <table class="compare-table">
@@ -379,7 +379,7 @@
         <div class="guide-split" data-reveal>
           <div>
             <h2 class="section-title" id="bitlocker-split-title">Was du bereithalten solltest</h2>
-            <p class="section-lead section-desc">Bitte den Besitzer direkt bei der Annahme am Tresen, sich auf dem Smartphone unter <code class="mono-inline">aka.ms/myrecoverykey</code> anzumelden und den <span class="nowrap">48-stelligen</span> Schlüssel vorzulesen. Setze das Laufwerk anschließend in das USB-Dock ein und starte den kostenlosen Scan, um vor dem Kostenvoranschlag genau zu sehen, was wiederhergestellt werden kann.</p>
+            <p class="section-lead section-desc">Melde dich vor dem Abstecken des alten PCs auf deinem Smartphone unter <code class="mono-inline">aka.ms/myrecoverykey</code> in deinem Microsoft-Konto an, um den <span class="nowrap">48-stelligen</span> Schlüssel bereitzuhalten. Setze das Laufwerk dann am neuen PC in ein USB-Dock ein und starte den kostenlosen Scan, um vor dem Kauf alles zu prüfen.</p>
             <p class="guide-related">Weiterführend: <a href="./quickbooks-outlook-migration.html">QuickBooks &amp; klassisches Outlook</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry vs. Festplatte klonen</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry vs. PC-Umzugstools</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">PC-Werkstätten &amp; Systemhäuser</a></span></p>
           </div>
           <div class="guide-screen-frame">
@@ -402,7 +402,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Nein. KitFerry liest das alte Laufwerk ausschließlich und arbeitet auf Ihrem neuen PC nur mit einer temporären Kopie der Einstellungen. Das alte Laufwerk bleibt unangetastet und dient weiter als Backup.
+              Nein. KitFerry liest das alte Laufwerk ausschließlich aus und arbeitet auf deinem neuen PC nur mit einer temporären Kopie der Einstellungen. Das alte Laufwerk bleibt unangetastet und dient weiter als Backup.
             </p>
           </details>
           <details class="faq-item">
@@ -411,7 +411,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Windows&nbsp;11 aktiviert die Geräteverschlüsselung auf vielen Notebooks automatisch im Hintergrund. Rufe den 48-stelligen Wiederherstellungsschlüssel im Microsoft-Konto des Eigentümers unter <code class="mono-inline">aka.ms/myrecoverykey</code> oder über die Unternehmens-IT ab und gib ihn direkt in KitFerry ein. Jede verschlüsselte Partition fragt bei Bedarf nach ihrem eigenen Schlüssel.
+              Windows&nbsp;11 aktiviert die Geräteverschlüsselung auf vielen Laptops automatisch im Hintergrund. Rufe den 48-stelligen Wiederherstellungsschlüssel in deinem Microsoft-Konto unter <code class="mono-inline">aka.ms/myrecoverykey</code> oder bei deiner IT-Abteilung ab, falls es ein Firmen-PC ist, und gib ihn in KitFerry ein, um das Laufwerk zu entsperren. Jedes verschlüsselte Volume fragt nach seinem eigenen Schlüssel.
             </p>
           </details>
           <details class="faq-item">
@@ -420,7 +420,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Der Explorer fordert Administratorrechte an und ändert bei Klick auf „Fortfahren“ dauerhaft die Ordnerberechtigungen auf dem alten Laufwerk — versteckte App-Einstellungen erfasst er trotzdem nicht. KitFerry liest Ordner und Einstellungen sauber aus, ohne etwas am Laufwerk zu verändern.
+              Der Datei-Explorer fordert Administratorrechte an und ändert nach Klick auf „Fortsetzen“ dauerhaft die Ordnerberechtigungen auf dem alten Laufwerk. Versteckte App-Einstellungen und gespeicherte Vorgaben erfasst er trotzdem nicht. KitFerry liest deine Ordner und Einstellungen sauber aus, ohne etwas am Laufwerk zu verändern.
             </p>
           </details>
           <details class="faq-item">
@@ -475,11 +475,11 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Scanne das alte Laufwerk kostenlos.</h2>
-            <p class="closing-desc">Sieh jedes Programm und jeden Ordner, den KitFerry retten kann, samt Dateigröße vor dem Kauf. Der Scan ist kostenlos, und eine App zieht gratis echt um. PC-Werkstätten und IT-Teams erhalten einen <span class="nowrap">7-Tage</span>-Key für Werkstatt&nbsp;&amp;&nbsp;IT&nbsp;Pro.</p>
+            <p class="closing-desc">Prüfe vor dem Kauf jedes Programm und jeden Ordner, den KitFerry aus dem Dock wiederherstellen kann; ziehe eine App gratis um oder füge auf dem neuen PC direkt in der App deinen Pass-Schlüssel ein, um alles Weitere ohne erneutes Scannen wiederherzustellen.</p>
             <div class="hero-actions closing-actions">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlos testen</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7-Tage-Werkstatt-Key</span></span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Kostenlose App laden</span></a>
             </div>
+            <p class="closing-shop"><a class="inline-link" href="./index.html#bench-trial">Du betreibst eine PC-Werkstatt oder IT-Abteilung? Hol dir den <span class="nowrap">7-Tage-Werkstatt-Key</span></a></p>
           </div>
         </div>
       </div>
@@ -489,11 +489,13 @@
   <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
     <div class="modal-head">
       <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
-      <button class="btn btn-ghost" type="button" data-close-modal aria-label="Dialog schließen"><span class="btn-label">Schließen</span></button>
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="Dialog schließen">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
     </div>
     <div class="modal-body" id="modal-copy"></div>
     <div class="modal-foot">
-      <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">Abbrechen</span></button>
+      <button class="btn btn-secondary" id="modal-copy-email" type="button" hidden><span class="btn-label">E-Mail kopieren</span></button>
       <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">Weiter</span></a>
     </div>
   </dialog>

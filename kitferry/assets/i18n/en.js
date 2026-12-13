@@ -45,8 +45,8 @@ window.KITFERRY_I18N = {
   "orbitMoved": "{count} moved",
   "orbitAnyApp": "Any Windows app",
   "demoFrameTitles": {
-    "sender": "KitFerry on Arthur's old PC",
-    "receiver": "KitFerry on Arthur's new PC"
+    "sender": "KitFerry on the example old PC",
+    "receiver": "KitFerry on the example new PC"
   },
   "demoReadyLine": {
     "shareableTag": "Shareable",
@@ -124,7 +124,7 @@ window.KITFERRY_I18N = {
       "listed": "Moves",
       "unlisted": "How it moves"
     },
-    "catalogFallback": "KitFerry installs {name} automatically and locates its saved settings on your old PC with semantic 1:1 matching, showing everything it found before anything moves.",
+    "catalogFallback": "KitFerry installs {name} automatically and locates its saved settings on your old PC, mapping them to your new user folder and showing everything it found before anything moves.",
     "scanFallback": "Included in your free scan. KitFerry checks your PC for {name}'s saved settings and data, and lets you review every folder and file size before anything moves.",
     "moreRules": [
       {
@@ -239,13 +239,13 @@ window.KITFERRY_I18N = {
         "name": "Streamer.bot",
         "rule": "manual",
         "moves": "Actions, triggers, OBS WebSocket rules and backups.",
-        "skips": "Logs"
+        "skips": "Session logs"
       },
       {
         "name": "VTube Studio",
         "rule": "manual",
         "moves": "Calibration, hotkeys, tracking presets and model bindings.",
-        "skips": "Logs"
+        "skips": "Session logs"
       },
       {
         "name": "Waves Central",
@@ -278,7 +278,7 @@ window.KITFERRY_I18N = {
         "skips": "Downloaded media, temporary caches and logs"
       },
       {
-        "name": "iTerm2, Ghostty & Warp",
+        "name": "WezTerm, Alacritty & Hyper",
         "rule": "manual",
         "moves": "Terminal color schemes, keybindings and profiles.",
         "skips": "Cache, logs and crash reports"
@@ -312,12 +312,18 @@ window.KITFERRY_I18N = {
   "modals": {
     "defaultPlanLabel": "KitFerry License",
     "purchaseSubject": "Purchase {label}",
-    "checkoutOpeningSoon": "Online card checkout is opening soon. Email us for a payment link, or start with the free trial to scan your PC and move one app.",
+    "checkoutOpeningSoon": "Online card checkout is opening soon. Email {email} for a payment link, or download the free app first to scan everything and move one app free.",
+    "checkoutOpeningSoonNoDownload": "Online card checkout and direct download links are opening soon. Email {email} for a payment or download link.",
+    "shopCheckoutOpeningSoon": "Online card checkout for Shop & IT Pro and Multi-Store is opening soon. Email {email} for an instant invoice link, or fill out the free 7-day shop key form on this page.",
     "emailForPaymentLink": "Email for a payment link",
+    "copyEmail": "Copy {email}",
+    "emailCopied": "Email copied",
     "platformWindows": "Windows 10 & 11",
     "platformMac": "macOS",
     "installerSubject": "KitFerry v{ver} for {platform} installer link",
+    "portableSubject": "KitFerry v{ver} portable USB build for {platform}",
     "installerModalTitle": "KitFerry v{ver} for {platform}",
+    "portableModalTitle": "KitFerry v{ver} Portable USB ({platform})",
     "downloadPublishingShort": "The public download link is being published. Email {email} for the current {platform} installer link.",
     "downloadPublishingWithShop": "The public download link is being published. Email {email} for the current {platform} installer link, or use the 7-day shop key form below if you run a repair shop.",
     "emailForInstallerLink": "Email for installer link"

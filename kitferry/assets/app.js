@@ -1587,7 +1587,7 @@ if (appWall) {
     Codex: ["OpenAI Codex"],
     "Microsoft Sticky Notes": ["Sticky Notes"],
     "WhatsApp Desktop": ["WhatsApp"],
-    "iTerm2, Ghostty & Warp": ["iTerm", "Ghostty", "Warp"],
+    "WezTerm, Alacritty & Hyper": ["WezTerm", "Alacritty", "Hyper"],
     "AdsPower, DICloak & Dolphin": ["Dolphin Anty", "antidetect"],
     "LocalLow app data": ["LocalLow", "Unity"]
   };
@@ -1624,7 +1624,7 @@ if (appWall) {
     postman: ["Postman & Bruno"],
     filezilla: ["FileZilla & PuTTY", "FileZilla", "PuTTY", "SSH", "FTP"],
     telegram: ["Telegram Desktop", "Telegram"],
-    wechat: ["WeChat Desktop", "WeChat", "Weixin"],
+    wechat: ["WeChat Desktop", "WeChat", "Weixin", "微信"],
     steam: ["Steam & Saves", "Saved Games"],
     tailscale: ["Tailscale & VPNs", "WireGuard", "VPN"],
     "wifi-network": ["Wi-Fi & Network Drives", "WiFi", "Network drives", "Mapped drives"]
@@ -1756,7 +1756,7 @@ if (appWall) {
   function lookUp(raw) {
     const clean = String(raw || "").trim().replace(/\s+/g, " ").slice(0, 56);
     if (!clean) {
-      show(entries[0]);
+      show(entries.find((e) => e.card?.dataset.active === "true") || entries[0]);
       return;
     }
     const entry = find(clean);
@@ -2021,8 +2021,27 @@ const modal = document.getElementById("action-modal");
 const modalTitle = document.getElementById("modal-title");
 const modalCopy = document.getElementById("modal-copy");
 const modalPrimary = document.getElementById("modal-primary-link");
+const modalCopyEmailBtn = document.getElementById("modal-copy-email");
 const modalCloseBtns = document.querySelectorAll("[data-close-modal]");
 const isNativeDialog = typeof HTMLDialogElement !== "undefined" && modal instanceof HTMLDialogElement;
+let modalCopyEmailAddr = "";
+
+if (modalCopyEmailBtn) {
+  modalCopyEmailBtn.addEventListener("click", async () => {
+    if (!modalCopyEmailAddr) return;
+    try {
+      await navigator.clipboard?.writeText(modalCopyEmailAddr);
+    } catch {
+      // Clipboard API may be unavailable in restricted contexts; continue calmly.
+    }
+    setButtonLabel(modalCopyEmailBtn, t("modals.emailCopied") || modalCopyEmailAddr);
+    window.setTimeout(() => {
+      if (modalCopyEmailAddr) {
+        setButtonLabel(modalCopyEmailBtn, t("modals.copyEmail", { email: modalCopyEmailAddr }) || modalCopyEmailAddr);
+      }
+    }, 1800);
+  });
+}
 
 function closeModal() {
   if (!modal) return;
@@ -2040,6 +2059,16 @@ function openModal({ title, copy, href, ctaLabel }) {
   modalCopy.textContent = copy;
   modalPrimary.href = href;
   setButtonLabel(modalPrimary, ctaLabel);
+  if (modalCopyEmailBtn) {
+    if (href && href.startsWith("mailto:")) {
+      modalCopyEmailAddr = href.slice(7).split("?")[0] || (cfg.supportEmail || "support@kitferry.app");
+      modalCopyEmailBtn.hidden = false;
+      setButtonLabel(modalCopyEmailBtn, t("modals.copyEmail", { email: modalCopyEmailAddr }) || modalCopyEmailAddr);
+    } else {
+      modalCopyEmailAddr = "";
+      modalCopyEmailBtn.hidden = true;
+    }
+  }
   if (isNativeDialog) {
     if (!modal.open) modal.showModal();
   } else {
@@ -2080,26 +2109,23 @@ document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
     const basePlan = btn.getAttribute("data-checkout-plan");
     const urls = cfg.checkoutUrls || {};
     const liveUrl = basePlan && urls[basePlan];
+    e.preventDefault();
     if (liveUrl) {
       window.location.href = liveUrl;
       return;
     }
-    e.preventDefault();
     const label = btn.getAttribute("data-plan-label") || t("modals.defaultPlanLabel");
-    if (basePlan !== "personal_30d") {
-      const trialSection = document.getElementById("bench-trial");
-      if (trialSection) {
-        trialSection.scrollIntoView({ behavior: reducedMotionQuery.matches ? "auto" : "smooth" });
-        const shopInput = document.getElementById("shop-name");
-        if (shopInput) window.setTimeout(() => shopInput.focus(), 320);
-        return;
-      }
-    }
+    const email = cfg.salesEmail || "support@kitferry.app";
     const subject = encodeURIComponent(t("modals.purchaseSubject", { label }));
+    const isShopPlan = Boolean(basePlan && basePlan !== "personal_30d");
+    const hasInstaller = Boolean(cfg.downloads && cfg.downloads.windowsInstallerUrl);
+    const copy = isShopPlan
+      ? t("modals.shopCheckoutOpeningSoon", { email })
+      : t(hasInstaller ? "modals.checkoutOpeningSoon" : "modals.checkoutOpeningSoonNoDownload", { email });
     openModal({
       title: label,
-      copy: t("modals.checkoutOpeningSoon"),
-      href: `mailto:${cfg.salesEmail || "support@kitferry.app"}?subject=${subject}`,
+      copy,
+      href: `mailto:${email}?subject=${subject}`,
       ctaLabel: t("modals.emailForPaymentLink")
     });
   });
@@ -2112,16 +2138,20 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
     const kind = rawKind === "macUniversalUrl" && !hasMacDownload ? "windowsInstallerUrl" : rawKind;
     const url = cfg.downloads && cfg.downloads[kind];
     if (url) {
+      e.preventDefault();
       window.location.href = url;
       return;
     }
     const ver = cfg.productVersion || "1.1.0";
     const isMac = kind === "macUniversalUrl";
+    const isPortable = kind === "windowsPortableUrl";
     const platform = t(isMac ? "modals.platformMac" : "modals.platformWindows");
     const email = cfg.supportEmail || "support@kitferry.app";
-    const subject = encodeURIComponent(t("modals.installerSubject", { ver, platform }));
+    const subject = encodeURIComponent(
+      t(isPortable ? "modals.portableSubject" : "modals.installerSubject", { ver, platform })
+    );
     const mailtoHref = `mailto:${email}?subject=${subject}`;
-    const installerTitle = t("modals.installerModalTitle", { ver, platform });
+    const installerTitle = t(isPortable ? "modals.portableModalTitle" : "modals.installerModalTitle", { ver, platform });
 
     // Inside #product ([data-demo]), never open the page <dialog> over the demo stage; resolve in place.
     const inDemo = btn.closest("[data-demo]");

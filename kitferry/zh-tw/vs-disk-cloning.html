@@ -6,8 +6,8 @@
   <title>硬碟對拷克隆與 KitFerry 比較：Windows&nbsp;11&nbsp;換新電腦該選哪種方案 · KitFerry</title>
   <meta name="description" content="在同一台電腦升級更大容量 SSD 時適合硬碟對拷；換購全新 Windows 11 電腦或舊機無法開機時，請使用硬碟對拷克隆替代工具 KitFerry：保留新機原廠系統，乾淨重裝應用程式並移轉設定與檔案，自動略過暫存檔。">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kitferry.app/zh-tw/vs-disk-cloning.html">
   <link rel="alternate" hreflang="en" href="https://kitferry.app/vs-disk-cloning.html">
   <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-disk-cloning.html">
@@ -108,10 +108,10 @@
             },
             {
               "@type": "Question",
-              "name": "QuickBooks 與 Outlook 的檔案會如何處理？",
+              "name": "應用程式設定、瀏覽器與辦公帳務檔案會如何處理？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry 會自動找出 QuickBooks 公司帳冊（.QBW）連同其交易日誌與 Attach 附件資料夾，以及傳統版 Outlook 的 .pst 郵件封存檔。複製完成後會逐一核對檔案完整性，並在新電腦的 Windows 使用者名稱變更時，透過語意 1:1 對應（semantic 1:1 matching）自動更新相關路徑。"
+                "text": "KitFerry 會移轉瀏覽器設定檔、遊戲存檔、OBS 場景與 VS Code 開發環境，同時一併帶走 QuickBooks 公司帳冊與 Outlook .pst 郵件封存檔。複製完成後會逐一核對檔案完整性，並在新電腦的 Windows 使用者名稱變更時自動對應更新資料夾路徑。"
               }
             },
             {
@@ -135,7 +135,7 @@
   <header class="site-header" data-scrolled="false">
     <div class="wrap topbar-inner">
       <a class="brand-link" href="./index.html" aria-label="KitFerry 首頁">
-        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <img src="../assets/icons/kitferry.svg" alt="" width="22" height="22">
         <span>KitFerry</span>
       </a>
       <nav class="nav-links" aria-label="主選單">
@@ -218,7 +218,7 @@
           <a data-lang-link="es" href="../es/vs-disk-cloning.html" hreflang="es" lang="es" translate="no">Español</a>
         </nav>
         <div class="mobile-nav-cta">
-          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免費下載試用</span></a>
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免費下載軟體</span></a>
         </div>
       </div>
     </div>
@@ -237,9 +237,9 @@
             <h1 class="guide-title">硬碟<wbr>對拷克隆與 KitFerry：不同<wbr>換機<wbr>情境<wbr>該選哪一種<span class="cjk-end">。</span></h1>
             <p class="guide-lead">在同一台電腦換裝更大容量的 SSD 時，請使用硬碟對拷。換購全新 Windows&nbsp;11&nbsp;電腦，或是舊電腦已無法開機時，請使用 KitFerry<span class="cjk-end">。</span></p>
             <div class="hero-actions" id="download">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免費下載試用</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申請 <span class="nowrap">7&nbsp;天</span>門市金鑰</span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免費下載軟體</span></a>
             </div>
+            <p class="hero-shop"><a class="inline-link" href="./index.html#bench-trial">經營<wbr>電腦<wbr>維修門市<wbr>或企業 IT？申請<wbr>免費 <span class="nowrap">7&nbsp;天</span>門市<wbr>金鑰</a></p>
           </div>
           <div class="guide-screen-frame">
             <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/zh-TW/app-drive-light.webp" width="2400" height="1590" alt="KitFerry 正在讀取無法開機電腦的舊硬碟（Arthur 位於 D:\Users\Arthur），畫面標明舊硬碟維持原狀不變動：已勾選 Google Chrome、Microsoft Edge 與 OBS Studio，未勾選 Firefox，共選取 10 項（5.3 GB）。" loading="eager" fetchpriority="high">
@@ -300,13 +300,13 @@
               </tr>
               <tr>
                 <th scope="row">應用程式</th>
-                <td class="cell-kf" data-label="KitFerry">支援的<wbr>應用程式<wbr>自動<wbr>全新<wbr>安裝，再還原<wbr>您的<wbr>個人設定</td>
+                <td class="cell-kf" data-label="KitFerry">支援的<wbr>應用程式<wbr>自動<wbr>全新<wbr>安裝，再還原<wbr>你的<wbr>個人設定</td>
                 <td data-label="硬碟對拷克隆">直接<wbr>複製<wbr>舊機的 Program Files</td>
                 <td data-label="資料夾手動複製">逐一<wbr>手動<wbr>下載並安裝<wbr>每款<wbr>應用程式</td>
               </tr>
               <tr>
                 <th scope="row">新舊<wbr>電腦的 Windows 使用者<wbr>名稱<wbr>不同</th>
-                <td class="cell-kf" data-label="KitFerry">透過<wbr>語意 1:1&nbsp;對應（semantic 1:1 matching）自動<wbr>更新<wbr>路徑</td>
+                <td class="cell-kf" data-label="KitFerry">自動<wbr>對應<wbr>更新<wbr>設定<wbr>路徑</td>
                 <td data-label="硬碟對拷克隆">沿用<wbr>舊電腦的<wbr>帳戶<wbr>名稱</td>
                 <td data-label="資料夾手動複製">寫死 C:\Users 的設定<wbr>路徑<wbr>直接<wbr>失效</td>
               </tr>
@@ -323,9 +323,9 @@
                 <td data-label="資料夾手動複製">逐一<wbr>手動<wbr>刪除<wbr>檔案</td>
               </tr>
               <tr>
-                <th scope="row">交付<wbr>給客戶的<wbr>紀錄</th>
-                <td class="cell-kf" data-label="KitFerry">可列印<wbr>換機<wbr>交付<wbr>報告</td>
-                <td data-label="硬碟對拷克隆">僅有<wbr>對拷<wbr>工具<wbr>執行<wbr>日誌</td>
+                <th scope="row">移轉<wbr>摘要<wbr>與待辦清單</th>
+                <td class="cell-kf" data-label="KitFerry">可列印<wbr>報告<wbr>與重登帳號<wbr>清單</td>
+                <td data-label="硬碟對拷克隆">僅有<wbr>對拷<wbr>工具<wbr>執行<wbr>記錄檔</td>
                 <td data-label="資料夾手動複製">無</td>
               </tr>
             </tbody>
@@ -343,11 +343,11 @@
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>專為<wbr>這套<wbr>新硬體<wbr>調校的<wbr>驅動<wbr>程式</h3>
-            <p>全新電腦出廠時便配有針對其處理器、儲存裝置與電源管理調校好的原廠驅動程式。KitFerry 不會動到系統驅動，並自動為您全新安裝受支援的應用程式<span class="cjk-end">。</span></p>
+            <p>全新電腦出廠時便配有針對其處理器、儲存裝置與電源管理調校好的原廠驅動程式。KitFerry 不會動到系統驅動程式，並自動為你全新安裝受支援的應用程式<span class="cjk-end">。</span></p>
           </article>
           <article class="guide-card">
             <h3>快取<wbr>與暫<wbr>存檔<wbr>留在<wbr>舊硬碟上</h3>
-            <p>整顆對拷會把動輒數 GB 的瀏覽器快取、圖形快取與剪輯暫存檔逐位元組複製過去。KitFerry 會將暫存檔留在舊硬碟，並在免費掃描階段直接算出能為您省下多少無用垃圾空間<span class="cjk-end">。</span></p>
+            <p>整顆對拷會把動輒數 GB 的瀏覽器快取、圖形快取與剪輯暫存檔逐位元組複製過去。KitFerry 會將暫存快取留在舊硬碟，並在免費掃描階段直接算出能為你略過多少無用暫存空間<span class="cjk-end">。</span></p>
           </article>
           <article class="guide-card">
             <h3>當舊電腦<wbr>已經<wbr>無法<wbr>開機</h3>
@@ -367,7 +367,7 @@
           </div>
           <article class="guide-card">
             <h3>KitFerry 能從舊硬碟<wbr>讀取<wbr>哪些<wbr>內容</h3>
-            <p>只需使用常見 USB 硬碟外接盒或底座連接新電腦，不需先建立中繼壓縮檔。KitFerry 可讀取使用者資料夾、軟體設定、QuickBooks 公司帳冊、Outlook <code class="mono-inline">.pst</code> 郵件、瀏覽器設定檔、OBS 場景、VS Code 擴充功能與已安裝字型，且不寫入舊硬碟<span class="cjk-end">。</span></p>
+            <p>透過任何常見的 USB 硬碟外接盒或底座連接即可，中間無須先打包封存檔。KitFerry 會直接讀取使用者資料夾、瀏覽器設定檔、遊戲存檔、OBS 場景、VS Code 擴充功能、已安裝字型、Outlook <code class="mono-inline">.pst</code> 郵件封存檔與 QuickBooks 公司帳冊，且全程絕不寫入舊硬碟<span class="cjk-end">。</span></p>
           </article>
         </div>
       </div>
@@ -400,11 +400,11 @@
           </details>
           <details class="faq-item">
             <summary>
-              <span>QuickBooks 與 Outlook 的檔案會如何<wbr>處理？</span>
+              <span>應用程式<wbr>設定、瀏覽器<wbr>與辦公<wbr>帳務<wbr>檔案會如何<wbr>處理？</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry 會自動找出 QuickBooks 公司帳冊（<code class="mono-inline">.QBW</code>）連同其交易日誌與 Attach 附件資料夾，以及傳統版 Outlook 的 <code class="mono-inline">.pst</code> 郵件封存檔。複製完成後會逐一核對檔案完整性，並在新電腦的 Windows 使用者名稱變更時，透過語意 1:1&nbsp;對應（semantic 1:1 matching）自動更新相關路徑。
+              KitFerry 會移轉瀏覽器設定檔、遊戲存檔、OBS 場景與 VS Code 開發環境，同時一併帶走 QuickBooks 公司帳冊與 Outlook <code class="mono-inline">.pst</code> 郵件封存檔。複製完成後會逐一核對檔案完整性，並在新電腦的 Windows 使用者名稱變更時自動對應更新資料夾路徑。
             </p>
           </details>
           <details class="faq-item">
@@ -446,30 +446,30 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">先免費<wbr>掃描<wbr>你的<wbr>舊電腦<span class="cjk-end">。</span></h2>
-            <p class="closing-desc">付費前先看清 KitFerry 偵測<wbr>到的<wbr>所有<wbr>應用程式，以及<wbr>能為<wbr>新電腦<wbr>略過<wbr>多少<wbr>暫存<wbr>快取，還可<wbr>免費<wbr>實測<wbr>移轉 1&nbsp;款應用程式。電腦<wbr>維修門市<wbr>與企業 IT 團隊可申請<wbr>免費 <span class="nowrap">7&nbsp;天</span>維修店與 IT 專業版（Shop&nbsp;&amp;&nbsp;IT&nbsp;Pro）試用<wbr>金鑰<span class="cjk-end">。</span></p>
+            <p class="closing-desc">付費前先看清 KitFerry 偵測<wbr>到的<wbr>所有<wbr>應用程式<wbr>以及能略過<wbr>多少<wbr>暫存<wbr>快取；可先<wbr>免費<wbr>移轉 1&nbsp;款軟體，或直接<wbr>在新電腦的<wbr>軟體內<wbr>貼上<wbr>通行證<wbr>授權<wbr>金鑰，無須<wbr>重新<wbr>掃描<wbr>即可<wbr>原地<wbr>還原<wbr>其餘<wbr>所有<wbr>內容<span class="cjk-end">。</span></p>
             <div class="hero-actions closing-actions">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免費下載試用</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">申請 <span class="nowrap">7&nbsp;天</span>門市金鑰</span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">免費下載軟體</span></a>
             </div>
+            <p class="closing-shop"><a class="inline-link" href="./index.html#bench-trial">經營<wbr>電腦<wbr>維修門市<wbr>或企業 IT？申請<wbr>免費 <span class="nowrap">7&nbsp;天</span>門市<wbr>金鑰</a></p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-panel">
-      <div class="modal-head">
-        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
-        <button class="btn btn-ghost" type="button" data-close-modal aria-label="關閉對話框"><span class="btn-label">關閉</span></button>
-      </div>
-      <div class="modal-body" id="modal-copy"></div>
-      <div class="modal-foot">
-        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">取消</span></button>
-        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">繼續</span></a>
-      </div>
+  <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="關閉對話框">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
     </div>
-  </div>
+    <div class="modal-body" id="modal-copy"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" id="modal-copy-email" type="button" hidden><span class="btn-label">複製信箱</span></button>
+      <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">繼續</span></a>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="wrap">

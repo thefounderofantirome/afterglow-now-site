@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>부팅 안 되는 노트북 SSD 데이터 복구 및 BitLocker 암호화 드라이브 추출 · KitFerry</title>
-  <meta name="description" content="부팅 안 되는 PC의 드라이브를 USB 독에 장착하고 48자리 복구 키로 BitLocker 잠금을 해제한 뒤, 앱·설정·QuickBooks·Outlook을 새 Windows 11 PC로 바로 복사하세요. 기존 드라이브는 읽기 전용으로만 접근합니다.">
+  <meta name="description" content="이전 드라이브를 USB 독에 장착하고 48자리 복구 키로 BitLocker 잠금을 해제한 뒤, 앱과 브라우저 프로필, 게임 세이브, 크리에이터 도구, Office 및 파일을 새 Windows 11 PC로 바로 복사하세요. 기존 드라이브는 읽기 전용으로만 접근합니다.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kitferry.app/ko/dead-drive-bitlocker-recovery.html">
   <link rel="alternate" hreflang="en" href="https://kitferry.app/dead-drive-bitlocker-recovery.html">
   <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html">
@@ -45,7 +45,7 @@
           "@type": "HowTo",
           "@id": "https://kitferry.app/ko/dead-drive-bitlocker-recovery.html#howto",
           "name": "부팅 안 되는 PC에서 새 Windows 11 PC로 앱과 파일을 복구하는 방법",
-          "description": "KitFerry를 사용해 부팅 안 되는 PC의 드라이브를 USB 독에서 읽기 전용으로 읽고 BitLocker 잠금을 해제한 뒤 앱, 설정, QuickBooks, Outlook, 브라우저 프로필을 새 Windows 11 PC로 복사합니다.",
+          "description": "KitFerry를 사용해 부팅 안 되는 PC의 드라이브를 USB 독에서 읽기 전용으로 읽고 BitLocker 잠금을 해제한 뒤, 앱과 설정, 브라우저, 크리에이터 도구, Office 및 파일을 새 Windows 11 PC로 복사합니다.",
           "supply": [
             {
               "@type": "HowToSupply",
@@ -73,7 +73,7 @@
               "@type": "HowToStep",
               "position": 3,
               "name": "항목 선택 및 복원",
-              "text": "가져올 앱과 폴더를 선택한 뒤 ‘이 PC로 복원’을 누릅니다. 임시 파일은 이전 드라이브에 남고 지원 앱은 자동으로 새로 설치되며, 경로는 시맨틱 1:1 매칭(semantic 1:1 matching)을 통해 새 Windows 사용자 이름에 맞게 자동 갱신됩니다."
+              "text": "가져올 앱과 폴더를 선택한 뒤 ‘이 PC에 복원’을 누릅니다. 임시 파일은 이전 드라이브에 남고 지원 앱은 자동으로 새로 설치되며, 내부 경로는 새 Windows 사용자 이름에 맞게 자동으로 매핑됩니다."
             }
           ],
           "inLanguage": "ko"
@@ -113,7 +113,7 @@
               "name": "드라이브가 BitLocker로 암호화되어 있으면 어떻게 하나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Windows 11은 많은 노트북에서 기기 암호화를 자동으로 활성화합니다. 소유자의 Microsoft 계정(aka.ms/myrecoverykey) 또는 조직의 IT 관리자에게서 48자리 복구 키를 확인해 KitFerry에 입력하면 잠금이 해제됩니다. 암호화된 볼륨이 여러 개라면 각 볼륨마다 해당 복구 키를 입력합니다."
+                "text": "Windows 11은 많은 노트북에서 기기 암호화를 자동으로 활성화합니다. 본인 Microsoft 계정(aka.ms/myrecoverykey) 또는 업무용 PC인 경우 사내 IT 관리자에게서 48자리 복구 키를 확인해 KitFerry에 입력하면 드라이브 잠금이 해제됩니다. 암호화된 볼륨이 여러 개라면 각 볼륨마다 해당 복구 키를 입력합니다."
               }
             },
             {
@@ -153,7 +153,7 @@
   <header class="site-header" data-scrolled="false">
     <div class="wrap topbar-inner">
       <a class="brand-link" href="./index.html" aria-label="KitFerry 홈">
-        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22" decoding="async">
+        <img src="../assets/icons/kitferry.svg" alt="" width="22" height="22" decoding="async">
         <span>KitFerry</span>
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
@@ -236,7 +236,7 @@
           <a data-lang-link="es" href="../es/dead-drive-bitlocker-recovery.html" hreflang="es" lang="es" translate="no">Español</a>
         </nav>
         <div class="mobile-nav-cta">
-          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 체험판 다운로드</span></a>
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 앱 다운로드</span></a>
         </div>
       </div>
     </div>
@@ -255,9 +255,9 @@
             <h1 class="guide-title">부팅 안 되는 PC와 노트북 SSD에서 앱과 파일을 복구하세요.</h1>
             <p class="guide-lead">이전 드라이브를 USB 독에 장착해 새 PC에 연결하고, 복구 키로 BitLocker 잠금을 해제한 뒤 가져올 항목을 고르세요. KitFerry는 기존 드라이브를 읽기 전용으로만 읽으며 새 PC로 곧바로 복사하므로 중간 백업 파일용 여유 공간이 따로 필요하지 않습니다.</p>
             <div class="hero-actions" id="download">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 체험판 다운로드</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7일</span> 무료 매장 키 받기</span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 앱 다운로드</span></a>
             </div>
+            <p class="hero-shop"><a class="inline-link" href="./index.html#bench-trial">컴퓨터 수리점이나 IT 지원팀을 운영하시나요? 무료 <span class="nowrap">7일</span> 매장 키 받기</a></p>
           </div>
           <div class="guide-screen-frame">
             <img data-screen-base="app-bitlocker" data-screen-key="app-bitlocker" src="../assets/screens/ko/app-bitlocker-light.webp" width="2400" height="1550" alt="D: 드라이브용 48자리 BitLocker 복구 키 입력창과 ‘읽기 전용 잠금 해제’ 기본 버튼이 표시된 KitFerry ‘이전 드라이브 연결’ 화면." decoding="async" fetchpriority="high">
@@ -283,7 +283,7 @@
         <div class="guide-grid-3" data-reveal>
           <article class="guide-card">
             <h3>BitLocker 잠금 해제</h3>
-            <p>Windows&nbsp;11은 많은 노트북에서 기기 암호화를 자동으로 켜 두기 때문에 사용자 본인도 드라이브가 잠겨 있다는 사실을 모르는 경우가 많습니다. KitFerry에 48자리 복구 키를 입력해 잠금을 푸세요. 암호화된 볼륨마다 개별 키 입력을 지원합니다.</p>
+            <p>Windows&nbsp;11은 많은 노트북에서 기기 암호화를 자동으로 켜 두기 때문에 PC를 옮기는 날이 되어서야 드라이브가 잠겨 있다는 사실을 알게 되는 경우가 많습니다. KitFerry에 48자리 복구 키를 입력해 잠금을 해제하세요. 암호화된 볼륨마다 개별 키 입력을 지원합니다.</p>
           </article>
           <article class="guide-card">
             <h3>파일 탐색기에 보이지 않는 설정까지 복구</h3>
@@ -291,7 +291,7 @@
           </article>
           <article class="guide-card">
             <h3>중간 압축 파일 없이 바로 이전</h3>
-            <p>외장 독에 꽂힌 드라이브에서 새 PC의 제 위치로 파일이 곧바로 복사되므로 선택한 항목만큼의 용량만 있으면 됩니다. 파일과 설정 내부 경로는 시맨틱 1:1 매칭(semantic 1:1 matching)으로 새 Windows 사용자 이름에 맞춰 갱신됩니다.</p>
+            <p>외장 독에 연결된 드라이브에서 새 PC의 제 위치로 파일이 곧바로 복사되므로 선택한 항목만큼의 저장 공간만 있으면 됩니다. 내부 경로는 새 Windows 사용자 폴더에 맞춰 자동으로 갱신됩니다.</p>
           </article>
         </div>
       </div>
@@ -301,7 +301,7 @@
       <div class="wrap">
         <header class="section-head" data-reveal>
           <h2 class="section-title" id="rescue-matrix-title">KitFerry, 파일 탐색기 복사, 디스크 복제 비교</h2>
-          <p class="section-lead section-desc">고객이 새 Windows&nbsp;11 PC를 준비했을 때, 부팅 안 되는 이전 PC 드라이브를 다루는 세 가지 방식의 차이를 비교합니다.</p>
+          <p class="section-lead section-desc">새 Windows&nbsp;11 PC로 환경을 옮길 때, 부팅 안 되는 이전 PC 드라이브를 다루는 세 가지 방식의 차이를 비교합니다.</p>
         </header>
         <div class="compare-wrap compare-scroll" tabindex="0" role="region" aria-labelledby="rescue-matrix-title" data-reveal>
           <table class="compare-table">
@@ -379,8 +379,8 @@
       <div class="wrap">
         <div class="guide-split" data-reveal>
           <div>
-            <h2 class="section-title" id="bitlocker-split-title">접수할 때 미리 챙길 항목</h2>
-            <p class="section-lead section-desc">고객이 매장에 있을 때 스마트폰으로 <code class="mono-inline">aka.ms/myrecoverykey</code>에 로그인해 <span class="nowrap">48자리</span> 복구 키를 확인해 달라고 안내하세요. 그 자리에서 드라이브를 독에 꽂고 무료 스캔을 돌리면 견적을 안내하기 전에 복구 가능한 앱과 파일 용량을 정확히 보여 줄 수 있습니다.</p>
+            <h2 class="section-title" id="bitlocker-split-title">사전에 준비할 항목</h2>
+            <p class="section-lead section-desc">이전 PC의 전원을 빼기 전에 스마트폰으로 <code class="mono-inline">aka.ms/myrecoverykey</code>에서 Microsoft 계정에 로그인해 <span class="nowrap">48자리</span> 복구 키를 먼저 확인해 두세요. 그다음 드라이브를 새 PC의 USB 독에 꽂고 무료 스캔을 실행하면 결제하기 전에 복구 가능한 모든 항목을 미리 확인할 수 있습니다.</p>
             <p class="guide-related">관련 가이드: <a href="./quickbooks-outlook-migration.html">QuickBooks 및 클래식 Outlook</a> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-disk-cloning.html">KitFerry vs 디스크 복제</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./vs-pc-transfer-tools.html">KitFerry vs 기존 PC 이전 도구</a></span> <span class="guide-related-next"><span aria-hidden="true">·</span> <a href="./for-repair-shops.html">컴퓨터 수리점 및 MSP</a></span></p>
           </div>
           <div class="guide-screen-frame">
@@ -412,7 +412,7 @@
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              Windows&nbsp;11은 많은 노트북에서 기기 암호화를 자동으로 활성화합니다. 소유자의 Microsoft 계정(<code class="mono-inline">aka.ms/myrecoverykey</code>) 또는 조직의 IT 관리자에게서 48자리 복구 키를 확인해 KitFerry에 입력하면 잠금이 해제됩니다. 암호화된 볼륨이 여러 개라면 각 볼륨마다 해당 복구 키를 입력합니다.
+              Windows&nbsp;11은 많은 노트북에서 기기 암호화를 자동으로 활성화합니다. 본인 Microsoft 계정(<code class="mono-inline">aka.ms/myrecoverykey</code>) 또는 업무용 PC인 경우 사내 IT 관리자에게서 48자리 복구 키를 확인해 KitFerry에 입력하면 드라이브 잠금이 해제됩니다. 암호화된 볼륨이 여러 개라면 각 볼륨마다 해당 복구 키를 입력합니다.
             </p>
           </details>
           <details class="faq-item">
@@ -476,11 +476,11 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">이전 드라이브를 무료로 스캔해 보세요.</h2>
-            <p class="closing-desc">결제하기 전에 KitFerry가 복구할 수 있는 모든 앱과 폴더, 용량을 먼저 확인하세요. 스캔은 무료이며 앱 1개는 비용 없이 실제로 옮겨 볼 수 있습니다. 컴퓨터 수리점과 IT 팀은 <span class="nowrap">7일</span> 무료 수리점·IT 프로 키를 신청할 수 있습니다.</p>
+            <p class="closing-desc">결제하기 전에 USB 독에 연결된 드라이브에서 복구 가능한 모든 앱과 폴더를 미리 확인하세요. 앱 1개는 무료로 옮길 수 있으며, 새 PC의 앱에 패스 키를 붙여넣으면 다시 스캔할 필요 없이 나머지 모든 항목을 바로 복원할 수 있습니다.</p>
             <div class="hero-actions closing-actions">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 체험판 다운로드</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label"><span class="nowrap">7일</span> 무료 매장 키 받기</span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">무료 앱 다운로드</span></a>
             </div>
+            <p class="closing-shop"><a class="inline-link" href="./index.html#bench-trial">컴퓨터 수리점이나 IT 지원팀을 운영하시나요? <span class="nowrap">7일</span> 무료 매장 키 받기</a></p>
           </div>
         </div>
       </div>
@@ -490,11 +490,13 @@
   <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
     <div class="modal-head">
       <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
-      <button class="btn btn-ghost" type="button" data-close-modal aria-label="대화상자 닫기"><span class="btn-label">닫기</span></button>
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="대화상자 닫기">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
     </div>
     <div class="modal-body" id="modal-copy"></div>
     <div class="modal-foot">
-      <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">취소</span></button>
+      <button class="btn btn-secondary" id="modal-copy-email" type="button" hidden><span class="btn-label">이메일 복사</span></button>
       <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">계속</span></a>
     </div>
   </dialog>

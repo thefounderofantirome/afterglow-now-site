@@ -43,10 +43,10 @@ window.KITFERRY_I18N = {
   "orbitPlay": "继续播放动画",
   "orbitShuffle": "换一批应用",
   "orbitMoved": "已迁移 {count} 项",
-  "orbitAnyApp": "支持任意应用",
+  "orbitAnyApp": "任意 Windows 软件",
   "demoFrameTitles": {
-    "sender": "Arthur 旧电脑上的 KitFerry",
-    "receiver": "Arthur 新电脑上的 KitFerry"
+    "sender": "示例旧电脑上的 KitFerry",
+    "receiver": "示例新电脑上的 KitFerry"
   },
   "demoReadyLine": {
     "shareableTag": "分享模板",
@@ -124,8 +124,8 @@ window.KITFERRY_I18N = {
       "listed": "迁移内容",
       "unlisted": "迁移方式"
     },
-    "catalogFallback": "KitFerry 会自动为您安装 {name}，并通过语义 1:1 匹配（semantic 1:1 matching）在旧电脑中定位它的个人设置与数据，在正式迁移前完整列出找到的内容供您核对。",
-    "scanFallback": "支持在免费扫描中自动识别。KitFerry 会在电脑中查找 {name} 的个人设置与数据，并在正式迁移前展示每个项目与文件大小，确认无误后再开始迁移。",
+    "catalogFallback": "KitFerry 会自动安装 {name}，在旧电脑中找出它已保存的设置并将路径映射到你的新用户文件夹，在正式迁移前先完整列出找到的内容供你核对。",
+    "scanFallback": "包含在免费扫描范围内。KitFerry 会在你的电脑中查找 {name} 已保存的设置与数据，并在正式迁移前展示每个文件夹与文件大小供你核对。",
     "moreRules": [
       {
         "name": "7-Zip",
@@ -239,13 +239,13 @@ window.KITFERRY_I18N = {
         "name": "Streamer.bot",
         "rule": "manual",
         "moves": "动作、触发器、OBS WebSocket 规则与备份。",
-        "skips": "日志文件"
+        "skips": "会话日志"
       },
       {
         "name": "VTube Studio",
         "rule": "manual",
         "moves": "面捕校准参数、热键、追踪预设与模型绑定配置。",
-        "skips": "日志文件"
+        "skips": "会话日志"
       },
       {
         "name": "Waves Central",
@@ -256,7 +256,7 @@ window.KITFERRY_I18N = {
       {
         "name": "iLok License Manager",
         "rule": "autoWhenMatched",
-        "moves": "不迁移授权文件：iLok 本机激活绑定旧电脑硬件，交付报告会提醒您在新电脑重新激活。",
+        "moves": "不迁移授权文件：iLok 本机激活绑定旧电脑硬件，交付报告会提醒你在新电脑重新激活。",
         "skips": "绑定旧机硬件的激活凭据"
       },
       {
@@ -278,7 +278,7 @@ window.KITFERRY_I18N = {
         "skips": "已下载媒体、临时缓存与日志"
       },
       {
-        "name": "iTerm2, Ghostty & Warp",
+        "name": "WezTerm, Alacritty & Hyper",
         "rule": "manual",
         "moves": "终端配色方案、快捷键绑定与配置文件。",
         "skips": "缓存、日志与崩溃报告"
@@ -312,15 +312,21 @@ window.KITFERRY_I18N = {
   "modals": {
     "defaultPlanLabel": "KitFerry 授权",
     "purchaseSubject": "购买 {label}",
-    "checkoutOpeningSoon": "在线银行卡结账即将开放。请发邮件获取专属付款链接，或先下载免费试用版扫描全盘并免费迁移一款应用。",
+    "checkoutOpeningSoon": "在线银行卡结账即将开放。请发送邮件至 {email} 获取付款链接，或先下载免费应用扫描全盘并免费迁移一款软件。",
+    "checkoutOpeningSoonNoDownload": "在线银行卡结账与直接下载链接即将开放。请发送邮件至 {email} 获取付款或下载链接。",
+    "shopCheckoutOpeningSoon": "维修店与 IT 专业版及多店连锁版的在线银行卡结账即将开放。请发送邮件至 {email} 获取即时账单付款链接，或填写本页的 7 天免费门店试用码表单。",
     "emailForPaymentLink": "发邮件获取付款链接",
+    "copyEmail": "复制 {email}",
+    "emailCopied": "邮箱已复制",
     "platformWindows": "Windows 10 与 Windows 11",
     "platformMac": "macOS",
     "installerSubject": "获取 KitFerry v{ver}（{platform}）安装包链接",
+    "portableSubject": "获取 KitFerry v{ver}（{platform}）U 盘便携版链接",
     "installerModalTitle": "KitFerry v{ver}（{platform}）",
-    "downloadPublishingShort": "公开直链正在发布中。请发送邮件至 {email} 获取当前 {platform} 安装包链接。",
-    "downloadPublishingWithShop": "公开直链正在发布中。请发送邮件至 {email} 获取当前 {platform} 安装包链接；如果你经营电脑维修店或负责企业 IT，也可填写下方的 7 天门店试用码申请表。",
-    "emailForInstallerLink": "发邮件获取安装包链接"
+    "portableModalTitle": "KitFerry v{ver} U 盘便携版（{platform}）",
+    "downloadPublishingShort": "公开下载链接正在发布中。请发送邮件至 {email} 获取当前 {platform} 安装包链接。",
+    "downloadPublishingWithShop": "公开下载链接正在发布中。请发送邮件至 {email} 获取当前 {platform} 安装包链接；如果你经营电脑维修店或负责企业 IT，也可填写下方的 7 天门店试用码表单。",
+    "emailForInstallerLink": "发邮件获取下载链接"
   },
   "benchTrial": {
     "mailSubject": "申请 7 天门店试用码：{shopName}",

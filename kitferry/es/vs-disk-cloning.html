@@ -6,8 +6,8 @@
   <title>Alternativa a clonar disco duro o KitFerry: cuál usar en un PC nuevo con Windows&nbsp;11</title>
   <meta name="description" content="Clona cuando pongas un SSD más grande dentro del mismo PC. Usa KitFerry cuando el PC sea nuevo o el anterior no arranque: los programas se instalan limpios sobre el Windows del equipo nuevo y se transfieren tus ajustes y archivos.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://kitferry.app/es/vs-disk-cloning.html">
   <link rel="alternate" hreflang="en" href="https://kitferry.app/vs-disk-cloning.html">
   <link rel="alternate" hreflang="zh-CN" href="https://kitferry.app/zh-cn/vs-disk-cloning.html">
@@ -107,10 +107,10 @@
             },
             {
               "@type": "Question",
-              "name": "¿Cómo gestiona KitFerry los archivos de QuickBooks y Outlook?",
+              "name": "¿Cómo gestiona KitFerry los ajustes de apps, navegadores y archivos de trabajo?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "KitFerry localiza los archivos de empresa de QuickBooks (.QBW) junto con sus registros de transacciones y carpetas Attach, así como los archivos .pst de Outlook. Verifica cada archivo tras la copia y actualiza las rutas mediante coincidencia semántica 1:1 (semantic 1:1 matching) cuando cambia el nombre de usuario de Windows."
+                "text": "KitFerry transfiere perfiles de navegador, partidas guardadas, escenas de OBS y configuraciones de VS Code junto con archivos de empresa de QuickBooks y archivos .pst de Outlook. Verifica cada archivo tras la copia y adapta automáticamente las rutas de carpetas cuando cambia tu nombre de usuario de Windows."
               }
             },
             {
@@ -134,7 +134,7 @@
   <header class="site-header" data-scrolled="false">
     <div class="wrap topbar-inner">
       <a class="brand-link" href="./index.html" aria-label="Inicio de KitFerry">
-        <img src="../assets/icons/kitferry.svg" alt="KitFerry" width="22" height="22">
+        <img src="../assets/icons/kitferry.svg" alt="" width="22" height="22">
         <span>KitFerry</span>
       </a>
       <nav class="nav-links" aria-label="Navegación principal">
@@ -217,7 +217,7 @@
           <a data-lang-link="es" href="../es/vs-disk-cloning.html" hreflang="es" lang="es" translate="no" aria-current="true">Español</a>
         </nav>
         <div class="mobile-nav-cta">
-          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Descargar prueba gratis</span></a>
+          <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Descargar app gratis</span></a>
         </div>
       </div>
     </div>
@@ -236,9 +236,9 @@
             <h1 class="guide-title">Clonar el disco o usar KitFerry: cuál elegir en cada caso.</h1>
             <p class="guide-lead">Clona cuando instales un SSD más grande dentro del mismo PC. Usa KitFerry como alternativa a clonar el disco duro cuando el PC en sí sea nuevo o cuando el equipo anterior ya no arranque.</p>
             <div class="hero-actions" id="download">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Descargar prueba gratis</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Obtener clave de taller de <span class="nowrap">7 días</span></span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Descargar app gratis</span></a>
             </div>
+            <p class="hero-shop"><a class="inline-link" href="./index.html#bench-trial">¿Tienes un taller de reparación o departamento de IT? Obtén una clave gratuita de <span class="nowrap">7 días</span></a></p>
           </div>
           <div class="guide-screen-frame">
             <img data-screen-base="app-drive" data-screen-key="app-drive" src="../assets/screens/es/app-drive-light.webp" width="2400" height="1590" alt="KitFerry leyendo el disco anterior de un PC que no arranca, Arthur en D:\Users\Arthur, con la indicación «Solo lectura, no se cambia nada en el disco anterior»: Google Chrome, Microsoft Edge y OBS Studio marcados, Firefox sin marcar y 10 elegidos (5.3 GB)." loading="eager" fetchpriority="high">
@@ -305,7 +305,7 @@
               </tr>
               <tr>
                 <th scope="row">Nombre de usuario distinto en Windows</th>
-                <td class="cell-kf" data-label="KitFerry">Rutas actualizadas con coincidencia semántica 1:1 (semantic 1:1 matching)</td>
+                <td class="cell-kf" data-label="KitFerry">Rutas adaptadas automáticamente</td>
                 <td data-label="Clonación de disco">Mantiene la cuenta de usuario antigua</td>
                 <td data-label="Copia manual de carpetas">Se rompen las rutas fijas de C:\Users</td>
               </tr>
@@ -322,8 +322,8 @@
                 <td data-label="Copia manual de carpetas">Borrar archivos uno por uno</td>
               </tr>
               <tr>
-                <th scope="row">Comprobante para el cliente</th>
-                <td class="cell-kf" data-label="KitFerry">Informe imprimible o en PDF</td>
+                <th scope="row">Resumen y lista de verificación</th>
+                <td class="cell-kf" data-label="KitFerry">Informe imprimible y lista de inicios de sesión</td>
                 <td data-label="Clonación de disco">Solo registro técnico de clonado</td>
                 <td data-label="Copia manual de carpetas">Ninguno</td>
               </tr>
@@ -366,7 +366,7 @@
           </div>
           <article class="guide-card">
             <h3>Qué lee KitFerry desde un disco anterior</h3>
-            <p>Conéctalo con cualquier carcasa o base USB, sin archivo intermedio. KitFerry lee carpetas de usuario, ajustes guardados de aplicaciones, archivos de empresa de QuickBooks, archivos <code class="mono-inline">.pst</code> de Outlook, perfiles de navegador, escenas de OBS, extensiones de VS Code y fuentes instaladas, sin escribir nada en el disco.</p>
+            <p>Conéctalo con cualquier carcasa o base USB, sin generar archivos comprimidos intermedios. KitFerry lee carpetas de usuario, perfiles de navegador, partidas guardadas, escenas de OBS, extensiones de VS Code, fuentes instaladas, archivos <code class="mono-inline">.pst</code> de Outlook y archivos de empresa de QuickBooks, sin escribir nada en la unidad.</p>
           </article>
         </div>
       </div>
@@ -399,11 +399,11 @@
           </details>
           <details class="faq-item">
             <summary>
-              <span>¿Cómo gestiona KitFerry los archivos de QuickBooks y Outlook?</span>
+              <span>¿Cómo gestiona KitFerry los ajustes de apps, navegadores y archivos de trabajo?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </summary>
             <p>
-              KitFerry localiza los archivos de empresa de QuickBooks (<code class="mono-inline">.QBW</code>) junto con sus registros de transacciones y carpetas Attach, así como los archivos <code class="mono-inline">.pst</code> de Outlook. Verifica cada archivo tras la copia y actualiza las rutas mediante coincidencia semántica 1:1 (semantic 1:1 matching) cuando cambia el nombre de usuario de Windows.
+              KitFerry transfiere perfiles de navegador, partidas guardadas, escenas de OBS y configuraciones de VS Code junto con archivos de empresa de QuickBooks y archivos <code class="mono-inline">.pst</code> de Outlook. Verifica cada archivo tras la copia y adapta automáticamente las rutas de carpetas cuando cambia tu nombre de usuario de Windows.
             </p>
           </details>
           <details class="faq-item">
@@ -445,30 +445,30 @@
           </div>
           <div class="closing-body">
             <h2 class="closing-title" id="closing-title">Analiza gratis tu PC anterior.</h2>
-            <p class="closing-desc">Revisa todas las aplicaciones que detecta KitFerry y cuánta caché temporal se queda atrás antes de pagar. Puedes transferir una aplicación de verdad sin coste. Los talleres de reparación y equipos de IT pueden solicitar una clave de Taller&nbsp;e&nbsp;IT&nbsp;Pro de <span class="nowrap">7 días</span>.</p>
+            <p class="closing-desc">Revisa todas las aplicaciones que detecta KitFerry y cuánta caché temporal se queda atrás antes de pagar; transfiere una app gratis o pega la clave de tu pase en la app del PC nuevo para restaurar todo lo demás sin volver a escanear.</p>
             <div class="hero-actions closing-actions">
-              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Descargar prueba gratis</span></a>
-              <a class="btn btn-secondary btn-lg" href="./index.html#bench-trial"><span class="btn-label">Obtener clave de taller de <span class="nowrap">7 días</span></span></a>
+              <a class="btn btn-primary btn-lg" href="#download" data-download-kind="windowsInstallerUrl"><span class="btn-label">Descargar app gratis</span></a>
             </div>
+            <p class="closing-shop"><a class="inline-link" href="./index.html#bench-trial">¿Tienes un taller de reparación o departamento de IT? Solicita una clave gratuita de <span class="nowrap">7 días</span></a></p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="modal-backdrop" id="action-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-panel">
-      <div class="modal-head">
-        <strong class="modal-title-text" id="modal-title">KitFerry</strong>
-        <button class="btn btn-ghost" type="button" data-close-modal aria-label="Cerrar ventana"><span class="btn-label">Cerrar</span></button>
-      </div>
-      <div class="modal-body" id="modal-copy"></div>
-      <div class="modal-foot">
-        <button class="btn btn-secondary" type="button" data-close-modal><span class="btn-label">Cancelar</span></button>
-        <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial"><span class="btn-label">Continuar</span></a>
-      </div>
+  <dialog class="action-dialog" id="action-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 class="modal-title-text" id="modal-title">KitFerry</h2>
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="Cerrar ventana">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
     </div>
-  </div>
+    <div class="modal-body" id="modal-copy"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" id="modal-copy-email" type="button" hidden><span class="btn-label">Copiar correo</span></button>
+      <a class="btn btn-primary" id="modal-primary-link" href="./index.html#bench-trial" autofocus><span class="btn-label">Continuar</span></a>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="wrap">
