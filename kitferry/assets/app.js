@@ -3281,16 +3281,19 @@ document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
     const label = btn.getAttribute("data-plan-label") || t("modals.defaultPlanLabel");
     const email = cfg.salesEmail || "support@kitferry.app";
     const subject = encodeURIComponent(t("modals.purchaseSubject", { label }));
+    const isMultiStore = basePlan === "multi_store_annual";
     const isShopPlan = Boolean(basePlan && basePlan !== "personal_30d");
     const hasInstaller = Boolean(cfg.downloads && (cfg.downloads.windowsInstallerUrl || cfg.downloads.macUniversalUrl));
-    const copy = isShopPlan
-      ? t("modals.shopCheckoutOpeningSoon", { email })
-      : t(hasInstaller ? "modals.checkoutOpeningSoon" : "modals.checkoutOpeningSoonNoDownload", { email });
+    const copy = isMultiStore
+      ? t("modals.multiStoreQuote", { email })
+      : isShopPlan
+        ? t("modals.shopCheckoutOpeningSoon", { email })
+        : t(hasInstaller ? "modals.checkoutOpeningSoon" : "modals.checkoutOpeningSoonNoDownload", { email });
     openModal({
       title: label,
       copy,
       href: `mailto:${email}?subject=${subject}`,
-      ctaLabel: t("modals.emailForPaymentLink")
+      ctaLabel: isMultiStore ? t("modals.emailForQuote") : t("modals.emailForPaymentLink")
     });
   });
 });
