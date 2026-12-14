@@ -2495,14 +2495,17 @@ function mountReceipt(data, rows) {
     icon.setAttribute("viewBox", "0 0 24 24");
     icon.setAttribute("aria-hidden", "true");
     icon.setAttribute("class", "finish-icon " + cls);
-    const stroke = document.createElementNS(icon.namespaceURI, "path");
-    stroke.setAttribute("d", path);
-    icon.append(stroke);
+    for (const segment of [path].flat()) {
+      const stroke = document.createElementNS(icon.namespaceURI, "path");
+      stroke.setAttribute("d", segment);
+      stroke.setAttribute("pathLength", "1");
+      icon.append(stroke);
+    }
     return icon;
   };
   const arrow = "M4 10V4m0 6h6M4 10a8.5 8.5 0 1 1 .8 6";
-  const listIcon = "M3 6l1.8 1.8L8 4m3 2h10M3 13l1.8 1.8L8 11m3 2h10M3 20l1.8 1.8L8 18m3 2h10";
-  const paper = "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-5-5Zm0 0v6h5M8 12h8M8 16h6";
+  const listIcon = ["M11 6h10M11 13h10M11 20h10", "M3 6l1.8 1.8L8 4", "M3 13l1.8 1.8L8 11", "M3 20l1.8 1.8L8 18"];
+  const paper = ["M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-5-5Zm0 0v6h5", "M8 12h8", "M8 16h6"];
   const animate = (target, frames, duration = 320) => {
     if (!target?.animate || reducedMotionQuery.matches) return;
     target.getAnimations().forEach(a => a.cancel());
@@ -2564,15 +2567,21 @@ function mountReceipt(data, rows) {
     const text = element("span", "rewind-summary");
     const value = element("span", "rewind-value");
     face.append(art, title, text, value);
-    card.append(tab, face);
+    const handle = element("span", "rewind-handle");
+    handle.setAttribute("aria-hidden", "true");
+    handle.append(draw("M7 10l5 5 5-5"));
+    card.append(tab, face, handle);
     return { card, art, title, text, value };
   });
   const choose = makeButton("rewind-choose");
   choose.dataset.restorePick = "";
   choose.ariaLabel = choose.title = label("choose");
-  choose.append(draw("M7 10l5 5 5-5"));
-  stack.append(restored, moved, choose);
+  stack.append(restored, moved);
   const undo = makeButton("finish-action rewind-action");
+  const verbs = element("span", "rewind-verbs");
+  verbs.setAttribute("aria-hidden", "true");
+  verbs.append(element("span", "", label("undo")), element("span", "", label("redo")));
+  undo.append(draw(arrow), verbs);
   const feedback = element("div", "rewind-result");
   feedback.setAttribute("role", "status");
   rewind.append(stack, undo, feedback);
@@ -2592,7 +2601,14 @@ function mountReceipt(data, rows) {
   const count = element("strong", "account-title");
   count.dataset.checkTitle = "";
   count.setAttribute("role", "status");
-  heading.append(count, element("span", "account-instruction", label("signinHelp")));
+  const titles = element("div", "account-titles");
+  titles.append(count);
+  for (const text of [t("finish.remaining", { count: items.filter(account).length }), label("complete"), label("empty")]) {
+    const measure = element("span", "account-title", text);
+    measure.setAttribute("aria-hidden", "true");
+    titles.append(measure);
+  }
+  heading.append(titles, element("span", "account-instruction", label("signinHelp")));
   const accountHead = element("div", "account-top");
   accountHead.append(meter, heading);
   const checklist = element("div", "account-list");
@@ -2612,8 +2628,7 @@ function mountReceipt(data, rows) {
       if (box.checked) signed.add(item.id);
       else signed.delete(item.id);
       render();
-      animate(number, [{ opacity: .3, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 230);
-      if (box.checked) animate(check, [{ transform: "scale(.88)" }, { transform: "scale(1.12)", offset: .45 }, { transform: "scale(1)" }], 270);
+      animate(number, [{ opacity: .32 }, { opacity: 1 }], 210);
     });
     return { row, box, item, state };
   });
@@ -2643,31 +2658,61 @@ function mountReceipt(data, rows) {
   const toDo = element("section", "delivery-tasks");
   const detail = element("section", "delivery-rows");
   detail.append(element("h4", "", template.moved));
+  const note = element("p", "delivery-note");
+  const overview = element("section", "delivery-page");
+  const record = element("section", "delivery-page delivery-record");
+  const facts = element("dl", "delivery-facts");
+  const entries = template.facts.map(({ name, value, code }) => {
+    const field = element("div", "");
+    const output = element("dd", code ? "delivery-code" : "");
+    field.append(element("dt", "", name), output);
+    facts.append(field);
+    return { output, value };
+  });
+  const table = element("table", "delivery-table");
+  table.createCaption().textContent = template.everyItem;
+  const columns = table.createTHead().insertRow();
+  for (const text of template.columns) {
+    const cell = element("th", "", text);
+    cell.scope = "col";
+    columns.append(cell);
+  }
+  const body = table.createTBody();
   const signatures = element("footer", "delivery-signatures");
   for (const line of template.signatures) signatures.append(element("span", "", line));
   const action = makeButton("finish-action delivery-action");
   action.setAttribute("aria-haspopup", "dialog");
   action.append(draw(listIcon), label("details"));
-  sheet.append(letterhead, headline, summary, element("p", "delivery-meta", template.skipped),
-    element("p", "delivery-meta", template.meta), toDo, detail, signatures);
+  overview.append(letterhead, headline, summary, element("p", "delivery-meta", template.skipped),
+    element("p", "delivery-meta", template.meta), toDo, detail, note);
+  record.append(element("h4", "", template.details), element("h5", "", template.transfer), facts, table, signatures);
+  sheet.append(overview, record);
   report.append(sheet, action);
   const reportRows = items.map(item => {
     const row = element("div", "delivery-row");
     row.dataset.reportItem = item.id;
     const state = element("span", "delivery-state");
     const info = element("span", "delivery-item");
-    info.append(element("strong", "", nameOf(item)), element("span", "", template.descriptions[item.id]));
-    row.append(iconOf(item), info, state, element("span", "delivery-weight", formatBytes(item.moveBytes)));
+    const entry = template.records[item.id];
+    info.append(element("strong", "", entry.name), element("span", "", template.descriptions[item.id]));
+    row.append(iconOf(item), info, state, element("span", "delivery-weight", entry.size));
     detail.append(row);
-    return { item, row, state };
+    const line = body.insertRow();
+    const name = element("th", "", entry.name);
+    name.scope = "row";
+    name.append(element("span", "", template.descriptions[item.id]));
+    line.append(name);
+    const result = line.insertCell();
+    line.insertCell().append(entry.size, element("span", "", entry.files));
+    return { item, row, state, result, entry };
   });
   let active = "undo";
   let selected = items[0];
   let lastEvent = "";
-  function render() {
-    const current = items.filter(transferred);
+  function render(measuring = false) {
+    const current = measuring ? items : items.filter(transferred);
     const signedApps = current.filter(account);
-    const todo = signedApps.filter(item => !signed.has(item.id));
+    const todo = measuring ? signedApps : signedApps.filter(item => !signed.has(item.id));
     const done = signedApps.length - todo.length;
     const total = formatBytes(current.reduce((sum, item) => sum + item.moveBytes, 0));
     size.textContent = total;
@@ -2677,6 +2722,7 @@ function mountReceipt(data, rows) {
     tags.forEach(({ card, art, title, text, value }, i) => {
       const rear = off === (i === 1);
       card.setAttribute("aria-hidden", String(rear));
+      if (!rear && choose.parentElement !== card) card.append(choose);
       if (art.dataset.app !== selected.id) {
         art.dataset.app = selected.id;
         art.replaceChildren(iconOf(selected));
@@ -2688,14 +2734,14 @@ function mountReceipt(data, rows) {
     });
     undo.dataset.undoItem = selected.id;
     undo.setAttribute("aria-pressed", String(off));
-    undo.replaceChildren(draw(arrow), label(off ? "redo" : "undo"));
+    undo.ariaLabel = label(off ? "redo" : "undo");
     feedback.textContent = lastEvent || t("finish.unaffected", { count: items.length - 1 });
     count.textContent = !signedApps.length ? label("empty") : !todo.length ? label("complete") : t("finish.remaining", { count: todo.length });
     number.textContent = signedApps.length ? done + "/" + signedApps.length : "–";
     progress.lastElementChild.style.strokeDashoffset = String(signedApps.length ? 1 - done / signedApps.length : 0);
     accounts.toggleAttribute("data-all-clear", !todo.length);
     for (const { row, item, state, box } of accountRows) {
-      row.hidden = !transferred(item);
+      row.hidden = !measuring && !transferred(item);
       box.checked = signed.has(item.id);
       state.textContent = label(box.checked ? "done" : "pending");
     }
@@ -2723,19 +2769,26 @@ function mountReceipt(data, rows) {
       tasks.append(line);
     }
     toDo.append(pending.length ? tasks : element("p", "", label("allClear")));
-    for (const { row, item, state } of reportRows) {
+    const files = current.reduce((sum, item) => sum + item.fileCount, 0).toLocaleString("en-US");
+    note.textContent = template.notes[current.filter(item => template.installed.includes(item.id)).length];
+    for (const { output, value } of entries) {
+      output.textContent = value.replace("{size}", total).replace("{files}", files).replace("{count}", current.length);
+    }
+    for (const { row, item, state, result, entry } of reportRows) {
       const status = !transferred(item) ? "undone" : !account(item) ? "kept" : signed.has(item.id) ? "checked" : "pending";
       row.dataset.state = status;
       state.textContent = label({ undone: "undone", kept: "keptLabel", checked: "done", pending: "pending" }[status]);
+      result.textContent = status === "undone" || status === "checked" ? state.textContent : entry.status;
     }
   }
 
   // Keep the menu out of the moving paper's stacking context and the figure's size container.
   const menu = element("div", "nav-popover rewind-menu");
   function settleRewind() {
-    for (const node of [stack, restored, moved, feedback, size]) {
+    for (const node of [undo, feedback, size]) {
       node.getAnimations().forEach(animation => animation.cancel());
     }
+    stack.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
   }
   menu.id = "restore-items";
   menu.hidden = true;
@@ -2760,6 +2813,7 @@ function mountReceipt(data, rows) {
       button.setAttribute("aria-checked", "true");
       lastEvent = "";
       render();
+      choose.focus({ preventScroll: true });
       animate(stack, [{ opacity: .4, transform: "translateX(9px)" }, { opacity: 1, transform: "none" }], 220);
     });
     menu.append(button);
@@ -2798,6 +2852,7 @@ function mountReceipt(data, rows) {
     }
   }
   function openMenu() {
+    settleRewind();
     menu.hidden = false;
     choose.setAttribute("aria-expanded", "true");
     placeMenu();
@@ -2833,23 +2888,50 @@ function mountReceipt(data, rows) {
   window.addEventListener("resize", placeMenu);
   window.addEventListener("scroll", placeMenu, { passive: true });
   undo.addEventListener("click", () => {
-    const positions = tags.map(({ card }) => getComputedStyle(card).transform);
+    const positions = tags.map(({ card }) => {
+      const { transform, zIndex } = getComputedStyle(card);
+      return { transform, zIndex };
+    });
+    settleRewind();
     const redo = undone.delete(selected.id);
     if (!redo) undone.add(selected.id);
     lastEvent = t(redo ? "finish.reapplied" : "finish.restored", { name: nameOf(selected) });
     render();
-    tags.forEach(({ card }, i) => {
-      const front = card.getAttribute("aria-hidden") === "false";
-      card.getAnimations().forEach(a => a.cancel());
-      const end = getComputedStyle(card).transform;
-      animate(card, [
-        { transform: positions[i], zIndex: front ? 1 : 2 },
-        { transform: front ? "translate(-4%, -28%) rotate(-4deg)" : "translate(7%, 10%) rotate(4deg)", zIndex: front ? 2 : 1, offset: .38 },
-        { transform: end, zIndex: front ? 2 : 1 }
-      ], 530);
+    if (reducedMotionQuery.matches) return;
+    const direction = redo ? 1 : -1;
+    const timing = { duration: 480, easing: "linear" };
+    // The two opaque sheets meet at one pose. Exchange depth there so the app never appears twice.
+    const meet = `translate(${direction * 8}px, -16px) rotate(${direction}deg) scale(.975)`;
+    tags.forEach(({ card, text, value }, i) => {
+      const start = positions[i];
+      const front = card.contains(choose);
+      const end = { transform: getComputedStyle(card).transform, zIndex: front ? "2" : "1" };
+      if (start.zIndex === end.zIndex) {
+        animate(card, [start, end], 260);
+        return;
+      }
+      card.animate([
+        { ...start, easing: "cubic-bezier(.28,0,.25,1)" },
+        { transform: meet, zIndex: start.zIndex, offset: .4 },
+        { transform: meet, zIndex: end.zIndex, offset: .41, easing: "cubic-bezier(.16,.84,.3,1)" },
+        end
+      ], timing);
+      for (const part of [card.firstElementChild, text, value]) {
+        part.animate([
+          { opacity: 1 }, { opacity: 0, offset: .36 },
+          { opacity: 0, offset: .42, easing: "ease-out" }, { opacity: 1, offset: .86 }
+        ], timing);
+      }
     });
-    animate(size, [{ transform: "translateY(-5px)", opacity: .2 }, { transform: "none", opacity: 1 }], 280);
-    animate(feedback, [{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }]);
+    undo.animate([
+      { transform: "none" }, { transform: "translateY(2px) scale(.96)", offset: .18 },
+      { transform: "translateY(-4px) scale(.99)", offset: .48, easing: "ease-out" }, { transform: "none" }
+    ], timing);
+    for (const node of [size, feedback]) node.animate([
+      { opacity: 0, transform: "translateY(4px)" },
+      { opacity: 0, transform: "translateY(4px)", offset: .34, easing: "ease-out" },
+      { opacity: 1, transform: "none" }
+    ], timing);
   });
   const stacked = window.matchMedia("(max-width: 920px)");
   const orient = () => tabs.setAttribute("aria-orientation", stacked.matches || dock.open ? "horizontal" : "vertical");
@@ -2868,6 +2950,15 @@ function mountReceipt(data, rows) {
     if (key !== active) {
       if (active === "undo") settleRewind();
       if (dock.open) afterFigure.scrollTop = 0;
+      const icon = tab.querySelector(".finish-icon");
+      if (key === "undo") animate(icon, [{ transform: "rotate(55deg)" }, { transform: "none" }], 320);
+      else if (!reducedMotionQuery.matches) {
+        Array.from(icon.children).slice(1).forEach((stroke, i) => {
+          stroke.getAnimations().forEach(a => a.cancel());
+          stroke.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+            { duration: 180, delay: i * 65, fill: "backwards", easing: "ease-out" });
+        });
+      }
       const direction = options.indexOf(tab) > options.findIndex(o => o.dataset.afterShot === active) ? 1 : -1;
       animate(next, [{ opacity: .12, transform: "translateX(" + direction * 12 + "px)" }, { opacity: 1, transform: "none" }], 280);
     }
@@ -2929,6 +3020,28 @@ function mountReceipt(data, rows) {
   afterFigure.replaceChildren(head, scenes, toolbar);
   afterFigure.dataset.receipt = data.newPc.hostname;
   layout.dataset.enhanced = "";
+
+  // Reserve the full inline checklist and compact report at this width. The modal has its own scrollport.
+  let measuredWidth = 0;
+  function reserveScenes(force = false) {
+    if (dock.open || !layout.contains(scenes)) return;
+    const width = scenes.getBoundingClientRect().width;
+    if (!width || (!force && measuredWidth === width)) return;
+    measuredWidth = width;
+    const changed = undone.size || signed.size;
+    scenes.style.removeProperty("--scene-height");
+    if (changed) render(true);
+    const height = scenes.getBoundingClientRect().height;
+    if (changed) render();
+    scenes.style.setProperty("--scene-height", height + "px");
+  }
+  // A width change can also change the grid's intrinsic height. Avoid writing in the observer delivery cycle.
+  let measureFrame;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(measureFrame);
+    measureFrame = requestAnimationFrame(() => reserveScenes());
+  }).observe(scenes);
+  document.fonts.ready.then(() => reserveScenes(true));
 }
 
 // The billing tabs reveal the same plan and checkout link that sit side by side on a wide screen.
