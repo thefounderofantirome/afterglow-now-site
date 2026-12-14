@@ -1,5 +1,6 @@
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import unittest
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
@@ -7,6 +8,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = (ROOT / "CNAME").read_text().strip()
+NON_SITEMAP_PAGES = {"404.html"}
 
 
 class Page(HTMLParser):
@@ -55,7 +57,22 @@ class PublicSiteTests(unittest.TestCase):
         urls = ElementTree.parse(ROOT / "sitemap.xml").findall(".//{*}loc")
         self.assertEqual({url.text for url in urls},
                          {f"https://{HOST}/" + ("" if name == "index.html" else name)
-                          for name in self.pages})
+                          for name in self.pages if name not in NON_SITEMAP_PAGES})
+
+    def test_kitferry_subpath_redirects_only_without_body_content(self):
+        kitferry_dir = ROOT / "kitferry"
+        files = sorted(p.relative_to(kitferry_dir).as_posix() for p in kitferry_dir.rglob("*") if p.is_file())
+        self.assertEqual(files, ["index.html"])
+        html = (kitferry_dir / "index.html").read_text(encoding="utf-8")
+        self.assertIn('http-equiv="refresh" content="0; url=https://kitferry.app/"', html)
+        self.assertIn('window.location.replace("https://kitferry.app/"', html)
+        self.assertRegex(html, r"<body>\s*</body>")
+
+    def test_404_redirects_kitferry_subpaths_before_paint(self):
+        html = (ROOT / "404.html").read_text(encoding="utf-8")
+        self.assertIn('document.documentElement.style.display = "none"', html)
+        self.assertIn('window.location.replace("https://kitferry.app" + rest', html)
+        self.assertRegex(html, r"/\^\\/kitferry")
 
 
 if __name__ == "__main__":
