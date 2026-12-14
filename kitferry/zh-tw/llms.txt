@@ -44,15 +44,15 @@ KitFerry 由 Afterglow Interactive & Technology Limited（`D-U-N-S 374225078`）
 ## 繁體中文標準頁面索引
 
 - [KitFerry 首頁](https://kitferry.app/zh-tw/)：產品總覽、真實軟體移轉範例電腦互動展示、三種移轉方式、支援軟體清單、方案價格與 7 天門市試用申請表單。
-- [電腦維修門市與 MSP 換機方案](https://kitferry.app/zh-tw/for-repair-shops.html)：從技師隨身碟免安裝執行 KitFerry、換機交付報告，以及 Shop & IT Pro 與 Multi-Store 多店連鎖版比較。
-- [將 QuickBooks Desktop 與傳統版 Outlook 移轉至全新 Windows 11 電腦](https://kitferry.app/zh-tw/quickbooks-outlook-migration.html)：公司帳冊與同層 Attach 附件資料夾、`.pst` 郵件封存檔、簽名檔與自動完成收件者清單、開啟中檔案讀取，以及新版 Outlook 環境檢查。
-- [從無法開機電腦或 BitLocker 加密硬碟救回應用程式與檔案](https://kitferry.app/zh-tw/dead-drive-bitlocker-recovery.html)：透過 USB 外接盒唯讀讀取舊硬碟、BitLocker 復原金鑰解鎖，以及換機救援前需備妥的項目。
-- [硬碟對拷克隆還是 KitFerry](https://kitferry.app/zh-tw/vs-disk-cloning.html)：何時適合硬碟對拷克隆，以及何時該將應用程式與設定乾淨移轉至新電腦。
-- [KitFerry 與傳統換機軟體及手動複製檔案比較](https://kitferry.app/zh-tw/vs-pc-transfer-tools.html)：於新機全新安裝軟體再還原設定 vs 直接複製 `C:\Program Files`，以及免費試用額度說明。
+- [電腦維修門市與 MSP 換機方案](https://kitferry.app/zh-tw/for-repair-shops)：從技師隨身碟免安裝執行 KitFerry、換機交付報告，以及 Shop & IT Pro 與 Multi-Store 多店連鎖版比較。
+- [將 QuickBooks Desktop 與傳統版 Outlook 移轉至全新 Windows 11 電腦](https://kitferry.app/zh-tw/quickbooks-outlook-migration)：公司帳冊與同層 Attach 附件資料夾、`.pst` 郵件封存檔、簽名檔與自動完成收件者清單、開啟中檔案讀取，以及新版 Outlook 環境檢查。
+- [從無法開機電腦或 BitLocker 加密硬碟救回應用程式與檔案](https://kitferry.app/zh-tw/dead-drive-bitlocker-recovery)：透過 USB 外接盒唯讀讀取舊硬碟、BitLocker 復原金鑰解鎖，以及換機救援前需備妥的項目。
+- [硬碟對拷克隆還是 KitFerry](https://kitferry.app/zh-tw/vs-disk-cloning)：何時適合硬碟對拷克隆，以及何時該將應用程式與設定乾淨移轉至新電腦。
+- [KitFerry 與傳統換機軟體及手動複製檔案比較](https://kitferry.app/zh-tw/vs-pc-transfer-tools)：於新機全新安裝軟體再還原設定 vs 直接複製 `C:\Program Files`，以及免費試用額度說明。
 - [單一檔案完整英文技術規格參考（`llms-full.txt`）](https://kitferry.app/llms-full.txt)
-- [服務條款與最終使用者授權合約](https://kitferry.app/zh-tw/terms.html)
-- [隱私權政策](https://kitferry.app/zh-tw/privacy.html)
-- [退款與取消訂閱政策](https://kitferry.app/zh-tw/refunds.html)
+- [服務條款與最終使用者授權合約](https://kitferry.app/zh-tw/terms)
+- [隱私權政策](https://kitferry.app/zh-tw/privacy)
+- [退款與取消訂閱政策](https://kitferry.app/zh-tw/refunds)
 
 ## 多語系版本
 

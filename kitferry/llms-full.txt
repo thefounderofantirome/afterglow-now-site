@@ -144,14 +144,14 @@ Saved browser passwords and cookies, licenses tied to the old PC (QuickBooks ask
 ## 7. URLs (`https://kitferry.app/`)
 
 - **Product home**: https://kitferry.app/
-- **For repair shops & MSPs**: https://kitferry.app/for-repair-shops.html
-- **Move QuickBooks Desktop & Outlook to a new Windows 11 PC**: https://kitferry.app/quickbooks-outlook-migration.html
-- **Recover apps and files from a dead PC or BitLocker drive**: https://kitferry.app/dead-drive-bitlocker-recovery.html
-- **Disk clone or KitFerry**: https://kitferry.app/vs-disk-cloning.html
-- **KitFerry vs PC transfer tools and manual copy**: https://kitferry.app/vs-pc-transfer-tools.html
+- **For repair shops & MSPs**: https://kitferry.app/for-repair-shops
+- **Move QuickBooks Desktop & Outlook to a new Windows 11 PC**: https://kitferry.app/quickbooks-outlook-migration
+- **Recover apps and files from a dead PC or BitLocker drive**: https://kitferry.app/dead-drive-bitlocker-recovery
+- **Disk clone or KitFerry**: https://kitferry.app/vs-disk-cloning
+- **KitFerry vs PC transfer tools and manual copy**: https://kitferry.app/vs-pc-transfer-tools
 - **Short summary (`llms.txt`)**: https://kitferry.app/llms.txt
 - **This reference (`llms-full.txt`)**: https://kitferry.app/llms-full.txt
 - **XML sitemap**: https://kitferry.app/sitemap.xml
-- **Terms of Service & EULA**: https://kitferry.app/terms.html
-- **Privacy Policy**: https://kitferry.app/privacy.html
-- **Refund & Cancellation Policy**: https://kitferry.app/refunds.html
+- **Terms of Service & EULA**: https://kitferry.app/terms
+- **Privacy Policy**: https://kitferry.app/privacy
+- **Refund & Cancellation Policy**: https://kitferry.app/refunds

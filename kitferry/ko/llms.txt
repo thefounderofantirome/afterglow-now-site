@@ -44,15 +44,15 @@ KitFerry는 Afterglow Interactive & Technology Limited(`D-U-N-S 374225078`)가 �
 ## 공식 페이지 (한국어)
 
 - [KitFerry 홈](https://kitferry.app/ko/): 제품 개요, 브라우저 내 실시간 예시 PC 이전 데모, 3가지 이전 경로, 지원 앱 검색, 요금제 및 7일 무료 매장 키 신청 폼.
-- [컴퓨터 수리점 및 MSP를 위한 KitFerry](https://kitferry.app/ko/for-repair-shops.html): 엔지니어용 USB 포터블 실행, 매장 로고 인수인계 보고서, 폴더 복사 스크립트 비교, ROI 계산기 및 수리점·IT 프로 vs 멀티 스토어 비교.
-- [새 Windows 11 PC로 QuickBooks Desktop 및 Outlook 옮기기](https://kitferry.app/ko/quickbooks-outlook-migration.html): 회사 파일과 Attach 첨부 폴더, `.pst` 메일 보관함, 서명과 자동 완성, 열려 있는 파일 처리 및 새 Outlook 사전 점검.
-- [부팅 안 되는 PC 및 BitLocker 드라이브에서 앱과 파일 복구](https://kitferry.app/ko/dead-drive-bitlocker-recovery.html): USB 독 읽기 전용 추출, 48자리 BitLocker 복구 키 해제 및 사전 준비 사항.
-- [디스크 복제 vs KitFerry](https://kitferry.app/ko/vs-disk-cloning.html): 디스크 복제가 맞을 때와 새 PC로 앱·설정을 이전해야 할 때의 차이점.
-- [KitFerry vs 기존 PC 이전 도구 및 수동 복사](https://kitferry.app/ko/vs-pc-transfer-tools.html): `C:\Program Files` 복사와 깨끗한 앱 재설치 후 설정 복원 방식 비교 및 무료 체험 범위.
+- [컴퓨터 수리점 및 MSP를 위한 KitFerry](https://kitferry.app/ko/for-repair-shops): 엔지니어용 USB 포터블 실행, 매장 로고 인수인계 보고서, 폴더 복사 스크립트 비교, ROI 계산기 및 수리점·IT 프로 vs 멀티 스토어 비교.
+- [새 Windows 11 PC로 QuickBooks Desktop 및 Outlook 옮기기](https://kitferry.app/ko/quickbooks-outlook-migration): 회사 파일과 Attach 첨부 폴더, `.pst` 메일 보관함, 서명과 자동 완성, 열려 있는 파일 처리 및 새 Outlook 사전 점검.
+- [부팅 안 되는 PC 및 BitLocker 드라이브에서 앱과 파일 복구](https://kitferry.app/ko/dead-drive-bitlocker-recovery): USB 독 읽기 전용 추출, 48자리 BitLocker 복구 키 해제 및 사전 준비 사항.
+- [디스크 복제 vs KitFerry](https://kitferry.app/ko/vs-disk-cloning): 디스크 복제가 맞을 때와 새 PC로 앱·설정을 이전해야 할 때의 차이점.
+- [KitFerry vs 기존 PC 이전 도구 및 수동 복사](https://kitferry.app/ko/vs-pc-transfer-tools): `C:\Program Files` 복사와 깨끗한 앱 재설치 후 설정 복원 방식 비교 및 무료 체험 범위.
 - [전체 단일 파일 기술 레퍼런스 (`llms-full.txt`, 영문)](https://kitferry.app/llms-full.txt)
-- [이용약관 및 EULA](https://kitferry.app/ko/terms.html)
-- [개인정보 처리방침](https://kitferry.app/ko/privacy.html)
-- [환불 및 해지 정책](https://kitferry.app/ko/refunds.html)
+- [이용약관 및 EULA](https://kitferry.app/ko/terms)
+- [개인정보 처리방침](https://kitferry.app/ko/privacy)
+- [환불 및 해지 정책](https://kitferry.app/ko/refunds)
 
 ## 다국어 에디션
 

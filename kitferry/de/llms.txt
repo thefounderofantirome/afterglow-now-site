@@ -44,15 +44,15 @@ Die vollständige technische Einzeldatei-Referenz (was jede App-Regel überträg
 ## Kanonische Seiten (Deutsch)
 
 - [KitFerry Startseite](https://kitferry.app/de/): Produktübersicht, interaktive Echtzeit-Demo auf einem Beispiel-PC, die drei Übertragungswege, unterstützte Programme, Preise und das Formular für den 7-Tage-Werkstattschlüssel.
-- [KitFerry für PC-Werkstätten, Systemhäuser & MSPs](https://kitferry.app/de/for-repair-shops.html): Portabler Einsatz vom Techniker-USB-Stick, Übergabebericht mit eigenem Logo sowie Vergleich zwischen Werkstatt & IT Pro und Multi-Store.
-- [QuickBooks Desktop & klassisches Outlook auf Windows 11 umziehen](https://kitferry.app/de/quickbooks-outlook-migration.html): Firmendateien mit ihren Attach-Ordnern, `.pst`-Postfächer, Signaturen und AutoVervollständigen, Umgang mit geöffneten Dateien und Prüfung auf das neue Outlook.
-- [Daten und Programme von defektem PC oder BitLocker-Laufwerk retten](https://kitferry.app/de/dead-drive-bitlocker-recovery.html): Altes Laufwerk im USB-Dock im reinen Lesezugriff auslesen, BitLocker-Wiederherstellungsschlüssel nutzen und Vorbereitung vor dem Umzug.
-- [Festplatte klonen oder KitFerry](https://kitferry.app/de/vs-disk-cloning.html): Wann sich ein Festplatten-Klon eignet und wann Programme und Einstellungen auf einen neuen PC übertragen werden sollten.
-- [KitFerry vs. PC-Umzugstools und manuelles Kopieren](https://kitferry.app/de/vs-pc-transfer-tools.html): Frische App-Neuinstallation plus Einstellungen im Vergleich zum Kopieren von `C:\Program Files`, sowie Details zur kostenlosen App und zum Pass-Schlüssel.
+- [KitFerry für PC-Werkstätten, Systemhäuser & MSPs](https://kitferry.app/de/for-repair-shops): Portabler Einsatz vom Techniker-USB-Stick, Übergabebericht mit eigenem Logo sowie Vergleich zwischen Werkstatt & IT Pro und Multi-Store.
+- [QuickBooks Desktop & klassisches Outlook auf Windows 11 umziehen](https://kitferry.app/de/quickbooks-outlook-migration): Firmendateien mit ihren Attach-Ordnern, `.pst`-Postfächer, Signaturen und AutoVervollständigen, Umgang mit geöffneten Dateien und Prüfung auf das neue Outlook.
+- [Daten und Programme von defektem PC oder BitLocker-Laufwerk retten](https://kitferry.app/de/dead-drive-bitlocker-recovery): Altes Laufwerk im USB-Dock im reinen Lesezugriff auslesen, BitLocker-Wiederherstellungsschlüssel nutzen und Vorbereitung vor dem Umzug.
+- [Festplatte klonen oder KitFerry](https://kitferry.app/de/vs-disk-cloning): Wann sich ein Festplatten-Klon eignet und wann Programme und Einstellungen auf einen neuen PC übertragen werden sollten.
+- [KitFerry vs. PC-Umzugstools und manuelles Kopieren](https://kitferry.app/de/vs-pc-transfer-tools): Frische App-Neuinstallation plus Einstellungen im Vergleich zum Kopieren von `C:\Program Files`, sowie Details zur kostenlosen App und zum Pass-Schlüssel.
 - [Vollständige technische Einzeldatei-Referenz (`llms-full.txt`)](https://kitferry.app/llms-full.txt)
-- [Nutzungsbedingungen & EULA](https://kitferry.app/de/terms.html)
-- [Datenschutzerklärung](https://kitferry.app/de/privacy.html)
-- [Rückerstattungs- & Kündigungsrichtlinie](https://kitferry.app/de/refunds.html)
+- [Nutzungsbedingungen & EULA](https://kitferry.app/de/terms)
+- [Datenschutzerklärung](https://kitferry.app/de/privacy)
+- [Rückerstattungs- & Kündigungsrichtlinie](https://kitferry.app/de/refunds)
 
 ## Weitere Sprachausgaben
 

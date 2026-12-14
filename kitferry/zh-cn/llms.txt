@@ -44,15 +44,15 @@ KitFerry 由 Afterglow Interactive & Technology Limited（`D-U-N-S 374225078`）
 ## 简体中文官方页面索引
 
 - [KitFerry 首页](https://kitferry.app/zh-cn/)：产品总览、示例电脑实时双窗演示、三种迁移通道、支持软件检索、定价方案与 7 天门店试用码申请表单。
-- [电脑维修店与 MSP 商业迁移方案](https://kitferry.app/zh-cn/for-repair-shops.html)：技师 U 盘便携运行模式、白标迁移交付报告、与脚本备份对比，以及维修店与 IT 专业版和多店连锁版对比。
-- [将 QuickBooks Desktop 与经典版 Outlook 迁移至 Windows 11 新电脑](https://kitferry.app/zh-cn/quickbooks-outlook-migration.html)：公司账套与同级 Attach 附件目录、`.pst` 邮件、签名与收件人自动完成、打开占用文件安全复制及新版 Outlook 环境检查。
-- [从不开机旧电脑或 BitLocker 加密硬盘提取软件与文件](https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery.html)：USB 硬盘盒只读读取旧硬盘、BitLocker 48 位恢复密钥解锁，以及拔机前准备事项。
-- [硬盘对拷克隆还是 KitFerry](https://kitferry.app/zh-cn/vs-disk-cloning.html)：何时适合整盘克隆，何时适合向新电脑迁移软件与设置。
-- [KitFerry 对比传统换机工具与手动复制](https://kitferry.app/zh-cn/vs-pc-transfer-tools.html)：先全新安装软件再还原配置 vs 硬拷 `C:\Program Files`，以及免费额度与原地解锁流程。
+- [电脑维修店与 MSP 商业迁移方案](https://kitferry.app/zh-cn/for-repair-shops)：技师 U 盘便携运行模式、白标迁移交付报告、与脚本备份对比，以及维修店与 IT 专业版和多店连锁版对比。
+- [将 QuickBooks Desktop 与经典版 Outlook 迁移至 Windows 11 新电脑](https://kitferry.app/zh-cn/quickbooks-outlook-migration)：公司账套与同级 Attach 附件目录、`.pst` 邮件、签名与收件人自动完成、打开占用文件安全复制及新版 Outlook 环境检查。
+- [从不开机旧电脑或 BitLocker 加密硬盘提取软件与文件](https://kitferry.app/zh-cn/dead-drive-bitlocker-recovery)：USB 硬盘盒只读读取旧硬盘、BitLocker 48 位恢复密钥解锁，以及拔机前准备事项。
+- [硬盘对拷克隆还是 KitFerry](https://kitferry.app/zh-cn/vs-disk-cloning)：何时适合整盘克隆，何时适合向新电脑迁移软件与设置。
+- [KitFerry 对比传统换机工具与手动复制](https://kitferry.app/zh-cn/vs-pc-transfer-tools)：先全新安装软件再还原配置 vs 硬拷 `C:\Program Files`，以及免费额度与原地解锁流程。
 - [单文件完整英文技术参考（`llms-full.txt`）](https://kitferry.app/llms-full.txt)
-- [服务条款与最终用户许可协议](https://kitferry.app/zh-cn/terms.html)
-- [隐私政策](https://kitferry.app/zh-cn/privacy.html)
-- [退款与取消政策](https://kitferry.app/zh-cn/refunds.html)
+- [服务条款与最终用户许可协议](https://kitferry.app/zh-cn/terms)
+- [隐私政策](https://kitferry.app/zh-cn/privacy)
+- [退款与取消政策](https://kitferry.app/zh-cn/refunds)
 
 ## 多语种站点版本
 

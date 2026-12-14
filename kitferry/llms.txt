@@ -44,15 +44,15 @@ For the full single-file reference (what each app rule moves and leaves behind, 
 ## Canonical pages
 
 - [KitFerry](https://kitferry.app/): product overview, the real app moving an example PC, the three ways to move, supported apps, pricing and the 7-day shop trial form.
-- [KitFerry for Repair Shops & MSPs](https://kitferry.app/for-repair-shops.html): running KitFerry from a technician's USB stick, the handoff report, and Shop & IT Pro vs Multi-Store.
-- [Move QuickBooks Desktop & Outlook to a New Windows 11 PC](https://kitferry.app/quickbooks-outlook-migration.html): company files with their Attach folders, `.pst` mail, signatures and autocomplete, open files, and the new Outlook check.
-- [Recover Apps and Files from a Dead PC or BitLocker Drive](https://kitferry.app/dead-drive-bitlocker-recovery.html): reading the old drive in a USB dock, BitLocker recovery keys, and what to have ready at intake.
-- [Disk Clone or KitFerry](https://kitferry.app/vs-disk-cloning.html): when to clone a drive and when to move apps and settings to a new PC.
-- [KitFerry vs PC Transfer Tools and Manual Copy](https://kitferry.app/vs-pc-transfer-tools.html): fresh installs plus settings compared with copying `C:\Program Files`, and what moves for free.
+- [KitFerry for Repair Shops & MSPs](https://kitferry.app/for-repair-shops): running KitFerry from a technician's USB stick, the handoff report, and Shop & IT Pro vs Multi-Store.
+- [Move QuickBooks Desktop & Outlook to a New Windows 11 PC](https://kitferry.app/quickbooks-outlook-migration): company files with their Attach folders, `.pst` mail, signatures and autocomplete, open files, and the new Outlook check.
+- [Recover Apps and Files from a Dead PC or BitLocker Drive](https://kitferry.app/dead-drive-bitlocker-recovery): reading the old drive in a USB dock, BitLocker recovery keys, and what to have ready at intake.
+- [Disk Clone or KitFerry](https://kitferry.app/vs-disk-cloning): when to clone a drive and when to move apps and settings to a new PC.
+- [KitFerry vs PC Transfer Tools and Manual Copy](https://kitferry.app/vs-pc-transfer-tools): fresh installs plus settings compared with copying `C:\Program Files`, and what moves for free.
 - [Full single-file reference (`llms-full.txt`)](https://kitferry.app/llms-full.txt)
-- [Terms of Service & EULA](https://kitferry.app/terms.html)
-- [Privacy Policy](https://kitferry.app/privacy.html)
-- [Refund & Cancellation Policy](https://kitferry.app/refunds.html)
+- [Terms of Service & EULA](https://kitferry.app/terms)
+- [Privacy Policy](https://kitferry.app/privacy)
+- [Refund & Cancellation Policy](https://kitferry.app/refunds)
 
 ## Localized editions
 

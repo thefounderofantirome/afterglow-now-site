@@ -45,15 +45,15 @@ KitFerry は Afterglow Interactive & Technology Limited（`D-U-N-S 374225078`）
 ## 日本語版 公式ページ一覧
 
 - [KitFerry トップページ](https://kitferry.app/ja/): 製品概要、サンプル PC を使った実機アプリデモ、3 つの移行ルート、対応アプリ検索、料金プラン、7 日間無料ショップキー申請フォーム。
-- [PC修理店・キッティング・MSP向け](https://kitferry.app/ja/for-repair-shops.html): 作業者用 USB メモリからのポータブル運用、店舗ロゴ入り引き渡しレポート、Shop & IT Pro と Multi-Store の比較・ROI 試算。
-- [QuickBooks Desktop と Outlook を新しい Windows 11 PC へ移行](https://kitferry.app/ja/quickbooks-outlook-migration.html): 会社ファイルと Attach フォルダー、`.pst` メール・署名・オートコンプリート、使用中ファイルの安全なコピー、新しい Outlook の事前検知。
-- [起動しないPCのSSDやBitLocker暗号化ドライブからアプリとデータを救出](https://kitferry.app/ja/dead-drive-bitlocker-recovery.html): USB ドックでの旧ドライブ読み取り専用復元、BitLocker 48 桁回復キー、事前準備事項。
-- [ディスククローンと KitFerry の違い](https://kitferry.app/ja/vs-disk-cloning.html): SSD 換装でクローンを使う場面と、新しい PC への引越しで KitFerry を使う場面の比較。
-- [KitFerry と従来のパソコン引越しソフト・手動コピーの比較](https://kitferry.app/ja/vs-pc-transfer-tools.html): `C:\Program Files` コピーとクリーン自動導入＋設定復元の違い、無料で試せる範囲。
+- [PC修理店・キッティング・MSP向け](https://kitferry.app/ja/for-repair-shops): 作業者用 USB メモリからのポータブル運用、店舗ロゴ入り引き渡しレポート、Shop & IT Pro と Multi-Store の比較・ROI 試算。
+- [QuickBooks Desktop と Outlook を新しい Windows 11 PC へ移行](https://kitferry.app/ja/quickbooks-outlook-migration): 会社ファイルと Attach フォルダー、`.pst` メール・署名・オートコンプリート、使用中ファイルの安全なコピー、新しい Outlook の事前検知。
+- [起動しないPCのSSDやBitLocker暗号化ドライブからアプリとデータを救出](https://kitferry.app/ja/dead-drive-bitlocker-recovery): USB ドックでの旧ドライブ読み取り専用復元、BitLocker 48 桁回復キー、事前準備事項。
+- [ディスククローンと KitFerry の違い](https://kitferry.app/ja/vs-disk-cloning): SSD 換装でクローンを使う場面と、新しい PC への引越しで KitFerry を使う場面の比較。
+- [KitFerry と従来のパソコン引越しソフト・手動コピーの比較](https://kitferry.app/ja/vs-pc-transfer-tools): `C:\Program Files` コピーとクリーン自動導入＋設定復元の違い、無料で試せる範囲。
 - [フルリファレンス (`llms-full.txt`)](https://kitferry.app/llms-full.txt)
-- [利用規約・EULA](https://kitferry.app/ja/terms.html)
-- [プライバシーポリシー](https://kitferry.app/ja/privacy.html)
-- [返金および解約ポリシー](https://kitferry.app/ja/refunds.html)
+- [利用規約・EULA](https://kitferry.app/ja/terms)
+- [プライバシーポリシー](https://kitferry.app/ja/privacy)
+- [返金および解約ポリシー](https://kitferry.app/ja/refunds)
 
 ## 他言語版（Localized editions）
 

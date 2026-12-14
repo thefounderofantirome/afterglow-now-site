@@ -44,15 +44,15 @@ Para consultar la especificación técnica completa en un solo archivo (qué tra
 ## Páginas canónicas (`es`)
 
 - [KitFerry (Inicio)](https://kitferry.app/es/): visión general del producto, demostración de la aplicación real migrando un PC de ejemplo, las tres vías de transferencia, aplicaciones compatibles, precios y formulario de clave gratuita de 7 días para talleres.
-- [KitFerry para talleres de reparación de PC y MSP](https://kitferry.app/es/for-repair-shops.html): ejecución portátil desde la memoria USB del técnico, informe de entrega con logo y comparativa entre Taller e IT Pro y Multitienda.
-- [Migrar QuickBooks Desktop y Outlook a un PC nuevo con Windows 11](https://kitferry.app/es/quickbooks-outlook-migration.html): archivos de empresa con sus carpetas Attach, correo `.pst`, firmas y autocompletado, archivos en uso y comprobación del nuevo Outlook.
-- [Recuperar programas y archivos de un PC que no enciende o disco BitLocker](https://kitferry.app/es/dead-drive-bitlocker-recovery.html): lectura de solo lectura del disco anterior en una base USB, claves de recuperación de BitLocker y qué preparar antes del cambio.
-- [Clonar el disco o usar KitFerry](https://kitferry.app/es/vs-disk-cloning.html): cuándo conviene clonar una unidad y cuándo transferir aplicaciones y ajustes a un PC nuevo.
-- [KitFerry frente a asistentes de transferencia y copia manual](https://kitferry.app/es/vs-pc-transfer-tools.html): instalaciones limpias más restauración de ajustes frente a copiar `C:\Program Files`, y qué puedes transferir gratis.
+- [KitFerry para talleres de reparación de PC y MSP](https://kitferry.app/es/for-repair-shops): ejecución portátil desde la memoria USB del técnico, informe de entrega con logo y comparativa entre Taller e IT Pro y Multitienda.
+- [Migrar QuickBooks Desktop y Outlook a un PC nuevo con Windows 11](https://kitferry.app/es/quickbooks-outlook-migration): archivos de empresa con sus carpetas Attach, correo `.pst`, firmas y autocompletado, archivos en uso y comprobación del nuevo Outlook.
+- [Recuperar programas y archivos de un PC que no enciende o disco BitLocker](https://kitferry.app/es/dead-drive-bitlocker-recovery): lectura de solo lectura del disco anterior en una base USB, claves de recuperación de BitLocker y qué preparar antes del cambio.
+- [Clonar el disco o usar KitFerry](https://kitferry.app/es/vs-disk-cloning): cuándo conviene clonar una unidad y cuándo transferir aplicaciones y ajustes a un PC nuevo.
+- [KitFerry frente a asistentes de transferencia y copia manual](https://kitferry.app/es/vs-pc-transfer-tools): instalaciones limpias más restauración de ajustes frente a copiar `C:\Program Files`, y qué puedes transferir gratis.
 - [Referencia técnica completa en inglés (`llms-full.txt`)](https://kitferry.app/llms-full.txt)
-- [Términos de servicio y CLUF](https://kitferry.app/es/terms.html)
-- [Política de privacidad](https://kitferry.app/es/privacy.html)
-- [Política de reembolsos y cancelación](https://kitferry.app/es/refunds.html)
+- [Términos de servicio y CLUF](https://kitferry.app/es/terms)
+- [Política de privacidad](https://kitferry.app/es/privacy)
+- [Política de reembolsos y cancelación](https://kitferry.app/es/refunds)
 
 ## Ediciones en otros idiomas
 
