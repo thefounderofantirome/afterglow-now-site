@@ -1938,7 +1938,6 @@ if (appWall) {
     parent.append(button);
   };
   if (orbit?.kfOrbit) motion(orbit.querySelector(".orbit-card-head") || orbit, orbit, "orbit-control");
-  motion(appWall, appWall, "wall-control");
   // Clone each marquee-group once for a seamless 50% loop while keeping screen-reader & tab trees clean
   appWall.querySelectorAll(".marquee-track").forEach((track) => {
     const group = track.querySelector(".marquee-group");

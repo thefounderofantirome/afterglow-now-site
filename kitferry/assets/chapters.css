@@ -31,9 +31,6 @@
 .orbit-control { position: relative; flex: none; }
 .orbit-card-head .orbit-shuffle { margin-inline-end: -2px; }
 .orbit-card-head .orbit-control { margin-inline-end: -6px; }
-#app-wall { position: relative; }
-.wall-control { bottom: -45px; right: max(var(--gutter), (100% - var(--wrap)) / 2); }
-#app-wall[data-at-rest] .marquee-track { animation-play-state: paused; }
 #adapters .lookup-input { min-height: 44px; }
 #adapters .lookup-sample { min-height: 44px; }
 #app-wall .marquee-app-card { min-height: 44px; }
@@ -49,8 +46,6 @@
   #adapters .lookup-samples { flex-wrap: wrap; overflow: visible; gap: 0 6px; justify-content: center; }
   #adapters .lookup-samples-label { display: none; }
   #adapters .lookup-sample { padding-inline: 5px; }
-  .wall-control { bottom: auto; top: -54px; right: var(--gutter); }
-  #app-wall { margin-top: 56px; }
 }
 
 /* Selected bytes as a share of the example scan. */
