@@ -77,6 +77,139 @@ async function copyToClipboard(text) {
   }
 }
 
+// Cookieless, zero-PII first-party funnel telemetry (honors GPC/DNT, keeps UTM strictly in tab-scoped sessionStorage).
+const SITE_LANGS = ["en", "zh-CN", "zh-TW", "ja", "ko", "de", "es"];
+const SITE_UTM_KEY = "kitferry-site-utm";
+const telemetryOptedOut = () =>
+  Boolean(navigator.globalPrivacyControl) || navigator.doNotTrack === "1" || window.doNotTrack === "1";
+
+function cleanTelemetryToken(raw, maxLen) {
+  const s = String(raw || "").trim().slice(0, maxLen);
+  return s && /^[A-Za-z0-9._:/ -]+$/.test(s) ? s : "";
+}
+
+function externalReferrerHost() {
+  try {
+    if (!document.referrer) return "";
+    const host = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, "");
+    if (!host || !host.includes(".") || host === "kitferry.app" || host === "afterglow.now") return "";
+    return host.slice(0, 120);
+  } catch {
+    return "";
+  }
+}
+
+const SITE_ATTRIBUTION = (() => {
+  const empty = { utmSource: "", utmMedium: "", utmCampaign: "", refHost: "" };
+  let stored = empty;
+  try {
+    const raw = window.sessionStorage?.getItem(SITE_UTM_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        stored = {
+          utmSource: cleanTelemetryToken(parsed.utmSource, 64).toLowerCase(),
+          utmMedium: cleanTelemetryToken(parsed.utmMedium, 64).toLowerCase(),
+          utmCampaign: cleanTelemetryToken(parsed.utmCampaign, 64),
+          refHost: cleanTelemetryToken(parsed.refHost, 120).toLowerCase()
+        };
+      }
+    }
+  } catch {}
+
+  let params;
+  try {
+    params = new URLSearchParams(window.location.search || "");
+  } catch {
+    params = null;
+  }
+  const urlSource = cleanTelemetryToken(params?.get("utm_source") || params?.get("ref"), 64).toLowerCase();
+  const urlMedium = cleanTelemetryToken(params?.get("utm_medium"), 64).toLowerCase();
+  const urlCampaign = cleanTelemetryToken(params?.get("utm_campaign"), 64);
+  const currentRef = externalReferrerHost();
+
+  const merged = {
+    utmSource: urlSource || stored.utmSource,
+    utmMedium: urlMedium || (urlSource ? "" : stored.utmMedium),
+    utmCampaign: urlCampaign || (urlSource ? "" : stored.utmCampaign),
+    refHost: currentRef || stored.refHost
+  };
+  if (merged.utmSource || merged.utmMedium || merged.utmCampaign || merged.refHost) {
+    try {
+      window.sessionStorage?.setItem(SITE_UTM_KEY, JSON.stringify(merged));
+    } catch {}
+  }
+  return merged;
+})();
+
+function normalizedTelemetryPage() {
+  const raw = String(window.location.pathname || "/")
+    .toLowerCase()
+    .replace(/^\/(?:zh-cn|zh-tw|ja|ko|de|es)(?=\/|$)/, "")
+    .replace(/\/index\.html$/, "/")
+    .replace(/\.html$/, "")
+    .replace(/\/+$/, "");
+  return raw ? (raw.startsWith("/") ? raw : `/${raw}`) : "/";
+}
+
+function trackSiteEvent(event, extra = {}) {
+  if (telemetryOptedOut()) return;
+  const analyticsCfg = cfg.analytics;
+  if (analyticsCfg && analyticsCfg.enabled === false) return;
+  const apiBase = String(cfg.accountApiBase || "").trim().replace(/\/+$/, "");
+  if (!apiBase) return;
+
+  const payload = {
+    event,
+    page: normalizedTelemetryPage(),
+    locale: SITE_LANGS.includes(PAGE_LANG) ? PAGE_LANG : "en"
+  };
+  if (extra.plan) payload.plan = cleanTelemetryToken(extra.plan, 40).toLowerCase();
+  if (extra.downloadKind) payload.downloadKind = extra.downloadKind;
+  if (extra.target) payload.target = cleanTelemetryToken(extra.target, 48);
+  if (SITE_ATTRIBUTION.utmSource) payload.utmSource = SITE_ATTRIBUTION.utmSource;
+  if (SITE_ATTRIBUTION.utmMedium) payload.utmMedium = SITE_ATTRIBUTION.utmMedium;
+  if (SITE_ATTRIBUTION.utmCampaign) payload.utmCampaign = SITE_ATTRIBUTION.utmCampaign;
+  if (SITE_ATTRIBUTION.refHost) payload.refHost = SITE_ATTRIBUTION.refHost;
+
+  const body = JSON.stringify(payload);
+  const endpoint = `${apiBase}/v1/telemetry/event`;
+  try {
+    // Use text/plain simple request so sendBeacon/keepalive survives immediate outbound checkout/download navigations without CORS preflight.
+    if (typeof navigator.sendBeacon === "function" && typeof Blob === "function") {
+      const ok = navigator.sendBeacon(endpoint, new Blob([body], { type: "text/plain;charset=UTF-8" }));
+      if (ok) return;
+    }
+    if (typeof fetch === "function") {
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body,
+        keepalive: true,
+        mode: "cors",
+        credentials: "omit"
+      }).catch(() => {});
+    }
+  } catch {}
+}
+
+// Optional future cookieless PostHog hook (no-op unless posthogKey is configured in site-config.js).
+let pageViewSent = false;
+function sendPageViewOnce() {
+  if (pageViewSent) return;
+  pageViewSent = true;
+  trackSiteEvent("page_view");
+}
+if (typeof window !== "undefined") {
+  if (document.readyState === "complete" || document.readyState === "interactive") {
+    sendPageViewOnce();
+  } else {
+    window.addEventListener("pageshow", (e) => {
+      if (!e.persisted) sendPageViewOnce();
+    }, { once: true });
+  }
+}
+
 // Detect macOS once across the entire site, and only route generic download CTAs to macOS when a Mac build URL is published.
 const onMac = (() => {
   const uad = navigator.userAgentData?.platform || "";
@@ -282,7 +415,6 @@ document.querySelectorAll(".nav-dropdown").forEach((dropdown) => {
 
 // Languages. A choice made in the language menu or footer is remembered; a visitor whose browser (or earlier choice)
 // asks for another edition is offered it once, in that edition's own language, and a dismissal is remembered too.
-const SITE_LANGS = ["en", "zh-CN", "zh-TW", "ja", "ko", "de", "es"];
 const LANG_CHOICE_KEY = "kitferry-site-lang";
 const LANG_OFFER_KEY = "kitferry-site-lang-offer";
 
@@ -310,7 +442,13 @@ function siteLangFor(tag) {
 }
 
 document.querySelectorAll("a[data-lang-link]").forEach((link) => {
-  link.addEventListener("click", () => writeStored(LANG_CHOICE_KEY, link.getAttribute("data-lang-link") || ""));
+  link.addEventListener("click", () => {
+    const targetLang = link.getAttribute("data-lang-link") || "";
+    writeStored(LANG_CHOICE_KEY, targetLang);
+    if (targetLang && targetLang !== PAGE_LANG) {
+      trackSiteEvent("language_switch", { target: targetLang });
+    }
+  });
 });
 
 (() => {
@@ -1323,9 +1461,14 @@ if (demoRoot) {
     icon.append(path);
     btn.append(icon, text);
     btn.title = text.querySelector("strong").textContent.trim();
+    let demoTracked = false;
     btn.addEventListener("click", () => {
       seekTo(i);
       revealStage();
+      if (!demoTracked) {
+        demoTracked = true;
+        trackSiteEvent("demo_interact", { target: RAIL[i]?.seek || `step_${i}` });
+      }
     });
     btn.addEventListener("keydown", (e) => {
       const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -2177,6 +2320,7 @@ if (appWall) {
       if (filterInput) filterInput.value = text;
       lookUp(text);
       revealLookupDesk(true);
+      trackSiteEvent("adapter_lookup", { target: inspector?.dataset.rule || "sample" });
     });
   });
 
@@ -3014,6 +3158,7 @@ if (modal && typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDia
 document.querySelectorAll("[data-checkout-plan]").forEach((btn) => {
   btn.addEventListener("click", (e) => {
     const basePlan = btn.getAttribute("data-checkout-plan");
+    if (basePlan) trackSiteEvent("checkout_click", { plan: basePlan });
     const urls = cfg.checkoutUrls || {};
     const liveUrl = basePlan && urls[basePlan];
     e.preventDefault();
@@ -3043,6 +3188,9 @@ document.querySelectorAll("[data-download-kind]").forEach((btn) => {
   btn.addEventListener("click", (e) => {
     const rawKind = btn.getAttribute("data-download-kind");
     const kind = rawKind === "macUniversalUrl" && !hasMacDownload ? "windowsInstallerUrl" : rawKind;
+    if (kind === "windowsInstallerUrl" || kind === "windowsPortableUrl" || kind === "macUniversalUrl") {
+      trackSiteEvent("download_click", { downloadKind: kind });
+    }
     const url = cfg.downloads && cfg.downloads[kind];
     if (url) {
       e.preventDefault();
@@ -3133,7 +3281,12 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
       shopName: String(formData.get("shopName") || "").trim(),
       contactEmail: String(formData.get("contactEmail") || "").trim(),
       websiteOrMapsUrl: String(formData.get("websiteOrMapsUrl") || "").trim(),
-      monthlyMigrations: String(formData.get("monthlyMigrations") || "").trim()
+      monthlyMigrations: String(formData.get("monthlyMigrations") || "").trim(),
+      locale: SITE_LANGS.includes(PAGE_LANG) ? PAGE_LANG : "en",
+      ...(SITE_ATTRIBUTION.utmSource ? { utmSource: SITE_ATTRIBUTION.utmSource } : {}),
+      ...(SITE_ATTRIBUTION.utmMedium ? { utmMedium: SITE_ATTRIBUTION.utmMedium } : {}),
+      ...(SITE_ATTRIBUTION.utmCampaign ? { utmCampaign: SITE_ATTRIBUTION.utmCampaign } : {}),
+      ...(SITE_ATTRIBUTION.refHost ? { refHost: SITE_ATTRIBUTION.refHost } : {})
     };
 
     const openPrefilledBenchMail = (autoLaunch) => {
@@ -3187,8 +3340,10 @@ if (trialForm && trialNotice && trialNoticeText && trialSubmit) {
         : t("benchTrial.requestReceivedNoId", { email: payload.contactEmail });
       trialNotice.hidden = false;
       trialForm.reset();
+      trackSiteEvent("bench_trial_submit", { target: "ok" });
     } catch {
       openPrefilledBenchMail(false);
+      trackSiteEvent("bench_trial_submit", { target: "fallback" });
     } finally {
       trialSubmit.disabled = false;
       setButtonLabel(trialSubmit, t("benchTrial.requestBtn"));
