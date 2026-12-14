@@ -28,16 +28,17 @@
 .motion-control[hidden] { display: none; }
 .motion-control:hover { background: var(--well); color: var(--ink); }
 .motion-control:active { transform: scale(.95); }
-.orbit-control { position: static; flex: none; }
-.orbit-card-head .orbit-shuffle { margin-inline-end: -8px; }
-.orbit-card-head .orbit-control { margin-inline-end: -10px; }
+.orbit-control { position: relative; flex: none; }
+.orbit-card-head .orbit-shuffle { margin-inline-end: -2px; }
+.orbit-card-head .orbit-control { margin-inline-end: -6px; }
 #app-wall { position: relative; }
-.wall-control { bottom: -45px; right: max(10px, (100% - 1200px)/2); }
+.wall-control { bottom: -45px; right: max(var(--gutter), (100% - var(--wrap)) / 2); }
 #app-wall[data-at-rest] .marquee-track { animation-play-state: paused; }
 #adapters .lookup-input { min-height: 44px; }
 #adapters .lookup-sample { min-height: 44px; }
 #app-wall .marquee-app-card { min-height: 44px; }
-.orbit-shuffle, .orbit-control { min-height: 44px; min-width: 44px; }
+.orbit-shuffle, .orbit-control { width: 30px; height: 30px; min-height: 30px; min-width: 30px; position: relative; }
+.orbit-shuffle::after, .orbit-control::after { content: ""; position: absolute; inset: -7px; }
 /* Center the two Chinese phrases on the glyphs, allowing only the ink width of the comma. */
 #modules-title:lang(zh) { text-align: center; margin-inline: auto; }
 #modules-title:lang(zh) > span { display: block; }
@@ -48,8 +49,8 @@
   #adapters .lookup-samples { flex-wrap: wrap; overflow: visible; gap: 0 6px; justify-content: center; }
   #adapters .lookup-samples-label { display: none; }
   #adapters .lookup-sample { padding-inline: 5px; }
-  .wall-control { bottom: auto; top: -42px; right: 9px; }
-  #app-wall { margin-top: 44px; }
+  .wall-control { bottom: auto; top: -54px; right: var(--gutter); }
+  #app-wall { margin-top: 56px; }
 }
 
 /* Selected bytes as a share of the example scan. */
@@ -70,12 +71,22 @@
 }
 #features .route-balance .ledger-time { margin-top: 0; }
 #features .route-balance .ledger-time-row {
-  grid-template-columns: minmax(0, 40%) minmax(0,1fr) auto;
+  grid-template-columns: auto minmax(64px, 1fr) auto;
   gap: 12px;
 }
+#features .route-balance .ledger-time-row > :first-child { white-space: nowrap; }
 #features .route-balance .ledger-time-row strong { grid-column: 3; }
 #features .route-balance .ledger-time-bar { grid-area: 1/2; }
 #features .route-balance .ledger-assume { margin-top: 4px; }
+@media (max-width: 520px) {
+  #features .route-balance .ledger-time-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 6px;
+  }
+  #features .route-balance .ledger-time-row > :first-child { white-space: normal; text-wrap: pretty; }
+  #features .route-balance .ledger-time-row strong { grid-column: 2; grid-row: 1; }
+  #features .route-balance .ledger-time-bar { grid-column: 1 / -1; grid-row: 2; }
+}
 @media(min-width: 961px) {
   #features .sieve-stat:has(.route-balance) {
     grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr);
@@ -107,11 +118,11 @@
 }
 #compare .decision-example + .compare-scroll { margin-top: 0; }
 .decision-symbol {
-  width: 56px;
-  height: 56px;
+  width: 40px;
+  height: 40px;
   flex: none;
   display: grid;
-  place-items: center;
+  place-items: center start;
   border-radius: 0;
 }
 .decision-symbol > span {

@@ -90,11 +90,11 @@
 @media (max-width: 899px), (max-height: 520px) {
   .product .section-head {
     display: block;
-    max-width: 620px;
-    margin-inline: auto;
+    max-width: none;
   }
 
   .product .section-lead {
+    justify-self: start;
     margin: 14px 0 0;
     font-size: var(--fs-body);
   }
@@ -747,7 +747,7 @@
   }
 
   .wrap.demo {
-    width: min(620px, 100% - 32px);
+    width: min(760px, 100% - 2 * var(--gutter));
     margin-top: 24px;
   }
 
@@ -961,7 +961,7 @@
 
 @media (max-width: 589px) {
   .wrap.demo {
-    width: min(100% - 32px, max(288px, (100svh - 224px) * 448 / 546 + 10px));
+    width: min(100% - 2 * var(--gutter), max(280px, (100svh - 224px) * 448 / 546 + 10px));
   }
 }
 
@@ -1001,6 +1001,10 @@
 @media (min-width: 900px) and (min-height: 521px) {
   .wrap.demo {
     width: min(1320px, 100% - 2 * clamp(16px, 3vw, 48px));
+  }
+
+  .demo-foot {
+    width: min(100%, var(--wrap), calc(100vw - 2 * var(--gutter)));
   }
 
   .demo-box {

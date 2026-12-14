@@ -5053,18 +5053,21 @@ main:has(.guide-hero) .closing-title {
   .legal-nav-links {
     order: 3;
     grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 4px;
     width: 100%;
     margin-left: 0;
-    overflow-x: auto;
+    overflow-x: visible;
     scrollbar-width: none;
   }
 
   .legal-nav-links a {
     flex: none;
     white-space: nowrap;
-    padding: 5px 8px;
+    padding: 4px 8px;
     font-size: var(--fs-label);
-    min-height: 40px;
+    min-height: 36px;
   }
 
   .topbar-inner:has(.legal-nav-links) .topbar-actions {
@@ -5158,7 +5161,7 @@ main:has(.guide-hero) .closing-title {
   }
 
   .hero-meta-item + .hero-meta-item::before {
-    content: " · ";
+    content: "\00a0· ";
     margin: 0;
   }
 
@@ -5195,7 +5198,7 @@ main:has(.guide-hero) .closing-title {
   }
 
   .orbit-card-head {
-    min-height: 38px;
+    min-height: 32px;
     gap: 6px;
   }
 
@@ -5495,6 +5498,26 @@ main:has(.guide-hero) .closing-title {
     height: 1px;
     width: 1px;
     overflow: hidden;
+  }
+}
+
+@media (max-width: 360px) {
+  .orbit-card {
+    padding: 8px 11px 10px;
+  }
+
+  .orbit-card-foot {
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .orbit-card-moved {
+    gap: 4px;
+  }
+
+  .guide-actions .btn {
+    padding-inline: 12px;
+    font-size: 13.5px;
   }
 }
 
@@ -6598,18 +6621,9 @@ td {
 
 @media (max-width: 760px) {
   .legal-nav-links {
-    --fade-end: 28px;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
-  }
-
-  /* Where the browser can read the scroll, a strip that fits shows no fade at all. */
-  @supports (animation-timeline: scroll()) {
-    .legal-nav-links {
-      --fade-end: 0px;
-      animation: kf-edge-fade linear both;
-      animation-timeline: scroll(self inline);
-    }
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: none;
   }
 
   .channel-card {
@@ -7369,8 +7383,8 @@ td {
 }
 
 @media (max-width: 760px) {
-  /* Pricing: Multi-Store's rule sits as far under "Start annual" as each plan's rule sits under the button above it. */
-  .audiences > .audience-multistore {
+  /* Pricing: without the mobile plan picker, pull Multi-Store's rule up to match the stacked plan rules above it. */
+  .audience-shop:not(:has(.plan-picker:not([hidden]))) + .audience-multistore {
     margin-top: -44px;
   }
 }
@@ -7679,6 +7693,10 @@ td {
   text-wrap: pretty;
 }
 
+:root:is(:lang(zh-CN), :lang(zh-TW)) .bridge-label {
+  word-break: keep-all;
+}
+
 :root:is(:lang(zh-CN), :lang(zh-TW), :lang(ja), :lang(ko)) :is(.section-title, .sieve-title, .section-title-statement, .closing-title, .legal-title) {
   line-height: 1.24;
 }
@@ -7687,6 +7705,12 @@ td {
    marks the stop (scripts/build-site-i18n.ts); outside a centred block the mark changes nothing. */
 :root:is(:lang(zh-CN), :lang(zh-TW), :lang(ja)) :is(.closing-body, .section-head-center) .cjk-end {
   font-feature-settings: "halt";
+}
+
+@media (max-width: 760px) {
+  :root:is(:lang(zh-CN), :lang(zh-TW), :lang(ja)) .hero-grid .cjk-end {
+    font-feature-settings: "halt";
+  }
 }
 
 :root:is(:lang(zh-CN), :lang(zh-TW), :lang(ja), :lang(ko)) :is(.step-title, .guide-card h3, .inspector-name, .audience-title, .legal-prose h2) {
@@ -7699,7 +7723,7 @@ td {
   line-break: strict;
 }
 
-:root:lang(ja) :is(h1, h2, h3, .btn-label, .nav-popover-title, .modal-title-text, td, th, .footer-col-links a, .hero-meta-item, .hero-shop, .closing-shop, .closing-desc, .compare-links a, .sieve-cta > span, .form-note, .faq-item summary, .plan-features li, .plan-billed-note, .audience-sub, .audience-note, .pricing-footnote) {
+:root:lang(ja) :is(h1, h2, h3, .btn-label, .nav-popover-title, .modal-title-text, td, th, .footer-col-links a, .footer-tagline, .hero-meta-item, .hero-shop, .closing-shop, .closing-desc, .compare-links a, .sieve-cta > span, .form-note, .faq-item summary, .plan-features li, .plan-billed-note, .audience-sub, .audience-note, .pricing-footnote) {
   word-break: auto-phrase;
 }
 
